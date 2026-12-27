@@ -1,0 +1,252 @@
+"""Generate 3D Pixar-style vertical 9:16 images using real 2026 free-tier providers with resilient fallbacks.
+
+Provider priority (first configured & working wins):
+1. Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell) — generous ongoing daily free tier
+2. Pollinations authenticated API (gen.pollinations.ai) — via POLLINATIONS_API_KEY
+3. HuggingFace Inference API (FLUX.1-schnell / SDXL) — via HF_TOKEN
+4. Pollinations legacy anonymous URL (rate-limited; skips immediately on HTTP 402)
+5. Procedural cinematic 3D-graded backdrop (guaranteed never to crash)
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import io
+import os
+import time
+import urllib.parse
+from pathlib import Path
+from typing import Optional
+
+import numpy as np
+import requests
+from PIL import Image, ImageDraw, ImageFilter
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; youtube-auto-shorts/1.0)"
+}
+_POLLINATIONS_LEGACY_BLOCKED = False
+
+
+def _fit_vertical(img: Image.Image, width: int = 1080, height: int = 1920) -> Image.Image:
+    img = img.convert("RGB")
+    src_w, src_h = img.size
+    target_ratio = width / height
+    src_ratio = src_w / max(src_h, 1)
+    if src_ratio > target_ratio:
+        new_w = int(src_h * target_ratio)
+        left = (src_w - new_w) // 2
+        img = img.crop((left, 0, left + new_w, src_h))
+    else:
+        new_h = int(src_w / target_ratio)
+        top = (src_h - new_h) // 2
+        img = img.crop((0, top, src_w, top + new_h))
+    return img.resize((width, height), Image.Resampling.LANCZOS)
+
+
+def _download_cloudflare_ai(prompt: str, out_path: Path, width: int, height: int) -> bool:
+    account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    api_token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
+    if not account_id or not api_token:
+        return False
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    headers = {"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"}
+    payload = {"prompt": prompt.strip()[:900], "steps": 6}
+    for attempt in range(1, 3):
+        try:
+            resp = requests.post(url, headers=headers, json=payload, timeout=60)
+            if resp.status_code == 200:
+                ctype = resp.headers.get("content-type", "")
+                if "application/json" in ctype:
+                    data = resp.json().get("result", {})
+                    img_b64 = data.get("image")
+                    if img_b64:
+                        raw = base64.b64decode(img_b64)
+                        img = Image.open(io.BytesIO(raw))
+                        _fit_vertical(img, width, height).save(out_path, "JPEG", quality=93)
+                        return True
+                elif len(resp.content) > 12_000:
+                    img = Image.open(io.BytesIO(resp.content))
+                    _fit_vertical(img, width, height).save(out_path, "JPEG", quality=93)
+                    return True
+            print(f"[visuals] Cloudflare AI HTTP {resp.status_code}: {resp.text[:160]}")
+        except Exception as exc:
+            print(f"[visuals] Cloudflare AI attempt {attempt} failed: {exc}")
+        time.sleep(2 * attempt)
+    return False
+
+
+def _download_pollinations_auth(prompt: str, out_path: Path, width: int, height: int, seed: int) -> bool:
+    api_key = os.getenv("POLLINATIONS_API_KEY", "").strip()
+    if not api_key:
+        return False
+    encoded = urllib.parse.quote(prompt.strip()[:480], safe="")
+    url = f"https://gen.pollinations.ai/image/{encoded}?model=zimage&width=720&height=1280&seed={seed}&nologo=true"
+    try:
+        resp = requests.get(url, headers={"Authorization": f"Bearer {api_key}", **HEADERS}, timeout=60)
+        if resp.status_code == 200 and len(resp.content) > 12_000:
+            img = Image.open(io.BytesIO(resp.content))
+            _fit_vertical(img, width, height).save(out_path, "JPEG", quality=93)
+            return True
+        print(f"[visuals] Pollinations auth HTTP {resp.status_code}")
+    except Exception as exc:
+        print(f"[visuals] Pollinations auth error: {exc}")
+    return False
+
+
+def _download_huggingface(prompt: str, out_path: Path, width: int, height: int) -> bool:
+    token = os.getenv("HF_TOKEN", "").strip()
+    if not token:
+        return False
+    models = [
+        "black-forest-labs/FLUX.1-schnell",
+        "stabilityai/stable-diffusion-xl-base-1.0",
+    ]
+    for model in models:
+        try:
+            url = f"https://router.huggingface.co/hf-inference/models/{model}"
+            resp = requests.post(
+                url,
+                headers={"Authorization": f"Bearer {token}"},
+                json={"inputs": prompt[:700], "parameters": {"width": 768, "height": 1344}},
+                timeout=65,
+            )
+            if resp.status_code == 200 and len(resp.content) > 12_000:
+                img = Image.open(io.BytesIO(resp.content))
+                _fit_vertical(img, width, height).save(out_path, "JPEG", quality=93)
+                return True
+            print(f"[visuals] HF {model} HTTP {resp.status_code}")
+        except Exception as exc:
+            print(f"[visuals] HF {model} error: {exc}")
+    return False
+
+
+def _download_pollinations_legacy(prompt: str, out_path: Path, width: int, height: int, seed: int) -> bool:
+    global _POLLINATIONS_LEGACY_BLOCKED
+    if _POLLINATIONS_LEGACY_BLOCKED:
+        return False
+    encoded = urllib.parse.quote(prompt.strip()[:420], safe="")
+    url = f"https://image.pollinations.ai/prompt/{encoded}?width=720&height=1280&seed={seed}&nologo=true"
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=45)
+        if resp.status_code == 402:
+            print("[visuals] Pollinations legacy returned HTTP 402 (payment/rate-gate); skipping for rest of run.")
+            _POLLINATIONS_LEGACY_BLOCKED = True
+            return False
+        if resp.status_code == 200 and len(resp.content) > 12_000:
+            img = Image.open(io.BytesIO(resp.content))
+            if img.width >= 256 and img.height >= 256:
+                _fit_vertical(img, width, height).save(out_path, "JPEG", quality=93)
+                return True
+        print(f"[visuals] Pollinations legacy HTTP {resp.status_code}")
+    except Exception as exc:
+        print(f"[visuals] Pollinations legacy error: {exc}")
+    return False
+
+
+def _generate_atmospheric_fallback(prompt: str, out_path: Path, width: int, height: int, scene_index: int) -> None:
+    """Create a rich cinematic 3D-graded backdrop if external image APIs are unavailable."""
+    palettes = [
+        ((14, 22, 48), (64, 42, 92), (255, 168, 76)),   # Deep dusk indigo + warm amber rim
+        ((12, 34, 48), (38, 92, 118), (255, 214, 112)), # Moody teal + golden sunrise
+        ((32, 16, 36), (112, 46, 68), (255, 196, 132)), # Dramatic twilight crimson + peach
+        ((18, 28, 42), (48, 76, 128), (138, 212, 255)), # Midnight blue + electric rim
+        ((28, 22, 16), (108, 68, 36), (255, 224, 146)), # Warm golden study lamp
+    ]
+    top_c, mid_c, glow_c = palettes[scene_index % len(palettes)]
+
+    y = np.linspace(0.0, 1.0, height, dtype=np.float32)[:, None]
+    x = np.linspace(0.0, 1.0, width, dtype=np.float32)[None, :]
+
+    upper = np.clip(y * 1.45, 0.0, 1.0)
+    lower = np.clip((y - 0.55) * 2.2, 0.0, 1.0)
+    img_arr = np.zeros((height, width, 3), dtype=np.float32)
+    for c in range(3):
+        base = top_c[c] * (1.0 - upper) + mid_c[c] * upper
+        img_arr[:, :, c] = base * (1.0 - lower * 0.55)
+
+    gx = 0.5 + 0.18 * np.sin(scene_index * 1.7)
+    gy = 0.38 + 0.08 * np.cos(scene_index * 1.3)
+    dist2 = ((x - gx) ** 2) * 1.4 + ((y - gy) ** 2) * 2.2
+    glow = np.exp(-dist2 * 5.2)
+    for c in range(3):
+        img_arr[:, :, c] += glow_c[c] * glow * 0.62
+
+    base_img = Image.fromarray(np.clip(img_arr, 0, 255).astype(np.uint8), "RGB")
+    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+
+    rng = np.random.default_rng(100 + scene_index * 13)
+    for _ in range(18):
+        cx = int(rng.uniform(0.05, 0.95) * width)
+        cy = int(rng.uniform(0.08, 0.88) * height)
+        r = int(rng.uniform(28, 120))
+        alpha = int(rng.uniform(18, 52))
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(*glow_c, alpha))
+
+    overlay = overlay.filter(ImageFilter.GaussianBlur(radius=22))
+    composed = Image.alpha_composite(base_img.convert("RGBA"), overlay)
+
+    city = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    cdraw = ImageDraw.Draw(city)
+    horizon_y = int(height * 0.72)
+    cdraw.rectangle((0, horizon_y, width, height), fill=(10, 12, 22, 215))
+    bx = -20
+    while bx < width + 20:
+        bw = int(rng.integers(55, 130))
+        bh = int(rng.integers(90, 320))
+        cdraw.rectangle((bx, horizon_y - bh, bx + bw, horizon_y + 10), fill=(14, 16, 28, 235))
+        for wy in range(horizon_y - bh + 20, horizon_y - 18, 32):
+            for wx in range(bx + 12, bx + bw - 14, 22):
+                if rng.random() > 0.68:
+                    cdraw.rectangle((wx, wy, wx + 8, wy + 12), fill=(255, 220, 145, 115))
+        bx += bw + int(rng.integers(-6, 18))
+
+    composed = Image.alpha_composite(composed, city.filter(ImageFilter.GaussianBlur(radius=2)))
+    composed.convert("RGB").save(out_path, "JPEG", quality=92)
+
+
+def generate_scene_image(
+    prompt: str,
+    out_path: Path,
+    scene_index: int,
+    width: int = 1080,
+    height: int = 1920,
+) -> str:
+    """Generate a vertical scene image; returns which backend produced it."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    seed_int = int(hashlib.md5(f"{scene_index}:{prompt}".encode("utf-8")).hexdigest()[:8], 16) % 999999
+
+    if _download_cloudflare_ai(prompt, out_path, width, height):
+        return "cloudflare_flux"
+    if _download_pollinations_auth(prompt, out_path, width, height, seed=seed_int):
+        return "pollinations_auth"
+    if _download_huggingface(prompt, out_path, width, height):
+        return "huggingface"
+    if _download_pollinations_legacy(prompt, out_path, width, height, seed=seed_int):
+        return "pollinations_legacy"
+
+    print(f"[visuals] Using procedural cinematic backdrop for scene {scene_index + 1}.")
+    _generate_atmospheric_fallback(prompt, out_path, width, height, scene_index)
+    return "procedural_fallback"
+
+
+def try_animate_hero_scene(image_path: Path, audio_path: Path, out_video_path: Path, space_id: str) -> Optional[Path]:
+    """Optional free HuggingFace Spaces LivePortrait/image animation hook (disabled by default)."""
+    try:
+        from gradio_client import Client, handle_file  # type: ignore
+
+        print(f"[visuals] Attempting optional HF animation via {space_id}...")
+        client = Client(space_id)
+        result = client.predict(
+            source_image=handle_file(str(image_path)),
+            driving_audio=handle_file(str(audio_path)),
+            api_name="/predict",
+        )
+        candidate = Path(result[0] if isinstance(result, (list, tuple)) else result)
+        if candidate.exists() and candidate.stat().st_size > 20_000:
+            out_video_path.write_bytes(candidate.read_bytes())
+            return out_video_path
+    except Exception as exc:
+        print(f"[visuals] Optional HF animation skipped ({exc}); using cinematic camera engine.")
+    return None

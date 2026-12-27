@@ -1,0 +1,17 @@
+# Secrets (NEVER commit!)
+client_secrets.json
+token.json
+.env
+
+# Generated artifacts
+temp/
+final.mp4
+thumbnail.jpg
+metadata.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store

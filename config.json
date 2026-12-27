@@ -1,0 +1,52 @@
+{
+  "channel": {
+    "language": "hi",
+    "voice": "hi-IN-MadhurNeural",
+    "voice_rate": "+6%",
+    "voice_pitch": "+0Hz",
+    "niche": "emotional motivational life stories",
+    "visual_style": "3D Pixar Disney style animation render, Unreal Engine 5, cinematic volumetric lighting, expressive big eyes, rich depth of field, vibrant colors, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+    "country_code": "IN",
+    "privacy_status": "unlisted",
+    "category_id": "24",
+    "default_timezone": "Asia/Kolkata",
+    "daily_post_hour_ist": 9,
+    "target_duration_seconds": 45,
+    "min_scenes": 8,
+    "max_scenes": 11
+  },
+  "voices": {
+    "hi": "hi-IN-MadhurNeural",
+    "hi_female": "hi-IN-SwaraNeural",
+    "mr": "mr-IN-AarohiNeural",
+    "mr_male": "mr-IN-ManoharNeural",
+    "en": "en-IN-PrabhatNeural",
+    "en_female": "en-US-AvaMultilingualNeural"
+  },
+  "gemini": {
+    "models": [
+      "gemini-3.8-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash",
+      "gemini-2.5-flash"
+    ]
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "crf": 20,
+    "preset": "veryfast",
+    "crossfade_seconds": 0.25,
+    "bgm_volume": 0.14,
+    "sfx_volume": 0.42,
+    "enable_particles": true,
+    "enable_vignette": true
+  },
+  "animation": {
+    "enable_hf_video": false,
+    "hf_video_space": "KwaiVGI/LivePortrait",
+    "max_animated_scenes": 1
+  }
+}
