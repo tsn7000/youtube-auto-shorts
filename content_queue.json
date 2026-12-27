@@ -1,5 +1,1125 @@
 [
   {
+    "series_id": "series_unlucky_boy_001",
+    "topic": "One Unlucky Boy - Part 1",
+    "why_viral": "Deeply relatable middle-class emotional storytelling with human-feeling Hindi narration and serialized 10-part attachment.",
+    "character_bible": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch",
+    "language": "hi",
+    "mood": "emotional",
+    "total_parts": 10,
+    "part_number": 1,
+    "status": "pending",
+    "scheduled_date": "2026-12-27",
+    "title": "One Unlucky Boy (Part 1) — क्या वह बदकिस्मत पैदा हुआ था? #Shorts",
+    "description": "कुछ लोग हारकर नहीं... बार-बार टूटकर भी खामोशी से उठते हैं। रोहन की सच्ची सी लगने वाली कहानी।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #HeartTouching",
+    "tags": [
+      "one unlucky boy",
+      "one unlucky boy part 1",
+      "emotional story in hindi",
+      "hindi animated story",
+      "real life emotional story",
+      "heart touching story hindi",
+      "3d animation shorts",
+      "sad motivational story",
+      "middle class boy story",
+      "life struggle story hindi",
+      "short film hindi",
+      "youtube shorts india",
+      "pixar style hindi story",
+      "shorts"
+    ],
+    "scenes": [
+      {
+        "narration": "कहते हैं किस्मत सबका साथ एक बार तो ज़रूर देती है... पर रोहन के साथ शायद ऊपरवाले से कोई चूक हो गई थी।",
+        "tts_text": "कहते हैं <short pause> किस्मत सबका साथ एक बार तो ज़रूर देती है... <sigh> पर रोहन के साथ शायद ऊपरवाले से कोई चूक हो गई थी।",
+        "emotion_style": "soft, melancholic, intimate Hindi storyteller speaking slowly from the heart with quiet sadness",
+        "image_prompt": "Close-up of Rohan sitting alone by a dim blue rainy window at night looking quietly at his late father's thin silver watch, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "boom"
+      },
+      {
+        "narration": "जिस दिन उसने बारहवीं पास की थी, उसी शाम पिताजी हमेशा के लिए चले गए। बस एक पुरानी सिल्वर घड़ी उसके हाथ में रह गई।",
+        "tts_text": "जिस दिन उसने बारहवीं पास की थी... <short pause> उसी शाम पिताजी हमेशा के लिए चले गए। <breath> बस एक पुरानी सिल्वर घड़ी <short pause> उसके हाथ में रह गई।",
+        "emotion_style": "tender, heartbroken, choked with quiet grief, slow emotional pacing",
+        "image_prompt": "Emotional memory scene inside a dimly lit humble Indian bedroom, young Rohan sitting on the edge of a bed holding a worn silver wristwatch with glistening eyes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "none"
+      },
+      {
+        "narration": "पिता की जगह अब एक खाली कुर्सी थी, और घर की सारी ज़िम्मेदारी इक्कीस साल के एक थके हुए कंधे पर आ गई थी।",
+        "tts_text": "पिता की जगह अब एक खाली कुर्सी थी... <short pause> और घर की सारी ज़िम्मेदारी <short pause> इक्कीस साल के एक थके हुए कंधे पर आ गई थी।",
+        "emotion_style": "quietly heavy, somber, compassionate Hindi narration",
+        "image_prompt": "Wide moody shot of a small humble middle-class Indian dining room with one empty wooden chair, Rohan quietly looking down at the table under a soft warm bulb, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "रोहन सुबह पाँच बजे उठकर अख़बार बाँटता, दिन में पढ़ाई करता, और रात को दुकान पर हिसाब लिखता था।",
+        "tts_text": "रोहन सुबह पाँच बजे उठकर अख़बार बाँटता... <short pause> दिन में पढ़ाई करता, <short pause> और रात को दुकान पर हिसाब लिखता था।",
+        "emotion_style": "tired yet quietly admiring, gentle storytelling cadence",
+        "image_prompt": "Early dawn misty Indian street with soft golden sunrise haze, Rohan on an old bicycle carrying folded newspapers with quiet determination, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "फिर भी हर बार कुछ न कुछ ग़लत हो ही जाता। कभी साइकिल की चेन टूटती, कभी जेब में आखिरी नोट भी भीगकर फट जाता।",
+        "tts_text": "फिर भी... <short pause> हर बार कुछ न कुछ ग़लत हो ही जाता। <sigh> कभी साइकिल की चेन टूटती... कभी जेब में आख़िरी नोट भी भीगकर फट जाता।",
+        "emotion_style": "weary, sympathetic, slightly defeated tone",
+        "image_prompt": "Rohan kneeling on a quiet damp roadside at dusk fixing a broken old bicycle chain with grease on his hands, tired expression, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "diag_zoom",
+        "sfx": "none"
+      },
+      {
+        "narration": "मोहल्ले के लोग धीरे से कहते थे... अरे रोहन से कुछ नहीं होगा, इसकी किस्मत में ही मेहनत और रुकावट लिखी है।",
+        "tts_text": "मोहल्ले के लोग धीरे से कहते थे... <short pause> अरे, रोहन से कुछ नहीं होगा। इसकी किस्मत में ही मेहनत और रुकावट लिखी है।",
+        "emotion_style": "hurt, quiet bitterness, soft intimate whisper of judgment",
+        "image_prompt": "Rohan walking past dimly lit neighborhood balcony shadows looking down while blurred distant figures talk behind him, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "उस रात भी वह चुपचाप रसोई में गया, जहाँ माँ उसके लिए ठंडी रोटी ढककर बैठी थीं। उसने मुस्कुराकर कहा — माँ, आज सब अच्छा रहा।",
+        "tts_text": "उस रात भी वह चुपचाप रसोई में गया, जहाँ माँ उसके लिए ठंडी रोटी ढककर बैठी थीं। <short pause> उसने मुस्कुराकर कहा... माँ, <short pause> आज सब अच्छा रहा।",
+        "emotion_style": "deeply tender, holding back tears, warm fragile smile in voice",
+        "image_prompt": "Warm emotional humble Indian kitchen at night, tired loving mother in a simple cotton saree smiling softly at Rohan as he hides his exhaustion, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "पर दरवाज़े से बाहर निकलते ही उसकी वो झूठी मुस्कान गायब हो गई। क्योंकि कल उसके पूरे साल के इम्तिहान का नतीजा आने वाला था।",
+        "tts_text": "पर दरवाज़े से बाहर निकलते ही... <short pause> उसकी वो झूठी मुस्कान गायब हो गई। <breath> क्योंकि कल <short pause> उसके पूरे साल के इम्तिहान का नतीजा आने वाला था।",
+        "emotion_style": "hushed suspense, vulnerable, heavy anticipation",
+        "image_prompt": "Close-up of Rohan standing in a dark hallway outside the kitchen door, his smile fading into deep quiet worry as warm light spills behind him, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "riser"
+      },
+      {
+        "narration": "उसने बस एक बार ऊपर देखा और धीरे से कहा... पापा, बस इस बार साथ दे देना।",
+        "tts_text": "उसने बस एक बार ऊपर देखा... <short pause> और धीरे से कहा... <breath> पापा... बस इस बार साथ दे देना।",
+        "emotion_style": "fragile whisper, praying from the heart, tearful sincerity",
+        "image_prompt": "Rohan on a quiet humble terrace at night looking up at the dark starry sky holding his father's silver wristwatch close to his chest, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "लेकिन अगली सुबह जो नंबर स्क्रीन पर दिखे... उन्होंने रोहन का दिल अंदर तक तोड़ दिया। जानिए Part 2 में।",
+        "tts_text": "लेकिन अगली सुबह <short pause> जो नंबर स्क्रीन पर दिखे... <sigh> उन्होंने रोहन का दिल अंदर तक तोड़ दिया। <short pause> जानिए Part 2 में।",
+        "emotion_style": "quiet heartbreak turning into soft cliffhanger tension",
+        "image_prompt": "Dramatic close-up of Rohan staring at a glowing cracked smartphone screen in pale morning light, eyes wide with silent shock, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "pop"
+      }
+    ]
+  },
+  {
+    "series_id": "series_unlucky_boy_001",
+    "topic": "One Unlucky Boy - Part 2",
+    "why_viral": "Deeply relatable middle-class emotional storytelling with human-feeling Hindi narration and serialized 10-part attachment.",
+    "character_bible": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch",
+    "language": "hi",
+    "mood": "emotional",
+    "total_parts": 10,
+    "part_number": 2,
+    "status": "pending",
+    "scheduled_date": "2026-12-28",
+    "title": "One Unlucky Boy (Part 2) — सिर्फ़ 1 नंबर से टूट गया सपना! #Shorts",
+    "description": "जब पूरी रात जागकर की गई मेहनत सिर्फ़ एक नंबर से रह जाए... रोहन के साथ ठीक वही हुआ।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #SadStory",
+    "tags": [
+      "one unlucky boy",
+      "one unlucky boy part 2",
+      "emotional story in hindi",
+      "hindi animated story",
+      "real life emotional story",
+      "heart touching story hindi",
+      "3d animation shorts",
+      "sad motivational story",
+      "middle class boy story",
+      "life struggle story hindi",
+      "short film hindi",
+      "youtube shorts india",
+      "pixar style hindi story",
+      "shorts"
+    ],
+    "scenes": [
+      {
+        "narration": "सुबह सात बजे रोहन के हाथ काँप रहे थे। फोन की स्क्रीन पर लिखा था — मात्र एक नंबर से असफल।",
+        "tts_text": "सुबह सात बजे रोहन के हाथ काँप रहे थे। <short pause> फोन की स्क्रीन पर लिखा था... <sigh> मात्र एक नंबर से असफल।",
+        "emotion_style": "stunned, heartbroken, quiet trembling Hindi narration",
+        "image_prompt": "Close-up of Rohan sitting frozen on his wooden bed in cold morning light holding his cracked phone with trembling hands, devastated soulful eyes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "boom"
+      },
+      {
+        "narration": "सौ नंबर का पर्चा नहीं था... एक साल की रातों की नींद, टूटे चश्मे, और माँ की उम्मीदें उस एक नंबर पर टिकी थीं।",
+        "tts_text": "सौ नंबर का पर्चा नहीं था... <short pause> एक साल की रातों की नींद, <short pause> और माँ की सारी उम्मीदें <short pause> उस एक नंबर पर टिकी थीं।",
+        "emotion_style": "aching, heavy grief, slow poetic storytelling",
+        "image_prompt": "Dimly lit study table covered in neatly stacked worn notebooks, empty teacup, and faint dawn light across Rohan's downcast face, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसने रिजल्ट दोबारा रिफ्रेश किया... फिर तीसरी बार। उसे लगा शायद वेबसाइट की ग़लती होगी। पर वह एक नंबर कहीं नहीं गया।",
+        "tts_text": "उसने रिजल्ट दोबारा रिफ्रेश किया... <short pause> फिर तीसरी बार। <breath> उसे लगा शायद वेबसाइट की ग़लती होगी... पर वह एक नंबर <short pause> कहीं नहीं गया।",
+        "emotion_style": "desperate disbelief softening into quiet acceptance",
+        "image_prompt": "Tight shot of Rohan leaning over his phone screen in soft blue shadow, hopeful eyes slowly dimming with heartbreak, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "तभी पीछे से आवाज़ आई — रोहन, चाय ठंडी हो रही है, क्या हुआ बेटा? माँ उसकी आँखों से ही सब समझ गई थीं।",
+        "tts_text": "तभी पीछे से धीमी आवाज़ आई... <short pause> रोहन, चाय ठंडी हो रही है, क्या हुआ बेटा? <sigh> माँ उसकी आँखों से ही <short pause> सब समझ गई थीं।",
+        "emotion_style": "soft, maternal tenderness, deeply moving",
+        "image_prompt": "Emotional doorway shot of Rohan's gentle tired mother in a faded cotton saree holding a steel teacup looking worriedly at him, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "none"
+      },
+      {
+        "narration": "माँ डाँटतीं तो शायद रोहन संभल जाता... पर माँ ने बस सिर पर हाथ फेरा और बोलीं — कोई बात नहीं, तेरी मेहनत मैंने देखी है।",
+        "tts_text": "माँ डाँटतीं तो शायद रोहन संभल जाता... <short pause> पर माँ ने बस उसके सिर पर हाथ फेरा और बोलीं... <breath> कोई बात नहीं बेटा... तेरी मेहनत मैंने देखी है।",
+        "emotion_style": "cracked with emotion, deeply heartwarming, tears held back",
+        "image_prompt": "Close-up Pixar moment of a loving Indian mother gently placing her hand on Rohan's bowed head as a single tear falls from Rohan's eye, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसी शाम जब माँ सो गईं, रोहन ने अपना फोन चुपचाप रखा और बाथरूम का नल खोलकर जी भरकर रो लिया।",
+        "tts_text": "उसी शाम जब माँ सो गईं... <short pause> रोहन ने अपना फोन चुपचाप रखा... और बाथरूम का नल खोलकर <sigh> जी भरकर रो लिया।",
+        "emotion_style": "intimate, raw sadness, hushed vulnerable voice",
+        "image_prompt": "Dimly lit humble corridor at night, Rohan sitting against a quiet tiled wall hiding his face in his hands with muted blue light, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "none"
+      },
+      {
+        "narration": "ताकि माँ को नल की आवाज़ सुनाई दे... उसके टूटने की नहीं।",
+        "tts_text": "ताकि माँ को <short pause> नल की आवाज़ सुनाई दे... <short pause> उसके टूटने की नहीं।",
+        "emotion_style": "whispered, hauntingly emotional, lingering pause",
+        "image_prompt": "Poignant close-up of silent water droplets falling from an old silver tap in soft blue moody light while Rohan's silhouette blurs softly behind, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "लेकिन अगले ही दिन उसे कॉलेज की फीस का एक और नोटिस मिला... और इस बार आखिरी तारीख़ तीन दिन बाद थी।",
+        "tts_text": "लेकिन अगले ही दिन <short pause> उसे कॉलेज की फीस का एक और नोटिस मिला... <breath> और इस बार <short pause> आख़िरी तारीख़ तीन दिन बाद थी।",
+        "emotion_style": "quiet dread returning, tense heavy sigh",
+        "image_prompt": "Rohan standing beside a small rusty mailbox holding a folded white notice paper in pale overcast light, face tense and anxious, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "diag_zoom",
+        "sfx": "riser"
+      },
+      {
+        "narration": "जेब में सिर्फ़ साढ़े चार सौ रुपये थे... और घर में किसी से हाथ फैलाने की उसकी हिम्मत नहीं बची थी।",
+        "tts_text": "जेब में सिर्फ़ साढ़े चार सौ रुपये थे... <short pause> और घर में किसी से हाथ फैलाने की <short pause> उसकी हिम्मत नहीं बची थी।",
+        "emotion_style": "quietly broken, proud vulnerability, slow tone",
+        "image_prompt": "Close-up of Rohan's open worn wallet with a few crumpled small notes sitting beside his father's thin silver watch on a wooden table, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "और तभी रात को उसने माँ को एक ऐसा काम करते देख लिया... जिसने उसकी पूरी दुनिया बदल दी। देखिए Part 3 में।",
+        "tts_text": "और तभी रात को <short pause> उसने माँ को एक ऐसा काम करते देख लिया... <short pause> जिसने उसकी पूरी दुनिया बदल दी। <breath> देखिए Part 3 में।",
+        "emotion_style": "hushed emotional awe leading into a compelling cliffhanger",
+        "image_prompt": "Rohan pausing quietly at a half-open bedroom door at night gazing in stunned silent emotion toward a faint warm lamp inside, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "pop"
+      }
+    ]
+  },
+  {
+    "series_id": "series_unlucky_boy_001",
+    "topic": "One Unlucky Boy - Part 3",
+    "why_viral": "Deeply relatable middle-class emotional storytelling with human-feeling Hindi narration and serialized 10-part attachment.",
+    "character_bible": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch",
+    "language": "hi",
+    "mood": "emotional",
+    "total_parts": 10,
+    "part_number": 3,
+    "status": "pending",
+    "scheduled_date": "2026-12-29",
+    "title": "One Unlucky Boy (Part 3) — माँ के टूटे चश्मे का वो सच! #Shorts",
+    "description": "जब रोहन ने आधी रात को माँ को चुपचाप सिलाई करते देखा... तो उसकी आँखों से आँसू नहीं रुके।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #MaaKaPyaar",
+    "tags": [
+      "one unlucky boy",
+      "one unlucky boy part 3",
+      "emotional story in hindi",
+      "hindi animated story",
+      "real life emotional story",
+      "heart touching story hindi",
+      "3d animation shorts",
+      "sad motivational story",
+      "middle class boy story",
+      "life struggle story hindi",
+      "short film hindi",
+      "youtube shorts india",
+      "pixar style hindi story",
+      "shorts"
+    ],
+    "scenes": [
+      {
+        "narration": "रात के दो बजे थे। घर में सब शांत था... लेकिन माँ के कमरे से एक धीमी सी खट-खट की आवाज़ आ रही थी।",
+        "tts_text": "रात के दो बजे थे। घर में सब शांत था... <short pause> लेकिन माँ के कमरे से <short pause> एक धीमी सी खट-खट की आवाज़ आ रही थी।",
+        "emotion_style": "soft, quiet midnight intimacy, gentle curiosity",
+        "image_prompt": "Dark quiet middle-class Indian hallway at 2 AM with a thin strip of warm yellow light glowing beneath a wooden door, Rohan standing silently, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "boom"
+      },
+      {
+        "narration": "रोहन ने दरवाज़ा थोड़ा खोला, और उसका कलेजा मुँह को आ गया। माँ आधी रात में दूसरों के कपड़े सिल रही थीं।",
+        "tts_text": "रोहन ने दरवाज़ा थोड़ा खोला... <short pause> और उसका कलेजा मुँह को आ गया। <sigh> माँ आधी रात में <short pause> दूसरों के कपड़े सिल रही थीं।",
+        "emotion_style": "shocked, tender sorrow, breath catching softly",
+        "image_prompt": "Warm emotional glow over an old manual sewing machine where Rohan's tired loving mother stitches cloth late at night, Rohan watching stunned from doorway, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "none"
+      },
+      {
+        "narration": "उनका चश्मा किनारे से टूटा हुआ था, जिसे उन्होंने सफेद टेप से जोड़ रखा था। आँखें थककर लाल हो चुकी थीं।",
+        "tts_text": "उनका चश्मा किनारे से टूटा हुआ था... <short pause> जिसे उन्होंने सफेद टेप से जोड़ रखा था। <breath> आँखें थककर <short pause> लाल हो चुकी थीं।",
+        "emotion_style": "deeply aching, slow voice filled with quiet guilt and love",
+        "image_prompt": "Poignant close-up of a loving tired Indian mother wearing old spectacles mended with tiny white tape, leaning close to thread a needle under a warm lamp, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "रोहन धीरे से पास गया और बोला — माँ, इतनी रात को क्यों जाग रही हो? माँ ने मुस्कुराकर कपड़े छुपा लिए।",
+        "tts_text": "रोहन धीरे से पास गया और बोला... माँ, इतनी रात को क्यों जाग रही हो? <short pause> माँ ने मुस्कुराकर <short pause> कपड़े छुपा लिए।",
+        "emotion_style": "gentle, trembling warmth, deeply real dialogue delivery",
+        "image_prompt": "Rohan kneeling gently beside his mother's sewing table in soft amber light while she smiles softly hiding her tired hands, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "वो बोलीं — बस नींद नहीं आ रही थी बेटा। पर रोहन की नज़र मेज़ के नीचे रखी एक छोटी सी पोटली पर पड़ी।",
+        "tts_text": "वो बोलीं... बस नींद नहीं आ रही थी बेटा। <short pause> पर रोहन की नज़र मेज़ के नीचे रखी <short pause> एक छोटी सी पोटली पर पड़ी।",
+        "emotion_style": "tender realization, quiet heartbreak",
+        "image_prompt": "Soft focus shot looking down near the corner of the sewing table at a small folded cloth pouch tied carefully beside old coins and notes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसमें उसकी कॉलेज फीस के पैसे जमा थे। माँ ने अपनी आँखों का नया चश्मा टालकर उसके लिए एक-एक रुपया जोड़ा था।",
+        "tts_text": "उसमें उसकी कॉलेज फीस के पैसे जमा थे। <sigh> माँ ने अपनी आँखों का नया चश्मा टालकर <short pause> उसके लिए एक-एक रुपया जोड़ा था।",
+        "emotion_style": "voice breaking softly with deep gratitude and grief",
+        "image_prompt": "Emotional close-up of Rohan holding the small cloth pouch of folded rupees while his mother gently watches him with warm teary eyes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "उस रात रोहन को पहली बार लगा... बदकिस्मत वह नहीं है। बदकिस्मती तो तब होती अगर उसे इतनी प्यारी माँ न मिलती।",
+        "tts_text": "उस रात रोहन को पहली बार लगा... <short pause> बदकिस्मत वह नहीं है। <breath> बदकिस्मती तो तब होती... अगर उसे इतनी प्यारी माँ न मिलती।",
+        "emotion_style": "warm, luminous realization, heartfelt sincerity",
+        "image_prompt": "Heartwarming Pixar embrace of Rohan holding his mother gently under soft golden tungsten lamp light inside their humble home, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "none"
+      },
+      {
+        "narration": "सुबह होते ही उसने कसम खाई — अब वह किसी एक नंबर से नहीं डरेगा। अब वह माँ के उस टूटे चश्मे का कर्ज चुकाएगा।",
+        "tts_text": "सुबह होते ही उसने कसम खाई... <short pause> अब वह किसी एक नंबर से नहीं डरेगा। <breath> अब वह माँ के उस टूटे चश्मे का कर्ज चुकाएगा।",
+        "emotion_style": "quiet fierce resolve, rising warmth and determination",
+        "image_prompt": "Dawn sunlight pouring gently onto Rohan standing by the window wiping his eyes with calm determined expression, wearing his father's watch, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "riser"
+      },
+      {
+        "narration": "उसने अपना पुराना रिज़्यूमे ठीक किया और शहर की सबसे बड़ी कंपनी में इंटरव्यू के लिए निकल पड़ा।",
+        "tts_text": "उसने अपना पुराना रिज़्यूमे ठीक किया... और शहर की सबसे बड़ी कंपनी में <short pause> इंटरव्यू के लिए निकल पड़ा।",
+        "emotion_style": "hopeful, steady momentum, gentle optimism",
+        "image_prompt": "Morning street with warm golden sunlight, Rohan walking purposefully wearing his faded clean olive-grey hoodie carrying a neat folder, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "पर किस्मत फिर उसकी परीक्षा लेने वाली थी... इंटरव्यू से ठीक दस मिनट पहले आसमान फट पड़ा। देखिए Part 4 में।",
+        "tts_text": "पर किस्मत फिर उसकी परीक्षा लेने वाली थी... <short pause> इंटरव्यू से ठीक दस मिनट पहले <short pause> आसमान फट पड़ा। <breath> देखिए Part 4 में।",
+        "emotion_style": "sudden quiet dread, dramatic overcast cliffhanger",
+        "image_prompt": "Dark storm clouds rolling heavily over tall glass city buildings as Rohan looks up worriedly holding his folder close to his chest, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "pop"
+      }
+    ]
+  },
+  {
+    "series_id": "series_unlucky_boy_001",
+    "topic": "One Unlucky Boy - Part 4",
+    "why_viral": "Deeply relatable middle-class emotional storytelling with human-feeling Hindi narration and serialized 10-part attachment.",
+    "character_bible": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch",
+    "language": "hi",
+    "mood": "suspense",
+    "total_parts": 10,
+    "part_number": 4,
+    "status": "pending",
+    "scheduled_date": "2026-12-30",
+    "title": "One Unlucky Boy (Part 4) — इंटरव्यू से 10 मिनट पहले सब रुक गया! #Shorts",
+    "description": "बारिश, टूटा फोन, और छूटती हुई आखिरी बस... क्या रोहन समय पर पहुँच पाएगा?\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #NeverGiveUp",
+    "tags": [
+      "one unlucky boy",
+      "one unlucky boy part 4",
+      "emotional story in hindi",
+      "hindi animated story",
+      "real life emotional story",
+      "heart touching story hindi",
+      "3d animation shorts",
+      "sad motivational story",
+      "middle class boy story",
+      "life struggle story hindi",
+      "short film hindi",
+      "youtube shorts india",
+      "pixar style hindi story",
+      "shorts"
+    ],
+    "scenes": [
+      {
+        "narration": "इंटरव्यू ठीक दस बजे था। नौ बजकर पचास मिनट पर बाहर अचानक मूसलाधार बारिश शुरू हो गई।",
+        "tts_text": "इंटरव्यू ठीक दस बजे था। <short pause> नौ बजकर पचास मिनट पर <short pause> बाहर अचानक मूसलाधार बारिश शुरू हो गई।",
+        "emotion_style": "urgent, anxious, breathless quiet tension",
+        "image_prompt": "Heavy monsoon rain pouring across a busy dark Indian city street as Rohan stands drenched under a tiny awning clutching his folder, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "boom"
+      },
+      {
+        "narration": "रोहन बस के पीछे भागा, पैर फिसला... और वह सड़क पर गिर गया। जेब से गिरा उसका पुराना फोन पानी में डूबकर बंद हो गया।",
+        "tts_text": "रोहन बस के पीछे भागा... <breath> पैर फिसला, और वह सड़क पर गिर गया। <sigh> जेब से गिरा उसका पुराना फोन <short pause> पानी में डूबकर बंद हो गया।",
+        "emotion_style": "panicked heartbreak, out of breath, raw disappointment",
+        "image_prompt": "Dramatic low-angle monsoon street shot of Rohan falling beside a puddle as his cracked smartphone splashes into muddy rainwater behind a departing bus, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "diag_zoom",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "उसका फोन बंद था, कपड़े पूरी तरह भीगे थे, और उसके इंटरव्यू की उम्मीद की घड़ी लगातार टिक-टिक कर रही थी।",
+        "tts_text": "उसका फोन बंद था... <short pause> कपड़े पूरी तरह भीगे थे... और उसकी घड़ी लगातार टिक-टिक कर रही थी।",
+        "emotion_style": "quiet suffocating tension, heavy emotional rhythm",
+        "image_prompt": "Close-up of Rohan soaked in rain glancing down anxiously at his father's thin silver wristwatch with water droplets on the glass, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "कोई भी आम इंसान वहाँ से घर लौट जाता... पर रोहन की आँखों में माँ का वह टेप से जुड़ा चश्मा घूम रहा था।",
+        "tts_text": "कोई भी आम इंसान वहाँ से घर लौट जाता... <short pause> पर रोहन की आँखों में <short pause> माँ का वह टेप से जुड़ा चश्मा घूम रहा था।",
+        "emotion_style": "deeply moving grit, voice softening with quiet fire",
+        "image_prompt": "Close-up of Rohan standing up in heavy rain wiping water from his eyes, quiet fierce determination glowing softly in his face, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसने अपना फोल्डर सीने से चिपकाया और बारिश में दो किलोमीटर पैदल दौड़ता हुआ ऑफिस की इमारत तक पहुँचा।",
+        "tts_text": "उसने अपना फोल्डर सीने से चिपकाया... <breath> और बारिश में दो किलोमीटर पैदल दौड़ता हुआ <short pause> ऑफिस की इमारत तक पहुँचा।",
+        "emotion_style": "out of breath yet fiercely determined, emotional drive",
+        "image_prompt": "Dynamic tracking shot of soaked Rohan running hard through a glowing rainy monsoon street clutching his document folder inside his olive-grey hoodie, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "जब वह रिसेप्शन पर पहुँचा, ठीक दस बजकर बारह मिनट हो रहे थे। गार्ड ने ऊपर से नीचे देखकर कहा — तुम देर से आए हो।",
+        "tts_text": "जब वह रिसेप्शन पर पहुँचा... <short pause> ठीक दस बजकर बारह मिनट हो रहे थे। <sigh> गार्ड ने ऊपर से नीचे देखकर कहा... तुम देर से आए हो।",
+        "emotion_style": "deflated, cold reality hitting hard, tired whisper",
+        "image_prompt": "Bright cold modern glass office lobby, drenched Rohan standing humbly near the desk holding a wet folder while a uniformed guard gestures toward the door, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "none"
+      },
+      {
+        "narration": "रोहन ने बस इतना कहा — सर, बारिश की वजह से बस छूट गई... बस एक मौक़ा दे दीजिए। लेकिन किसी ने उसकी एक न सुनी।",
+        "tts_text": "रोहन ने बस इतना कहा... सर, बस छूट गई... बस एक मौक़ा दे दीजिए। <short pause> <sigh> लेकिन किसी ने <short pause> उसकी एक न सुनी।",
+        "emotion_style": "pleading quietly, aching humility, heavy silence afterward",
+        "image_prompt": "Rohan standing alone looking quietly defeated inside a gleaming glass lobby with cold blue reflections and blurred office workers passing by, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "भीगे कदमों से लौटते हुए उसने पहली बार खुद से पूछा — आख़िर मेरी ग़लती क्या है?",
+        "tts_text": "भीगे कदमों से लौटते हुए... <short pause> उसने पहली बार खुद से पूछा... <sigh> आख़िर मेरी ग़लती क्या है?",
+        "emotion_style": "raw vulnerability, quiet existential sadness",
+        "image_prompt": "Wide poetic shot of Rohan walking slowly alone along a rain-slick sidewalk under dim streetlamps with soft golden reflections, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "none"
+      },
+      {
+        "narration": "उस शाम उसने अपने सबसे अच्छे दोस्त विक्रम को फ़ोन किया... उसे लगा शायद कोई अपना उसका दर्द सुन लेगा।",
+        "tts_text": "उस शाम उसने अपने सबसे अच्छे दोस्त विक्रम को फ़ोन किया... <short pause> उसे लगा शायद कोई अपना <short pause> उसका दर्द सुन लेगा।",
+        "emotion_style": "fragile hope reaching out for comfort",
+        "image_prompt": "Rohan sitting quietly inside a small dim roadside tea stall holding a borrowed keypad phone to his ear, hoping for a kind voice, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "riser"
+      },
+      {
+        "narration": "पर जिस दोस्त पर वह जान छिड़कता था... उसने ऐसा जवाब दिया जिसने रोहन को अंदर से सुन्न कर दिया। देखिए Part 5 में।",
+        "tts_text": "पर जिस दोस्त पर वह जान छिड़कता था... <short pause> उसने ऐसा जवाब दिया <short pause> जिसने रोहन को अंदर से सुन्न कर दिया। <sigh> देखिए Part 5 में।",
+        "emotion_style": "quiet shock, hollow heartbreak, cliffhanger whisper",
+        "image_prompt": "Close-up of Rohan lowering the phone slowly in stunned silence while warm street bokeh blurs behind his hurt brown eyes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "pop"
+      }
+    ]
+  },
+  {
+    "series_id": "series_unlucky_boy_001",
+    "topic": "One Unlucky Boy - Part 5",
+    "why_viral": "Deeply relatable middle-class emotional storytelling with human-feeling Hindi narration and serialized 10-part attachment.",
+    "character_bible": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch",
+    "language": "hi",
+    "mood": "emotional",
+    "total_parts": 10,
+    "part_number": 5,
+    "status": "pending",
+    "scheduled_date": "2026-12-31",
+    "title": "One Unlucky Boy (Part 5) — जब अपने दोस्त ने ही साथ छोड़ दिया! #Shorts",
+    "description": "बुरे वक़्त में जब अपने भी अनजान बन जाएँ... तो दिल से ज़्यादा उम्मीद टूटती है।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #RealLife",
+    "tags": [
+      "one unlucky boy",
+      "one unlucky boy part 5",
+      "emotional story in hindi",
+      "hindi animated story",
+      "real life emotional story",
+      "heart touching story hindi",
+      "3d animation shorts",
+      "sad motivational story",
+      "middle class boy story",
+      "life struggle story hindi",
+      "short film hindi",
+      "youtube shorts india",
+      "pixar style hindi story",
+      "shorts"
+    ],
+    "scenes": [
+      {
+        "narration": "विक्रम रोहन के बचपन का दोस्त था। जब विक्रम के पास पैसे नहीं थे, रोहन ने अपनी आधी कमाई उसे दे दी थी।",
+        "tts_text": "विक्रम रोहन के बचपन का दोस्त था। <short pause> जब विक्रम के पास पैसे नहीं थे... रोहन ने अपनी आधी कमाई उसे दे दी थी।",
+        "emotion_style": "warm nostalgic sadness, gentle sincerity",
+        "image_prompt": "Soft warm flashback feel of two smiling Indian college boys sharing tea on a simple rooftop at sunset, genuine brotherly warmth, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "boom"
+      },
+      {
+        "narration": "लेकिन आज जब रोहन ने धीमी आवाज़ में पूछा — भाई, तेरे ऑफिस में कोई छोटी जगह खाली है क्या? उधर से एक लंबी ख़ामोशी आई।",
+        "tts_text": "लेकिन आज जब रोहन ने धीमी आवाज़ में पूछा... भाई, तेरे ऑफिस में कोई छोटी जगह खाली है क्या? <short pause> उधर से <short pause> एक लंबी ख़ामोशी आई।",
+        "emotion_style": "vulnerable hesitation followed by heavy quiet dread",
+        "image_prompt": "Rohan sitting alone on a concrete doorstep at twilight clutching his phone tightly, quiet hopeful worry in his eyes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "none"
+      },
+      {
+        "narration": "फिर विक्रम ने ठंडे लहजे में कहा — यार रोहन, यहाँ सब प्रोफेशनल लोग हैं। तू बार-बार अपने साथ बदकिस्मती लाता है, मैं रिस्क नहीं ले सकता।",
+        "tts_text": "फिर विक्रम ने ठंडे लहजे में कहा... <short pause> यार रोहन, यहाँ सब प्रोफेशनल लोग हैं। तू बार-बार अपने साथ बदकिस्मती लाता है... मैं रिस्क नहीं ले सकता।",
+        "emotion_style": "stung, cold betrayal, quiet hollow shock",
+        "image_prompt": "Close-up of Rohan's hurt eyes widening silently as the cool blue twilight deepens around his quiet face, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "none"
+      },
+      {
+        "narration": "रोहन के पास जवाब देने को कुछ नहीं था। उसने बस धीरे से कहा — ठीक है भाई, अपना ख्याल रखना। और फ़ोन काट दिया।",
+        "tts_text": "रोहन के पास जवाब देने को कुछ नहीं था। <short pause> उसने बस धीरे से कहा... ठीक है भाई, अपना ख्याल रखना। <sigh> और फ़ोन काट दिया।",
+        "emotion_style": "dignified quiet heartbreak, gentle restraint",
+        "image_prompt": "Medium shot of Rohan lowering the phone calmly onto his lap on the dim concrete steps, shoulders slumped yet quiet dignity on his face, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "इंटरव्यू न मिलना उतना दर्दनाक नहीं था... जितना उस एक वाक्य का ज़हर था — कि तेरे साथ बदकिस्मती चलती है।",
+        "tts_text": "इंटरव्यू न मिलना उतना दर्दनाक नहीं था... <short pause> जितना उस एक वाक्य का ज़हर था... <sigh> कि तेरे साथ बदकिस्मती चलती है।",
+        "emotion_style": "deeply aching, slow intimate reflection",
+        "image_prompt": "Moody night alley reflection of Rohan walking slowly home beneath a flickering streetlight, long lonely shadow stretching behind him, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "none"
+      },
+      {
+        "narration": "रास्ते भर उसे खुद पर शक होने लगा। क्या वाकई मैं ही अपने आसपास सब कुछ ख़राब कर देता हूँ?",
+        "tts_text": "रास्ते भर उसे खुद पर शक होने लगा। <short pause> क्या वाकई <short pause> मैं ही अपने आसपास सब कुछ ख़राब कर देता हूँ?",
+        "emotion_style": "whispered self-doubt, fragile aching voice",
+        "image_prompt": "Tight shot of Rohan staring quietly at his own reflection in a dark shop window at night, rain mist across the glass, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "उस रात उसने अपने सारे पुराने दोस्तों के नंबर देखते-देखते एक भी कॉल नहीं किया।",
+        "tts_text": "उस रात उसने अपने सारे पुराने दोस्तों के नंबर देखते-देखते... <short pause> एक भी कॉल नहीं किया।",
+        "emotion_style": "quiet lonely acceptance, soft stillness",
+        "image_prompt": "Rohan lying awake on a thin mattress in a dim bedroom looking silently at a tiny glowing phone screen in the dark, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "none"
+      },
+      {
+        "narration": "इंसान तब नहीं रोता जब दुनिया छोड़ दे... इंसान तब खामोश हो जाता है जब उसे यक़ीन हो जाए कि अब सिर्फ़ वही अकेला है।",
+        "tts_text": "इंसान तब नहीं रोता जब दुनिया छोड़ दे... <short pause> इंसान तब खामोश हो जाता है <breath> जब उसे यक़ीन हो जाए... कि अब सिर्फ़ वही अकेला है।",
+        "emotion_style": "profoundly emotional, slow poetic weight",
+        "image_prompt": "Poetic wide silhouette of Rohan sitting quietly alone on the edge of a dimly lit bed with cool moonlight pouring through a barred window, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "धीरे-धीरे हफ़्ते बीत गए... और देखते-ही-देखते आ गया उसका बाईसवाँ जन्मदिन।",
+        "tts_text": "धीरे-धीरे हफ़्ते बीत गए... <short pause> और देखते-ही-देखते <short pause> आ गया उसका बाईसवाँ जन्मदिन।",
+        "emotion_style": "quiet passing of time, wistful melancholy",
+        "image_prompt": "Calendar pages blurred in soft morning haze beside Rohan's father's silver watch sitting quietly on a bare wooden desk, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "diag_zoom",
+        "sfx": "riser"
+      },
+      {
+        "narration": "पर उस जन्मदिन पर न कोई केक था, न कोई कॉल... सिर्फ़ एक चीज़ थी जिसने उसका दिल फिर भर दिया। देखिए Part 6 में।",
+        "tts_text": "पर उस जन्मदिन पर न कोई केक था, न कोई कॉल... <short pause> सिर्फ़ एक चीज़ थी <breath> जिसने उसका दिल फिर भर दिया। <short pause> देखिए Part 6 में।",
+        "emotion_style": "tender bittersweet intrigue, warm cliffhanger",
+        "image_prompt": "Tiny warm golden candlelight flickering softly across a small simple room wall as Rohan stares quietly with glistening eyes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "pop"
+      }
+    ]
+  },
+  {
+    "series_id": "series_unlucky_boy_001",
+    "topic": "One Unlucky Boy - Part 6",
+    "why_viral": "Deeply relatable middle-class emotional storytelling with human-feeling Hindi narration and serialized 10-part attachment.",
+    "character_bible": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch",
+    "language": "hi",
+    "mood": "emotional",
+    "total_parts": 10,
+    "part_number": 6,
+    "status": "pending",
+    "scheduled_date": "2027-01-01",
+    "title": "One Unlucky Boy (Part 6) — खाली कमरा और सबसे उदास जन्मदिन! #Shorts",
+    "description": "जब पूरे दिन किसी ने 'हैप्पी बर्थडे' तक न कहा हो... एक छोटी सी चीज़ ने दिल छू लिया।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #BirthdayStory",
+    "tags": [
+      "one unlucky boy",
+      "one unlucky boy part 6",
+      "emotional story in hindi",
+      "hindi animated story",
+      "real life emotional story",
+      "heart touching story hindi",
+      "3d animation shorts",
+      "sad motivational story",
+      "middle class boy story",
+      "life struggle story hindi",
+      "short film hindi",
+      "youtube shorts india",
+      "pixar style hindi story",
+      "shorts"
+    ],
+    "scenes": [
+      {
+        "narration": "रोहन बाईस साल का हो चुका था। सुबह से शाम हो गई... लेकिन फोन की स्क्रीन एक बार भी नहीं जली।",
+        "tts_text": "रोहन बाईस साल का हो चुका था। <short pause> सुबह से शाम हो गई... <sigh> लेकिन फोन की स्क्रीन एक बार भी नहीं जली।",
+        "emotion_style": "quiet lonely melancholy, gentle intimate delivery",
+        "image_prompt": "Rohan sitting alone beside a quiet dark window at sunset glancing silently at an unlit phone resting beside his worn hoodie sleeve, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "boom"
+      },
+      {
+        "narration": "जो दोस्त पिछले साल आधी रात को स्टेटस लगाते थे... आज सबको सिर्फ़ अपनी ज़िंदगी याद थी।",
+        "tts_text": "जो दोस्त पिछले साल आधी रात को स्टेटस लगाते थे... <short pause> आज सबको सिर्फ़ <short pause> अपनी ज़िंदगी याद थी।",
+        "emotion_style": "soft bittersweet irony, aching stillness",
+        "image_prompt": "Medium shot of Rohan resting his chin on his hand by a dim wooden desk watching warm distant city lights flicker outside, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसी शाम वह काम से लौटकर थक-हारकर दरवाज़े पर पहुँचा। मन में था कि बस चुपचाप सो जाएगा।",
+        "tts_text": "उसी शाम वह काम से लौटकर <short pause> थक-हारकर दरवाज़े पर पहुँचा। मन में था कि बस चुपचाप सो जाएगा।",
+        "emotion_style": "exhausted, flat quiet heaviness turning softly tender",
+        "image_prompt": "Dim humble apartment corridor at night, Rohan slowly turning a brass door key with tired hunched shoulders, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "लेकिन जैसे ही दरवाज़ा खुला... अंधेरे कमरे में एक छोटी सी मोमबत्ती जल रही थी।",
+        "tts_text": "लेकिन जैसे ही दरवाज़ा खुला... <short pause> अंधेरे कमरे में <breath> एक छोटी सी मोमबत्ती जल रही थी।",
+        "emotion_style": "soft gasping warmth, wonder melting loneliness",
+        "image_prompt": "Warm cinematic glow of a single tiny birthday candle sitting atop a humble plate inside a dark cozy middle-class Indian room, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "मेज़ पर केक नहीं था... माँ ने एक सादा सा लड्डू रखा था और उसी पर आधी जली हुई मोमबत्ती लगा दी थी।",
+        "tts_text": "मेज़ पर केक नहीं था... <short pause> माँ ने एक सादा सा लड्डू रखा था... और उसी पर आधी जली हुई मोमबत्ती लगा दी थी।",
+        "emotion_style": "tender, voice softening into genuine tears and love",
+        "image_prompt": "Close-up of a single golden Indian laddu sweet on a small steel plate with one glowing candle casting warm flickering light across Rohan's stunned face, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "पास खड़ी माँ ने हल्के से कहा — हैप्पी बर्थडे बेटा... इस बार केक के पैसे नहीं थे, पर तेरे लिए दुआ सबसे बड़ी है।",
+        "tts_text": "पास खड़ी माँ ने हल्के से कहा... हैप्पी बर्थडे बेटा... <short pause> इस बार केक के पैसे नहीं थे... <breath> पर तेरे लिए दुआ सबसे बड़ी है।",
+        "emotion_style": "deeply heartwarming, trembling tender love",
+        "image_prompt": "Emotional close-up of Rohan's loving mother smiling softly through gentle eyes in warm candlelight beside her overwhelmed son, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसी पल रोहन अपने घुटनों के बल बैठकर माँ से लिपट गया। उस एक लड्डू में उसे दुनिया के सबसे महँगे केक से ज़्यादा मिठास मिली।",
+        "tts_text": "उसी पल रोहन अपने घुटनों के बल बैठकर माँ से लिपट गया। <sigh> उस एक लड्डू में उसे दुनिया के सबसे महँगे केक से ज़्यादा मिठास मिली।",
+        "emotion_style": "overflowing quiet emotion, warm cathartic release",
+        "image_prompt": "Touching Pixar scene of Rohan hugging his mother tightly in golden candlelight while warm soft bokeh floats around them, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसने सोचा था अब शायद ज़िंदगी धीरे-धीरे शांत हो जाएगी। पर किस्मत अभी भी चुप नहीं हुई थी।",
+        "tts_text": "उसने सोचा था अब शायद ज़िंदगी धीरे-धीरे शांत हो जाएगी... <short pause> पर किस्मत अभी भी <short pause> चुप नहीं हुई थी।",
+        "emotion_style": "quiet calm breaking gently into ominous dread",
+        "image_prompt": "Candle flame slowly dimming in a sudden faint cool breeze as blue night shadows edge into the humble room, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "diag_zoom",
+        "sfx": "riser"
+      },
+      {
+        "narration": "रात ठीक तीन बजे माँ अचानक ज़मीन पर गिर पड़ीं... और कमरे में सिर्फ़ रोहन की घबराई हुई साँसें गूँजने लगीं।",
+        "tts_text": "रात ठीक तीन बजे... <short pause> माँ अचानक ज़मीन पर गिर पड़ीं... <breath> और कमरे में सिर्फ़ रोहन की घबराई हुई साँसें गूँजने लगीं।",
+        "emotion_style": "urgent trembling panic, breathless shock",
+        "image_prompt": "Dramatic panicked dim bedroom scene, Rohan rushing quickly to support his fainted mother beside the fallen steel glass under stark cool shadows, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "boom"
+      },
+      {
+        "narration": "अस्पताल के बाहर की वो रात... रोहन की ज़िंदगी की सबसे लंबी रात बन गई। जानिए Part 7 में।",
+        "tts_text": "अस्पताल के बाहर की वो रात... <short pause> रोहन की ज़िंदगी की सबसे लंबी रात बन गई। <sigh> जानिए Part 7 में।",
+        "emotion_style": "hushed, aching cliffhanger dread",
+        "image_prompt": "Cold fluorescent corridor outside an Indian hospital emergency ward at night, Rohan sitting alone head in hands waiting in silence, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "pop"
+      }
+    ]
+  },
+  {
+    "series_id": "series_unlucky_boy_001",
+    "topic": "One Unlucky Boy - Part 7",
+    "why_viral": "Deeply relatable middle-class emotional storytelling with human-feeling Hindi narration and serialized 10-part attachment.",
+    "character_bible": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch",
+    "language": "hi",
+    "mood": "suspense",
+    "total_parts": 10,
+    "part_number": 7,
+    "status": "pending",
+    "scheduled_date": "2027-01-02",
+    "title": "One Unlucky Boy (Part 7) — उस रात अस्पताल के बाहर अकेला रोया! #Shorts",
+    "description": "जब माँ अंदर हों और बाहर आपके पास एक भी सहारा न हो... वह ख़ामोशी सबसे भारी होती है।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #EmotionalStory",
+    "tags": [
+      "one unlucky boy",
+      "one unlucky boy part 7",
+      "emotional story in hindi",
+      "hindi animated story",
+      "real life emotional story",
+      "heart touching story hindi",
+      "3d animation shorts",
+      "sad motivational story",
+      "middle class boy story",
+      "life struggle story hindi",
+      "short film hindi",
+      "youtube shorts india",
+      "pixar style hindi story",
+      "shorts"
+    ],
+    "scenes": [
+      {
+        "narration": "अस्पताल की ठंडी सफ़ेद रोशनी में रोहन के हाथ अभी तक काँप रहे थे। उसकी माँ अंदर थीं और उसे कुछ पता नहीं था।",
+        "tts_text": "अस्पताल की ठंडी सफ़ेद रोशनी में <short pause> रोहन के हाथ अभी तक काँप रहे थे। <breath> उसकी माँ अंदर थीं... और उसे कुछ पता नहीं था।",
+        "emotion_style": "anxious, shaky, hushed hospital tension",
+        "image_prompt": "Stark pale fluorescent hospital corridor at 4 AM, Rohan sitting tensely on a metal bench clasping his father's thin silver watch tightly, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "boom"
+      },
+      {
+        "narration": "डॉक्टर बाहर आए और बोले — दवाइयाँ और टेस्ट तुरंत करवाने होंगे, सुबह तक दस हज़ार रुपये जमा करा दीजिए।",
+        "tts_text": "डॉक्टर बाहर आए और बोले... <short pause> दवाइयाँ और टेस्ट तुरंत करवाने होंगे... सुबह तक दस हज़ार रुपये जमा करा दीजिए।",
+        "emotion_style": "heavy cold reality, quiet dread sinking in",
+        "image_prompt": "Rohan standing humbly looking stunned at a calm doctor holding a clipboard in a bright sterile hospital hallway, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "none"
+      },
+      {
+        "narration": "दस हज़ार रुपये... कुछ लोगों के लिए एक शाम का खाना, पर रोहन के लिए उस रात पूरा पहाड़ बन गए थे।",
+        "tts_text": "दस हज़ार रुपये... <short pause> कुछ लोगों के लिए एक शाम का खाना... <sigh> पर रोहन के लिए उस रात पूरा पहाड़ बन गए थे।",
+        "emotion_style": "bitter aching honesty, deeply relatable heaviness",
+        "image_prompt": "Close-up of Rohan holding a folded white hospital receipt against his faded olive-grey hoodie, eyes hollow with quiet overwhelm, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "वह चुपचाप अस्पताल के बाहर सड़क पर आ गया... ताकि अंदर से कोई उसे टूटा हुआ न देख ले।",
+        "tts_text": "वह चुपचाप अस्पताल के बाहर सड़क पर आ गया... <short pause> ताकि अंदर से कोई <short pause> उसे टूटा हुआ न देख ले।",
+        "emotion_style": "fragile quiet dignity, muted loneliness",
+        "image_prompt": "Dark pre-dawn street outside a small glowing hospital gate, Rohan leaning gently against a cool concrete wall alone, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "चारों तरफ़ सूनी सड़क थी। उस पल वह जीवन में पहली बार फूट-फूटकर रो पड़ा — जैसे कोई छोटा बच्चा खो गया हो।",
+        "tts_text": "चारों तरफ़ सूनी सड़क थी। <short pause> उस पल वह जीवन में पहली बार फूट-फूटकर रो पड़ा... <sigh> जैसे कोई छोटा बच्चा खो गया हो।",
+        "emotion_style": "raw, cracked, deeply emotional grief",
+        "image_prompt": "Heartbreaking close-up of Rohan crying quietly in soft blue pre-dawn light beside the empty hospital steps, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "रोते-रोते उसकी नज़र कलाई पर बँधी पिता की उस सिल्वर घड़ी पर पड़ी... जो अब तक उसके साथ हर मुश्किल में चली थी।",
+        "tts_text": "रोते-रोते उसकी नज़र कलाई पर बँधी <short pause> पिता की उस सिल्वर घड़ी पर पड़ी... <breath> जो अब तक उसके साथ हर मुश्किल में चली थी।",
+        "emotion_style": "soft stillness amidst tears, bittersweet memory",
+        "image_prompt": "Extreme close-up of Rohan's trembling wet hand gently touching the scratched thin silver wristwatch gleaming faintly under a streetlamp, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसने घड़ी को माथे से लगाया और धीरे से कहा — पापा, माफ़ करना... आज माँ के लिए इसे देना पड़ेगा।",
+        "tts_text": "उसने घड़ी को माथे से लगाया... और धीरे से कहा... <short pause> पापा, माफ़ करना... <sigh> आज माँ के लिए इसे देना पड़ेगा।",
+        "emotion_style": "choked whisper, heartbreaking sacrifice",
+        "image_prompt": "Deeply poignant Pixar shot of Rohan gently pressing his late father's wristwatch against his forehead with closed tearful eyes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "सुबह उसने घड़ी गिरवी रखी, दवाई लाकर दी, और पूरा दिन बिना कुछ खाए माँ का हाथ पकड़े बैठा रहा।",
+        "tts_text": "सुबह उसने घड़ी गिरवी रखी... <short pause> दवाई लाकर दी... और पूरा दिन बिना कुछ खाए <short pause> माँ का हाथ पकड़े बैठा रहा।",
+        "emotion_style": "quiet devotion, exhausted tender warmth",
+        "image_prompt": "Soft morning light inside a modest hospital ward, Rohan sitting faithfully holding his sleeping mother's hand with a bare left wrist, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "none"
+      },
+      {
+        "narration": "शाम को माँ ने आँखें खोलीं तो उसके हाथ सूने थे... पर उसके चेहरे पर पहली बार अजीब सा सुकून था।",
+        "tts_text": "शाम को माँ ने आँखें खोलीं... तो उसके हाथ सूने थे... <short pause> पर उसके चेहरे पर पहली बार <breath> अजीब सा सुकून था।",
+        "emotion_style": "warm exhausted relief, deeply human softness",
+        "image_prompt": "Warm golden afternoon beam falling across Rohan's tired gentle smile beside his mother's hospital bed as she wakes calmly, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "riser"
+      },
+      {
+        "narration": "दो दिन बाद माँ घर आ गईं... लेकिन अब रोहन की जेब में सिर्फ़ दो सौ रुपये बचे थे। देखिए Part 8 में।",
+        "tts_text": "दो दिन बाद माँ घर आ गईं... <short pause> लेकिन अब रोहन की जेब में <short pause> सिर्फ़ दो सौ रुपये बचे थे। <sigh> देखिए Part 8 में।",
+        "emotion_style": "calm resolve mixed with stark tension",
+        "image_prompt": "Rohan standing quietly inside his humble doorway looking at two crumpled hundred-rupee notes in his bare palm, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "pop"
+      }
+    ]
+  },
+  {
+    "series_id": "series_unlucky_boy_001",
+    "topic": "One Unlucky Boy - Part 8",
+    "why_viral": "Deeply relatable middle-class emotional storytelling with human-feeling Hindi narration and serialized 10-part attachment.",
+    "character_bible": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch",
+    "language": "hi",
+    "mood": "emotional",
+    "total_parts": 10,
+    "part_number": 8,
+    "status": "pending",
+    "scheduled_date": "2027-01-03",
+    "title": "One Unlucky Boy (Part 8) — आख़िरी ₹200 और सबसे बड़ा फ़ैसला! #Shorts",
+    "description": "जब जेब में सिर्फ़ ₹200 बचें और उम्मीद खत्म हो जाए... तब रोहन ने एक अलग रास्ता चुना।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #Struggle",
+    "tags": [
+      "one unlucky boy",
+      "one unlucky boy part 8",
+      "emotional story in hindi",
+      "hindi animated story",
+      "real life emotional story",
+      "heart touching story hindi",
+      "3d animation shorts",
+      "sad motivational story",
+      "middle class boy story",
+      "life struggle story hindi",
+      "short film hindi",
+      "youtube shorts india",
+      "pixar style hindi story",
+      "shorts"
+    ],
+    "scenes": [
+      {
+        "narration": "जेब में सिर्फ़ दो सौ रुपये थे। पिता की घड़ी जा चुकी थी, और दिमाग में हर तरफ़ एक ही शोर था — अब हार मान ले।",
+        "tts_text": "जेब में सिर्फ़ दो सौ रुपये थे। <short pause> पिता की घड़ी जा चुकी थी... <sigh> और दिमाग में हर तरफ़ एक ही शोर था... अब हार मान ले।",
+        "emotion_style": "quiet rock-bottom weariness, honest raw inner voice",
+        "image_prompt": "Rohan sitting silently on a quiet rooftop edge at dusk looking at two crumpled rupee notes in his hand, deep moody amber-blue sky behind him, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "boom"
+      },
+      {
+        "narration": "उसने अपना छोटा सा थैला खोला — उसमें पुरानी किताबें थीं, एक टूटा कैलकुलेटर, और बार-बार फेल हुए कुछ काग़ज़।",
+        "tts_text": "उसने अपना छोटा सा थैला खोला... <short pause> उसमें पुरानी किताबें थीं, एक टूटा कैलकुलेटर... और बार-बार फेल हुए कुछ काग़ज़।",
+        "emotion_style": "reflective, softly sad, slow storytelling pace",
+        "image_prompt": "Overhead dim shot of Rohan's worn backpack open beside neatly worn notebooks, faded certificates, and faint twilight rays, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "none"
+      },
+      {
+        "narration": "लेकिन तभी उसे याद आया कि माँ ने हर रात जागकर भी कभी उससे यह नहीं पूछा कि तू जीतेगा कब।",
+        "tts_text": "लेकिन तभी उसे याद आया... <short pause> कि माँ ने हर रात जागकर भी... कभी उससे यह नहीं पूछा <short pause> कि तू जीतेगा कब।",
+        "emotion_style": "warming tenderness, quiet strength stirring",
+        "image_prompt": "Gentle emotional memory haze of his loving mother smiling warmly from the kitchen doorway in golden tungsten light, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसे समझ आ गया — किस्मत सिर्फ़ उन्हें हराती है जो किसी और के भरोसे रुक जाते हैं।",
+        "tts_text": "उसे समझ आ गया... <short pause> किस्मत सिर्फ़ उन्हें हराती है <breath> जो किसी और के भरोसे <short pause> रुक जाते हैं।",
+        "emotion_style": "steady, quiet grounded realization, calm power",
+        "image_prompt": "Close-up of Rohan looking calmly toward the horizon sunset, tired brown eyes slowly filling with quiet steady resolve, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "riser"
+      },
+      {
+        "narration": "अगली सुबह उसने उन दो सौ रुपये में कोई शहर का टिकट नहीं लिया... उसने एक छोटी सी चाय की केतली और साफ़ काग़ज़ खरीदे।",
+        "tts_text": "अगली सुबह उसने उन दो सौ रुपये में कोई शहर का टिकट नहीं लिया... <short pause> उसने एक छोटी सी चाय की केतली <short pause> और साफ़ काग़ज़ खरीदे।",
+        "emotion_style": "practical humility, grounded warm hope",
+        "image_prompt": "Soft morning light at a humble local market stall, Rohan carefully holding a clean small steel tea kettle and modest cups with calm determination, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "ऑफिस के बाहर खड़े होकर वह सुबह चाय बेचता... और दोपहर को उसी छोटे से स्टॉल के नीचे बैठकर लोगों के रिज़्यूमे और बिल टाइप करता।",
+        "tts_text": "ऑफिस के बाहर खड़े होकर वह सुबह चाय बेचता... <short pause> और दोपहर को उसी छोटे से स्टॉल के नीचे बैठकर <short pause> लोगों के बिल और काम संभालता।",
+        "emotion_style": "proud honest hustle, warm admiring cadence",
+        "image_prompt": "Bright gentle morning street outside a modest office building, Rohan neatly serving steaming tea with a humble warm smile and notebooks beside him, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "none"
+      },
+      {
+        "narration": "कुछ लोगों ने फिर हँसकर देखा — अरे वही पढ़ा-लिखा लड़का चाय बेच रहा है! पर इस बार रोहन मुस्कुराता रहा।",
+        "tts_text": "कुछ लोगों ने फिर हँसकर देखा... अरे, वही पढ़ा-लिखा लड़का चाय बेच रहा है! <short pause> पर इस बार <breath> रोहन मुस्कुराता रहा।",
+        "emotion_style": "calm unshakeable dignity, soft warm smile in voice",
+        "image_prompt": "Rohan pouring warm steaming tea calmly while distant blurred passersby glance over, peaceful confident eyes on Rohan, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "क्योंकि अब उसे दूसरों की नज़रों से नहीं... अपनी माँ की दवाइयों से मतलब था।",
+        "tts_text": "क्योंकि अब उसे दूसरों की नज़रों से नहीं... <short pause> अपनी माँ की दवाइयों से मतलब था।",
+        "emotion_style": "tender fiercely loyal truth, deeply grounded",
+        "image_prompt": "Poignant close-up of Rohan carefully folding a crisp small medicine envelope into his clean hoodie pocket with a quiet gentle smile, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "एक दोपहर अचानक तेज़ हवा चली, और उसकी सारी दिनभर की कमाई सड़क पर उड़ गई — लेकिन एक अनजान इंसान ने उसे रोक लिया।",
+        "tts_text": "एक दोपहर अचानक तेज़ हवा चली... <breath> और एक अनजान इंसान ने <short pause> उसके सामने हाथ बढ़ाया।",
+        "emotion_style": "surprising gentle warmth breaking through tension",
+        "image_prompt": "Breezy warm golden afternoon near the humble roadside stall, a kind well-dressed older Indian man stopping softly beside Rohan with gentle thoughtful eyes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "diag_zoom",
+        "sfx": "riser"
+      },
+      {
+        "narration": "वह कौन था, और उसके एक सवाल ने रोहन की ज़िंदगी का रुख कैसे मोड़ दिया? देखिए Part 9 में।",
+        "tts_text": "वह कौन था... और उसके एक सवाल ने <short pause> रोहन की ज़िंदगी का रुख कैसे मोड़ दिया? <breath> देखिए Part 9 में।",
+        "emotion_style": "hopeful hushed curiosity, gentle uplifting cliffhanger",
+        "image_prompt": "Close-up of Rohan looking up quietly surprised at the kind older man standing in warm sunlit dust particles, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "pop"
+      }
+    ]
+  },
+  {
+    "series_id": "series_unlucky_boy_001",
+    "topic": "One Unlucky Boy - Part 9",
+    "why_viral": "Deeply relatable middle-class emotional storytelling with human-feeling Hindi narration and serialized 10-part attachment.",
+    "character_bible": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch",
+    "language": "hi",
+    "mood": "motivational",
+    "total_parts": 10,
+    "part_number": 9,
+    "status": "pending",
+    "scheduled_date": "2027-01-04",
+    "title": "One Unlucky Boy (Part 9) — एक अनजान इंसान की वह छोटी सी मदद! #Shorts",
+    "description": "जब आप ईमानदारी से मेहनत करते हैं... तो कभी-कभी मदद किसी अनजान चेहरे में आती है।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #Kindness",
+    "tags": [
+      "one unlucky boy",
+      "one unlucky boy part 9",
+      "emotional story in hindi",
+      "hindi animated story",
+      "real life emotional story",
+      "heart touching story hindi",
+      "3d animation shorts",
+      "sad motivational story",
+      "middle class boy story",
+      "life struggle story hindi",
+      "short film hindi",
+      "youtube shorts india",
+      "pixar style hindi story",
+      "shorts"
+    ],
+    "scenes": [
+      {
+        "narration": "वह शांत चेहरे वाले बुज़ुर्ग रोज़ रोहन की दुकान के सामने से गुज़रते थे। उन्होंने चुपचाप सब देखा था।",
+        "tts_text": "वह शांत चेहरे वाले बुज़ुर्ग रोज़ रोहन की दुकान के सामने से गुज़रते थे। <short pause> उन्होंने चुपचाप <short pause> सब देखा था।",
+        "emotion_style": "warm calm storyteller, quiet reverence and hope",
+        "image_prompt": "Warm sunlit roadside tea stall, a gentle silver-haired Indian businessman in a neat beige kurta-shirt smiling calmly as he accepts tea from Rohan, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "boom"
+      },
+      {
+        "narration": "उस दिन उन्होंने एक कप चाय ली, और रोहन की कॉपी पर लिखे साफ़-सुथरे हिसाब देखकर ठहर गए।",
+        "tts_text": "उस दिन उन्होंने एक कप चाय ली... <short pause> और रोहन की कॉपी पर लिखे साफ़-सुथरे हिसाब देखकर <short pause> ठहर गए।",
+        "emotion_style": "soft genuine intrigue, warm gentle pacing",
+        "image_prompt": "Close-up of the kind older man pausing thoughtfully while noticing Rohan's neat orderly notebook open beside the warm tea kettle, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "none"
+      },
+      {
+        "narration": "उन्होंने पूछा — बेटा, इतना अच्छा हिसाब और समझ रखते हो... यहाँ सड़क किनारे क्यों खड़े हो?",
+        "tts_text": "उन्होंने पूछा... बेटा, इतना अच्छा हिसाब और समझ रखते हो... <short pause> यहाँ सड़क किनारे क्यों खड़े हो?",
+        "emotion_style": "gentle paternal warmth, authentic quiet curiosity",
+        "image_prompt": "Intimate medium two-shot across the modest wooden tea counter bathed in late afternoon golden light, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "रोहन ने कोई झूठी कहानी नहीं सुनाई। बस सच कहा — सर, किस्मत थोड़ी नाराज़ है, पर माँ का इलाज रुके... ये मैं होने नहीं दूँगा।",
+        "tts_text": "रोहन ने कोई झूठी कहानी नहीं सुनाई। <short pause> बस सच कहा... सर, किस्मत थोड़ी नाराज़ है... पर माँ का इलाज रुके... <breath> ये मैं होने नहीं दूँगा।",
+        "emotion_style": "quiet unbreakable honesty, deeply moving humility",
+        "image_prompt": "Close-up of Rohan speaking calmly with honest soulful brown eyes, warm afternoon sunlight highlighting his worn olive-grey hoodie, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "बुज़ुर्ग की आँखों में एक पल के लिए नमी आ गई। वे मुस्कुराए और बोले — कल सुबह मेरे छोटे ऑफिस में आना... चाय नहीं, काम की बात करेंगे।",
+        "tts_text": "बुज़ुर्ग की आँखों में एक पल के लिए नमी आ गई। <short pause> वे मुस्कुराए और बोले... कल सुबह मेरे छोटे ऑफिस में आना... <breath> चाय नहीं... काम की बात करेंगे।",
+        "emotion_style": "luminous gentle kindness, warmth overflowing softly",
+        "image_prompt": "Heartwarming shot of the kind older man softly smiling with misty eyes placing a simple plain card gently on the wooden counter beside Rohan, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "न कोई लाखों का चेक था, न कोई फिल्मी चमत्कार... बस एक ईमानदार इंसान को मिला एक सच्चा मौक़ा।",
+        "tts_text": "न कोई लाखों का चेक था, न कोई फिल्मी चमत्कार... <short pause> बस एक ईमानदार इंसान को मिला <short pause> एक सच्चा मौक़ा।",
+        "emotion_style": "grounded, heartfelt truth, deeply real tone",
+        "image_prompt": "Close-up of Rohan gently holding the clean white business card in his bare hand with soft stunned gratitude, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "none"
+      },
+      {
+        "narration": "अगली सुबह जब वह ऑफिस पहुँचा, बारिश नहीं हुई, बस नहीं छूटी... और किसी ने उसे देर से आने वाला नहीं कहा।",
+        "tts_text": "अगली सुबह जब वह ऑफिस पहुँचा... <short pause> बारिश नहीं हुई, बस नहीं छूटी... <breath> और किसी ने उसे देर से आने वाला नहीं कहा।",
+        "emotion_style": "quiet peaceful relief, light gentle smile in voice",
+        "image_prompt": "Clean modest sunlit Indian office room bathed in bright warm morning light, Rohan walking in neatly wearing his clean pressed shirt and calm smile, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "पहली बार उसे लगा... शायद बदकिस्मती ने भी अब उसका पीछा छोड़ दिया है।",
+        "tts_text": "पहली बार उसे लगा... <short pause> शायद बदकिस्मती ने भी अब <short pause> उसका पीछा छोड़ दिया है।",
+        "emotion_style": "tender quiet joy, gentle sunrise feeling",
+        "image_prompt": "Rohan seated respectfully at a clean sunlit wooden desk smiling softly with peaceful relief as golden morning dust floats around, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "riser"
+      },
+      {
+        "narration": "उसे पहली सैलरी पूरे महीने की मेहनत से मिली... और उस दिन उसने अपने लिए एक भी रुपया नहीं रखा।",
+        "tts_text": "उसे पहली सैलरी पूरे महीने की मेहनत से मिली... <short pause> और उस दिन उसने अपने लिए <short pause> एक भी रुपया नहीं रखा।",
+        "emotion_style": "deep emotional pride, warm gentle anticipation",
+        "image_prompt": "Rohan holding a clean simple salary envelope tightly against his chest stepping cheerfully onto a warm evening Indian market street, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसने दो जगह कदम रखे... और आख़िरी एपिसोड में जो हुआ, वह देखकर आपकी आँखें भी नम हो जाएँगी। देखिए Part 10 Finale!",
+        "tts_text": "उसने दो जगह कदम रखे... <short pause> और आख़िरी एपिसोड में जो हुआ... वह देखकर आपकी आँखें भी नम हो जाएँगी। <breath> देखिए Part 10 Finale!",
+        "emotion_style": "glowing emotional anticipation, gentle triumphant finale tease",
+        "image_prompt": "Warm evening golden glow lighting Rohan's smiling determined face as he walks calmly down a lively sunlit market street holding two small parcels, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_fast",
+        "sfx": "pop"
+      }
+    ]
+  },
+  {
+    "series_id": "series_unlucky_boy_001",
+    "topic": "One Unlucky Boy - Part 10",
+    "why_viral": "Deeply relatable middle-class emotional storytelling with human-feeling Hindi narration and serialized 10-part attachment.",
+    "character_bible": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch",
+    "language": "hi",
+    "mood": "motivational",
+    "total_parts": 10,
+    "part_number": 10,
+    "status": "pending",
+    "scheduled_date": "2027-01-05",
+    "title": "One Unlucky Boy (Part 10 Finale) — किस्मत ने आख़िरकार उसका नाम ले ही लिया! #Shorts",
+    "description": "10 Parts का सच्चा सफ़र यहाँ पूरा हुआ। माँ का नया चश्मा और पिता की वही सिल्वर घड़ी...\nOne Unlucky Boy का पूरा सफ़र यहाँ पूरा हुआ। अगर ये कहानी दिल को छू गई हो, तो Subscribe और Share ज़रूर करो!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #EmotionalFinale",
+    "tags": [
+      "one unlucky boy",
+      "one unlucky boy part 10",
+      "emotional story in hindi",
+      "hindi animated story",
+      "real life emotional story",
+      "heart touching story hindi",
+      "3d animation shorts",
+      "sad motivational story",
+      "middle class boy story",
+      "life struggle story hindi",
+      "short film hindi",
+      "youtube shorts india",
+      "pixar style hindi story",
+      "shorts"
+    ],
+    "scenes": [
+      {
+        "narration": "पहली सैलरी हाथ में आते ही रोहन सबसे पहले उसी पुरानी दुकान पर गया... जहाँ उसने पिता की सिल्वर घड़ी गिरवी रखी थी।",
+        "tts_text": "पहली सैलरी हाथ में आते ही... रोहन सबसे पहले उसी पुरानी दुकान पर गया... <short pause> जहाँ उसने पिता की सिल्वर घड़ी गिरवी रखी थी।",
+        "emotion_style": "deeply tender, slow proud warmth, heart full",
+        "image_prompt": "Warm golden sunset light inside a humble old Indian watch repair shop, Rohan gently placing folded rupee notes on the glass counter with hopeful eyes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "boom"
+      },
+      {
+        "narration": "जब दुकानदार ने वह घड़ी वापस उसके हाथ में रखी... रोहन की उँगलियाँ एक बार फिर काँप उठीं — पर इस बार खुशी से।",
+        "tts_text": "जब दुकानदार ने वह घड़ी वापस उसके हाथ में रखी... <short pause> रोहन की उँगलियाँ एक बार फिर काँप उठीं... <breath> पर इस बार खुशी से।",
+        "emotion_style": "choked with joyful tears, deeply heartwarming delivery",
+        "image_prompt": "Close-up of Rohan holding his late father's thin silver wristwatch gleaming in warm amber light while joyful tears shine in his expressive brown eyes, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "वहाँ से निकलकर वह सीधे चश्मे की दुकान पर गया... और फिर घर का दरवाज़ा खटखटाया।",
+        "tts_text": "वहाँ से निकलकर वह सीधे चश्मे की दुकान पर गया... <short pause> और फिर घर का दरवाज़ा खटखटाया।",
+        "emotion_style": "warm quiet excitement, gentle heartbeat pacing",
+        "image_prompt": "Warm evening light outside his humble home doorway, Rohan smiling softly holding a neat small glasses case in both hands, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_left",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "माँ अब भी अपने उसी टेप से जुड़े चश्मे के साथ बैठी थीं। रोहन धीरे से झुका और उनके हाथों से वह पुराना चश्मा उतार दिया।",
+        "tts_text": "माँ अब भी अपने उसी टेप से जुड़े चश्मे के साथ बैठी थीं। <short pause> रोहन धीरे से झुका... और उनके हाथों से वह पुराना चश्मा उतार दिया।",
+        "emotion_style": "ultra-tender, slow affectionate whisper",
+        "image_prompt": "Poignant golden lamp-lit room, Rohan gently bending beside his loving mother removing her old white-taped spectacles with deep tender love, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "उसने नया चश्मा धीरे से माँ की आँखों पर रखा। माँ एक पल के लिए चुप रहीं... और फिर उनकी आँखों से गरम आँसू बह निकले।",
+        "tts_text": "उसने नया चश्मा धीरे से माँ की आँखों पर रखा। <short pause> माँ एक पल के लिए चुप रहीं... <sigh> और फिर उनकी आँखों से गरम आँसू बह निकले।",
+        "emotion_style": "overwhelming gentle tears, pure real emotion",
+        "image_prompt": "Heart-melting Pixar close-up of Rohan's mother wearing clean new spectacles, warm happy tears rolling gently down her smiling face under golden light, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "रोहन ने अपनी कलाई माँ के हाथ में रखकर कहा — देखो माँ, पापा की घड़ी भी वापस आ गई... और अब सब ठीक होने लगा है।",
+        "tts_text": "रोहन ने अपनी कलाई माँ के हाथ में रखकर कहा... देखो माँ, <short pause> पापा की घड़ी भी वापस आ गई... <breath> और अब सब ठीक होने लगा है।",
+        "emotion_style": "trembling peaceful joy, heartfelt closure",
+        "image_prompt": "Touching close-up of his mother holding Rohan's wrist gleaming with the thin silver wristwatch, golden bokeh glowing warmly around them, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "वह कोई करोड़पति नहीं बना था... उसके पास आज भी कोई बड़ी गाड़ी नहीं थी। पर रात को अब उसे भूखा नहीं सोना पड़ता था।",
+        "tts_text": "वह कोई करोड़पति नहीं बना था... <short pause> उसके पास आज भी कोई बड़ी गाड़ी नहीं थी। <breath> पर रात को अब उसे <short pause> भूखा नहीं सोना पड़ता था।",
+        "emotion_style": "grounded honest truth, deep serene warmth",
+        "image_prompt": "Warm cozy humble Indian dining room with full soft golden light, Rohan and his smiling mother sharing a simple hot dinner together, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "none"
+      },
+      {
+        "narration": "और सबसे बड़ी बात — अब वह खुद को बदकिस्मत नहीं कहता था।",
+        "tts_text": "और सबसे बड़ी बात... <short pause> अब वह खुद को बदकिस्मत <short pause> नहीं कहता था।",
+        "emotion_style": "soft luminous smile, peaceful quiet triumph",
+        "image_prompt": "Rohan standing peacefully on the humble terrace at sunrise watching golden morning light spread warmly over the city skyline, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "pan_right",
+        "sfx": "riser"
+      },
+      {
+        "narration": "अगर आप भी आज बुरे दौर से गुज़र रहे हैं... तो याद रखिए, कभी-कभी किस्मत देर से आती है, पर खाली हाथ नहीं आती।",
+        "tts_text": "अगर आप भी आज बुरे दौर से गुज़र रहे हैं... <short pause> तो याद रखिए... कभी-कभी किस्मत देर से आती है... <breath> पर खाली हाथ नहीं आती।",
+        "emotion_style": "intimate heartfelt blessing spoken directly to the viewer",
+        "image_prompt": "Warm sunlit portrait close-up of Rohan smiling gently and reassuringly with peaceful soulful brown eyes and golden morning glow, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "रोहन की इस सच्ची सी कहानी को किसी ऐसे दोस्त को भेजिए जो आज चुपचाप लड़ रहा है। One Unlucky Boy देखने के लिए दिल से शुक्रिया।",
+        "tts_text": "रोहन की इस सच्ची सी कहानी को <short pause> किसी ऐसे दोस्त को भेजिए जो आज चुपचाप लड़ रहा है। <sigh> One Unlucky Boy देखने के लिए... <short pause> दिल से शुक्रिया।",
+        "emotion_style": "warm grateful farewell, quiet lingering emotional resonance",
+        "image_prompt": "Cinematic golden sunrise pullback over Rohan standing calmly beside his mother on their peaceful home terrace waving softly toward the warm dawn light, featuring Rohan, an ordinary 21-year-old Indian young man with slightly messy dark hair, deep soulful tired brown eyes, a gentle expressive face, wearing a faded olive-grey hoodie and his late father's thin silver wristwatch, 3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
+        "motion": "zoom_out",
+        "sfx": "pop"
+      }
+    ]
+  },
+  {
     "series_id": "series_starter_001",
     "topic": "Broken laptop boy who proved everyone wrong",
     "why_viral": "Deep 90-second emotional underdog comeback hook + relentless silent night grind + family pressure + massive cliffhanger driving Part 2 subscribes.",
@@ -221,7 +1341,7 @@
     "mood": "motivational",
     "total_parts": 3,
     "part_number": 3,
-    "status": "pending",
+    "status": "skipped",
     "scheduled_date": "2026-12-29",
     "title": "बिना लैपटॉप जीता सबसे बड़ा मंच! Finale Part 3 #Shorts",
     "description": "जब मेहनत सच्ची हो तो कोई टूटा लैपटॉप या मज़ाक आपको रोक नहीं सकता! Aarav की कहानी का सबसे भावुक अंत।\nकमेंट में 'NEVER GIVE UP' लिखो और Subscribe करो!\n\n#Shorts #3DAnimation #HindiStories #SuccessStory #NeverGiveUp #Motivation #YouTubeShorts",

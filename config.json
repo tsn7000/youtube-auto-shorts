@@ -24,10 +24,11 @@
     "en_female": "en-IN-NeerjaExpressiveNeural"
   },
   "tts": {
-    "provider": "edge_tts",
+    "provider": "gemini_tts",
     "strict_single_voice": true,
     "gemini_model": "gemini-3.8-flash-tts",
-    "gemini_style": "warm, expressive, cinematic Hindi storyteller with natural pauses and clear pronunciation",
+    "gemini_max_gap_sec": 0.65,
+    "gemini_style": "deeply emotional, soft, intimate Hindi storyteller speaking slowly from the heart with real human warmth, subtle sadness, and natural breathing pauses",
     "gemini_voices": {
       "hi": "Charon",
       "hi_female": "Kore",

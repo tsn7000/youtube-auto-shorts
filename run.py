@@ -55,10 +55,11 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     provider, locked_voice, female_voice, mai_model = resolve_tts_provider(cfg, lang)
     strict_single_voice = bool(tts_cfg.get("strict_single_voice", True))
     mai_tempo = float(tts_cfg.get("pollinations_tempo", 1.0))
-    gemini_style = str(
+    gemini_max_gap_sec = float(tts_cfg.get("gemini_max_gap_sec", 0.65))
+    default_gemini_style = str(
         tts_cfg.get(
             "gemini_style",
-            "warm, expressive, cinematic Hindi storyteller with natural pauses and clear pronunciation",
+            "deeply emotional, soft, intimate Hindi storyteller speaking slowly from the heart with real human warmth and natural breathing pauses",
         )
     )
 
@@ -70,7 +71,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     print(f"\n[run] Producing (Audio-First): {item['title']}")
     print(f"[run] Language={lang} | Provider={provider} | LockedVoice={locked_voice} | Mood={mood} | Scenes={len(scenes)}")
 
-    # === PHASE 1: GENERATE ALL AUDIO FIRST & TRIM SILENCE > 0.35s ===
+    # === PHASE 1: GENERATE ALL AUDIO FIRST & KEEP NATURAL EMOTIONAL PAUSES ===
     voice_files: list[Path] = []
     audio_durations: list[float] = []
     voice_words: list[list[dict[str, Any]]] = []
@@ -83,9 +84,11 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     cursor = 0.0
     for idx, scene in enumerate(scenes):
         aud_path = WORK_DIR / f"scene_{idx:02d}.mp3"
+        spoken_text = str(scene.get("tts_text") or scene["narration"])
+        scene_style = str(scene.get("emotion_style") or default_gemini_style)
         print(f"[run] Audio {idx + 1}/{len(scenes)}: {scene['narration'][:55]}...")
         vo_dur, words, used_voice = synthesize_voiceover(
-            text=scene["narration"],
+            text=spoken_text,
             voice=locked_voice,
             out_path=aud_path,
             rate=rate,
@@ -96,7 +99,8 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
             pollinations_model=mai_model,
             pollinations_tempo=mai_tempo,
             strict_single_voice=strict_single_voice,
-            gemini_style=gemini_style,
+            gemini_style=scene_style,
+            gemini_max_gap_sec=gemini_max_gap_sec,
         )
         scene_start_times.append(cursor)
         for w in words:

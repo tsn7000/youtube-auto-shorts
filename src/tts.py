@@ -225,9 +225,10 @@ def _synthesize_gemini_tts(
     voice: str,
     style: str,
     out_path: Path,
-    retries: int = 3,
+    max_gap_sec: float = 0.65,
+    retries: int = 4,
 ) -> tuple[float, list[dict[str, Any]]] | None:
-    """Optional expressive storytelling TTS via Gemini 3.8 Flash TTS (Free Tier) with GEMINI_API_KEY."""
+    """Expressive emotional storytelling TTS via Gemini 3.8 Flash TTS (Free Tier) with GEMINI_API_KEY."""
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
         return None
@@ -236,6 +237,7 @@ def _synthesize_gemini_tts(
 
     client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
     raw_wav = out_path.with_suffix(".gemini.wav")
+    clean_display = re.sub(r"\s{2,}", " ", re.sub(r"<[^>]+>", "", text)).strip()
     for attempt in range(1, retries + 1):
         try:
             interaction = client.interactions.create(
@@ -257,19 +259,20 @@ def _synthesize_gemini_tts(
             audio_data = getattr(getattr(interaction, "output_audio", None), "data", None)
             if audio_data:
                 out_path.parent.mkdir(parents=True, exist_ok=True)
-                raw_wav.write_bytes(base64.b64decode(audio_data))
+                raw_bytes = base64.b64decode(audio_data) if isinstance(audio_data, str) else bytes(audio_data)
+                raw_wav.write_bytes(raw_bytes)
                 try:
-                    tool = _trim_silence(raw_wav, out_path, max_gap_sec=0.35, tempo=1.0)
+                    tool = _trim_silence(raw_wav, out_path, max_gap_sec=max_gap_sec, tempo=1.0)
                 finally:
                     if raw_wav.exists():
                         raw_wav.unlink()
                 dur = get_audio_duration(out_path)
-                print(f"[tts] Gemini-TTS ({model}/{voice}, {tool}) -> {dur:.3f}s")
-                return dur, _estimate_word_timings(text, dur)
+                print(f"[tts] Gemini-TTS ({model}/{voice}, {tool}, gap={max_gap_sec:.2f}s) -> {dur:.3f}s")
+                return dur, _estimate_word_timings(clean_display, dur)
             print(f"[tts] Gemini-TTS attempt {attempt}/{retries} returned empty audio.")
         except Exception as exc:
             print(f"[tts] Gemini-TTS attempt {attempt}/{retries} failed: {exc}")
-        time.sleep(2.5 * attempt)
+        time.sleep(3.0 * attempt)
     return None
 
 
@@ -320,7 +323,8 @@ def synthesize_voiceover(
     pollinations_model: str = "microsoft/mai-voice-2.1",
     pollinations_tempo: float = 1.0,
     strict_single_voice: bool = True,
-    gemini_style: str = "warm, expressive, cinematic Hindi storyteller with natural pauses and clear pronunciation",
+    gemini_style: str = "deeply emotional, soft, intimate Hindi storyteller speaking slowly from the heart with real human warmth, subtle sadness, and natural breathing pauses",
+    gemini_max_gap_sec: float = 0.65,
 ) -> tuple[float, list[dict[str, Any]], str]:
     """Generate silence-trimmed audio strictly locked to ONE voice unless [FEMALE] tag is present."""
     clean_text, active_voice = parse_voice_tag(text, default_voice=voice, female_voice=female_voice)
@@ -332,12 +336,16 @@ def synthesize_voiceover(
             voice=active_voice,
             style=gemini_style,
             out_path=out_path,
-            retries=3,
+            max_gap_sec=gemini_max_gap_sec,
+            retries=4,
         )
         if res is not None:
             return res[0], res[1], active_voice
         if strict_single_voice:
             raise RuntimeError(f"Gemini-TTS ({active_voice}) failed; strict_single_voice blocked voice switch.")
+
+    # Non-Gemini TTS engines cannot interpret inline <pause>/<sigh> tags, so strip them.
+    clean_text = re.sub(r"\s{2,}", " ", re.sub(r"<[^>]+>", "", clean_text)).strip()
 
     if provider == "pollinations_mai":
         res = _synthesize_pollinations_mai(

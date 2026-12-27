@@ -35,6 +35,16 @@ on:
         required: false
         type: boolean
         default: false
+      tts_provider:
+        description: "TTS provider (gemini_tts or edge_tts)"
+        required: false
+        type: string
+        default: ""
+      gemini_voice:
+        description: "Optional Gemini TTS voice (Charon, Orus, Kore, Aoede, Puck, Fenrir)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -79,6 +89,8 @@ jobs:
           PRIVACY_STATUS: ${{ github.event.inputs.privacy_status || vars.PRIVACY_STATUS || 'unlisted' }}
           VIDEO_LANGUAGE: ${{ github.event.inputs.language || vars.VIDEO_LANGUAGE || '' }}
           VIDEO_NICHE: ${{ vars.VIDEO_NICHE || '' }}
+          TTS_PROVIDER: ${{ github.event.inputs.tts_provider || vars.TTS_PROVIDER || '' }}
+          GEMINI_TTS_VOICE: ${{ github.event.inputs.gemini_voice || vars.GEMINI_TTS_VOICE || '' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           FORCE_NEW_SERIES: ${{ github.event.inputs.force_new_series || 'false' }}
           ENABLE_HF_VIDEO: ${{ github.event.inputs.enable_hf_video || vars.ENABLE_HF_VIDEO || 'false' }}
