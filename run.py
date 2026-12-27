@@ -170,12 +170,10 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         else:
             clip_dur = vo_dur
 
-        # Hybrid Google Flow / Colab moving-clip support: accept scene_01.mp4 (1-based) or scene_00.mp4 (0-based)
-        ext_candidates = [
-            external_clips_dir / f"scene_{idx + 1:02d}.mp4",
-            external_clips_dir / f"scene_{idx:02d}.mp4",
-        ]
-        ext_clip = next((p for p in ext_candidates if p.exists() and p.stat().st_size > 20_000), None)
+        # Hybrid Google Flow / Colab moving-clip support: strict 1-based scene_01.mp4 .. scene_10.mp4
+        ext_clip = external_clips_dir / f"scene_{idx + 1:02d}.mp4"
+        if not (ext_clip.exists() and ext_clip.stat().st_size > 20_000):
+            ext_clip = None
         if ext_clip is not None:
             print(f"[run] Visual {idx + 1}/{len(scenes)}: EXTERNAL MOVING CLIP {ext_clip.name} -> exact {clip_dur:.3f}s")
             prepare_external_clip(
