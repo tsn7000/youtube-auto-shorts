@@ -26,6 +26,7 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; youtube-auto-shorts/1.0)"
 }
 _POLLINATIONS_LEGACY_BLOCKED = False
+_CLOUDFLARE_AUTH_FAILED = False
 
 
 def _fit_vertical(img: Image.Image, width: int = 1080, height: int = 1920) -> Image.Image:
@@ -45,6 +46,9 @@ def _fit_vertical(img: Image.Image, width: int = 1080, height: int = 1920) -> Im
 
 
 def _download_cloudflare_ai(prompt: str, out_path: Path, width: int, height: int) -> bool:
+    global _CLOUDFLARE_AUTH_FAILED
+    if _CLOUDFLARE_AUTH_FAILED:
+        return False
     account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
     api_token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
     if not account_id or not api_token:
@@ -55,6 +59,12 @@ def _download_cloudflare_ai(prompt: str, out_path: Path, width: int, height: int
     for attempt in range(1, 3):
         try:
             resp = requests.post(url, headers=headers, json=payload, timeout=60)
+            if resp.status_code in {401, 403}:
+                print(
+                    f"[visuals] Cloudflare AI HTTP {resp.status_code} (check Account ID + Workers AI token permission); skipping rest of run."
+                )
+                _CLOUDFLARE_AUTH_FAILED = True
+                return False
             if resp.status_code == 200:
                 ctype = resp.headers.get("content-type", "")
                 if "application/json" in ctype:
