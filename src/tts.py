@@ -107,26 +107,41 @@ def synthesize_voiceover(
     out_path: Path,
     rate: str = "+6%",
     pitch: str = "+0Hz",
-    retries: int = 3,
+    retries: int = 6,
 ) -> tuple[float, list[dict[str, Any]]]:
-    voices_to_try = [voice] + VOICE_FALLBACKS.get(voice, [])
+    # Give primary narrator voice generous retries so gender never flips mid-story on 1006 blips
     last_err: Exception | None = None
 
-    for v in voices_to_try:
-        for attempt in range(1, retries + 1):
+    for attempt in range(1, retries + 1):
+        try:
+            words = asyncio.run(_synthesize_scene(text, voice, rate, pitch, out_path))
+            if out_path.exists() and out_path.stat().st_size > 1000:
+                duration = get_audio_duration(out_path)
+                if not words:
+                    words = _estimate_word_timings(text, duration)
+                time.sleep(1.2)  # gentle pacing keeps edge-tts WebSocket happy across 12-15 scenes
+                return duration, words
+            raise RuntimeError("Generated audio file was empty.")
+        except Exception as exc:
+            last_err = exc
+            print(f"[tts] Voice={voice} attempt {attempt}/{retries} failed: {exc}")
+            time.sleep(min(10.0, 2.5 * attempt))
+
+    # Only rotate to backup voice if primary genuinely failed all retries
+    for v in VOICE_FALLBACKS.get(voice, []):
+        for attempt in range(1, 3):
             try:
                 words = asyncio.run(_synthesize_scene(text, v, rate, pitch, out_path))
                 if out_path.exists() and out_path.stat().st_size > 1000:
                     duration = get_audio_duration(out_path)
                     if not words:
                         words = _estimate_word_timings(text, duration)
-                    time.sleep(0.7)  # gentle pacing avoids 1006 burst drops
+                    time.sleep(1.2)
                     return duration, words
-                raise RuntimeError("Generated audio file was empty.")
             except Exception as exc:
                 last_err = exc
-                print(f"[tts] Voice={v} attempt {attempt}/{retries} failed: {exc}")
-                time.sleep(2.0 * attempt)
+                print(f"[tts] Fallback voice={v} attempt {attempt}/2 failed: {exc}")
+                time.sleep(3.0 * attempt)
 
     # Last-resort free fallback so a transient Microsoft close never kills a daily run
     try:
