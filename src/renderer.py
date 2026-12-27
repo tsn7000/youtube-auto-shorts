@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from .config import BGM_DIR, SFX_DIR
 
-RAIN_KEYWORDS = ("heavy rain", "monsoon rain", "monsoon storm", "rain street", "rainfall", "बारिश", "आँधी")
+RAIN_KEYWORDS = ("heavy rain", "monsoon rain", "monsoon storm", "monsoon street", "rain street", "rainfall", "बारिश", "आँधी")
 NOTIFY_KEYWORDS = ("email", "message", "notification", "phone", "ईमेल", "मैसेज", "फोन")
 THUNDER_KEYWORDS = ("thunder", "lightning", "spark", "बिजली", "कड़की")
 
