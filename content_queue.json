@@ -123,7 +123,7 @@
     "mood": "emotional",
     "total_parts": 10,
     "part_number": 2,
-    "status": "pending",
+    "status": "uploaded",
     "scheduled_date": "2026-12-28",
     "title": "One Unlucky Boy (Part 2) — सिर्फ़ 1 नंबर से टूट गया सपना! #Shorts",
     "description": "जब पूरी रात जागकर की गई मेहनत सिर्फ़ एक नंबर से रह जाए... रोहन के साथ ठीक वही हुआ।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #SadStory",
@@ -224,7 +224,10 @@
         "motion": "zoom_in_fast",
         "sfx": "pop"
       }
-    ]
+    ],
+    "video_id": "KTsA_9e2iWA",
+    "youtube_url": "https://youtube.com/shorts/KTsA_9e2iWA",
+    "uploaded_at": "2026-12-27T16:44:33.945532+00:00"
   },
   {
     "series_id": "series_unlucky_boy_001",
