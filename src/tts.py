@@ -235,27 +235,47 @@ def _synthesize_gemini_tts(
     import base64
     from google import genai
 
-    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 90_000})
     raw_wav = out_path.with_suffix(".gemini.wav")
     clean_display = re.sub(r"\s{2,}", " ", re.sub(r"<[^>]+>", "", text)).strip()
-    for attempt in range(1, retries + 1):
-        try:
-            interaction = client.interactions.create(
-                model=model,
-                input=[{
-                    "type": "user_input",
-                    "content": [{
-                        "type": "text",
-                        "text": text.strip(),
-                        "annotations": [{
-                            "type": "speech_metadata",
-                            "style": style,
-                        }],
+    from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
+
+    def _call_tts(active_model: str):
+        return client.interactions.create(
+            model=active_model,
+            input=[{
+                "type": "user_input",
+                "content": [{
+                    "type": "text",
+                    "text": text.strip(),
+                    "annotations": [{
+                        "type": "speech_metadata",
+                        "style": style,
                     }],
                 }],
-                response_format={"type": "audio"},
-                generation_config={"speech_config": [{"voice": voice}]},
-            )
+            }],
+            response_format={"type": "audio"},
+            generation_config={"speech_config": [{"voice": voice}]},
+        )
+
+    for attempt in range(1, retries + 1):
+        active_model = model if attempt <= 2 else "gemini-3.8-flash-lite-tts"
+        ex = ThreadPoolExecutor(max_workers=1)
+        try:
+            fut = ex.submit(_call_tts, active_model)
+            interaction = fut.result(timeout=90)
+        except FuturesTimeoutError:
+            ex.shutdown(wait=False, cancel_futures=True)
+            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) timed out after 90s.", flush=True)
+            time.sleep(3.0 * attempt)
+            continue
+        except Exception as exc:
+            ex.shutdown(wait=False, cancel_futures=True)
+            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) failed: {exc}", flush=True)
+            time.sleep(3.0 * attempt)
+            continue
+        ex.shutdown(wait=False)
+        try:
             audio_data = getattr(getattr(interaction, "output_audio", None), "data", None)
             if audio_data:
                 out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -267,11 +287,13 @@ def _synthesize_gemini_tts(
                     if raw_wav.exists():
                         raw_wav.unlink()
                 dur = get_audio_duration(out_path)
-                print(f"[tts] Gemini-TTS ({model}/{voice}, {tool}, gap={max_gap_sec:.2f}s) -> {dur:.3f}s")
+                print(f"[tts] Gemini-TTS ({active_model}/{voice}, {tool}, gap={max_gap_sec:.2f}s) -> {dur:.3f}s", flush=True)
                 return dur, _estimate_word_timings(clean_display, dur)
-            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} returned empty audio.")
+            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) returned empty audio.", flush=True)
+        except FuturesTimeoutError:
+            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) timed out after 90s.", flush=True)
         except Exception as exc:
-            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} failed: {exc}")
+            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) failed: {exc}", flush=True)
         time.sleep(3.0 * attempt)
     return None
 

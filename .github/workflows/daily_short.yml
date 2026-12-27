@@ -94,7 +94,7 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           FORCE_NEW_SERIES: ${{ github.event.inputs.force_new_series || 'false' }}
           ENABLE_HF_VIDEO: ${{ github.event.inputs.enable_hf_video || vars.ENABLE_HF_VIDEO || 'false' }}
-        run: python run.py
+        run: python -u run.py
 
       - name: Upload preview video artifact
         if: always()
