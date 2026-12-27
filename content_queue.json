@@ -114,7 +114,7 @@
     "mood": "suspense",
     "total_parts": 3,
     "part_number": 2,
-    "status": "pending",
+    "status": "uploaded",
     "scheduled_date": "2026-12-28",
     "title": "उस एक ईमेल ने सब बदल दिया... लेकिन तभी आया बड़ा ट्विस्ट! Part 2 #Shorts",
     "description": "Aarav की ज़िंदगी बदलने ही वाली थी कि अचानक प्रेजेंटेशन के दिन सबसे बड़ी मुश्किल आ गई! क्या वह जीत पाया?\nPart 3 के लिए Subscribe करो!\n\n#Shorts #3DAnimation #HindiStories #PlotTwist #Motivation #AnimatedStory #YouTubeShorts",
@@ -207,7 +207,10 @@
         "motion": "diag_zoom",
         "sfx": "pop"
       }
-    ]
+    ],
+    "video_id": "rPIl0iAEDck",
+    "youtube_url": "https://youtube.com/shorts/rPIl0iAEDck",
+    "uploaded_at": "2026-12-27T14:00:44.070676+00:00"
   },
   {
     "series_id": "series_starter_001",
