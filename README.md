@@ -53,7 +53,7 @@ By default uploads **`unlisted`** jatat (safe testing sathi). Quality आवड�
 | `VIDEO_LANGUAGE` | `hi` (Hindi), `mr` (Marathi), `en` (English) |
 | `VIDEO_NICHE` | `horror suspense stories`, `amazing psychology facts`, `moral Panchatantra stories` |
 | `PRIVACY_STATUS` | `unlisted` → `public` |
-| `ENABLE_HF_VIDEO` | `true` (optional HuggingFace LivePortrait hook hero scene sathi — free Spaces busy aslyas auto-fallback hoto) |
+| `ENABLE_HF_VIDEO` | `true` (optional HuggingFace `vinthony/SadTalker` audio-driven lip-sync hook hero scene sathi — free Space busy aslyas auto-fallback hoto; note: `gradio_client` optional) |
 
 **Supported Built-in Natural Voices (`edge-tts`):**
 - Hindi Male: `hi-IN-MadhurNeural` (default)

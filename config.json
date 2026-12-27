@@ -46,7 +46,7 @@
   },
   "animation": {
     "enable_hf_video": false,
-    "hf_video_space": "KwaiVGI/LivePortrait",
+    "hf_video_space": "vinthony/SadTalker",
     "max_animated_scenes": 1
   }
 }

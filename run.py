@@ -103,7 +103,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
                 image_path=img_path,
                 audio_path=aud_path,
                 out_video_path=clip_path,
-                space_id=cfg["animation"].get("hf_video_space", "KwaiVGI/LivePortrait"),
+                space_id=cfg["animation"].get("hf_video_space", "vinthony/SadTalker"),
             )
 
         if animated_clip is None:

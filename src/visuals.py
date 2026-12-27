@@ -232,16 +232,22 @@ def generate_scene_image(
 
 
 def try_animate_hero_scene(image_path: Path, audio_path: Path, out_video_path: Path, space_id: str) -> Optional[Path]:
-    """Optional free HuggingFace Spaces LivePortrait/image animation hook (disabled by default)."""
+    """Optional free HuggingFace Spaces SadTalker (image + audio -> talking character) hook."""
     try:
         from gradio_client import Client, handle_file  # type: ignore
 
-        print(f"[visuals] Attempting optional HF animation via {space_id}...")
+        print(f"[visuals] Attempting optional HF talking-character animation via {space_id}...")
         client = Client(space_id)
         result = client.predict(
-            source_image=handle_file(str(image_path)),
-            driving_audio=handle_file(str(audio_path)),
-            api_name="/predict",
+            handle_file(str(image_path)),
+            handle_file(str(audio_path)),
+            "crop",
+            False,
+            True,
+            0,
+            256,
+            0,
+            api_name="/test",
         )
         candidate = Path(result[0] if isinstance(result, (list, tuple)) else result)
         if candidate.exists() and candidate.stat().st_size > 20_000:

@@ -31,7 +31,7 @@ on:
         type: boolean
         default: false
       enable_hf_video:
-        description: "Attempt optional HuggingFace LivePortrait hook on hero scene"
+        description: "Attempt optional HuggingFace SadTalker talking-character hook on hero scene"
         required: false
         type: boolean
         default: false
