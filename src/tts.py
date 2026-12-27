@@ -235,7 +235,7 @@ def _synthesize_gemini_tts(
     import base64
     from google import genai
 
-    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 90_000})
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 35_000})
     raw_wav = out_path.with_suffix(".gemini.wav")
     clean_display = re.sub(r"\s{2,}", " ", re.sub(r"<[^>]+>", "", text)).strip()
     from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
@@ -259,20 +259,20 @@ def _synthesize_gemini_tts(
         )
 
     for attempt in range(1, retries + 1):
-        active_model = model if attempt <= 2 else "gemini-3.8-flash-lite-tts"
+        active_model = model if attempt != 3 else "gemini-3.8-flash-tts"
         ex = ThreadPoolExecutor(max_workers=1)
         try:
             fut = ex.submit(_call_tts, active_model)
-            interaction = fut.result(timeout=90)
+            interaction = fut.result(timeout=35)
         except FuturesTimeoutError:
             ex.shutdown(wait=False, cancel_futures=True)
-            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) timed out after 90s.", flush=True)
-            time.sleep(3.0 * attempt)
+            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) timed out after 35s.", flush=True)
+            time.sleep(2.0 * attempt)
             continue
         except Exception as exc:
             ex.shutdown(wait=False, cancel_futures=True)
             print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) failed: {exc}", flush=True)
-            time.sleep(3.0 * attempt)
+            time.sleep(2.0 * attempt)
             continue
         ex.shutdown(wait=False)
         try:
@@ -291,10 +291,10 @@ def _synthesize_gemini_tts(
                 return dur, _estimate_word_timings(clean_display, dur)
             print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) returned empty audio.", flush=True)
         except FuturesTimeoutError:
-            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) timed out after 90s.", flush=True)
+            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) timed out after 35s.", flush=True)
         except Exception as exc:
             print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) failed: {exc}", flush=True)
-        time.sleep(3.0 * attempt)
+        time.sleep(2.0 * attempt)
     return None
 
 
