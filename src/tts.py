@@ -295,6 +295,245 @@ def _synthesize_gemini_tts(
     return None
 
 
+def _ensure_wav_bytes(raw: bytes, sample_rate: int = 24000) -> bytes:
+    """Return valid WAV bytes whether the model output already has a RIFF header or is raw PCM (audio/l16)."""
+    if raw[:4] == b"RIFF":
+        return raw
+    import io
+    import wave
+
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(raw)
+    return buf.getvalue()
+
+
+def _detect_silence_midpoints(wav_path: Path, noise_db: str = "-36dB", min_dur: float = 0.35) -> list[tuple[float, float]]:
+    """Return list of (midpoint_sec, gap_duration_sec) from FFmpeg silencedetect."""
+    proc = subprocess.run(
+        [
+            "ffmpeg",
+            "-i",
+            str(wav_path),
+            "-af",
+            f"silencedetect=noise={noise_db}:d={min_dur}",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    starts = [float(x) for x in re.findall(r"silence_start:\s*([0-9.]+)", proc.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end:\s*([0-9.]+)", proc.stderr)]
+    mids: list[tuple[float, float]] = []
+    for st, en in zip(starts, ends):
+        if en > st:
+            mids.append(((st + en) / 2.0, en - st))
+    return mids
+
+
+def _split_episode_audio(
+    master_wav: Path,
+    clean_texts: list[str],
+    out_paths: list[Path],
+) -> list[float]:
+    """Slice one continuous multi-scene narration WAV into exact per-scene MP3s aligned to silence valleys."""
+    total_dur = get_audio_duration(master_wav)
+    n = len(clean_texts)
+    if n == 1:
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(master_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out_paths[0])],
+            check=True,
+        )
+        return [get_audio_duration(out_paths[0])]
+
+    weights = [max(4.0, float(len(t))) for t in clean_texts]
+    total_w = sum(weights)
+    expected: list[float] = []
+    acc = 0.0
+    for w in weights[:-1]:
+        acc += total_dur * (w / total_w)
+        expected.append(acc)
+
+    # Prefer longer pauses near each expected boundary
+    mids = _detect_silence_midpoints(master_wav, noise_db="-35dB", min_dur=0.28)
+    cuts: list[float] = [0.0]
+    prev_cut = 0.0
+    for i, exp_t in enumerate(expected):
+        window = max(2.8, total_dur / n * 0.45)
+        candidates = [
+            (m, d)
+            for (m, d) in mids
+            if (prev_cut + 1.5) < m < (total_dur - 1.5 * (n - 1 - i)) and abs(m - exp_t) <= window
+        ]
+        if candidates:
+            # Score balances pause length and proximity to expected word-count boundary
+            best_m = max(candidates, key=lambda md: md[1] * 2.5 - abs(md[0] - exp_t) * 0.35)[0]
+        else:
+            best_m = max(prev_cut + 1.5, min(total_dur - 1.5 * (n - 1 - i), exp_t))
+        cuts.append(best_m)
+        prev_cut = best_m
+    cuts.append(total_dur)
+
+    durations: list[float] = []
+    for i, out_p in enumerate(out_paths):
+        st = cuts[i]
+        seg_dur = max(1.0, cuts[i + 1] - st)
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-loglevel",
+                "error",
+                "-ss",
+                f"{st:.4f}",
+                "-i",
+                str(master_wav),
+                "-t",
+                f"{seg_dur:.4f}",
+                "-af",
+                "afade=t=in:st=0:d=0.04",
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "192k",
+                str(out_p),
+            ],
+            check=True,
+        )
+        durations.append(get_audio_duration(out_p))
+    return durations
+
+
+def synthesize_episode_gemini_tts(
+    scenes: list[dict[str, Any]],
+    voice: str,
+    model: str,
+    default_style: str,
+    out_paths: list[Path],
+    work_dir: Path,
+) -> list[tuple[float, list[dict[str, Any]], str]] | None:
+    """Synthesize ALL scenes of an episode in ONE Gemini TTS API call (uses only 1/10 daily Free Tier RPD!)."""
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+    import base64
+
+    clean_texts = [re.sub(r"\s{2,}", " ", re.sub(r"<[^>]+>", "", str(s["narration"]))).strip() for s in scenes]
+    content_items: list[dict[str, Any]] = []
+    for idx, s in enumerate(scenes):
+        spoken = str(s.get("tts_text") or s["narration"]).strip()
+        if idx < len(scenes) - 1:
+            spoken = f"{spoken} ... <short pause> <short pause>"
+        content_items.append({
+            "type": "text",
+            "text": spoken,
+            "annotations": [{
+                "type": "speech_metadata",
+                "style": str(s.get("emotion_style") or default_style),
+            }],
+        })
+
+    # Try models with independent Free Tier daily pools (10 RPD each -> 40 episodes/day capacity!)
+    model_candidates = []
+    for m in [
+        "gemini-3.8-flash-tts",
+        model,
+        "gemini-3.8-flash-lite-tts",
+        "gemini-3.1-flash-tts-preview",
+        "gemini-2.5-flash-preview-tts",
+    ]:
+        if m and m not in model_candidates:
+            model_candidates.append(m)
+
+    master_wav = work_dir / "episode_gemini_master.wav"
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
+
+    for cand in model_candidates:
+        try:
+            if cand.startswith("gemini-3.8"):
+                # Interactions API (native per-scene speech_metadata + inline vocal tags)
+                url = "https://generativelanguage.googleapis.com/v1beta/interactions"
+                payload = {
+                    "model": cand,
+                    "input": [{"type": "user_input", "content": content_items}],
+                    "response_format": {"type": "audio"},
+                    "generation_config": {"speech_config": [{"voice": voice}]},
+                }
+                resp = requests.post(url, headers=headers, json=payload, timeout=(10, 120))
+                audio_b64 = None
+                if resp.status_code == 200:
+                    body = resp.json()
+                    for step in body.get("steps", []):
+                        if step.get("type") == "model_output":
+                            for part in step.get("content", []):
+                                if part.get("type") == "audio" and part.get("data"):
+                                    audio_b64 = part["data"]
+                    if not audio_b64:
+                        audio_b64 = (body.get("output_audio") or {}).get("data")
+                else:
+                    print(f"[tts] Batch Gemini-TTS ({cand}) HTTP {resp.status_code}: {resp.text[:180]}", flush=True)
+                    continue
+            else:
+                # Legacy generateContent TTS models (separate fresh Free Tier RPD pool!)
+                joined = "\n\n... \n\n".join(clean_texts)
+                prompt = (
+                    "Read this emotional Hindi story narration slowly from the heart with natural warmth, "
+                    "soft sadness, gentle breaths, and a clear 1-second pause at each blank line. "
+                    f"Speak ONLY the Hindi lines:\n\n{joined}"
+                )
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{cand}:generateContent"
+                payload = {
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {
+                        "responseModalities": ["AUDIO"],
+                        "speechConfig": {
+                            "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}
+                        },
+                    },
+                }
+                resp = requests.post(url, headers=headers, json=payload, timeout=(10, 120))
+                audio_b64 = None
+                if resp.status_code == 200:
+                    body = resp.json()
+                    for cand_item in body.get("candidates", []):
+                        for part in cand_item.get("content", {}).get("parts", []):
+                            inline = part.get("inlineData") or {}
+                            if inline.get("data"):
+                                audio_b64 = inline["data"]
+                                break
+                else:
+                    print(f"[tts] Batch Gemini-TTS ({cand}) HTTP {resp.status_code}: {resp.text[:180]}", flush=True)
+                    continue
+
+            if not audio_b64:
+                print(f"[tts] Batch Gemini-TTS ({cand}) returned empty audio.", flush=True)
+                continue
+
+            wav_bytes = _ensure_wav_bytes(base64.b64decode(audio_b64))
+            master_wav.parent.mkdir(parents=True, exist_ok=True)
+            master_wav.write_bytes(wav_bytes)
+            master_dur = get_audio_duration(master_wav)
+            print(f"[tts] Batch Gemini-TTS SUCCESS ({cand}/{voice}) -> 1 API call = {master_dur:.2f}s total!", flush=True)
+
+            durations = _split_episode_audio(master_wav, clean_texts, out_paths)
+            results: list[tuple[float, list[dict[str, Any]], str]] = []
+            for idx, (dur, txt) in enumerate(zip(durations, clean_texts)):
+                print(f"[tts]   Scene {idx + 1}/{len(scenes)} sliced -> {dur:.3f}s", flush=True)
+                results.append((dur, _estimate_word_timings(txt, dur), voice))
+            return results
+        except requests.Timeout:
+            print(f"[tts] Batch Gemini-TTS ({cand}) timed out (120s).", flush=True)
+        except Exception as exc:
+            print(f"[tts] Batch Gemini-TTS ({cand}) failed: {exc}", flush=True)
+    return None
+
+
 def resolve_tts_provider(cfg: dict[str, Any], lang: str) -> tuple[str, str, str, str]:
     """Pick ONE fixed provider + (default_voice, female_voice, model) BEFORE generating scenes.
 

@@ -29,7 +29,7 @@ from src.renderer import (
     verify_av_sync,
 )
 from src.subtitles import generate_ass_subtitles
-from src.tts import resolve_tts_provider, synthesize_voiceover
+from src.tts import resolve_tts_provider, synthesize_episode_gemini_tts, synthesize_voiceover
 from src.upload import upload_short
 from src.visuals import generate_scene_image, try_animate_character
 
@@ -83,27 +83,42 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     scene_keywords: list[set[str]] = []
     all_words: list[dict[str, Any]] = []
 
+    batch_results = None
+    out_audio_paths = [WORK_DIR / f"scene_{idx:02d}.mp3" for idx in range(len(scenes))]
+    if provider == "gemini_tts":
+        batch_results = synthesize_episode_gemini_tts(
+            scenes=scenes,
+            voice=locked_voice,
+            model=mai_model or "gemini-3.8-flash-tts",
+            default_style=default_gemini_style,
+            out_paths=out_audio_paths,
+            work_dir=WORK_DIR,
+        )
+
     cursor = 0.0
     for idx, scene in enumerate(scenes):
-        aud_path = WORK_DIR / f"scene_{idx:02d}.mp3"
-        spoken_text = str(scene.get("tts_text") or scene["narration"])
-        scene_style = str(scene.get("emotion_style") or default_gemini_style)
-        print(f"[run] Audio {idx + 1}/{len(scenes)}: {scene['narration'][:55]}...")
-        vo_dur, words, used_voice = synthesize_voiceover(
-            text=spoken_text,
-            voice=locked_voice,
-            out_path=aud_path,
-            rate=rate,
-            pitch=pitch,
-            language=lang,
-            provider=provider,
-            female_voice=female_voice,
-            pollinations_model=mai_model,
-            pollinations_tempo=mai_tempo,
-            strict_single_voice=strict_single_voice,
-            gemini_style=scene_style,
-            gemini_max_gap_sec=gemini_max_gap_sec,
-        )
+        aud_path = out_audio_paths[idx]
+        if batch_results is not None:
+            vo_dur, words, used_voice = batch_results[idx]
+        else:
+            spoken_text = str(scene.get("tts_text") or scene["narration"])
+            scene_style = str(scene.get("emotion_style") or default_gemini_style)
+            print(f"[run] Audio {idx + 1}/{len(scenes)}: {scene['narration'][:55]}...")
+            vo_dur, words, used_voice = synthesize_voiceover(
+                text=spoken_text,
+                voice=locked_voice,
+                out_path=aud_path,
+                rate=rate,
+                pitch=pitch,
+                language=lang,
+                provider=provider,
+                female_voice=female_voice,
+                pollinations_model=mai_model,
+                pollinations_tempo=mai_tempo,
+                strict_single_voice=strict_single_voice,
+                gemini_style=scene_style,
+                gemini_max_gap_sec=gemini_max_gap_sec,
+            )
         scene_start_times.append(cursor)
         for w in words:
             all_words.append(
