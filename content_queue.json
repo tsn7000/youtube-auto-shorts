@@ -8,7 +8,7 @@
     "mood": "motivational",
     "total_parts": 3,
     "part_number": 1,
-    "status": "pending",
+    "status": "uploaded",
     "scheduled_date": "2026-12-27",
     "title": "सबने कहा तेरे बस की बात नहीं... फिर 3 साल बाद! Part 1 #shorts",
     "description": "जब पूरी दुनिया आप पर हँसे, तब खामोशी से अपनी कहानी लिखो। Aarav की 3-part 90-second animated story का Part 1!\nPart 2 के लिए Subscribe करो!\n\n#shorts #3danimation #motivation #hindistories #success #inspiration #viral",
@@ -100,7 +100,10 @@
         "motion": "zoom_out",
         "sfx": "pop"
       }
-    ]
+    ],
+    "video_id": "JdrXUBS4RoY",
+    "youtube_url": "https://youtube.com/shorts/JdrXUBS4RoY",
+    "uploaded_at": "2026-12-27T12:28:43.136340+00:00"
   },
   {
     "series_id": "series_starter_001",
