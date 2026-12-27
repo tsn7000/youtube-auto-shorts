@@ -1,4 +1,4 @@
-"""High-retention cinematic Short renderer using Pillow/NumPy + FFmpeg (no MoviePy)."""
+"""High-retention cinematic Short renderer using dynamic multi-cut camera choreography + FFmpeg."""
 from __future__ import annotations
 
 import math
@@ -16,35 +16,60 @@ def _ease_in_out(p: float) -> float:
     return 0.5 - 0.5 * math.cos(math.pi * max(0.0, min(1.0, p)))
 
 
-def _ease_out(p: float) -> float:
+def _ease_out_quart(p: float) -> float:
     t = max(0.0, min(1.0, p))
-    return 1.0 - (1.0 - t) ** 3
+    return 1.0 - (1.0 - t) ** 4
 
 
 def _build_vignette(width: int, height: int, strength: float = 0.42) -> np.ndarray:
     y = np.linspace(-1.0, 1.0, height, dtype=np.float32)[:, None]
     x = np.linspace(-1.0, 1.0, width, dtype=np.float32)[None, :]
     r2 = x * x * 1.15 + y * y * 0.92
-    mask = 1.0 - np.clip((r2 - 0.35) / 1.25, 0.0, 1.0) * strength
+    mask = 1.0 - np.clip((r2 - 0.34) / 1.24, 0.0, 1.0) * strength
     return mask[:, :, None]
 
 
-def _prepare_particles(seed: int, count: int = 26) -> list[dict[str, float]]:
+def _prepare_particles(seed: int, count: int = 34) -> list[dict[str, float]]:
+    """Two-layer 3D parallax particles: distant fine sparks + foreground soft bokeh."""
     rng = np.random.default_rng(seed)
     particles: list[dict[str, float]] = []
-    for _ in range(count):
+    for i in range(count):
+        is_foreground = i >= count - 8
         particles.append(
             {
                 "x0": float(rng.uniform(0.0, 1.0)),
                 "y0": float(rng.uniform(0.0, 1.0)),
-                "vx": float(rng.uniform(-0.025, 0.025)),
-                "vy": float(rng.uniform(-0.09, -0.025)),
-                "radius": float(rng.uniform(2.0, 6.0)),
-                "alpha": float(rng.uniform(0.16, 0.48)),
+                "vx": float(rng.uniform(-0.06, 0.06) if is_foreground else rng.uniform(-0.025, 0.025)),
+                "vy": float(rng.uniform(-0.14, -0.06) if is_foreground else rng.uniform(-0.075, -0.025)),
+                "radius": float(rng.uniform(8.0, 15.0) if is_foreground else rng.uniform(2.0, 5.2)),
+                "alpha": float(rng.uniform(0.07, 0.14) if is_foreground else rng.uniform(0.20, 0.46)),
                 "phase": float(rng.uniform(0.0, 2 * math.pi)),
+                "warm": 1.0 if rng.random() > 0.25 else 0.0,
             }
         )
     return particles
+
+
+def _plan_shots(duration: float, motion: str) -> list[tuple[float, float, str]]:
+    """Automatically turn long scenes (>4.8s) into punchy multi-cut cinematic camera shots."""
+    if duration <= 4.8:
+        return [(0.0, duration, motion)]
+
+    # Keep every visual cut crisp (~3.2–4.8s) like pro viral YouTube Shorts editing
+    if duration <= 9.2:
+        mid = duration * 0.50
+        return [
+            (0.0, mid, motion),
+            (mid, duration, "closeup_push" if motion != "zoom_in_fast" else "pan_closeup_right"),
+        ]
+
+    t1 = duration * 0.34
+    t2 = duration * 0.68
+    return [
+        (0.0, t1, motion),
+        (t1, t2, "closeup_push"),
+        (t2, duration, "dramatic_pullback"),
+    ]
 
 
 def _camera_box(
@@ -52,39 +77,63 @@ def _camera_box(
     src_h: int,
     out_w: int,
     out_h: int,
-    motion: str,
+    shot_type: str,
     p: float,
     t_sec: float,
+    shot_t: float,
     shake_intro: bool,
 ) -> tuple[float, float, float, float]:
-    """Compute floating-point crop box (left, top, right, bottom) for buttery sub-pixel motion."""
-    if motion == "zoom_in_fast":
-        scale = 1.02 + 0.16 * _ease_out(p)
-        cx_off, cy_off = 0.0, -0.01 * p
-    elif motion == "zoom_in_slow":
-        scale = 1.02 + 0.10 * _ease_in_out(p)
-        cx_off, cy_off = 0.0, -0.008 * p
-    elif motion == "zoom_out":
-        scale = 1.18 - 0.15 * _ease_in_out(p)
-        cx_off, cy_off = 0.0, 0.01 * (1.0 - p)
-    elif motion == "pan_left":
-        scale = 1.14
-        cx_off = 0.045 - 0.09 * _ease_in_out(p)
-        cy_off = 0.0
-    elif motion == "pan_right":
-        scale = 1.14
-        cx_off = -0.045 + 0.09 * _ease_in_out(p)
-        cy_off = 0.0
-    else:  # diag_zoom
-        scale = 1.06 + 0.11 * _ease_in_out(p)
-        cx_off = -0.025 + 0.05 * p
-        cy_off = 0.02 - 0.04 * p
+    """Compute floating-point crop box with speed-ramps and organic cinema-rig breathing."""
+    # Organic handheld breathing drift (eliminates robotic linear slides)
+    drift_x = math.sin(t_sec * 1.15) * 0.0045 + math.sin(t_sec * 2.3) * 0.0018
+    drift_y = math.cos(t_sec * 0.92) * 0.0040 + math.cos(t_sec * 1.9) * 0.0015
 
-    # Subtle micro impact camera shake on hook / boom hit
-    if shake_intro and t_sec < 0.36:
-        decay = (1.0 - t_sec / 0.36) ** 2
-        cx_off += math.sin(t_sec * 58.0) * 0.008 * decay
-        cy_off += math.cos(t_sec * 71.0) * 0.006 * decay
+    if shot_type == "zoom_in_fast":
+        scale = 1.02 + 0.22 * _ease_out_quart(p)
+        cx_off, cy_off = 0.0, -0.025 * p
+    elif shot_type == "zoom_in_slow":
+        scale = 1.02 + 0.14 * _ease_in_out(p)
+        cx_off, cy_off = 0.0, -0.015 * p
+    elif shot_type == "zoom_out":
+        scale = 1.24 - 0.21 * _ease_in_out(p)
+        cx_off, cy_off = 0.0, -0.02 * (1.0 - p)
+    elif shot_type == "pan_left":
+        scale = 1.18
+        cx_off = 0.06 - 0.12 * _ease_in_out(p)
+        cy_off = -0.01
+    elif shot_type == "pan_right":
+        scale = 1.18
+        cx_off = -0.06 + 0.12 * _ease_in_out(p)
+        cy_off = -0.01
+    elif shot_type == "closeup_push":
+        # Tight expressive face/upper-body cut (creates real multi-camera edit feel!)
+        scale = 1.26 + 0.14 * _ease_out_quart(p)
+        cx_off = 0.012 * math.sin(p * math.pi)
+        cy_off = -0.065 - 0.02 * p
+    elif shot_type == "pan_closeup_right":
+        scale = 1.30
+        cx_off = -0.055 + 0.11 * _ease_in_out(p)
+        cy_off = -0.06
+    elif shot_type == "dramatic_pullback":
+        scale = 1.34 - 0.28 * _ease_in_out(p)
+        cx_off = 0.02 * (1.0 - p)
+        cy_off = -0.05 * (1.0 - p)
+    else:  # diag_zoom
+        scale = 1.06 + 0.18 * _ease_in_out(p)
+        cx_off = -0.04 + 0.08 * p
+        cy_off = 0.025 - 0.06 * p
+
+    cx_off += drift_x
+    cy_off += drift_y
+
+    # Punchy micro camera shake on hook / shot impacts
+    if shake_intro and t_sec < 0.38:
+        decay = (1.0 - t_sec / 0.38) ** 2
+        cx_off += math.sin(t_sec * 62.0) * 0.011 * decay
+        cy_off += math.cos(t_sec * 77.0) * 0.008 * decay
+    elif shot_t < 0.20:
+        decay = (1.0 - shot_t / 0.20) ** 2
+        cx_off += math.sin(shot_t * 54.0) * 0.004 * decay
 
     target_ratio = out_w / out_h
     box_h = min(src_h, src_h / scale)
@@ -115,18 +164,19 @@ def render_scene_clip(
     enable_particles: bool = True,
     enable_vignette: bool = True,
 ) -> Path:
-    """Stream sub-pixel smooth motion frames with bokeh particles & vignette to FFmpeg."""
+    """Stream multi-cut cinematic motion frames with parallax bokeh & lighting breath to FFmpeg."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    # Oversample slightly for ultra-clean bicubic motion
-    oversample_w, oversample_h = int(width * 1.2), int(height * 1.2)
+    # Larger oversample (1.4x) keeps tight close-up cuts tack-sharp!
+    oversample_w, oversample_h = int(width * 1.4), int(height * 1.4)
     base_img = Image.open(image_path).convert("RGB").resize(
         (oversample_w, oversample_h), Image.Resampling.LANCZOS
     )
 
     n_frames = max(int(round(duration * fps)), fps // 2)
-    vignette = _build_vignette(width, height, strength=0.40) if enable_vignette else None
+    vignette = _build_vignette(width, height, strength=0.38) if enable_vignette else None
     particles = _prepare_particles(seed=42 + scene_index * 17) if enable_particles else []
     shake_intro = sfx == "boom" or scene_index == 0
+    shots = _plan_shots(duration, motion)
 
     cmd = [
         "ffmpeg",
@@ -160,9 +210,20 @@ def render_scene_clip(
 
     try:
         for f_idx in range(n_frames):
-            p = f_idx / max(n_frames - 1, 1)
             t_sec = f_idx / fps
-            box = _camera_box(oversample_w, oversample_h, width, height, motion, p, t_sec, shake_intro)
+            # Pick active camera shot inside this scene
+            active_shot = shots[-1]
+            for s in shots:
+                if s[0] <= t_sec <= s[1]:
+                    active_shot = s
+                    break
+            s_start, s_end, s_type = active_shot
+            shot_t = max(0.0, t_sec - s_start)
+            shot_p = shot_t / max(s_end - s_start, 0.01)
+
+            box = _camera_box(
+                oversample_w, oversample_h, width, height, s_type, shot_p, t_sec, shot_t, shake_intro
+            )
             frame = base_img.transform(
                 (width, height),
                 Image.Transform.EXTENT,
@@ -170,27 +231,35 @@ def render_scene_clip(
                 resample=Image.Resampling.BILINEAR,
             )
 
-            # Soft glowing drifting dust/bokeh particles
+            # Two-layer parallax glowing dust / bokeh orbs
             if particles:
                 p_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
                 draw = ImageDraw.Draw(p_layer)
                 for pt in particles:
-                    px = ((pt["x0"] + pt["vx"] * t_sec + 0.01 * math.sin(t_sec * 1.4 + pt["phase"])) % 1.0) * width
+                    px = ((pt["x0"] + pt["vx"] * t_sec + 0.014 * math.sin(t_sec * 1.4 + pt["phase"])) % 1.0) * width
                     py = ((pt["y0"] + pt["vy"] * t_sec) % 1.0) * height
-                    twinkle = 0.65 + 0.35 * math.sin(t_sec * 2.8 + pt["phase"])
+                    twinkle = 0.62 + 0.38 * math.sin(t_sec * 3.1 + pt["phase"])
                     r = pt["radius"]
                     alpha = int(255 * pt["alpha"] * twinkle)
-                    draw.ellipse((px - r, py - r, px + r, py + r), fill=(255, 232, 185, alpha))
+                    color = (255, 228, 175, alpha) if pt["warm"] > 0.5 else (180, 225, 255, alpha)
+                    draw.ellipse((px - r, py - r, px + r, py + r), fill=color)
                 frame = Image.alpha_composite(frame.convert("RGBA"), p_layer).convert("RGB")
 
             arr = np.asarray(frame, dtype=np.float32)
 
+            # Subtle living cinematic light-breath pulse (makes scenes feel alive!)
+            light_breath = 1.0 + 0.032 * math.sin(t_sec * 2.1 + scene_index)
+            arr *= light_breath
+
             if vignette is not None:
                 arr *= vignette
 
-            # Quick warm flash punch on hook / scene transition arrival
+            # Snappy flash hit on scene start AND subtle punch flash on internal camera cuts
             if t_sec < 0.14:
-                flash_amt = (1.0 - t_sec / 0.14) ** 2 * (0.28 if shake_intro else 0.13)
+                flash_amt = (1.0 - t_sec / 0.14) ** 2 * (0.30 if shake_intro else 0.14)
+                arr = arr * (1.0 - flash_amt) + 255.0 * flash_amt
+            elif shot_t < 0.10 and s_start > 0.0:
+                flash_amt = (1.0 - shot_t / 0.10) ** 2 * 0.12
                 arr = arr * (1.0 - flash_amt) + 255.0 * flash_amt
 
             proc.stdin.write(np.clip(arr, 0, 255).astype(np.uint8).tobytes())
@@ -222,12 +291,13 @@ def _concat_with_xfade(
     filters: list[str] = []
     prev_label = "[0:v]"
     offset = 0.0
+    transitions = ("fade", "smoothleft", "fadeblack", "smoothright", "circleopen")
     for i in range(1, len(clips)):
         d_prev = clip_durations[i - 1]
         xf = min(crossfade, d_prev * 0.28, clip_durations[i] * 0.28)
         offset += d_prev - xf
         out_label = f"[v{i}]" if i < len(clips) - 1 else "[vout]"
-        transition = "fade" if i % 2 == 1 else "smoothleft"
+        transition = transitions[(i - 1) % len(transitions)]
         filters.append(
             f"{prev_label}[{i}:v]xfade=transition={transition}:duration={xf:.3f}:offset={offset:.3f}{out_label}"
         )
@@ -285,7 +355,6 @@ def assemble_final_short(
     merged_video = work_dir / "merged_silent.mp4"
     _concat_with_xfade(scene_clips, clip_durations, merged_video, crossfade=crossfade, crf=crf, preset=preset)
 
-    # Probe exact final visual duration
     total_dur = float(
         subprocess.check_output(
             [
@@ -302,7 +371,6 @@ def assemble_final_short(
         ).strip()
     )
 
-    # Place each scene voiceover at its exact scene_start_time so captions & audio stay locked
     audio_inputs: list[str] = []
     filter_parts: list[str] = []
     voice_labels: list[str] = []
@@ -316,7 +384,6 @@ def assemble_final_short(
         voice_labels.append(lbl)
         input_idx += 1
 
-    # Merge voice track and normalize loudness in 44.1 kHz stereo
     vo_mix_expr = "".join(voice_labels)
     filter_parts.append(
         f"{vo_mix_expr}amix=inputs={len(voice_labels)}:duration=longest:dropout_transition=0:normalize=0,"
@@ -327,7 +394,6 @@ def assemble_final_short(
 
     mix_labels = ["[vo_norm]"]
 
-    # Mood-matched BGM with smooth auto-ducking behind voice
     bgm_file = BGM_DIR / f"{mood}.mp3"
     if not bgm_file.exists():
         bgm_file = BGM_DIR / "motivational.mp3"
@@ -341,14 +407,12 @@ def assemble_final_short(
             f"volume={bgm_vol:.3f},"
             f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.3f}:d=1.4[bgm_raw]"
         )
-        # Split voiceover for sidechain ducking
         filter_parts.append("[vo_norm]asplit=2[vo_main][vo_sc]")
         filter_parts.append(
             "[bgm_raw][vo_sc]sidechaincompress=threshold=0.03:ratio=5:attack=40:release=380[bgm_duck]"
         )
         mix_labels = ["[vo_main]", "[bgm_duck]"]
 
-    # Synced SFX cues at scene transitions
     for idx, (sfx_name, start_t) in enumerate(zip(scene_sfx, scene_start_times)):
         if not sfx_name or sfx_name == "none":
             continue
@@ -358,7 +422,6 @@ def assemble_final_short(
         audio_inputs.extend(["-i", str(sfx_path)])
         s_idx = input_idx
         input_idx += 1
-        # Slightly lead whoosh into the transition
         offset_sec = max(0.0, start_t - (0.12 if sfx_name == "whoosh" else 0.0))
         delay_ms = int(round(offset_sec * 1000))
         vol = sfx_vol * (1.15 if sfx_name == "boom" else 0.85)
@@ -366,7 +429,6 @@ def assemble_final_short(
         filter_parts.append(f"[{s_idx}:a]adelay={delay_ms}|{delay_ms},volume={vol:.3f}{lbl}")
         mix_labels.append(lbl)
 
-    # Combine all audio tracks cleanly
     filter_parts.append(
         f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:dropout_transition=0:normalize=0,"
         f"alimiter=limit=0.95[aout]"
@@ -395,7 +457,6 @@ def assemble_final_short(
         check=True,
     )
 
-    # Final pass: burn viral ASS subtitles (with Devanagari shaping) + mux master audio
     ass_escaped = _escape_ass_path(ass_path)
     subprocess.run(
         [
@@ -427,7 +488,6 @@ def assemble_final_short(
         check=True,
     )
 
-    # Generate clean vertical thumbnail from hero hook image
     thumb = Image.open(thumbnail_source).convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS)
     thumb.save(thumbnail_out, "JPEG", quality=92)
     return out_video

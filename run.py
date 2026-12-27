@@ -54,8 +54,12 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     part_num = int(item.get("part_number", 1))
     part_badge = f"PART {part_num} / {total_parts}" if total_parts > 1 else None
 
+    tts_cfg = cfg.get("tts", {})
+    mai_model = tts_cfg.get("pollinations_model", "microsoft/mai-voice-2.1")
+    mai_voice = os.getenv("MAI_VOICE", "").strip() or tts_cfg.get("pollinations_voices", {}).get(lang, "hi-IN-Arjun")
+
     print(f"\n[run] Producing: {item['title']}")
-    print(f"[run] Language={lang} | Voice={voice} | Mood={mood} | Scenes={len(scenes)}")
+    print(f"[run] Language={lang} | StudioVoice={mai_voice} (fallback={voice}) | Mood={mood} | Scenes={len(scenes)}")
 
     scene_clips: list[Path] = []
     clip_durations: list[float] = []
@@ -80,6 +84,9 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
             out_path=aud_path,
             rate=rate,
             pitch=pitch,
+            language=lang,
+            pollinations_model=mai_model,
+            pollinations_voice=mai_voice,
         )
         # Small breathing pad + crossfade tail so narration never gets clipped
         pad_tail = 0.32 if idx < len(scenes) - 1 else 0.75

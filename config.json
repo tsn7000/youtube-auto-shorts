@@ -23,6 +23,17 @@
     "en": "en-IN-PrabhatNeural",
     "en_female": "en-IN-NeerjaExpressiveNeural"
   },
+  "tts": {
+    "provider": "auto",
+    "pollinations_model": "microsoft/mai-voice-2.1",
+    "pollinations_voices": {
+      "hi": "hi-IN-Arjun",
+      "hi_female": "hi-IN-Kavya",
+      "hi_alt": "hi-IN-Dhruv",
+      "en": "en-IN-Dhruv",
+      "en_female": "en-IN-Priya"
+    }
+  },
   "gemini": {
     "models": [
       "gemini-3.8-flash",
