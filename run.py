@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end orchestrator: plan -> generate 3D Short -> render -> optionally upload."""
+"""End-to-end Audio-First orchestrator implementing docs/studio_config.md rules."""
 from __future__ import annotations
 
 import argparse
@@ -19,9 +19,9 @@ from src.config import (
     save_json,
 )
 from src.planner import get_next_pending_item
-from src.renderer import assemble_final_short, render_scene_clip
+from src.renderer import assemble_final_short, detect_scene_keywords, render_scene_clip
 from src.subtitles import generate_ass_subtitles
-from src.tts import synthesize_voiceover
+from src.tts import resolve_tts_provider, synthesize_voiceover
 from src.upload import upload_short
 from src.visuals import generate_scene_image, try_animate_hero_scene
 
@@ -34,64 +34,76 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
 
     ch = cfg["channel"]
     v_cfg = cfg["video"]
+    tts_cfg = cfg.get("tts", {})
     width = int(v_cfg["width"])
     height = int(v_cfg["height"])
     fps = int(v_cfg["fps"])
     crossfade = float(v_cfg.get("crossfade_seconds", 0.25))
 
     lang = str(item.get("language") or ch["language"])
-    if os.getenv("TTS_VOICE", "").strip():
-        voice = os.getenv("TTS_VOICE", "").strip()
-    else:
-        voice = cfg.get("voices", {}).get(lang, ch["voice"])
-
     rate = ch.get("voice_rate", "+6%")
     pitch = ch.get("voice_pitch", "+0Hz")
     mood = str(item.get("mood", "motivational"))
+
+    # Rule 1: Pick ONE fixed voice_id for the entire video (never switch mid-video)
+    provider, locked_voice, mai_model = resolve_tts_provider(cfg, lang)
+    strict_single_voice = bool(tts_cfg.get("strict_single_voice", True))
+    mai_tempo = float(tts_cfg.get("pollinations_tempo", 1.24))
 
     scenes = item["scenes"]
     total_parts = int(item.get("total_parts", 1))
     part_num = int(item.get("part_number", 1))
     part_badge = f"PART {part_num} / {total_parts}" if total_parts > 1 else None
 
-    tts_cfg = cfg.get("tts", {})
-    mai_model = tts_cfg.get("pollinations_model", "microsoft/mai-voice-2.1")
-    mai_voice = os.getenv("MAI_VOICE", "").strip() or tts_cfg.get("pollinations_voices", {}).get(lang, "hi-IN-Arjun")
+    print(f"\n[run] Producing (Audio-First): {item['title']}")
+    print(f"[run] Language={lang} | Provider={provider} | LockedVoice={locked_voice} | Mood={mood} | Scenes={len(scenes)}")
 
-    print(f"\n[run] Producing: {item['title']}")
-    print(f"[run] Language={lang} | StudioVoice={mai_voice} (fallback={voice}) | Mood={mood} | Scenes={len(scenes)}")
+    # === PHASE 1: GENERATE ALL AUDIO FIRST & MEASURE EXACT DURATIONS ===
+    voice_files: list[Path] = []
+    voice_durations: list[float] = []
+    voice_words: list[list[dict[str, Any]]] = []
+    for idx, scene in enumerate(scenes):
+        aud_path = WORK_DIR / f"scene_{idx:02d}.mp3"
+        print(f"[run] Audio {idx + 1}/{len(scenes)}: {scene['narration'][:55]}...")
+        vo_dur, words = synthesize_voiceover(
+            text=scene["narration"],
+            voice=locked_voice,
+            out_path=aud_path,
+            rate=rate,
+            pitch=pitch,
+            language=lang,
+            provider=provider,
+            pollinations_model=mai_model,
+            pollinations_tempo=mai_tempo,
+            strict_single_voice=strict_single_voice,
+        )
+        voice_files.append(aud_path)
+        voice_durations.append(vo_dur)
+        voice_words.append(words)
 
+    # === PHASE 2: MATCH EVERY SCENE VIDEO STRICTLY TO ITS AUDIO DURATION ===
     scene_clips: list[Path] = []
     clip_durations: list[float] = []
-    voice_files: list[Path] = []
     scene_start_times: list[float] = []
     scene_sfx: list[str] = []
+    scene_keywords: list[set[str]] = []
     all_words: list[dict[str, Any]] = []
     visual_backends: list[str] = []
 
     cursor = 0.0
     hero_image: Path | None = None
 
-    for idx, scene in enumerate(scenes):
-        print(f"[run] Scene {idx + 1}/{len(scenes)}: {scene['narration'][:55]}...")
-        aud_path = WORK_DIR / f"scene_{idx:02d}.mp3"
+    for idx, (scene, vo_dur, words, aud_path) in enumerate(zip(scenes, voice_durations, voice_words, voice_files)):
         img_path = WORK_DIR / f"scene_{idx:02d}.jpg"
         clip_path = WORK_DIR / f"scene_{idx:02d}.mp4"
+        kw = detect_scene_keywords(scene["narration"], scene["image_prompt"])
+        scene_keywords.append(kw)
 
-        vo_dur, words = synthesize_voiceover(
-            text=scene["narration"],
-            voice=voice,
-            out_path=aud_path,
-            rate=rate,
-            pitch=pitch,
-            language=lang,
-            pollinations_model=mai_model,
-            pollinations_voice=mai_voice,
-        )
-        # Small breathing pad + crossfade tail so narration never gets clipped
-        pad_tail = 0.32 if idx < len(scenes) - 1 else 0.75
-        clip_dur = max(2.2, vo_dur + pad_tail)
+        # Exact duration match (only add tiny crossfade overlap tail on non-final clips so no word clips)
+        tail = crossfade if idx < len(scenes) - 1 else 0.35
+        clip_dur = max(1.6, vo_dur + tail)
 
+        print(f"[run] Visual {idx + 1}/{len(scenes)}: {clip_dur:.2f}s | fx={sorted(kw) or ['bokeh']}")
         backend = generate_scene_image(
             prompt=scene["image_prompt"],
             out_path=img_path,
@@ -103,7 +115,6 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         if hero_image is None:
             hero_image = img_path
 
-        # Optional free HuggingFace moving-character hook on hero scene (disabled by default)
         animated_clip = None
         if idx == 0 and cfg.get("animation", {}).get("enable_hf_video", False):
             animated_clip = try_animate_hero_scene(
@@ -121,6 +132,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
                 motion=str(scene.get("motion", "zoom_in_slow")),
                 sfx=str(scene.get("sfx", "whoosh")),
                 scene_index=idx,
+                keywords=kw,
                 width=width,
                 height=height,
                 fps=fps,
@@ -130,7 +142,6 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
                 enable_vignette=bool(v_cfg.get("enable_vignette", True)),
             )
 
-        # Track timeline offset accounting for upcoming crossfade overlap
         scene_start_times.append(cursor)
         for w in words:
             all_words.append(
@@ -143,7 +154,6 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
 
         scene_clips.append(clip_path)
         clip_durations.append(clip_dur)
-        voice_files.append(aud_path)
         scene_sfx.append(str(scene.get("sfx", "whoosh")))
 
         if idx < len(scenes) - 1:
@@ -152,6 +162,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         else:
             cursor += clip_dur
 
+    # === PHASE 3: BURN #FFD700 POP CAPTIONS + MIX 0dB/-20dB/-15dB AUDIO ===
     ass_path = WORK_DIR / "captions.ass"
     generate_ass_subtitles(
         word_events=all_words,
@@ -169,6 +180,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         voice_files=voice_files,
         scene_start_times=scene_start_times,
         scene_sfx=scene_sfx,
+        scene_keywords=scene_keywords,
         mood=mood,
         ass_path=ass_path,
         out_video=OUTPUT_VIDEO,
@@ -184,6 +196,8 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         "part_number": part_num,
         "total_parts": total_parts,
         "language": lang,
+        "tts_provider": provider,
+        "voice_id": locked_voice,
         "mood": mood,
         "title": item["title"],
         "description": item["description"],

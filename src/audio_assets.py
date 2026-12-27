@@ -205,12 +205,53 @@ def _make_bgm_pad(
     _write_mp3(stereo, out_path, bitrate="128k")
 
 
+def _make_rain(out_path: Path) -> None:
+    """Soft stereo monsoon rain ambience loop (4.5s)."""
+    dur = 4.5
+    n = int(SAMPLE_RATE * dur)
+    t = np.linspace(0, dur, n, endpoint=False)
+    rng_l = np.random.default_rng(101)
+    rng_r = np.random.default_rng(202)
+    # Pink-ish filtered rain hiss + gentle mid-body
+    base_l = _bandpass(rng_l.normal(0, 1, n), 450, 5200) * 0.55 + _lowpass(rng_l.normal(0, 1, n), 1200) * 0.25
+    base_r = _bandpass(rng_r.normal(0, 1, n), 450, 5200) * 0.55 + _lowpass(rng_r.normal(0, 1, n), 1200) * 0.25
+    # Subtle soft droplets
+    for _ in range(28):
+        pos = int(rng_l.integers(0, max(1, n - 1800)))
+        dt = np.linspace(0, 0.04, 1800, endpoint=False)
+        drop = np.sin(2 * np.pi * rng_l.uniform(1600, 3400) * dt) * np.exp(-dt * 95.0) * 0.16
+        if rng_l.random() > 0.5:
+            base_l[pos : pos + 1800] += drop
+        else:
+            base_r[pos : pos + 1800] += drop
+    fade = np.minimum(np.clip(t / 0.25, 0.0, 1.0), np.clip((dur - t) / 0.35, 0.0, 1.0))
+    stereo = np.stack([base_l * fade, base_r * fade], axis=1)
+    stereo = stereo / max(float(np.max(np.abs(stereo))), 1e-6) * 0.55
+    _write_mp3(stereo, out_path)
+
+
+def _make_notification(out_path: Path) -> None:
+    """Crisp bright two-note smartphone email/message chime."""
+    dur = 0.72
+    t = np.linspace(0, dur, int(SAMPLE_RATE * dur), endpoint=False)
+    # E6 -> B6 warm bell chime
+    env1 = np.exp(-t * 7.5) * np.clip(t / 0.008, 0.0, 1.0)
+    note1 = (np.sin(2 * np.pi * 1318.5 * t) + 0.3 * np.sin(2 * np.pi * 2637.0 * t)) * env1
+    t2 = np.maximum(0.0, t - 0.11)
+    env2 = np.where(t >= 0.11, np.exp(-t2 * 6.0) * np.clip(t2 / 0.008, 0.0, 1.0), 0.0)
+    note2 = (np.sin(2 * np.pi * 1975.5 * t2) + 0.25 * np.sin(2 * np.pi * 3951.0 * t2)) * env2
+    sig = (note1 * 0.55 + note2 * 0.75) * np.clip((dur - t) / 0.08, 0.0, 1.0)
+    _write_mp3(sig * 0.85, out_path)
+
+
 def ensure_assets() -> None:
     sfx_builders = {
         SFX_DIR / "boom.mp3": _make_boom,
         SFX_DIR / "whoosh.mp3": _make_whoosh,
         SFX_DIR / "riser.mp3": _make_riser,
         SFX_DIR / "pop.mp3": _make_pop,
+        SFX_DIR / "rain.mp3": _make_rain,
+        SFX_DIR / "notification.mp3": _make_notification,
     }
     for path, builder in sfx_builders.items():
         if not path.exists():

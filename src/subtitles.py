@@ -100,9 +100,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for j, w in enumerate(chunk):
                 clean = _ass_escape(str(w["text"]))
                 if j == active_idx:
-                    # Bright golden yellow + quick pop scale
+                    # Exact #FFD700 yellow (ASS BGR: &H0000D7FF&) + subtle pop-in scale
                     styled_parts.append(
-                        f"{{\\c&H0000E0FF&\\fscx114\\fscy114\\t(0,90,\\fscx100\\fscy100)}}{clean}{{\\rCaption}}"
+                        f"{{\\c&H0000D7FF&\\fscx116\\fscy116\\t(0,95,\\fscx100\\fscy100)}}{clean}{{\\rCaption}}"
                     )
                 else:
                     styled_parts.append(clean)
