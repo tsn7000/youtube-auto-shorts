@@ -2,8 +2,8 @@
   "channel": {
     "language": "hi",
     "voice": "hi-IN-MadhurNeural",
-    "voice_rate": "+6%",
-    "voice_pitch": "+0Hz",
+    "voice_rate": "+5%",
+    "voice_pitch": "-2Hz",
     "niche": "emotional motivational life stories",
     "visual_style": "3D Pixar Disney style animation render, Unreal Engine 5, cinematic volumetric lighting, expressive big eyes, rich depth of field, vibrant colors, vertical 9:16 portrait composition, no text, no watermark, no subtitles",
     "country_code": "IN",
@@ -24,10 +24,18 @@
     "en_female": "en-IN-NeerjaExpressiveNeural"
   },
   "tts": {
-    "provider": "auto",
+    "provider": "edge_tts",
     "strict_single_voice": true,
+    "gemini_model": "gemini-3.8-flash-tts",
+    "gemini_style": "warm, expressive, cinematic Hindi storyteller with natural pauses and clear pronunciation",
+    "gemini_voices": {
+      "hi": "Charon",
+      "hi_female": "Kore",
+      "en": "Orus",
+      "en_female": "Aoede"
+    },
     "pollinations_model": "microsoft/mai-voice-2.1",
-    "pollinations_tempo": 1.18,
+    "pollinations_tempo": 1.0,
     "pollinations_voices": {
       "hi": "hi-IN-Arjun",
       "hi_female": "hi-IN-Kavya",

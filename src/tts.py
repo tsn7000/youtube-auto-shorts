@@ -219,22 +219,91 @@ async def _synthesize_edge_scene(
     return words
 
 
+def _synthesize_gemini_tts(
+    text: str,
+    model: str,
+    voice: str,
+    style: str,
+    out_path: Path,
+    retries: int = 3,
+) -> tuple[float, list[dict[str, Any]]] | None:
+    """Optional expressive storytelling TTS via Gemini 3.8 Flash TTS (Free Tier) with GEMINI_API_KEY."""
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+    import base64
+    from google import genai
+
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
+    raw_wav = out_path.with_suffix(".gemini.wav")
+    for attempt in range(1, retries + 1):
+        try:
+            interaction = client.interactions.create(
+                model=model,
+                input=[{
+                    "type": "user_input",
+                    "content": [{
+                        "type": "text",
+                        "text": text.strip(),
+                        "annotations": [{
+                            "type": "speech_metadata",
+                            "style": style,
+                        }],
+                    }],
+                }],
+                response_format={"type": "audio"},
+                generation_config={"speech_config": [{"voice": voice}]},
+            )
+            audio_data = getattr(getattr(interaction, "output_audio", None), "data", None)
+            if audio_data:
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                raw_wav.write_bytes(base64.b64decode(audio_data))
+                try:
+                    tool = _trim_silence(raw_wav, out_path, max_gap_sec=0.35, tempo=1.0)
+                finally:
+                    if raw_wav.exists():
+                        raw_wav.unlink()
+                dur = get_audio_duration(out_path)
+                print(f"[tts] Gemini-TTS ({model}/{voice}, {tool}) -> {dur:.3f}s")
+                return dur, _estimate_word_timings(text, dur)
+            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} returned empty audio.")
+        except Exception as exc:
+            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} failed: {exc}")
+        time.sleep(2.5 * attempt)
+    return None
+
+
 def resolve_tts_provider(cfg: dict[str, Any], lang: str) -> tuple[str, str, str, str]:
-    """Pick ONE fixed provider + (default_voice, female_voice, model) BEFORE generating scenes."""
-    forced = os.getenv("TTS_PROVIDER", cfg.get("tts", {}).get("provider", "auto")).strip().lower()
+    """Pick ONE fixed provider + (default_voice, female_voice, model) BEFORE generating scenes.
+
+    Default (`auto` / `edge_tts`) uses `edge-tts` because MAI-Voice-2.1 on Pollinations
+    hallucinates extra words and repeats Hindi sentences. `gemini_tts` and `pollinations_mai`
+    remain explicitly selectable via `TTS_PROVIDER`.
+    """
+    forced = os.getenv("TTS_PROVIDER", cfg.get("tts", {}).get("provider", "edge_tts")).strip().lower()
     tts_cfg = cfg.get("tts", {})
-    mai_model = tts_cfg.get("pollinations_model", "microsoft/mai-voice-2.1")
-    mai_voices = tts_cfg.get("pollinations_voices", {})
-    mai_voice = os.getenv("MAI_VOICE", "").strip() or mai_voices.get(lang, "hi-IN-Arjun")
-    mai_female = mai_voices.get(f"{lang}_female", mai_voices.get("hi_female", "hi-IN-Kavya"))
+
+    if forced in {"gemini", "gemini_tts"}:
+        g_model = os.getenv("GEMINI_TTS_MODEL", "").strip() or tts_cfg.get("gemini_model", "gemini-3.8-flash-tts")
+        g_voices = tts_cfg.get("gemini_voices", {})
+        g_voice = os.getenv("GEMINI_TTS_VOICE", "").strip() or g_voices.get(lang, "Charon")
+        g_female = g_voices.get(f"{lang}_female", g_voices.get("hi_female", "Kore"))
+        if os.getenv("GEMINI_API_KEY", "").strip():
+            return ("gemini_tts", g_voice, g_female, g_model)
+        print("[tts] TTS_PROVIDER=gemini_tts requested but GEMINI_API_KEY missing; falling back to edge_tts.")
+
+    if forced in {"pollinations", "pollinations_mai", "mai"}:
+        mai_model = tts_cfg.get("pollinations_model", "microsoft/mai-voice-2.1")
+        mai_voices = tts_cfg.get("pollinations_voices", {})
+        mai_voice = os.getenv("MAI_VOICE", "").strip() or mai_voices.get(lang, "hi-IN-Arjun")
+        mai_female = mai_voices.get(f"{lang}_female", mai_voices.get("hi_female", "hi-IN-Kavya"))
+        if os.getenv("POLLINATIONS_API_KEY", "").strip():
+            return ("pollinations_mai", mai_voice, mai_female, mai_model)
+        print("[tts] TTS_PROVIDER=pollinations_mai requested but POLLINATIONS_API_KEY missing; falling back to edge_tts.")
 
     edge_voices = cfg.get("voices", {})
     edge_voice = os.getenv("TTS_VOICE", "").strip() or edge_voices.get(lang, cfg["channel"]["voice"])
     edge_female = edge_voices.get(f"{lang}_female", edge_voices.get("hi_female", "hi-IN-SwaraNeural"))
-
-    has_poll_key = bool(os.getenv("POLLINATIONS_API_KEY", "").strip())
-    if forced in {"pollinations", "mai"} or (forced == "auto" and has_poll_key):
-        return ("pollinations_mai", mai_voice, mai_female, mai_model)
     return ("edge_tts", edge_voice, edge_female, "")
 
 
@@ -242,18 +311,33 @@ def synthesize_voiceover(
     text: str,
     voice: str,
     out_path: Path,
-    rate: str = "+6%",
-    pitch: str = "+0Hz",
+    rate: str = "+5%",
+    pitch: str = "-2Hz",
     retries: int = 8,
     language: str = "hi",
     provider: str = "edge_tts",
     female_voice: str = "hi-IN-SwaraNeural",
     pollinations_model: str = "microsoft/mai-voice-2.1",
-    pollinations_tempo: float = 1.18,
+    pollinations_tempo: float = 1.0,
     strict_single_voice: bool = True,
+    gemini_style: str = "warm, expressive, cinematic Hindi storyteller with natural pauses and clear pronunciation",
 ) -> tuple[float, list[dict[str, Any]], str]:
     """Generate silence-trimmed audio strictly locked to ONE voice unless [FEMALE] tag is present."""
     clean_text, active_voice = parse_voice_tag(text, default_voice=voice, female_voice=female_voice)
+
+    if provider == "gemini_tts":
+        res = _synthesize_gemini_tts(
+            clean_text,
+            model=pollinations_model or "gemini-3.8-flash-tts",
+            voice=active_voice,
+            style=gemini_style,
+            out_path=out_path,
+            retries=3,
+        )
+        if res is not None:
+            return res[0], res[1], active_voice
+        if strict_single_voice:
+            raise RuntimeError(f"Gemini-TTS ({active_voice}) failed; strict_single_voice blocked voice switch.")
 
     if provider == "pollinations_mai":
         res = _synthesize_pollinations_mai(

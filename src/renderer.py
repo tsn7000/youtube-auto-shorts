@@ -418,10 +418,13 @@ def mix_master_audio(
         voice_labels.append(lbl)
         input_idx += 1
 
-    # Primary Voiceover: 0 dB normalized clear speech, 44.1 kHz stereo
+    # Primary Voiceover: broadcast warmth EQ + gentle compression + 0 dB normalized clear speech, 44.1 kHz stereo
     filter_parts.append(
         f"{''.join(voice_labels)}amix=inputs={len(voice_labels)}:duration=longest:dropout_transition=0:normalize=0,"
         f"apad=whole_dur={total_dur:.4f},atrim=0:{total_dur:.4f},"
+        f"highpass=f=75,equalizer=f=180:width_type=o:width=1.2:g=3.0,"
+        f"equalizer=f=3200:width_type=o:width=1.5:g=2.0,"
+        f"acompressor=threshold=-20dB:ratio=2.5:attack=15:release=140:makeup=2dB,"
         f"loudnorm=I=-14:TP=-1.5:LRA=11,"
         f"aformat=sample_rates=44100:channel_layouts=stereo[vo_norm]"
     )

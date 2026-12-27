@@ -47,14 +47,20 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     crossfade = float(v_cfg.get("crossfade_seconds", 0.25))
 
     lang = str(item.get("language") or ch["language"])
-    rate = ch.get("voice_rate", "+6%")
-    pitch = ch.get("voice_pitch", "+0Hz")
+    rate = ch.get("voice_rate", "+5%")
+    pitch = ch.get("voice_pitch", "-2Hz")
     mood = str(item.get("mood", "motivational"))
 
     # Rule 2: ONE single fixed voice ID across the entire narration (unless [FEMALE] tag present)
     provider, locked_voice, female_voice, mai_model = resolve_tts_provider(cfg, lang)
     strict_single_voice = bool(tts_cfg.get("strict_single_voice", True))
-    mai_tempo = float(tts_cfg.get("pollinations_tempo", 1.18))
+    mai_tempo = float(tts_cfg.get("pollinations_tempo", 1.0))
+    gemini_style = str(
+        tts_cfg.get(
+            "gemini_style",
+            "warm, expressive, cinematic Hindi storyteller with natural pauses and clear pronunciation",
+        )
+    )
 
     scenes = item["scenes"]
     total_parts = int(item.get("total_parts", 1))
@@ -90,6 +96,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
             pollinations_model=mai_model,
             pollinations_tempo=mai_tempo,
             strict_single_voice=strict_single_voice,
+            gemini_style=gemini_style,
         )
         scene_start_times.append(cursor)
         for w in words:
