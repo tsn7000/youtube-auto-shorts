@@ -317,59 +317,65 @@ def render_scene_clip(
     return out_path
 
 
+def probe_duration(media_path: Path) -> float:
+    """Read exact duration in seconds using kkroening/ffmpeg-python (ffprobe)."""
+    import ffmpeg
+
+    probe = ffmpeg.probe(str(media_path))
+    dur = probe.get("format", {}).get("duration")
+    if dur is None:
+        for stream in probe.get("streams", []):
+            if stream.get("duration") is not None:
+                dur = stream["duration"]
+                break
+    return float(dur)
+
+
+def verify_av_sync(video_path: Path, audio_path: Path, tolerance: float = 0.1) -> tuple[bool, float, float, float]:
+    """Verify abs(final_video_duration - final_audio_duration) <= tolerance using ffprobe."""
+    v_dur = probe_duration(video_path)
+    a_dur = probe_duration(audio_path)
+    diff = abs(v_dur - a_dur)
+    passed = diff <= tolerance
+    print("\n=== AUDIO-VIDEO SYNC CHECK (ffprobe) ===")
+    print(f"final_video_duration : {v_dur:.4f}s")
+    print(f"final_audio_duration : {a_dur:.4f}s")
+    print(f"difference           : {diff:.4f}s (limit <= {tolerance:.2f}s)")
+    print(f"STATUS               : {'PASS' if passed else 'FAIL'}")
+    return passed, v_dur, a_dur, diff
+
+
 def _concat_with_xfade(
     clips: list[Path],
-    clip_durations: list[float],
+    audio_durations: list[float],
     out_video: Path,
     crossfade: float = 0.25,
     crf: int = 20,
     preset: str = "veryfast",
 ) -> None:
+    """Stitch clips via ffmpeg-python xfade so total duration strictly equals sum(audio_durations)."""
+    import ffmpeg
+
     if len(clips) == 1:
         out_video.write_bytes(clips[0].read_bytes())
         return
 
-    inputs: list[str] = []
-    for c in clips:
-        inputs.extend(["-i", str(c)])
-
-    filters: list[str] = []
-    prev_label = "[0:v]"
-    offset = 0.0
+    streams = [ffmpeg.input(str(c)).video for c in clips]
     transitions = ("fade", "smoothleft", "fadeblack", "smoothright", "circleopen")
-    for i in range(1, len(clips)):
-        d_prev = clip_durations[i - 1]
-        xf = min(crossfade, d_prev * 0.28, clip_durations[i] * 0.28)
-        offset += d_prev - xf
-        out_label = f"[v{i}]" if i < len(clips) - 1 else "[vout]"
+    cur = streams[0]
+    offset = 0.0
+    for i in range(1, len(streams)):
+        # Single source of truth: exact preceding audio duration
+        offset += float(audio_durations[i - 1])
         transition = transitions[(i - 1) % len(transitions)]
-        filters.append(
-            f"{prev_label}[{i}:v]xfade=transition={transition}:duration={xf:.3f}:offset={offset:.3f}{out_label}"
-        )
-        prev_label = out_label
+        xf = min(crossfade, max(0.05, float(audio_durations[i - 1]) * 0.28), max(0.05, float(audio_durations[i]) * 0.28))
+        cur = ffmpeg.filter([cur, streams[i]], "xfade", transition=transition, duration=xf, offset=offset)
 
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-loglevel",
-            "error",
-            *inputs,
-            "-filter_complex",
-            ";".join(filters),
-            "-map",
-            "[vout]",
-            "-c:v",
-            "libx264",
-            "-preset",
-            preset,
-            "-crf",
-            str(crf),
-            "-pix_fmt",
-            "yuv420p",
-            str(out_video),
-        ],
-        check=True,
+    (
+        ffmpeg
+        .output(cur, str(out_video), vcodec="libx264", preset=preset, crf=crf, pix_fmt="yuv420p")
+        .overwrite_output()
+        .run(quiet=True)
     )
 
 
@@ -377,47 +383,21 @@ def _escape_ass_path(path: Path) -> str:
     return str(path.resolve()).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
 
 
-def assemble_final_short(
-    scene_clips: list[Path],
-    clip_durations: list[float],
+def mix_master_audio(
     voice_files: list[Path],
     scene_start_times: list[float],
+    audio_durations: list[float],
     scene_sfx: list[str],
     scene_keywords: list[set[str]],
     mood: str,
-    ass_path: Path,
-    out_video: Path,
-    thumbnail_source: Path,
-    thumbnail_out: Path,
+    mixed_audio_out: Path,
     cfg: dict[str, Any],
-    work_dir: Path,
 ) -> Path:
-    """Merge scenes with exact audio mixing (Voice 0dB, BGM -20dB, keyword SFX -15dB) & ASS captions."""
+    """Mix Voice (0dB), BGM (-20dB sidechain-ducked), and keyword SFX (-15dB) into mixed_audio.wav."""
     v_cfg = cfg["video"]
-    crossfade = float(v_cfg.get("crossfade_seconds", 0.25))
-    crf = int(v_cfg.get("crf", 20))
-    preset = str(v_cfg.get("preset", "veryfast"))
     bgm_vol = float(v_cfg.get("bgm_volume", 0.10))   # -20 dB
     sfx_vol = float(v_cfg.get("sfx_volume", 0.18))   # ~ -15 dB
-
-    merged_video = work_dir / "merged_silent.mp4"
-    _concat_with_xfade(scene_clips, clip_durations, merged_video, crossfade=crossfade, crf=crf, preset=preset)
-
-    total_dur = float(
-        subprocess.check_output(
-            [
-                "ffprobe",
-                "-v",
-                "error",
-                "-show_entries",
-                "format=duration",
-                "-of",
-                "default=noprint_wrappers=1:nokey=1",
-                str(merged_video),
-            ],
-            text=True,
-        ).strip()
-    )
+    total_dur = float(sum(audio_durations))
 
     audio_inputs: list[str] = []
     filter_parts: list[str] = []
@@ -435,13 +415,12 @@ def assemble_final_short(
     # Primary Voiceover: 0 dB normalized clear speech, 44.1 kHz stereo
     filter_parts.append(
         f"{''.join(voice_labels)}amix=inputs={len(voice_labels)}:duration=longest:dropout_transition=0:normalize=0,"
-        f"apad=whole_dur={total_dur:.3f},atrim=0:{total_dur:.3f},"
+        f"apad=whole_dur={total_dur:.4f},atrim=0:{total_dur:.4f},"
         f"loudnorm=I=-14:TP=-1.5:LRA=11,"
         f"aformat=sample_rates=44100:channel_layouts=stereo[vo_norm]"
     )
     mix_labels = ["[vo_norm]"]
 
-    # Background Music: -20 dB (10% volume) + smooth sidechain ducking
     bgm_file = BGM_DIR / f"{mood}.mp3"
     if not bgm_file.exists():
         bgm_file = BGM_DIR / "motivational.mp3"
@@ -451,9 +430,9 @@ def assemble_final_short(
         input_idx += 1
         fade_out_start = max(0.0, total_dur - 1.4)
         filter_parts.append(
-            f"[{bgm_idx}:a]atrim=0:{total_dur:.3f},asetpts=PTS-STARTPTS,"
+            f"[{bgm_idx}:a]atrim=0:{total_dur:.4f},asetpts=PTS-STARTPTS,"
             f"volume={bgm_vol:.3f},"
-            f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.3f}:d=1.4[bgm_raw]"
+            f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.4f}:d=1.4[bgm_raw]"
         )
         filter_parts.append("[vo_norm]asplit=2[vo_main][vo_sc]")
         filter_parts.append(
@@ -461,9 +440,8 @@ def assemble_final_short(
         )
         mix_labels = ["[vo_main]", "[bgm_duck]"]
 
-    # Explicit scene SFX + automatic keyword-triggered SFX (-15 dB to -20 dB)
     sfx_events: list[tuple[str, float, float]] = []
-    for sfx_name, start_t, kw, sc_dur in zip(scene_sfx, scene_start_times, scene_keywords, clip_durations):
+    for sfx_name, start_t, kw, sc_dur in zip(scene_sfx, scene_start_times, scene_keywords, audio_durations):
         if sfx_name and sfx_name != "none":
             sfx_events.append((sfx_name, max(0.0, start_t - (0.12 if sfx_name == "whoosh" else 0.0)), sfx_vol))
         if "rain" in kw:
@@ -488,7 +466,6 @@ def assemble_final_short(
         f"alimiter=limit=0.95[aout]"
     )
 
-    mixed_audio = work_dir / "mixed_audio.wav"
     subprocess.run(
         [
             "ffmpeg",
@@ -501,47 +478,60 @@ def assemble_final_short(
             "-map",
             "[aout]",
             "-t",
-            f"{total_dur:.3f}",
+            f"{total_dur:.4f}",
             "-ar",
             "44100",
             "-ac",
             "2",
-            str(mixed_audio),
+            str(mixed_audio_out),
         ],
         check=True,
     )
+    return mixed_audio_out
 
-    ass_escaped = _escape_ass_path(ass_path)
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-loglevel",
-            "error",
-            "-i",
-            str(merged_video),
-            "-i",
-            str(mixed_audio),
-            "-vf",
-            f"ass='{ass_escaped}'",
-            "-c:v",
-            "libx264",
-            "-preset",
-            preset,
-            "-crf",
-            str(crf),
-            "-pix_fmt",
-            "yuv420p",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-shortest",
-            "-movflags",
-            "+faststart",
+
+def assemble_final_short(
+    scene_clips: list[Path],
+    audio_durations: list[float],
+    mixed_audio: Path,
+    ass_path: Path,
+    out_video: Path,
+    thumbnail_source: Path,
+    thumbnail_out: Path,
+    cfg: dict[str, Any],
+    work_dir: Path,
+) -> Path:
+    """Concatenate scenes via ffmpeg-python, burn #FFD700 ASS subtitles, and merge mixed_audio.wav."""
+    import ffmpeg
+
+    v_cfg = cfg["video"]
+    crossfade = float(v_cfg.get("crossfade_seconds", 0.25))
+    crf = int(v_cfg.get("crf", 20))
+    preset = str(v_cfg.get("preset", "veryfast"))
+
+    merged_video = work_dir / "merged_silent.mp4"
+    _concat_with_xfade(scene_clips, audio_durations, merged_video, crossfade=crossfade, crf=crf, preset=preset)
+
+    in_v = ffmpeg.input(str(merged_video))
+    in_a = ffmpeg.input(str(mixed_audio))
+    ass_v = in_v.video.filter("ass", str(ass_path.resolve()))
+    (
+        ffmpeg
+        .output(
+            ass_v,
+            in_a.audio,
             str(out_video),
-        ],
-        check=True,
+            vcodec="libx264",
+            preset=preset,
+            crf=crf,
+            pix_fmt="yuv420p",
+            acodec="aac",
+            audio_bitrate="192k",
+            shortest=None,
+            movflags="+faststart",
+        )
+        .overwrite_output()
+        .run(quiet=True)
     )
 
     thumb = Image.open(thumbnail_source).convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS)

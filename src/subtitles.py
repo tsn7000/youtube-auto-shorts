@@ -1,8 +1,18 @@
-"""Generate Hormozi-style viral ASS subtitles with Devanagari/Latin support."""
+"""Generate viral 9:16 ASS subtitles with optional m-bain/whisperX word-level alignment.
+
+Formatting:
+- Max 2–4 bold words per line, lower-third centered.
+- Active spoken word highlighted in YELLOW (#FFD700 -> ASS BGR &H0000D7FF&) with pop-in scale.
+- Crisp black stroke/outline and shadow for maximum mobile legibility.
+"""
 from __future__ import annotations
 
+import os
+import re
 from pathlib import Path
 from typing import Any
+
+TAG_RE = re.compile(r"\[FEMALE\]", re.IGNORECASE)
 
 
 def _fmt_ass_time(seconds: float) -> str:
@@ -18,15 +28,50 @@ def _fmt_ass_time(seconds: float) -> str:
 
 
 def _ass_escape(text: str) -> str:
-    return text.replace("{", "(").replace("}", ")").replace("\n", " ").strip()
+    cleaned = TAG_RE.sub("", text)
+    return cleaned.replace("{", "(").replace("}", ")").replace("\n", " ").strip()
 
 
-def _chunk_words(words: list[dict[str, Any]], max_words: int = 3, max_chars: int = 20) -> list[list[dict[str, Any]]]:
+def align_words_whisperx(audio_path: Path, language: str = "hi") -> list[dict[str, Any]] | None:
+    """Optional millisecond-accurate word alignment via m-bain/whisperX (enable with USE_WHISPERX=true)."""
+    if os.getenv("USE_WHISPERX", "false").strip().lower() not in {"true", "1", "yes"}:
+        return None
+    if not audio_path.exists():
+        return None
+    try:
+        import torch  # type: ignore
+        import whisperx  # type: ignore
+
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        compute_type = "float16" if device == "cuda" else "int8"
+        model_name = os.getenv("WHISPERX_MODEL", "small")
+        print(f"[subs] Aligning word timestamps with WhisperX ({model_name} on {device})...")
+        audio = whisperx.load_audio(str(audio_path))
+        model = whisperx.load_model(model_name, device=device, compute_type=compute_type, language=language)
+        result = model.transcribe(audio, batch_size=8 if device == "cuda" else 4, language=language)
+        align_model, metadata = whisperx.load_align_model(language_code=language, device=device)
+        aligned = whisperx.align(result["segments"], align_model, metadata, audio, device, return_char_alignments=False)
+
+        words: list[dict[str, Any]] = []
+        for seg in aligned.get("segments", []):
+            for w in seg.get("words", []):
+                tok = str(w.get("word", "")).strip()
+                if tok and w.get("start") is not None and w.get("end") is not None:
+                    words.append({"text": tok, "start": round(float(w["start"]), 3), "end": round(float(w["end"]), 3)})
+        if words:
+            print(f"[subs] WhisperX aligned {len(words)} words.")
+            return words
+    except Exception as exc:
+        print(f"[subs] WhisperX unavailable ({exc}); using TTS word timings.")
+    return None
+
+
+def _chunk_words(words: list[dict[str, Any]], max_words: int = 3, max_chars: int = 22) -> list[list[dict[str, Any]]]:
     chunks: list[list[dict[str, Any]]] = []
     cur: list[dict[str, Any]] = []
     cur_len = 0
     for w in words:
-        t = str(w["text"]).strip()
+        t = _ass_escape(str(w["text"]))
         if not t:
             continue
         add_len = len(t) + (1 if cur else 0)
@@ -37,7 +82,6 @@ def _chunk_words(words: list[dict[str, Any]], max_words: int = 3, max_chars: int
         else:
             cur.append(w)
             cur_len += add_len
-        # Break chunks naturally on punctuation
         if t.endswith(("।", "!", "?", ".", ",", "—")):
             chunks.append(cur)
             cur = []
@@ -54,8 +98,12 @@ def generate_ass_subtitles(
     width: int = 1080,
     height: int = 1920,
     part_badge: str | None = None,
+    master_audio_path: Path | None = None,
 ) -> Path:
-    """Write an ASS subtitle file formatted for FFmpeg libass + HarfBuzz shaping."""
+    """Write a bold 9:16 ASS subtitle file (max 2–4 words/line, #FFD700 active highlight)."""
+    aligned_words = align_words_whisperx(master_audio_path, language=language) if master_audio_path else None
+    active_events = aligned_words if aligned_words else word_events
+
     font_name = "Noto Sans Devanagari" if language in {"hi", "mr"} else "Noto Sans"
     font_size = 88 if language in {"hi", "mr"} else 92
 
@@ -82,7 +130,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             f"Dialogue: 2,0:00:00.05,0:00:03.60,Badge,,0,0,0,,{{\\fad(120,350)}}  {badge_text}  \n"
         )
 
-    chunks = _chunk_words(word_events, max_words=3, max_chars=22)
+    chunks = _chunk_words(active_events, max_words=3, max_chars=22)
     for c_idx, chunk in enumerate(chunks):
         if not chunk:
             continue
@@ -100,7 +148,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for j, w in enumerate(chunk):
                 clean = _ass_escape(str(w["text"]))
                 if j == active_idx:
-                    # Exact #FFD700 yellow (ASS BGR: &H0000D7FF&) + subtle pop-in scale
                     styled_parts.append(
                         f"{{\\c&H0000D7FF&\\fscx116\\fscy116\\t(0,95,\\fscx100\\fscy100)}}{clean}{{\\rCaption}}"
                     )

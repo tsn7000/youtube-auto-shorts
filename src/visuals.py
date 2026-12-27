@@ -241,6 +241,121 @@ def generate_scene_image(
     return "procedural_fallback"
 
 
+def try_animate_liveportrait(
+    image_path: Path,
+    out_video_path: Path,
+    driving_video: Path | None = None,
+    repo_dir: Path | None = None,
+    space_id: str = "KwaiVGI/LivePortrait",
+) -> Optional[Path]:
+    """Modular hook for KwaiVGI/LivePortrait (head movement, blinking, expressions)."""
+    import subprocess
+
+    # 1. Local GPU checkout (if LIVEPORTRAIT_DIR is configured)
+    local_dir = repo_dir or (Path(os.getenv("LIVEPORTRAIT_DIR", "")) if os.getenv("LIVEPORTRAIT_DIR") else None)
+    if local_dir and (local_dir / "inference.py").exists():
+        drv = driving_video or (local_dir / "assets/examples/driving/d0.mp4")
+        if drv.exists():
+            try:
+                print(f"[visuals] Running local LivePortrait on {image_path.name}...")
+                subprocess.run(
+                    ["python", "inference.py", "-s", str(image_path.resolve()), "-d", str(drv.resolve()), "-o", str(out_video_path.parent.resolve())],
+                    cwd=str(local_dir),
+                    check=True,
+                )
+                candidates = sorted(out_video_path.parent.glob(f"{image_path.stem}*.mp4"), key=lambda p: p.stat().st_mtime, reverse=True)
+                if candidates and candidates[0].stat().st_size > 20_000:
+                    candidates[0].rename(out_video_path)
+                    return out_video_path
+            except Exception as exc:
+                print(f"[visuals] Local LivePortrait failed ({exc}); falling back.")
+
+    # 2. Optional HuggingFace Space fallback when ENABLE_LIVEPORTRAIT=true
+    if os.getenv("ENABLE_LIVEPORTRAIT", "false").strip().lower() in {"true", "1", "yes"} and driving_video and driving_video.exists():
+        try:
+            from gradio_client import Client, handle_file  # type: ignore
+
+            print(f"[visuals] Calling LivePortrait HF Space ({space_id})...")
+            client = Client(space_id)
+            result = client.predict(
+                source_image=handle_file(str(image_path)),
+                driving_video=handle_file(str(driving_video)),
+                api_name="/gpu_wrapped_execute_video",
+            )
+            candidate = Path(result[0] if isinstance(result, (list, tuple)) else result)
+            if candidate.exists() and candidate.stat().st_size > 20_000:
+                out_video_path.write_bytes(candidate.read_bytes())
+                return out_video_path
+        except Exception as exc:
+            print(f"[visuals] LivePortrait Space skipped ({exc}); using parallax engine.")
+    return None
+
+
+def try_animate_musetalk(
+    image_path: Path,
+    audio_path: Path,
+    out_video_path: Path,
+    repo_dir: Path | None = None,
+    space_id: str = "TMElyralab/MuseTalk",
+) -> Optional[Path]:
+    """Modular hook for TMElyralab/MuseTalk (real-time audio-driven lip-sync)."""
+    # 1. Local GPU checkout (if MUSETALK_DIR is configured)
+    local_dir = repo_dir or (Path(os.getenv("MUSETALK_DIR", "")) if os.getenv("MUSETALK_DIR") else None)
+    if local_dir and (local_dir / "scripts/inference.py").exists():
+        print(f"[visuals] Local MuseTalk detected at {local_dir}; configure inference YAML to animate {image_path.name}.")
+
+    # 2. Optional HuggingFace Space hook when ENABLE_MUSETALK=true
+    if os.getenv("ENABLE_MUSETALK", "false").strip().lower() in {"true", "1", "yes"}:
+        try:
+            from gradio_client import Client, handle_file  # type: ignore
+
+            print(f"[visuals] Calling MuseTalk HF Space ({space_id})...")
+            client = Client(space_id)
+            result = client.predict(
+                video_path=handle_file(str(image_path)),
+                audio_path=handle_file(str(audio_path)),
+                api_name="/inference",
+            )
+            candidate = Path(result[0] if isinstance(result, (list, tuple)) else result)
+            if candidate.exists() and candidate.stat().st_size > 20_000:
+                out_video_path.write_bytes(candidate.read_bytes())
+                return out_video_path
+        except Exception as exc:
+            print(f"[visuals] MuseTalk Space skipped ({exc}); using parallax engine.")
+    return None
+
+
+def try_animate_character(
+    image_path: Path,
+    audio_path: Path,
+    out_video_path: Path,
+    cfg: dict,
+    is_closeup: bool = False,
+) -> Optional[Path]:
+    """Unified character animation hook router (MuseTalk -> LivePortrait -> SadTalker -> None)."""
+    anim_cfg = cfg.get("animation", {})
+    if os.getenv("ENABLE_MUSETALK", "false").strip().lower() in {"true", "1", "yes"} or anim_cfg.get("enable_musetalk"):
+        res = try_animate_musetalk(image_path, audio_path, out_video_path)
+        if res:
+            return res
+    if is_closeup and (
+        os.getenv("ENABLE_LIVEPORTRAIT", "false").strip().lower() in {"true", "1", "yes"}
+        or anim_cfg.get("enable_liveportrait")
+    ):
+        drv_raw = anim_cfg.get("driving_video")
+        res = try_animate_liveportrait(image_path, out_video_path, driving_video=Path(drv_raw) if drv_raw else None)
+        if res:
+            return res
+    if anim_cfg.get("enable_hf_video", False):
+        return try_animate_hero_scene(
+            image_path=image_path,
+            audio_path=audio_path,
+            out_video_path=out_video_path,
+            space_id=anim_cfg.get("hf_video_space", "vinthony/SadTalker"),
+        )
+    return None
+
+
 def try_animate_hero_scene(image_path: Path, audio_path: Path, out_video_path: Path, space_id: str) -> Optional[Path]:
     """Optional free HuggingFace Spaces SadTalker (image + audio -> talking character) hook."""
     try:

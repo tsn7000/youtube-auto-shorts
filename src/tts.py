@@ -1,72 +1,111 @@
-"""Studio-quality Indian voiceover synthesis (Audio-First, strict single-voice lock).
+"""Studio-quality Audio-First TTS with auto-editor silence trimming and single-voice lock.
 
-Provider priority (locked for the entire video — NEVER switches voices mid-story):
-1. Pollinations microsoft/mai-voice-2.1 (hi-IN-Arjun / hi-IN-Kavya / hi-IN-Dhruv) via POLLINATIONS_API_KEY
-   with FFmpeg silence trimming + crisp tempo pacing so videos stay tight under 3 minutes.
-2. edge-tts v7 (WordBoundary timing, fixed single voice ID, generous retries).
-3. gTTS (tld="co.in") emergency fallback.
+Rules enforced:
+- Uses ONE single fixed voice_id across the entire narration.
+- Never switches voices randomly — switches to the configured female voice ONLY when an
+  explicit `[FEMALE]` tag appears in the narration text (and strips the tag before speaking).
+- Trims dead silence > 0.35s on EVERY generated clip via `WyattBlue/auto-editor` (when installed)
+  or FFmpeg `silenceremove`, then rescales word timestamps and measures exact duration via ffprobe.
 """
 from __future__ import annotations
 
 import asyncio
 import json
 import os
+import re
+import shutil
 import subprocess
 import time
 from pathlib import Path
 from typing import Any
 
 import edge_tts
+import ffmpeg
 import requests
+
+FEMALE_TAG_RE = re.compile(r"\[FEMALE\]", re.IGNORECASE)
 
 
 def get_audio_duration(audio_path: Path) -> float:
-    out = subprocess.check_output(
-        [
-            "ffprobe",
-            "-v",
-            "error",
-            "-show_entries",
-            "format=duration",
-            "-of",
-            "default=noprint_wrappers=1:nokey=1",
-            str(audio_path),
-        ],
-        text=True,
-    ).strip()
-    return max(0.5, float(out))
+    """Read exact media duration in seconds using kkroening/ffmpeg-python (ffprobe)."""
+    probe = ffmpeg.probe(str(audio_path))
+    dur = probe.get("format", {}).get("duration")
+    if dur is None:
+        for s in probe.get("streams", []):
+            if s.get("duration") is not None:
+                dur = s["duration"]
+                break
+    return float(dur)
 
 
-def _tighten_audio(raw_path: Path, out_path: Path, tempo: float = 1.18) -> None:
-    """Trim dead leading/trailing/long pauses softly and gently speed up slow narration cleanly."""
+def parse_voice_tag(text: str, default_voice: str, female_voice: str) -> tuple[str, str]:
+    """Return (clean_text, voice_id); switches to female_voice ONLY if [FEMALE] tag is present."""
+    if FEMALE_TAG_RE.search(text):
+        cleaned = re.sub(r"\s{2,}", " ", FEMALE_TAG_RE.sub("", text)).strip()
+        return cleaned, female_voice
+    return text.strip(), default_voice
+
+
+def _trim_silence(raw_path: Path, out_path: Path, max_gap_sec: float = 0.35, tempo: float = 1.0) -> str:
+    """Trim dead silence > 0.35s via auto-editor (preferred) or FFmpeg silenceremove."""
     safe_tempo = max(0.85, min(1.5, float(tempo)))
-    af = (
-        "silenceremove=start_periods=1:start_silence=0.08:start_threshold=-52dB:"
-        "stop_periods=-1:stop_silence=0.32:stop_threshold=-52dB,"
-        f"atempo={safe_tempo:.3f}"
-    )
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-loglevel",
-            "error",
-            "-i",
-            str(raw_path),
-            "-af",
-            af,
-            "-codec:a",
-            "libmp3lame",
-            "-b:a",
-            "160k",
-            str(out_path),
-        ],
-        check=True,
-    )
+    trim_input = raw_path
+    used_tool = "ffmpeg_silenceremove"
+
+    if shutil.which("auto-editor"):
+        ae_out = out_path.with_suffix(".ae.mp3")
+        try:
+            subprocess.run(
+                [
+                    "auto-editor",
+                    str(raw_path),
+                    "--silent-speed",
+                    "99999",
+                    "--margin",
+                    f"{min(0.12, max_gap_sec / 3):.2f}sec",
+                    "--no-open",
+                    "-o",
+                    str(ae_out),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            if ae_out.exists() and ae_out.stat().st_size > 1000:
+                trim_input = ae_out
+                used_tool = "auto-editor"
+        except Exception as exc:
+            print(f"[tts] auto-editor fallback ({exc}); using FFmpeg silenceremove.")
+
+    try:
+        if used_tool == "auto-editor" and abs(safe_tempo - 1.0) < 0.01:
+            shutil.move(str(trim_input), str(out_path))
+            return used_tool
+
+        af_chain = []
+        if used_tool != "auto-editor":
+            af_chain.append(
+                "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-50dB:"
+                f"stop_periods=-1:stop_silence={max_gap_sec:.2f}:stop_threshold=-50dB"
+            )
+        if abs(safe_tempo - 1.0) >= 0.01:
+            af_chain.append(f"atempo={safe_tempo:.3f}")
+
+        (
+            ffmpeg
+            .input(str(trim_input))
+            .output(str(out_path), af=",".join(af_chain), acodec="libmp3lame", audio_bitrate="160k")
+            .overwrite_output()
+            .run(quiet=True)
+        )
+        return used_tool
+    finally:
+        if used_tool == "auto-editor" and trim_input.exists() and trim_input != out_path:
+            trim_input.unlink()
 
 
 def _estimate_word_timings(text: str, duration: float) -> list[dict[str, Any]]:
-    """Pause-aware proportional word timings so captions lock tightly to natural speech rhythm."""
+    """Pause-aware proportional word timings used only when WordBoundary/WhisperX are unavailable."""
     words = [w for w in text.split() if w.strip()]
     if not words:
         return []
@@ -83,16 +122,31 @@ def _estimate_word_timings(text: str, duration: float) -> list[dict[str, Any]]:
         weights.append(base)
 
     total_w = sum(weights)
-    lead_in = 0.05
-    usable = max(0.25, duration - 0.14)
+    lead_in = 0.04
+    usable = max(0.20, duration - 0.10)
     cur = lead_in
     timings: list[dict[str, Any]] = []
     for w, wt in zip(words, weights):
         span = usable * (wt / total_w)
         speak_span = span * (0.74 if w.endswith(("।", "!", "?", ".", "...", "…")) else 0.94)
-        timings.append({"text": w, "start": round(cur, 3), "end": round(cur + max(speak_span, 0.08), 3)})
+        timings.append({"text": w, "start": round(cur, 3), "end": round(cur + max(speak_span, 0.07), 3)})
         cur += span
     return timings
+
+
+def _rescale_word_timings(words: list[dict[str, Any]], raw_dur: float, trimmed_dur: float) -> list[dict[str, Any]]:
+    """Re-align edge-tts WordBoundary timestamps cleanly after silence trimming."""
+    if not words or raw_dur <= 0 or trimmed_dur >= raw_dur * 0.985:
+        return words
+    lead_shift = float(words[0]["start"]) * 0.80
+    span_in = max(0.1, raw_dur - lead_shift)
+    ratio = trimmed_dur / span_in
+    rescaled: list[dict[str, Any]] = []
+    for w in words:
+        st = max(0.0, (float(w["start"]) - lead_shift) * ratio)
+        en = max(st + 0.06, min(trimmed_dur, (float(w["end"]) - lead_shift) * ratio))
+        rescaled.append({"text": w["text"], "start": round(st, 3), "end": round(en, 3)})
+    return rescaled
 
 
 def _synthesize_pollinations_mai(
@@ -100,7 +154,7 @@ def _synthesize_pollinations_mai(
     model: str,
     voice: str,
     out_path: Path,
-    tempo: float = 1.24,
+    tempo: float = 1.18,
     retries: int = 4,
 ) -> tuple[float, list[dict[str, Any]]] | None:
     api_key = os.getenv("POLLINATIONS_API_KEY", "").strip()
@@ -108,16 +162,8 @@ def _synthesize_pollinations_mai(
         return None
 
     url = "https://gen.pollinations.ai/v1/audio/speech"
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-    }
-    payload = {
-        "model": model,
-        "input": text.strip(),
-        "voice": voice,
-        "response_format": "mp3",
-    }
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    payload = {"model": model, "input": text.strip(), "voice": voice, "response_format": "mp3"}
 
     raw_tmp = out_path.with_suffix(".raw.mp3")
     for attempt in range(1, retries + 1):
@@ -127,12 +173,12 @@ def _synthesize_pollinations_mai(
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 raw_tmp.write_bytes(resp.content)
                 try:
-                    _tighten_audio(raw_tmp, out_path, tempo=tempo)
+                    tool = _trim_silence(raw_tmp, out_path, max_gap_sec=0.35, tempo=tempo)
                 finally:
                     if raw_tmp.exists():
                         raw_tmp.unlink()
                 dur = get_audio_duration(out_path)
-                print(f"[tts] MAI-Voice ({voice}, tempo={tempo:.2f}x) -> {dur:.2f}s")
+                print(f"[tts] MAI-Voice ({voice}, {tool}, tempo={tempo:.2f}x) -> {dur:.3f}s")
                 return dur, _estimate_word_timings(text, dur)
             print(f"[tts] Pollinations MAI HTTP {resp.status_code}: {resp.text[:160]}")
             if resp.status_code in {401, 402, 403}:
@@ -169,39 +215,27 @@ async def _synthesize_edge_scene(
                 dur = chunk["duration"] / 10_000_000.0
                 token = str(chunk.get("text", "")).strip()
                 if token:
-                    words.append(
-                        {
-                            "text": token,
-                            "start": round(start, 3),
-                            "end": round(start + max(dur, 0.08), 3),
-                        }
-                    )
+                    words.append({"text": token, "start": round(start, 3), "end": round(start + max(dur, 0.08), 3)})
     return words
 
 
-def _synthesize_gtts_fallback(text: str, lang_prefix: str, out_path: Path) -> tuple[float, list[dict[str, Any]]]:
-    from gtts import gTTS  # type: ignore
-
-    lang = lang_prefix if lang_prefix in {"hi", "mr", "en"} else "hi"
-    print(f"[tts] Using gTTS Indian accent fallback (lang={lang}, tld=co.in)...")
-    tts = gTTS(text=text, lang=lang, tld="co.in", slow=False)
-    tts.save(str(out_path))
-    duration = get_audio_duration(out_path)
-    return duration, _estimate_word_timings(text, duration)
-
-
-def resolve_tts_provider(cfg: dict[str, Any], lang: str) -> tuple[str, str, str]:
-    """Pick ONE fixed provider + voice_id BEFORE generating any scene (never switches mid-video)."""
+def resolve_tts_provider(cfg: dict[str, Any], lang: str) -> tuple[str, str, str, str]:
+    """Pick ONE fixed provider + (default_voice, female_voice, model) BEFORE generating scenes."""
     forced = os.getenv("TTS_PROVIDER", cfg.get("tts", {}).get("provider", "auto")).strip().lower()
     tts_cfg = cfg.get("tts", {})
     mai_model = tts_cfg.get("pollinations_model", "microsoft/mai-voice-2.1")
-    mai_voice = os.getenv("MAI_VOICE", "").strip() or tts_cfg.get("pollinations_voices", {}).get(lang, "hi-IN-Arjun")
-    edge_voice = os.getenv("TTS_VOICE", "").strip() or cfg.get("voices", {}).get(lang, cfg["channel"]["voice"])
+    mai_voices = tts_cfg.get("pollinations_voices", {})
+    mai_voice = os.getenv("MAI_VOICE", "").strip() or mai_voices.get(lang, "hi-IN-Arjun")
+    mai_female = mai_voices.get(f"{lang}_female", mai_voices.get("hi_female", "hi-IN-Kavya"))
+
+    edge_voices = cfg.get("voices", {})
+    edge_voice = os.getenv("TTS_VOICE", "").strip() or edge_voices.get(lang, cfg["channel"]["voice"])
+    edge_female = edge_voices.get(f"{lang}_female", edge_voices.get("hi_female", "hi-IN-SwaraNeural"))
 
     has_poll_key = bool(os.getenv("POLLINATIONS_API_KEY", "").strip())
     if forced in {"pollinations", "mai"} or (forced == "auto" and has_poll_key):
-        return ("pollinations_mai", mai_voice, mai_model)
-    return ("edge_tts", edge_voice, "")
+        return ("pollinations_mai", mai_voice, mai_female, mai_model)
+    return ("edge_tts", edge_voice, edge_female, "")
 
 
 def synthesize_voiceover(
@@ -213,46 +247,57 @@ def synthesize_voiceover(
     retries: int = 8,
     language: str = "hi",
     provider: str = "edge_tts",
+    female_voice: str = "hi-IN-SwaraNeural",
     pollinations_model: str = "microsoft/mai-voice-2.1",
-    pollinations_tempo: float = 1.24,
+    pollinations_tempo: float = 1.18,
     strict_single_voice: bool = True,
-) -> tuple[float, list[dict[str, Any]]]:
-    """Generate audio strictly using the chosen single voice_id."""
+) -> tuple[float, list[dict[str, Any]], str]:
+    """Generate silence-trimmed audio strictly locked to ONE voice unless [FEMALE] tag is present."""
+    clean_text, active_voice = parse_voice_tag(text, default_voice=voice, female_voice=female_voice)
+
     if provider == "pollinations_mai":
         res = _synthesize_pollinations_mai(
-            text,
+            clean_text,
             model=pollinations_model,
-            voice=voice,
+            voice=active_voice,
             out_path=out_path,
             tempo=pollinations_tempo,
             retries=4,
         )
         if res is not None:
-            return res
+            return res[0], res[1], active_voice
         if strict_single_voice:
-            raise RuntimeError(f"MAI-Voice ({voice}) failed; strict_single_voice prevented mid-video voice switch.")
+            raise RuntimeError(f"MAI-Voice ({active_voice}) failed; strict_single_voice blocked voice switch.")
 
-    if provider == "edge_tts" or not strict_single_voice:
-        last_err: Exception | None = None
-        for attempt in range(1, retries + 1):
-            try:
-                words = asyncio.run(_synthesize_edge_scene(text, voice, rate, pitch, out_path))
-                if out_path.exists() and out_path.stat().st_size > 1000:
-                    duration = get_audio_duration(out_path)
-                    if not words:
-                        words = _estimate_word_timings(text, duration)
-                    time.sleep(1.2)
-                    return duration, words
-                raise RuntimeError("Generated audio file was empty.")
-            except Exception as exc:
-                last_err = exc
-                print(f"[tts] edge-tts {voice} attempt {attempt}/{retries} failed: {exc}")
-                time.sleep(min(10.0, 2.5 * attempt))
-        if strict_single_voice:
-            raise RuntimeError(f"edge-tts ({voice}) failed after {retries} retries (strict_single_voice enabled): {last_err}")
+    raw_tmp = out_path.with_suffix(".raw.mp3")
+    last_err: Exception | None = None
+    for attempt in range(1, retries + 1):
+        try:
+            words = asyncio.run(_synthesize_edge_scene(clean_text, active_voice, rate, pitch, raw_tmp))
+            if raw_tmp.exists() and raw_tmp.stat().st_size > 1000:
+                raw_dur = get_audio_duration(raw_tmp)
+                try:
+                    tool = _trim_silence(raw_tmp, out_path, max_gap_sec=0.35, tempo=1.0)
+                finally:
+                    if raw_tmp.exists():
+                        raw_tmp.unlink()
+                trimmed_dur = get_audio_duration(out_path)
+                if words:
+                    words = _rescale_word_timings(words, raw_dur, trimmed_dur)
+                else:
+                    words = _estimate_word_timings(clean_text, trimmed_dur)
+                print(f"[tts] edge-tts ({active_voice}, {tool}) -> {trimmed_dur:.3f}s (raw {raw_dur:.3f}s)")
+                time.sleep(0.9)
+                return trimmed_dur, words, active_voice
+            raise RuntimeError("Generated audio file was empty.")
+        except Exception as exc:
+            last_err = exc
+            print(f"[tts] edge-tts {active_voice} attempt {attempt}/{retries} failed: {exc}")
+            time.sleep(min(8.0, 2.0 * attempt))
 
-    lang_prefix = (language or voice.split("-")[0]).lower()
-    return _synthesize_gtts_fallback(text, lang_prefix, out_path)
+    raise RuntimeError(
+        f"edge-tts ({active_voice}) failed after {retries} retries (strict_single_voice prevented random switch): {last_err}"
+    )
 
 
 def save_timings(timings: list[dict[str, Any]], out_path: Path) -> None:
