@@ -90,6 +90,10 @@ Decide autonomously:
    - If part_number < total_parts: end with a sharp CLIFFHANGER asking viewers to subscribe/follow for the next part (sfx="riser" or "pop").
    - If part_number == total_parts: deliver a deeply satisfying emotional payoff / moral twist!
    - Every `image_prompt` MUST be in vivid English, include the exact `character_bible` look, describe lighting, camera angle, emotion, and setting, and NEVER ask for text/letters inside the image.
+   - Hashtag & SEO strategy (YouTube Shorts best practices, NO spam stuffing):
+     - `title`: Strong emotional curiosity hook + `#Shorts` (only 1 hashtag in title, under 90 chars).
+     - `description`: 1–2 engaging lines + clear Subscribe/Comment CTA + EXACTLY 6–7 targeted hashtags mixing format (`#Shorts`, `#YouTubeShorts`), style (`#3DAnimation`, `#AnimatedStory`), language (`#HindiStories` / `#MarathiStories`), and emotion/niche (`#Motivation`, `#SuccessStory`, `#PlotTwist`, `#LifeLessons`, `#MoralStory`, `#Suspense`).
+     - `tags`: 12–15 searchable phrases (no `#` symbol) mixing Hinglish, English, and native queries viewers actually type in India (e.g., "hindi animated story", "3d animation shorts", "motivational story in hindi", "emotional story", "youtube shorts india").
 
 Return ONLY valid JSON with this exact schema:
 {{
@@ -101,9 +105,9 @@ Return ONLY valid JSON with this exact schema:
   "parts": [
     {{
       "part_number": 1,
-      "title": "Catchy clickable YouTube title under 90 chars with #shorts",
-      "description": "Engaging SEO description with 5-7 hashtags including #shorts #3danimation",
-      "tags": ["shorts", "3danimation", "story", "motivation"],
+      "title": "Catchy clickable YouTube title under 90 chars with #Shorts",
+      "description": "Engaging hook + CTA + exactly 6-7 targeted hashtags including #Shorts #3DAnimation #HindiStories",
+      "tags": ["hindi animated story", "3d animation shorts", "motivational story in hindi", "youtube shorts india", "shorts"],
       "scenes": [
         {{
           "narration": "Short punchy spoken line in {lang_label}",
@@ -227,12 +231,67 @@ def _normalize_plan(plan: dict[str, Any], cfg: dict[str, Any]) -> list[dict[str,
         if len(scenes_out) < 3:
             raise ValueError(f"Part {idx} has too few valid scenes ({len(scenes_out)}).")
 
-        title = str(part.get("title", f"{plan.get('topic', 'Story')} Part {idx} #shorts")).strip()
+        title = str(part.get("title", f"{plan.get('topic', 'Story')} Part {idx} #Shorts")).strip()
         if "#shorts" not in title.lower() and len(title) <= 91:
-            title = f"{title} #shorts"
-        tags = part.get("tags") or ["shorts", "3danimation", "story"]
-        if not isinstance(tags, list):
-            tags = ["shorts", "3danimation", "story"]
+            title = f"{title} #Shorts"
+
+        lang_code = cfg["channel"]["language"]
+        lang_hashtag = {"hi": "#HindiStories", "mr": "#MarathiStories"}.get(lang_code, "#AnimatedStories")
+        mood_hashtag = {
+            "motivational": "#Motivation",
+            "emotional": "#EmotionalStory",
+            "suspense": "#PlotTwist",
+        }.get(mood, "#Motivation")
+        must_have_hashtags = ["#Shorts", "#3DAnimation", lang_hashtag, mood_hashtag, "#AnimatedStory", "#YouTubeShorts"]
+
+        raw_desc = str(part.get("description", "")).strip()
+        found_tags = re.findall(r"#[A-Za-z0-9_]+", raw_desc)
+        # Strip inline hashtags block and rebuild a clean 6-7 hashtag footer
+        desc_body = re.sub(r"(?:\s*#[A-Za-z0-9_]+)+\s*$", "", raw_desc).strip()
+        merged_hash: list[str] = []
+        seen_lower: set[str] = set()
+        for h in must_have_hashtags + found_tags:
+            hl = h.lower()
+            if hl not in seen_lower:
+                merged_hash.append(h)
+                seen_lower.add(hl)
+            if len(merged_hash) >= 7:
+                break
+        final_desc = f"{desc_body}\n\n{' '.join(merged_hash)}" if desc_body else " ".join(merged_hash)
+
+        raw_tags = part.get("tags") or []
+        if not isinstance(raw_tags, list):
+            raw_tags = []
+        default_seo_tags = (
+            [
+                "hindi animated story",
+                "3d animation shorts",
+                "motivational story in hindi",
+                "emotional story hindi",
+                "youtube shorts india",
+                "pixar style animation",
+                "life lessons",
+                "shorts",
+            ]
+            if lang_code == "hi"
+            else [
+                "animated story",
+                "3d animation shorts",
+                "motivational story",
+                "youtube shorts india",
+                "pixar style animation",
+                "shorts",
+            ]
+        )
+        final_tags: list[str] = []
+        seen_t: set[str] = set()
+        for t in raw_tags + default_seo_tags:
+            clean_t = str(t).strip().lstrip("#")
+            if clean_t and clean_t.lower() not in seen_t:
+                final_tags.append(clean_t[:30])
+                seen_t.add(clean_t.lower())
+            if len(final_tags) >= 15:
+                break
 
         entries.append(
             {
@@ -240,15 +299,15 @@ def _normalize_plan(plan: dict[str, Any], cfg: dict[str, Any]) -> list[dict[str,
                 "topic": str(plan.get("topic", "Untitled Story")).strip(),
                 "why_viral": str(plan.get("why_viral", "")).strip(),
                 "character_bible": char_bible,
-                "language": cfg["channel"]["language"],
+                "language": lang_code,
                 "mood": mood,
                 "total_parts": total_parts,
                 "part_number": int(part.get("part_number", idx)),
                 "status": "pending",
                 "scheduled_date": (today + dt.timedelta(days=idx - 1)).isoformat(),
                 "title": title[:100],
-                "description": str(part.get("description", "#shorts #3danimation")).strip(),
-                "tags": [str(t).strip().lstrip("#") for t in tags[:15]],
+                "description": final_desc,
+                "tags": final_tags,
                 "scenes": scenes_out,
             }
         )
