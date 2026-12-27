@@ -7,11 +7,11 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from .config import BGM_DIR, SFX_DIR
 
-RAIN_KEYWORDS = ("rain", "monsoon", "storm", "wet", "flooded", "बारिश", "आँधी", "भीग")
+RAIN_KEYWORDS = ("heavy rain", "monsoon rain", "monsoon storm", "rain street", "rainfall", "बारिश", "आँधी")
 NOTIFY_KEYWORDS = ("email", "message", "notification", "phone", "ईमेल", "मैसेज", "फोन")
 THUNDER_KEYWORDS = ("thunder", "lightning", "spark", "बिजली", "कड़की")
 
@@ -258,6 +258,12 @@ def render_scene_clip(
                 box,
                 resample=Image.Resampling.BILINEAR,
             )
+
+            # Cinematic blur-to-sharp focus-pull entrance (fades out over first 0.55s)
+            if t_sec < 0.55:
+                blur_r = (1.0 - t_sec / 0.55) ** 2 * 7.5
+                if blur_r >= 0.4:
+                    frame = frame.filter(ImageFilter.GaussianBlur(radius=blur_r))
 
             overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
             draw = ImageDraw.Draw(overlay)

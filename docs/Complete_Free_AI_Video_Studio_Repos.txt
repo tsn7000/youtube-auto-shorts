@@ -1,0 +1,137 @@
+# COMPLETE FREE AI VIDEO STUDIO & AUTOMATION MASTER CONFIG
+# Goal: 100% Free, Open-Source GitHub Repos & Rules for Antigravity
+# Supports: 3D/2D Stories, Anime/Webtoon Series, Devotional/Lyric Reels, Motion Graphics & Shorts
+
+====================================================================
+1. FULL AI VIDEO & IMAGE-TO-VIDEO (Static -> Moving Video)
+====================================================================
+- Wan2.1 (Wan-Video/Wan2.1)
+  Use: Alibaba's open-source Text-to-Video & Image-to-Video model (GPU / Colab T4).
+- LTX-Video (Lightricks/LTX-Video)
+  Use: Fast AI video generation with lower VRAM usage than heavier models.
+- CogVideo (THUDM/CogVideo)
+  Use: Open-source AI video generator for natural scene motion.
+
+====================================================================
+2. CHARACTER ANIMATION, BLINKING, EXPRESSIONS & LIP-SYNC
+====================================================================
+- LivePortrait (KlingAIResearch/LivePortrait or KwaiVGI/LivePortrait)
+  Use: Realistic head nods, blinking, shy smiles, and facial expressions from 1 image (2D/3D/anime).
+- MuseTalk (TMElyralab/MuseTalk)
+  Use: Real-time audio-driven lip-sync matching Hindi/English voiceover.
+- LatentSync (bytedance/LatentSync)
+  Use: High-quality offline lip-sync (requires ~18GB GPU VRAM).
+- Hallo2 (fudan-generative-vision/hallo2)
+  Use: Long-duration, high-res audio-driven portrait animation.
+- AniPortrait (Zejun-Yang/AniPortrait)
+  Use: Audio-driven 3D/anime portrait animation (expressions & head pose).
+- SadTalker (OpenTalker/SadTalker)
+  Use: Classic talking-head animation from a static photo + audio.
+- Wav2Lip (Rudrabha/Wav2Lip)
+  Use: Lightweight & fast lip-sync for any character face.
+- TalkingHead (met4citizen/TalkingHead)
+  Use: JavaScript/Three.js 3D full-body avatar animation with moods & lip-sync.
+
+====================================================================
+3. 2D / 3D MOTION GRAPHICS, EFFECTS & TRADITIONAL ANIMATION
+====================================================================
+- Remotion (remotion-dev/remotion)
+  Use: Code-driven React motion graphics, smooth zoom, transitions & viral animated captions.
+- HyperFrames (heygen-com/hyperframes)
+  Use: Render HTML/CSS animations directly into MP4.
+- Three.js (mrdoob/three.js)
+  Use: 3D scenes, lighting, camera orbits, and particle effects in browser.
+- GSAP (greensock/GSAP)
+  Use: Smooth pro-level easing, pop-in effects, and UI animations.
+- Manim (ManimCommunity/manim)
+  Use: Clean explanatory diagrams and kinetic text animations.
+- Blender (blender/blender)
+  Use: Free industry-standard 3D animated short films (automatable via Python scripts).
+- OpenToonz (opentoonz/opentoonz)
+  Use: Free professional 2D cartoon animation software.
+
+====================================================================
+4. VOICEOVER (TTS), VOICE CLONING, FULL SONGS & BGM/SFX
+====================================================================
+- Edge-TTS (rany2/edge-tts)
+  Use: Free Microsoft neural Hindi/English TTS (CPU-friendly).
+  Fixed Hindi voices: hi-IN-MadhurNeural (male), hi-IN-SwaraNeural (female).
+- F5-TTS (SWivid/F5-TTS)
+  Use: Zero-shot voice cloning (clone any voice from a 5-10 sec clip for emotional narration).
+- Kokoro (hexgrad/kokoro)
+  Use: Lightweight, fast local TTS model (runs easily on normal CPU laptops).
+- ACE-Step (ACE-Step/ACE-Step)
+  Use: Open-source full AI song generator (lyrics + singing vocals + instruments, GPU/Colab).
+- YuE (multimodal-art-projection/YuE)
+  Use: High-quality full lyrics-to-song generation with emotional vocals (heavy GPU/Colab).
+- AudioCraft / MusicGen (facebookresearch/audiocraft)
+  Use: Generate royalty-free instrumental BGM (flute, piano, tabla, lo-fi) & SFX (rain, whoosh, footsteps).
+
+====================================================================
+5. AUTO-EDITING, SYNCING, SUBTITLES & RENDERING
+====================================================================
+- Auto-Editor (WyattBlue/auto-editor)
+  Use: Automatically cut dead silence/gaps (>0.35s) so pacing stays snappy.
+- WhisperX (m-bain/whisperX)
+  Use: Millisecond-accurate word-level timestamps for Hindi/English subtitles & lyric sync.
+- PySceneDetect (Breakthrough/PySceneDetect)
+  Use: Automatically split long videos into smaller scenes.
+- FFmpeg (FFmpeg/FFmpeg) & FFmpeg-Python (kkroening/ffmpeg-python)
+  Use: Stable video assembly, blur-to-sharp transitions, slow zoom, audio mixing & subtitle burning.
+
+====================================================================
+6. FULL AUTOMATION PIPELINE REFERENCES
+====================================================================
+- MoneyPrinterTurbo (harry0703/MoneyPrinterTurbo)
+  Use: End-to-end Shorts automation structure (pair with free Gemini API instead of paid OpenAI).
+- ShortGPT (RayVentura/ShortGPT)
+  Use: Reference framework for automated editing and asset matching.
+- Stickman Video Director (doorlessai/stickman-video-director)
+  Use: Storytelling & 2D stickman animation workflow.
+
+====================================================================
+7. STRICT PRODUCTION RULES FOR ANTIGRAVITY (AUDIO-FIRST)
+====================================================================
+1. Generate Audio FIRST: Always generate voiceover/song before cutting video clips.
+   Use ONE fixed voice_id per character (no random male/female switching).
+2. Exact Duration Sync: Measure every audio clip with ffprobe.
+   NEVER hardcode durations (like 5s). Always enforce: scene_duration == exact_audio_duration.
+3. No Plain Static Slideshows:
+   - GPU/Colab Mode: Run character close-ups through LivePortrait / MuseTalk / Wan2.1.
+   - CPU/Local Fallback: Apply blur-to-sharp entrance (gblur fading out in 0.6s),
+     slow cinematic zoom (1.0x -> 1.08x), 0.4s crossfades, and rain/dust particle overlays.
+4. Audio Mixing Levels:
+   - Primary Voiceover / Vocals: 0dB (100% clear)
+   - Background Music (BGM): -20dB (10-15% volume)
+   - SFX (rain, whoosh, chime, heartbeat): -15dB to -20dB triggered on scene timestamps.
+5. Viral Subtitles & Devanagari Lyrics:
+   - Use WhisperX for exact word-level timestamps.
+   - Burn .ass subtitles centered lower-third (1080x1920 vertical).
+   - Bold Devanagari-safe font (Noto Sans Devanagari / Lohit Devanagari).
+   - Max 2-4 words per line, white text, crisp black outline (Outline=3),
+     active spoken word highlighted in YELLOW (#FFD700) with subtle pop-in.
+6. Final Render & Verification:
+   ffmpeg -y -i temp_video.mp4 -i mixed_audio.wav -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest output/final_reel.mp4
+   Verify abs(final_video_duration - final_audio_duration) <= 0.1s and print PASS/FAIL.
+
+====================================================================
+8. FREE AI IMAGE GENERATION, CONSISTENCY & UPSCALING
+====================================================================
+- FLUX (black-forest-labs/flux)
+  Use: Top-quality realistic, 2D anime, and 3D art generation (GPU/Colab).
+- ComfyUI (comfyanonymous/ComfyUI)
+  Use: Automated node-based image generation pipeline with API support.
+- Fooocus (lllyasviel/Fooocus)
+  Use: Fast, low-VRAM SDXL art generator for clean 2D/3D illustrations.
+- Stable Diffusion WebUI (AUTOMATIC1111/stable-diffusion-webui)
+  Use: Batch image generation via local REST API.
+- IP-Adapter (tencent-ailab/IP-Adapter) & InstantID (InstantID/InstantID)
+  Use: Keep the EXACT same character face, hair, and clothes across episodes.
+- ControlNet (lllyasviel/ControlNet)
+  Use: Control exact character poses and scene framing.
+- Real-ESRGAN (xinntao/Real-ESRGAN)
+  Use: Upscale images to sharp 1080x1920 before adding video effects.
+- Rembg (danielgatis/rembg)
+  Use: Auto-remove backgrounds for layered parallax character motion.
+- Pollinations.ai (Free URL API - No GPU needed)
+  Use: Instant CPU-friendly fallback for 1080x1920 scene generation in Python.
