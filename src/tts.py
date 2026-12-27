@@ -226,24 +226,25 @@ def _synthesize_gemini_tts(
     style: str,
     out_path: Path,
     max_gap_sec: float = 0.65,
-    retries: int = 4,
+    retries: int = 6,
 ) -> tuple[float, list[dict[str, Any]]] | None:
-    """Expressive emotional storytelling TTS via Gemini 3.8 Flash TTS (Free Tier) with GEMINI_API_KEY."""
+    """Expressive emotional storytelling TTS via Gemini 3.8 TTS REST API (real socket timeout, zero hanging threads)."""
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
         return None
     import base64
-    from google import genai
 
-    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 35_000})
+    url = "https://generativelanguage.googleapis.com/v1beta/interactions"
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
     raw_wav = out_path.with_suffix(".gemini.wav")
     clean_display = re.sub(r"\s{2,}", " ", re.sub(r"<[^>]+>", "", text)).strip()
-    from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
+    alt_model = "gemini-3.8-flash-tts" if model == "gemini-3.8-flash-lite-tts" else "gemini-3.8-flash-lite-tts"
 
-    def _call_tts(active_model: str):
-        return client.interactions.create(
-            model=active_model,
-            input=[{
+    for attempt in range(1, retries + 1):
+        active_model = model if attempt % 2 == 1 else alt_model
+        payload = {
+            "model": active_model,
+            "input": [{
                 "type": "user_input",
                 "content": [{
                     "type": "text",
@@ -254,47 +255,43 @@ def _synthesize_gemini_tts(
                     }],
                 }],
             }],
-            response_format={"type": "audio"},
-            generation_config={"speech_config": [{"voice": voice}]},
-        )
-
-    for attempt in range(1, retries + 1):
-        active_model = model if attempt != 3 else "gemini-3.8-flash-tts"
-        ex = ThreadPoolExecutor(max_workers=1)
+            "response_format": {"type": "audio"},
+            "generation_config": {"speech_config": [{"voice": voice}]},
+        }
         try:
-            fut = ex.submit(_call_tts, active_model)
-            interaction = fut.result(timeout=35)
-        except FuturesTimeoutError:
-            ex.shutdown(wait=False, cancel_futures=True)
-            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) timed out after 35s.", flush=True)
-            time.sleep(2.0 * attempt)
-            continue
-        except Exception as exc:
-            ex.shutdown(wait=False, cancel_futures=True)
-            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) failed: {exc}", flush=True)
-            time.sleep(2.0 * attempt)
-            continue
-        ex.shutdown(wait=False)
-        try:
-            audio_data = getattr(getattr(interaction, "output_audio", None), "data", None)
-            if audio_data:
-                out_path.parent.mkdir(parents=True, exist_ok=True)
-                raw_bytes = base64.b64decode(audio_data) if isinstance(audio_data, str) else bytes(audio_data)
-                raw_wav.write_bytes(raw_bytes)
-                try:
-                    tool = _trim_silence(raw_wav, out_path, max_gap_sec=max_gap_sec, tempo=1.0)
-                finally:
-                    if raw_wav.exists():
-                        raw_wav.unlink()
-                dur = get_audio_duration(out_path)
-                print(f"[tts] Gemini-TTS ({active_model}/{voice}, {tool}, gap={max_gap_sec:.2f}s) -> {dur:.3f}s", flush=True)
-                return dur, _estimate_word_timings(clean_display, dur)
-            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) returned empty audio.", flush=True)
-        except FuturesTimeoutError:
-            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) timed out after 35s.", flush=True)
+            resp = requests.post(url, headers=headers, json=payload, timeout=(10, 40))
+            if resp.status_code == 200:
+                body = resp.json()
+                audio_b64 = None
+                for step in body.get("steps", []):
+                    if step.get("type") == "model_output":
+                        for part in step.get("content", []):
+                            if part.get("type") == "audio" and part.get("data"):
+                                audio_b64 = part["data"]
+                if not audio_b64:
+                    oa = body.get("output_audio") or {}
+                    audio_b64 = oa.get("data")
+                if audio_b64:
+                    out_path.parent.mkdir(parents=True, exist_ok=True)
+                    raw_wav.write_bytes(base64.b64decode(audio_b64))
+                    try:
+                        tool = _trim_silence(raw_wav, out_path, max_gap_sec=max_gap_sec, tempo=1.0)
+                    finally:
+                        if raw_wav.exists():
+                            raw_wav.unlink()
+                    dur = get_audio_duration(out_path)
+                    print(f"[tts] Gemini-TTS ({active_model}/{voice}, {tool}, gap={max_gap_sec:.2f}s) -> {dur:.3f}s", flush=True)
+                    # Gentle pacing to stay within free-tier RPM burst limits
+                    time.sleep(5.0)
+                    return dur, _estimate_word_timings(clean_display, dur)
+                print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) empty audio payload.", flush=True)
+            else:
+                print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) HTTP {resp.status_code}: {resp.text[:160]}", flush=True)
+        except requests.Timeout:
+            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) timed out (40s).", flush=True)
         except Exception as exc:
             print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) failed: {exc}", flush=True)
-        time.sleep(2.0 * attempt)
+        time.sleep(min(20.0, 4.0 * attempt))
     return None
 
 
