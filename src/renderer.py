@@ -337,6 +337,51 @@ def probe_duration(media_path: Path) -> float:
     return float(dur)
 
 
+def prepare_external_clip(
+    src_clip: Path,
+    duration: float,
+    out_path: Path,
+    width: int = 1080,
+    height: int = 1920,
+    fps: int = 30,
+    crf: int = 20,
+    preset: str = "veryfast",
+) -> Path:
+    """Normalize an external moving clip (e.g., Google Flow / Colab) to 9:16 exact duration (muted)."""
+    vf = (
+        f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+        f"crop={width}:{height},fps={fps},format=yuv420p"
+    )
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-stream_loop",
+            "-1",
+            "-i",
+            str(src_clip),
+            "-t",
+            f"{duration:.4f}",
+            "-an",
+            "-vf",
+            vf,
+            "-c:v",
+            "libx264",
+            "-preset",
+            preset,
+            "-crf",
+            str(crf),
+            "-pix_fmt",
+            "yuv420p",
+            str(out_path),
+        ],
+        check=True,
+    )
+    return out_path
+
+
 def verify_av_sync(video_path: Path, audio_path: Path, tolerance: float = 0.1) -> tuple[bool, float, float, float]:
     """Verify abs(final_video_duration - final_audio_duration) <= tolerance using ffprobe."""
     v_dur = probe_duration(video_path)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,7 @@ from src.renderer import (
     assemble_final_short,
     detect_scene_keywords,
     mix_master_audio,
+    prepare_external_clip,
     render_scene_clip,
     verify_av_sync,
 )
@@ -139,6 +141,9 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     visual_backends: list[str] = []
     hero_image: Path | None = None
 
+    series_slug = "one_unlucky_boy" if "unlucky_boy" in str(item.get("series_id", "")).lower() else str(item.get("series_id", "series"))
+    external_clips_dir = Path(__file__).resolve().parent / "clips" / series_slug / f"part_{part_num:02d}"
+
     for idx, (scene, vo_dur, aud_path, kw) in enumerate(zip(scenes, audio_durations, voice_files, scene_keywords)):
         img_path = WORK_DIR / f"scene_{idx:02d}.jpg"
         clip_path = WORK_DIR / f"scene_{idx:02d}.mp4"
@@ -149,6 +154,36 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
             clip_dur = vo_dur + xf
         else:
             clip_dur = vo_dur
+
+        # Hybrid Google Flow / Colab moving-clip support: accept scene_01.mp4 (1-based) or scene_00.mp4 (0-based)
+        ext_candidates = [
+            external_clips_dir / f"scene_{idx + 1:02d}.mp4",
+            external_clips_dir / f"scene_{idx:02d}.mp4",
+        ]
+        ext_clip = next((p for p in ext_candidates if p.exists() and p.stat().st_size > 20_000), None)
+        if ext_clip is not None:
+            print(f"[run] Visual {idx + 1}/{len(scenes)}: EXTERNAL MOVING CLIP {ext_clip.name} -> exact {clip_dur:.3f}s")
+            prepare_external_clip(
+                src_clip=ext_clip,
+                duration=clip_dur,
+                out_path=clip_path,
+                width=width,
+                height=height,
+                fps=fps,
+                crf=int(v_cfg.get("crf", 20)),
+                preset=str(v_cfg.get("preset", "veryfast")),
+            )
+            visual_backends.append("external_clip")
+            if hero_image is None:
+                # Extract clean poster frame for thumbnail
+                subprocess.run(
+                    ["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(ext_clip), "-frames:v", "1", "-q:v", "2", str(img_path)],
+                    check=False,
+                )
+                if img_path.exists():
+                    hero_image = img_path
+            scene_clips.append(clip_path)
+            continue
 
         print(f"[run] Visual {idx + 1}/{len(scenes)}: audio={vo_dur:.3f}s, render={clip_dur:.3f}s | fx={sorted(kw) or ['bokeh']}")
         backend = generate_scene_image(
