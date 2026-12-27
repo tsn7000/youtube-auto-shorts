@@ -57,9 +57,11 @@ def _build_prompt(
     lang_label = get_language_label(lang_code)
     niche = ch["niche"]
     style = ch["visual_style"]
-    min_scenes = ch.get("min_scenes", 8)
-    max_scenes = ch.get("max_scenes", 10)
-    target_sec = ch.get("target_duration_seconds", 45)
+    min_scenes = ch.get("min_scenes", 12)
+    max_scenes = ch.get("max_scenes", 15)
+    target_sec = ch.get("target_duration_seconds", 90)
+    min_words = int(target_sec * 2.35)
+    max_words = int(target_sec * 2.75)
 
     trends_block = "\n".join(f"- {t}" for t in trending_signals[:12]) or "- Timeless emotional underdog comeback story"
     past_block = "\n".join(f"- {t}" for t in past_topics[-15:]) or "- (none yet)"
@@ -81,8 +83,8 @@ Decide autonomously:
 2. Decide `total_parts`: either 1 (standalone twist story) or 2 or 3 (cliffhanger series). Prefer 2 or 3 parts when the story builds strong suspense/emotion!
 3. Define a strict `character_bible` in English describing the main character's exact visual appearance (age, hair, clothes, colors, facial features) so EVERY scene keeps the exact same 3D character!
 4. For EACH part:
-   - Target duration: ~{target_sec} seconds (around 95–125 spoken words total across all scenes).
-   - Include {min_scenes} to {max_scenes} fast-paced scenes (each scene narration = 1 short punchy sentence, ~3–5 seconds spoken!).
+   - Target duration: ~{target_sec} seconds (around {min_words}–{max_words} spoken words total across all scenes).
+   - Include {min_scenes} to {max_scenes} fast-paced scenes (each scene narration = 1–2 punchy sentences, ~5–7 seconds spoken!).
    - Scene 1 MUST be a scroll-stopping HOOK in the first 3 seconds (conflict, mystery, or bold statement) with sfx="boom" and motion="zoom_in_fast".
    - Middle scenes alternate camera motions smoothly so it NEVER feels static or boring.
    - If part_number < total_parts: end with a sharp CLIFFHANGER asking viewers to subscribe/follow for the next part (sfx="riser" or "pop").

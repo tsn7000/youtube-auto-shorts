@@ -2,7 +2,7 @@
   {
     "series_id": "series_starter_001",
     "topic": "Broken laptop boy who proved everyone wrong",
-    "why_viral": "Strong relatable underdog hook + silent night grind + emotional cliffhanger driving Part 2 subscribes.",
+    "why_viral": "Deep 90-second emotional underdog comeback hook + relentless silent night grind + family pressure + massive cliffhanger driving Part 2 subscribes.",
     "character_bible": "A determined 20-year-old Indian young man named Aarav with short messy dark hair, warm brown expressive big eyes, wearing a faded navy blue hoodie and round thin glasses, 3D Pixar Disney animation style render, Unreal Engine 5, cinematic volumetric lighting, vertical 9:16 portrait composition, no text, no watermark",
     "language": "hi",
     "mood": "motivational",
@@ -11,7 +11,7 @@
     "status": "pending",
     "scheduled_date": "2026-12-27",
     "title": "सबने कहा तेरे बस की बात नहीं... फिर 3 साल बाद! Part 1 #shorts",
-    "description": "जब पूरी दुनिया आप पर हँसे, तब खामोशी से अपनी कहानी लिखो। Aarav की 3-part animated story का Part 1!\nPart 2 के लिए Subscribe करो!\n\n#shorts #3danimation #motivation #hindistories #success #inspiration #viral",
+    "description": "जब पूरी दुनिया आप पर हँसे, तब खामोशी से अपनी कहानी लिखो। Aarav की 3-part 90-second animated story का Part 1!\nPart 2 के लिए Subscribe करो!\n\n#shorts #3danimation #motivation #hindistories #success #inspiration #viral",
     "tags": [
       "shorts",
       "3danimation",
@@ -23,49 +23,79 @@
     ],
     "scenes": [
       {
-        "narration": "सबने उस पर हँसकर कहा था... तेरे बस की बात नहीं है!",
-        "image_prompt": "3D Pixar Disney animation render, close-up of a determined 20-year-old Indian young man with short messy dark hair, warm brown expressive big eyes, faded navy blue hoodie and round thin glasses, sitting alone in a dark room looking sadly at a cracked old laptop screen, dramatic moody blue shadows with glowing screen light on face, Unreal Engine 5, cinematic depth of field, vertical 9:16 portrait, no text, no watermark",
+        "narration": "सबने उस पर हँसकर कहा था... तेरे बस की बात नहीं है! तू बस ख्वाब देखना बंद कर दे और कोई छोटी सी नौकरी पकड़ ले।",
+        "image_prompt": "3D Pixar Disney animation render, close-up of a determined 20-year-old Indian young man with short messy dark hair, warm brown expressive big eyes, faded navy blue hoodie and round thin glasses, sitting alone in a dark room looking hurt yet resolute at a cracked old laptop screen, dramatic moody blue shadows, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "zoom_in_fast",
         "sfx": "boom"
       },
       {
-        "narration": "जेब खाली थी, लैपटॉप टूटा था, लेकिन उसके सपने बहुत बड़े थे।",
-        "image_prompt": "3D Pixar Disney animation render, medium shot of a 20-year-old Indian young man with messy dark hair, faded navy hoodie, round thin glasses, in a tiny humble room with peeling walls and a single desk lamp casting warm golden light, cracked laptop and stacked notebooks on desk, Unreal Engine 5, emotional lighting, vertical 9:16, no text, no watermark",
+        "narration": "उसकी जेब खाली थी, चप्पलें घिस चुकी थीं, और लैपटॉप की स्क्रीन पर एक बड़ी सी दरार थी। फिर भी उसकी आँखों में कुछ बड़ा करने की आग थी।",
+        "image_prompt": "3D Pixar Disney animation render, medium shot of a 20-year-old Indian young man with messy dark hair, faded navy hoodie, round thin glasses, in a tiny humble room with peeling walls, worn sneakers near the door, single desk lamp casting warm golden glow over a cracked laptop and stacked notebooks, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "pan_right",
         "sfx": "whoosh"
       },
       {
-        "narration": "रात के दो बजे जब पूरा शहर सो जाता, वह चुपचाप सीखता रहता।",
-        "image_prompt": "3D Pixar Disney animation render, over-the-shoulder cinematic angle of a 20-year-old Indian young man with messy dark hair, faded navy blue hoodie, round glasses, intensely studying and typing at 2 AM under a glowing warm desk lamp, rain droplets glowing softly on the dark window behind him, Unreal Engine 5, volumetric light rays, vertical 9:16, no text, no watermark",
-        "motion": "zoom_in_slow",
-        "sfx": "none"
-      },
-      {
-        "narration": "दोस्तों ने उसे पागल कहा, और कई बार उसका साथ भी छोड़ दिया।",
-        "image_prompt": "3D Pixar Disney animation render, 20-year-old Indian young man in faded navy blue hoodie and round thin glasses walking alone on a wet evening street holding a worn backpack, blurry laughing group of friends standing far behind in warm streetlamp glow, melancholy cinematic atmosphere, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "रिश्तेदारों ने हर शादी और हर त्योहार पर उसे ताने मारे। कहते थे, पढ़ाई करके क्या मिला? अब तक तो कुछ कमाना शुरू कर देना चाहिए था।",
+        "image_prompt": "3D Pixar Disney animation render, 20-year-old Indian young man in faded navy blue hoodie and round glasses sitting quietly in a corner while blurry festive relatives whisper and point mockingly in warm orange lights behind him, emotional cinematic tension, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "zoom_out",
         "sfx": "whoosh"
       },
       {
-        "narration": "कई रातें ऐसी आईं जब वह हार मानकर रोने के करीब था।",
-        "image_prompt": "3D Pixar Disney animation render, emotional close-up of a tired 20-year-old Indian young man in faded navy hoodie and round glasses resting his forehead on his folded arms on the wooden desk beside a dim warm lamp and cold tea cup, glistening eyes, Unreal Engine 5, soft bokeh, vertical 9:16, no text, no watermark",
+        "narration": "एक रात घर की बिजली का बिल भी रुक गया। उसकी माँ चुपचाप रसोई में बैठी थीं और कुछ न कहकर भी सब कुछ कह गईं।",
+        "image_prompt": "3D Pixar Disney animation render, emotional dim hallway view, young Indian man in faded navy blue hoodie and round glasses standing silently in doorway watching his tired caring Indian mother in a simple saree sitting beside a faint oil lamp in a humble kitchen, deep poignant lighting, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "zoom_in_slow",
         "sfx": "none"
       },
       {
-        "narration": "पर हर सुबह वह एक ही लाइन दोहराता... अभी खेल खत्म नहीं हुआ!",
-        "image_prompt": "3D Pixar Disney animation render, heroic low-angle shot of a 20-year-old Indian young man in faded navy blue hoodie and round thin glasses standing by an open window as bright golden sunrise rays hit his determined smiling face, dramatic volumetric dust particles in sunlight, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "उसी रात आरव ने कसम खाई... अब शिकायत नहीं होगी, अब सिर्फ़ मेहनत बोलेगी! चाहे जितनी भी रातें जागनी पड़ें, मैं हार नहीं मानूँगा।",
+        "image_prompt": "3D Pixar Disney animation render, dramatic low-angle close-up of a determined 20-year-old Indian young man in faded navy hoodie and round glasses clenching his fist gently beside his glowing cracked laptop, warm amber rim light reflecting in determined eyes, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "diag_zoom",
         "sfx": "whoosh"
       },
       {
-        "narration": "और ठीक तीन सौ साठवीं रात, उसकी स्क्रीन पर एक चमकता मैसेज आया!",
-        "image_prompt": "3D Pixar Disney animation render, dramatic close-up of a 20-year-old Indian young man in faded navy hoodie and round thin glasses looking shocked with wide glowing eyes as intense golden-cyan light radiates upward from his phone onto his face in a dark room, magical floating sparks, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "रात के दो बजे जब पूरा शहर गहरी नींद में डूब जाता, वह छोटे से लैंप की रोशनी में चुपचाप कोडिंग और डिज़ाइन सीखता रहता।",
+        "image_prompt": "3D Pixar Disney animation render, over-the-shoulder cinematic shot of a 20-year-old Indian young man with messy dark hair, faded navy blue hoodie and round glasses typing intensely at 2 AM under a glowing warm desk lamp, rain droplets sparkling on dark window behind him, Unreal Engine 5, volumetric light rays, vertical 9:16, no text, no watermark",
+        "motion": "pan_left",
+        "sfx": "none"
+      },
+      {
+        "narration": "कपड़े वही पुराने रहे, दोस्तों की मस्ती छूट गई, और मोबाइल के सारे फालतू ऐप्स उसने एक-एक करके डिलीट कर दिए।",
+        "image_prompt": "3D Pixar Disney animation render, cozy yet austere montage-style frame of a 20-year-old Indian young man in faded navy hoodie placing his smartphone face-down on a pile of thick notebooks and opening his cracked glowing laptop determinedly, moody indigo and amber tones, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "zoom_in_slow",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "एक दिन बारिश में भीगते हुए उसने अपना पहला प्रोजेक्ट भेजा... लेकिन सामने वाले ने बिना देखे ही उसे रिजेक्ट कर दिया।",
+        "image_prompt": "3D Pixar Disney animation render, 20-year-old Indian young man in faded navy blue hoodie and round glasses walking alone under heavy monsoon rain holding a worn backpack, cold blue streetlamp reflections on wet pavement, heartbroken yet quiet expression, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "zoom_out",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "उस शाम वह सच में टूट चुका था। पहली बार उसकी आँखों से आँसू निकले और उसने लैपटॉप को बंद करके कोने में रख दिया।",
+        "image_prompt": "3D Pixar Disney animation render, emotional close-up of a tired 20-year-old Indian young man in faded navy hoodie and round glasses resting his forehead on folded arms beside a closed dark laptop and cold teacup, glistening tear reflecting soft moonlight, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "तभी माँ ने उसके सिर पर हाथ रखा और धीरे से बोलीं... बेटा, अंधेरा जितना गहरा होता है, सुबह उतनी ही चमकदार आती है।",
+        "image_prompt": "3D Pixar Disney animation render, heartwarming Pixar emotional scene, gentle Indian mother placing a comforting hand on the shoulder of her 20-year-old son Aarav in faded navy blue hoodie and round glasses inside a humble room, soft warm golden light breaking through darkness, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "pan_right",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "अगले सौ दिन उसने बिना रुके हर गलती सुधारी। अब उसके काम में दर्द नहीं, बल्कि जुनून और कमाल की सफाई दिखती थी।",
+        "image_prompt": "3D Pixar Disney animation render, heroic low-angle shot of a 20-year-old Indian young man in faded navy blue hoodie and round thin glasses standing by an open window at golden sunrise smiling with renewed focus, floating golden dust particles in sunbeams, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "diag_zoom",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "और ठीक तीन सौ साठवीं रात, जब वह सो ही रहा था... अचानक उसके फोन पर एक चमकता हुआ ज़रूरी ईमेल आया!",
+        "image_prompt": "3D Pixar Disney animation render, dramatic close-up of a 20-year-old Indian young man in faded navy hoodie and round glasses sitting up shocked with wide glowing eyes as bright golden-cyan light radiates upward from his smartphone onto his face in the dark room, magical floating sparks, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "zoom_in_fast",
         "sfx": "riser"
       },
       {
-        "narration": "उस मैसेज में ऐसा क्या था जिसने सबकी बोलती बंद कर दी? पार्ट टू के लिए अभी सब्सक्राइब करो!",
+        "narration": "उस ईमेल में ऐसी क्या बात लिखी थी जिसने उसकी किस्मत ही पलट दी और सबकी बोलती बंद कर दी? जानने के लिए पार्ट टू अभी सब्सक्राइब करो!",
         "image_prompt": "3D Pixar Disney animation render, epic cinematic silhouette of a confident 20-year-old Indian young man in faded navy blue hoodie holding a glowing smartphone on a rooftop overlooking a sparkling sunrise futuristic Indian city skyline, warm golden rim light, inspirational Pixar finale frame, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "zoom_out",
         "sfx": "pop"
@@ -75,7 +105,7 @@
   {
     "series_id": "series_starter_001",
     "topic": "Broken laptop boy who proved everyone wrong",
-    "why_viral": "Direct payoff to Part 1 cliffhanger + unexpected setback keeping viewers locked in for Part 3.",
+    "why_viral": "Direct 90-second payoff to Part 1 cliffhanger + crushing unexpected setback right before the big presentation.",
     "character_bible": "A determined 20-year-old Indian young man named Aarav with short messy dark hair, warm brown expressive big eyes, wearing a faded navy blue hoodie and round thin glasses, 3D Pixar Disney animation style render, Unreal Engine 5, cinematic volumetric lighting, vertical 9:16 portrait composition, no text, no watermark",
     "language": "hi",
     "mood": "suspense",
@@ -83,8 +113,8 @@
     "part_number": 2,
     "status": "pending",
     "scheduled_date": "2026-12-28",
-    "title": "उस एक मैसेज ने सब बदल दिया... लेकिन तभी आया बड़ा ट्विस्ट! Part 2 #shorts",
-    "description": "Aarav की ज़िंदगी बदलने ही वाली थी कि अचानक इंटरव्यू के दिन एक बहुत बड़ी मुश्किल आ गई! Part 3 के लिए Subscribe करो!\n\n#shorts #3danimation #motivation #twist #hindistories #viral #story",
+    "title": "उस एक ईमेल ने सब बदल दिया... लेकिन तभी आया बड़ा ट्विस्ट! Part 2 #shorts",
+    "description": "Aarav की ज़िंदगी बदलने ही वाली थी कि अचानक प्रेजेंटेशन के दिन एक बहुत बड़ी मुश्किल आ गई! 90-sec Part 3 के लिए Subscribe करो!\n\n#shorts #3danimation #motivation #twist #hindistories #viral #story",
     "tags": [
       "shorts",
       "3danimation",
@@ -96,44 +126,74 @@
     ],
     "scenes": [
       {
-        "narration": "स्क्रीन पर लिखा था... आपका आइडिया हमें पसंद आया, कल सुबह बड़ा प्रेजेंटेशन है!",
-        "image_prompt": "3D Pixar Disney animation render, ecstatic 20-year-old Indian young man in faded navy blue hoodie and round thin glasses jumping with joy holding a glowing smartphone inside his tiny humble room at night, golden warm light swirling around him, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "उस ईमेल में लिखा था... हमें आपका प्रोजेक्ट बेहद पसंद आया है, कल सुबह नौ बजे हमारे बड़े मंच पर लाइव प्रेजेंटेशन है!",
+        "image_prompt": "3D Pixar Disney animation render, ecstatic 20-year-old Indian young man in faded navy blue hoodie and round thin glasses leaping slightly with joy holding a glowing smartphone inside his tiny humble room at night, golden warm light swirling around him, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "zoom_in_fast",
         "sfx": "boom"
       },
       {
-        "narration": "वह पूरी रात अपने टूटे लैपटॉप पर आखिरी तैयारी करता रहा।",
-        "image_prompt": "3D Pixar Disney animation render, dynamic side angle of a 20-year-old Indian young man in faded navy blue hoodie and round glasses working furiously on a glowing cracked laptop surrounded by floating warm hologram sketches and coffee mug, night city outside window, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "आरव ने तुरंत माँ के पैर छुए। माँ की आँखों में पहली बार थकान नहीं, बल्कि गर्व के चमचमाते आँसू थे।",
+        "image_prompt": "3D Pixar Disney animation render, heartwarming Pixar close-up of a proud emotional Indian mother gently holding the face of her happy smiling 20-year-old son Aarav in faded navy blue hoodie and round glasses in a warmly lit humble home, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "zoom_in_slow",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "वह पूरी रात अपने पुराने टूटे लैपटॉप पर आखिरी तैयारी करता रहा। एक-एक स्लाइड, एक-एक नंबर उसने दिल से सँवारा।",
+        "image_prompt": "3D Pixar Disney animation render, dynamic side angle of a 20-year-old Indian young man in faded navy blue hoodie and round glasses working intensely on a glowing cracked laptop surrounded by subtle warm floating sketches and steaming teacup, night city outside window, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "pan_left",
         "sfx": "whoosh"
       },
       {
-        "narration": "लेकिन ठीक सुबह छह बजे... अचानक बिजली गई और लैपटॉप की स्क्रीन काली पड़ गई!",
-        "image_prompt": "3D Pixar Disney animation render, tense dramatic shot of a panicked 20-year-old Indian young man in faded navy hoodie and round glasses staring in horror at a dead smoking black laptop screen with tiny sparks and dark blue power-cut room shadows, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "कमरे के कोने में रखी पुरानी घड़ी सुबह के पाँच बजा रही थी। आरव मुस्कुराया और बोला... बस एक आखिरी सेव बाकी है।",
+        "image_prompt": "3D Pixar Disney animation render, moody close-up of a smiling exhausted 20-year-old Indian young man in faded navy hoodie and round glasses hovering his hand over the Enter key of his worn glowing laptop just before dawn blue light creeps through the window, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "diag_zoom",
+        "sfx": "none"
+      },
+      {
+        "narration": "लेकिन ठीक उसी पल तेज़ बिजली कड़की... घर की सारी बत्ती गई और उसके लैपटॉप से हल्का धुआँ उठकर स्क्रीन काली पड़ गई!",
+        "image_prompt": "3D Pixar Disney animation render, tense dramatic shot of a panicked 20-year-old Indian young man in faded navy hoodie and round glasses staring in horror at a dead smoking black laptop screen with tiny sparks and deep blue power-cut shadows, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "zoom_in_fast",
         "sfx": "boom"
       },
       {
-        "narration": "उसकी पूरे साल की मेहनत एक झटके में फँस चुकी थी।",
-        "image_prompt": "3D Pixar Disney animation render, dramatic overhead shot of a stressed 20-year-old Indian young man in faded navy blue hoodie and round glasses clutching his head beside the dark dead laptop and scattered papers, deep blue moody spotlight, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "उसने पागलों की तरह पावर बटन दबाया, लेकिन स्क्रीन हिली तक नहीं। उसके पूरे साल की मेहनत एक झटके में फँस चुकी थी।",
+        "image_prompt": "3D Pixar Disney animation render, dramatic overhead shot of a stressed 20-year-old Indian young man in faded navy blue hoodie and round glasses clutching his head beside the dark dead laptop and scattered notebooks, deep cold blue spotlight, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "zoom_out",
         "sfx": "whoosh"
       },
       {
-        "narration": "उसी वक्त बाहर तेज़ बारिश शुरू हो गई और उसके पास सिर्फ एक घंटा बचा था।",
-        "image_prompt": "3D Pixar Disney animation render, 20-year-old Indian young man in faded navy hoodie and round glasses running desperately through a heavy monsoon rain street holding his backpack tightly under his hoodie, dramatic glowing car headlights and wet reflections, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "बाहर तेज़ आँधी और बारिश शुरू हो गई। घड़ी में सिर्फ़ एक घंटा बचा था और उसका क्लाउड बैकअप भी अधूरा था।",
+        "image_prompt": "3D Pixar Disney animation render, cinematic shot of heavy monsoon storm outside an open window, curtains blowing wildly behind a worried 20-year-old Indian young man in faded navy hoodie stuffing his notebooks and pen drive into a worn backpack, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "pan_right",
         "sfx": "whoosh"
       },
       {
-        "narration": "जब वह भीगा हुआ बड़े कांच के ऑफिस पहुँचा, तो वही दोस्त सामने खड़े थे जो उस पर हँसते थे।",
-        "image_prompt": "3D Pixar Disney animation render, grand glowing glass corporate lobby, drenched 20-year-old Indian young man in faded navy blue hoodie and round glasses standing boldly while arrogant well-dressed former friends stare shocked in the background, dramatic rim lighting, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "ऑटो मिल नहीं रहा था, इसलिए वह भीगती सड़कों पर पूरी ताकत से दौड़ पड़ा। आज रुकने का मतलब था फिर से तीन साल पीछे चले जाना।",
+        "image_prompt": "3D Pixar Disney animation render, energetic tracking angle of a 20-year-old Indian young man in faded navy hoodie and round glasses sprinting desperately through a flooded evening monsoon street with glowing car headlights and splashing water reflections, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "pan_left",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "आख़िरकार वह हाँफता और पूरी तरह भीगा हुआ उस विशाल कांच के ऑफिस के बाहर पहुँचा, जहाँ दुनिया के सबसे बड़े जज बैठे थे।",
+        "image_prompt": "3D Pixar Disney animation render, awe-inspiring low-angle shot of a drenched tiny figure of a 20-year-old Indian young man in faded navy hoodie and backpack standing outside a towering glowing glass corporate skyscraper in gentle morning mist, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "जैसे ही वह अंदर आया, सामने वही पुराने दोस्त और रिश्तेदार के बेटे खड़े थे जो कभी उस पर हँसते थे। आज वे महँगे सूट में थे।",
+        "image_prompt": "3D Pixar Disney animation render, grand gleaming glass corporate lobby, drenched 20-year-old Indian young man in faded navy blue hoodie and round glasses standing calmly while arrogant well-dressed former friends stare shocked and smirking behind him, dramatic rim light, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "zoom_out",
         "sfx": "riser"
       },
       {
-        "narration": "बिना लैपटॉप उसने स्टेज पर कदम रखा... क्या वह जीत पाया? आख़िरी पार्ट के लिए सब्सक्राइब करो!",
-        "image_prompt": "3D Pixar Disney animation render, dramatic back-lit silhouette of a brave 20-year-old Indian young man in wet faded navy blue hoodie stepping onto a massive bright auditorium stage facing rows of shadowed executives, glowing golden spotlight beam, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "तभी माइक पर उसका नाम गूँजा... आरव, कृपया मंच पर आइए! उसके हाथ में न लैपटॉप था, न स्लाइड, सिर्फ़ एक छोटी सी जेब की डायरी थी।",
+        "image_prompt": "3D Pixar Disney animation render, dramatic close-up of a wet 20-year-old Indian young man in faded navy blue hoodie clutching a small worn pocket notebook tightly against his chest as bright stage doorway light floods across his glasses, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "zoom_in_fast",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "बिना लैपटॉप उसने उस चमकते मंच पर पहला कदम रखा... क्या वह सबकी उम्मीदें जीत पाया? आख़िरी पार्ट के लिए अभी सब्सक्राइब करो!",
+        "image_prompt": "3D Pixar Disney animation render, dramatic backlit silhouette of a brave 20-year-old Indian young man in wet faded navy blue hoodie stepping onto a massive bright auditorium stage facing rows of shadowed executives, glowing golden spotlight beam cutting through dust, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "diag_zoom",
         "sfx": "pop"
       }
@@ -142,7 +202,7 @@
   {
     "series_id": "series_starter_001",
     "topic": "Broken laptop boy who proved everyone wrong",
-    "why_viral": "Huge emotional payoff finale that encourages shares, comments, and binge-watching the full series.",
+    "why_viral": "Unforgettable 90-second emotional payoff finale built for comments, saves, and shares.",
     "character_bible": "A determined 20-year-old Indian young man named Aarav with short messy dark hair, warm brown expressive big eyes, wearing a faded navy blue hoodie and round thin glasses, 3D Pixar Disney animation style render, Unreal Engine 5, cinematic volumetric lighting, vertical 9:16 portrait composition, no text, no watermark",
     "language": "hi",
     "mood": "motivational",
@@ -151,7 +211,7 @@
     "status": "pending",
     "scheduled_date": "2026-12-29",
     "title": "बिना लैपटॉप जीता सबसे बड़ा मंच! Finale Part 3 #shorts",
-    "description": "Aarav की कहानी का सबसे भावुक अंत! जब मेहनत सच्ची हो तो कोई टूटा लैपटॉप या मज़ाक आपको रोक नहीं सकता।\n\n#shorts #3danimation #motivation #finale #hindistories #success #emotional",
+    "description": "Aarav की 3-part कहानी का सबसे भावुक 90-second अंत! जब मेहनत सच्ची हो तो कोई टूटा लैपटॉप या मज़ाक आपको रोक नहीं सकता।\n\n#shorts #3danimation #motivation #finale #hindistories #success #emotional",
     "tags": [
       "shorts",
       "3danimation",
@@ -163,44 +223,74 @@
     ],
     "scenes": [
       {
-        "narration": "जज ने गुस्से से पूछा... बिना लैपटॉप तुम यहां क्या दिखाने आए हो?",
-        "image_prompt": "3D Pixar Disney animation render, intense large boardroom stage, stern silhouetted panel of executives facing a calm wet 20-year-old Indian young man in faded navy blue hoodie and round thin glasses standing alone in a bright spotlight beam, Unreal Engine 5, cinematic tension, vertical 9:16, no text, no watermark",
+        "narration": "बड़े जज ने गुस्से से पूछा... बिना लैपटॉप और बिना स्लाइड्स के तुम इतने बड़े मंच पर हमें क्या दिखाने आए हो?",
+        "image_prompt": "3D Pixar Disney animation render, intense large boardroom auditorium stage, stern silhouetted panel of executives facing a calm wet 20-year-old Indian young man in faded navy blue hoodie and round thin glasses standing alone in a bright spotlight beam, Unreal Engine 5, cinematic tension, vertical 9:16, no text, no watermark",
         "motion": "zoom_in_fast",
         "sfx": "boom"
       },
       {
-        "narration": "लड़के ने मुस्कुराकर कहा... मेरा प्रोजेक्ट स्क्रीन पर नहीं, मेरे दिमाग में है!",
-        "image_prompt": "3D Pixar Disney animation render, heroic close-up of a confident smiling 20-year-old Indian young man in faded navy blue hoodie and round thin glasses speaking calmly with glowing determination in his warm brown eyes, golden cinematic rim light, Unreal Engine 5, vertical 9:16, no text, no watermark",
-        "motion": "zoom_in_slow",
-        "sfx": "whoosh"
-      },
-      {
-        "narration": "उसने सिर्फ एक मार्कर उठाया और पूरे हॉल को खामोश कर दिया।",
-        "image_prompt": "3D Pixar Disney animation render, dramatic wide angle of a 20-year-old Indian young man in faded navy blue hoodie and round glasses drawing bold glowing geometric diagrams and arrows in the air/glass board while captivated audience watches silently, magical golden volumetric light, Unreal Engine 5, vertical 9:16, no text, no watermark",
-        "motion": "pan_right",
-        "sfx": "whoosh"
-      },
-      {
-        "narration": "दस मिनट बाद जब वह रुका, तो पूरे कमरे में सिर्फ तालियों की गूंज थी।",
-        "image_prompt": "3D Pixar Disney animation render, grand auditorium erupting in standing ovation, warm golden confetti lights floating in the air, 20-year-old Indian young man in faded navy blue hoodie and round glasses looking emotional and stunned in the bright center spotlight, Unreal Engine 5, vertical 9:16, no text, no watermark",
-        "motion": "zoom_out",
-        "sfx": "riser"
-      },
-      {
-        "narration": "जो लोग कल उस पर हँसते थे, आज वही उसकी कहानी सुना रहे थे।",
-        "image_prompt": "3D Pixar Disney animation render, proud smiling 20-year-old Indian young man in faded navy blue hoodie and round glasses walking calmly out into golden evening light while stunned former critics applaud respectfully in the blurred background, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "पीछे बैठे वही पुराने दोस्त दबी आवाज़ में हँसने लगे। सबको लगा कि अब आरव घबराकर मंच छोड़कर भाग जाएगा।",
+        "image_prompt": "3D Pixar Disney animation render, blurred audience rows showing smirking well-dressed young rivals whispering to each other while golden stage glare shines across their faces in dramatic suspense lighting, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "pan_left",
         "sfx": "whoosh"
       },
       {
-        "narration": "याद रखना... हालात कितने भी टूटे हों, अपने सपनों को कभी मत तोड़ना!",
-        "image_prompt": "3D Pixar Disney animation render, emotional golden-hour rooftop portrait of a happy 20-year-old Indian young man in navy blue hoodie and round glasses looking peacefully over a breathtaking glowing sunset city with warm flying embers, Pixar movie finale quality, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "लेकिन आरव ने गहरी साँस ली, हल्का मुस्कुराया और माइक में कहा... सर, मेरा प्रोजेक्ट स्क्रीन पर नहीं, मेरे दिल और दिमाग में ज़िंदा है!",
+        "image_prompt": "3D Pixar Disney animation render, heroic close-up of a confident smiling 20-year-old Indian young man in faded navy blue hoodie and round thin glasses speaking calmly into a sleek microphone with glowing determination in his warm brown eyes, golden cinematic rim light, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "zoom_in_slow",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "उसने सिर्फ़ एक काला मार्कर उठाया और कांच के बड़े बोर्ड पर एक ऐसी सीधी लाइन खींची जिसने पूरे हॉल को खामोश कर दिया।",
+        "image_prompt": "3D Pixar Disney animation render, dramatic wide angle of a 20-year-old Indian young man in faded navy blue hoodie and round glasses drawing bold glowing golden geometric diagrams and clean arrows across a giant transparent glass board while the audience watches mesmerized, volumetric light, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "pan_right",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "उसने बताया कि असली समस्या क्या है, लोग कहाँ अटकते हैं, और कैसे उसकी एक छोटी सोच लाखों लोगों का समय बचा सकती है।",
+        "image_prompt": "3D Pixar Disney animation render, dynamic mid-shot of Aarav in faded navy blue hoodie gesturing passionately as warm golden light arcs swirl around his clear visual sketches like living imagination, captivating Pixar storytelling frame, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "diag_zoom",
+        "sfx": "none"
+      },
+      {
+        "narration": "दस मिनट बीत गए... पर किसी ने अपनी पलक तक नहीं झपकाई। जो जज गुस्से में थे, अब वे खुद आगे झुककर उसे सुन रहे थे।",
+        "image_prompt": "3D Pixar Disney animation render, cinematic shot of impressed amazed senior executives leaning forward in their chairs with wide respectful eyes illuminated by warm golden stage glow, Unreal Engine 5, shallow depth of field, vertical 9:16, no text, no watermark",
+        "motion": "zoom_in_slow",
+        "sfx": "none"
+      },
+      {
+        "narration": "और जैसे ही आरव ने अपनी आखिरी लाइन पूरी की... दो सेकंड की खामोशी के बाद पूरे हॉल में सिर्फ़ ज़ोरदार तालियों की गूंज थी!",
+        "image_prompt": "3D Pixar Disney animation render, grand auditorium erupting in standing ovation, warm golden confetti light specks floating everywhere, 20-year-old Indian young man in faded navy blue hoodie and round glasses standing emotional and stunned in the radiant center spotlight, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "zoom_out",
+        "sfx": "riser"
+      },
+      {
+        "narration": "जो दोस्त कल उस पर हँसते थे, आज उनकी नज़रें झुकी हुई थीं। आरव के चेहरे पर घमंड नहीं, बस एक शांत सुकून था।",
+        "image_prompt": "3D Pixar Disney animation render, proud humble smiling 20-year-old Indian young man in faded navy blue hoodie and round glasses walking calmly through warm glowing corridor while stunned former critics applaud respectfully behind in soft bokeh, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "pan_left",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "उस दिन घर पहुँचकर उसने पहला फोन अपनी माँ को लगाया... और जो पहला बड़ा चेक मिला, वह चुपचाप उनके हाथों में रख दिया।",
+        "image_prompt": "3D Pixar Disney animation render, deeply emotional warm golden home scene, happy tearing-up Indian mother hugging her proud smiling 20-year-old son Aarav in faded navy blue hoodie tightly in a softly glowing room, Disney Pixar movie climax quality, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "zoom_in_slow",
+        "sfx": "whoosh"
+      },
+      {
+        "narration": "दोस्तो, जिंदगी में कभी-कभी आपका लैपटॉप टूटता है, लोग साथ छोड़ते हैं, और किस्मत भी इम्तिहान लेती है।",
+        "image_prompt": "3D Pixar Disney animation render, emotional golden-hour rooftop portrait of a peaceful 20-year-old Indian young man in navy blue hoodie and round glasses looking thoughtfully across a breathtaking glowing sunset Indian city with soft flying embers, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "motion": "pan_right",
+        "sfx": "none"
+      },
+      {
+        "narration": "लेकिन याद रखना... हालात कितने भी टूटे हों, अगर आपका हौसला ज़िंदा है, तो एक दिन पूरा जमाना आपके लिए ताली बजाएगा!",
+        "image_prompt": "3D Pixar Disney animation render, inspiring heroic silhouette of Aarav in navy blue hoodie standing confidently facing a radiant rising golden sun over futuristic misty hills and glowing city valley, volumetric clouds and lens flare, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "diag_zoom",
         "sfx": "whoosh"
       },
       {
-        "narration": "अगर इस कहानी ने दिल छुआ हो, तो कमेंट में 'NEVER GIVE UP' लिखो और फॉलो करो!",
-        "image_prompt": "3D Pixar Disney animation render, breathtaking inspiring wide shot from behind a young Indian man in navy blue hoodie standing atop a hill facing a giant radiant rising golden sun illuminating a futuristic valley, warm cinematic clouds and lens flare, Unreal Engine 5, vertical 9:16, no text, no watermark",
+        "narration": "अगर आरव की इस कहानी ने आपका दिल छुआ हो, तो कमेंट में 'NEVER GIVE UP' लिखो, वीडियो को शेयर करो और अगली सीरीज़ के लिए अभी सब्सक्राइब करो!",
+        "image_prompt": "3D Pixar Disney animation render, uplifting radiant finale wide frame of a smiling hopeful 20-year-old Indian young man in navy blue hoodie and round glasses looking forward into warm sunrise light surrounded by glowing floating golden bokeh particles, Unreal Engine 5, vertical 9:16, no text, no watermark",
         "motion": "zoom_in_slow",
         "sfx": "pop"
       }
