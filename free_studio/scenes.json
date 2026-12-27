@@ -1,0 +1,37 @@
+[
+  {
+    "scene_id": "scene_01",
+    "narration_text": "सबने उस पर हँसकर कहा था, तेरे बस की बात नहीं है!",
+    "visual_prompt": "3D Pixar style young Indian man with glasses and navy hoodie staring sadly at a cracked laptop in a dark room, dramatic blue lighting, vertical 9:16",
+    "animation_type": "talking",
+    "sfx_tag": "boom"
+  },
+  {
+    "scene_id": "scene_02",
+    "narration_text": "रात के दो बजे जब पूरा शहर सो जाता, वह चुपचाप मेहनत करता रहता।",
+    "visual_prompt": "3D Pixar style young Indian man in navy hoodie typing intensely under a warm desk lamp at 2 AM, glowing dust particles, vertical 9:16",
+    "animation_type": "broll",
+    "sfx_tag": "whoosh"
+  },
+  {
+    "scene_id": "scene_03",
+    "narration_text": "बाहर तेज़ बारिश शुरू हो गई और उसका पहला प्रोजेक्ट रिजेक्ट हो गया।",
+    "visual_prompt": "3D Pixar style young Indian man in navy hoodie walking alone through heavy monsoon rain street at night, glowing reflections, vertical 9:16",
+    "animation_type": "action",
+    "sfx_tag": "rain"
+  },
+  {
+    "scene_id": "scene_04",
+    "narration_text": "लेकिन ठीक एक साल बाद उसके फोन पर एक चमकता ईमेल आया!",
+    "visual_prompt": "3D Pixar style young Indian man shocked with wide glowing eyes looking at bright golden light from smartphone in dark room, vertical 9:16",
+    "animation_type": "talking",
+    "sfx_tag": "notification"
+  },
+  {
+    "scene_id": "scene_05",
+    "narration_text": "उस दिन पूरी दुनिया ने खड़े होकर उसके लिए तालियाँ बजाईं!",
+    "visual_prompt": "3D Pixar style confident young Indian man in navy hoodie standing in golden sunrise spotlight on a grand stage, confetti sparks, vertical 9:16",
+    "animation_type": "action",
+    "sfx_tag": "riser"
+  }
+]

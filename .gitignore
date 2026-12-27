@@ -8,6 +8,8 @@ temp/
 final.mp4
 thumbnail.jpg
 metadata.json
+free_studio/work/
+free_studio/final_short.mp4
 
 # Python
 __pycache__/

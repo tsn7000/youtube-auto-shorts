@@ -1,0 +1,17 @@
+# Core 100% FREE CPU dependencies (no paid APIs)
+edge-tts>=7.0.0
+pillow>=10.0.0
+numpy>=1.26.0
+requests>=2.31.0
+
+# Optional free CLI / timestamp / scene tools (install when needed)
+# auto-editor>=24.0.0
+# faster-whisper>=1.0.0
+# whisperx
+# scenedetect[opencv]>=0.6.3
+
+# Optional GPU/Colab tools (install inside colab_gpu_studio.ipynb, NOT on CPU runners)
+# torch torchvision torchaudio
+# f5-tts
+# kokoro
+# audiocraft
