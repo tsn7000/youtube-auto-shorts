@@ -8,7 +8,7 @@
     "mood": "emotional",
     "total_parts": 10,
     "part_number": 1,
-    "status": "pending",
+    "status": "uploaded",
     "scheduled_date": "2026-12-27",
     "title": "One Unlucky Boy (Part 1) — क्या वह बदकिस्मत पैदा हुआ था? #Shorts",
     "description": "कुछ लोग हारकर नहीं... बार-बार टूटकर भी खामोशी से उठते हैं। रोहन की सच्ची सी लगने वाली कहानी।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #HeartTouching",
@@ -109,7 +109,10 @@
         "motion": "zoom_in_fast",
         "sfx": "pop"
       }
-    ]
+    ],
+    "video_id": "GEEw9rLiz3Q",
+    "youtube_url": "https://youtube.com/shorts/GEEw9rLiz3Q",
+    "uploaded_at": "2026-12-27T14:28:51.673782+00:00"
   },
   {
     "series_id": "series_unlucky_boy_001",
