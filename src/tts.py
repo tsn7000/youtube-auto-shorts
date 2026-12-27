@@ -15,7 +15,8 @@ VOICE_FALLBACKS = {
     "hi-IN-SwaraNeural": ["hi-IN-MadhurNeural"],
     "mr-IN-AarohiNeural": ["mr-IN-ManoharNeural"],
     "mr-IN-ManoharNeural": ["mr-IN-AarohiNeural"],
-    "en-IN-PrabhatNeural": ["en-IN-NeerjaNeural", "en-US-AvaMultilingualNeural"],
+    "en-IN-PrabhatNeural": ["en-IN-NeerjaExpressiveNeural", "en-IN-NeerjaNeural"],
+    "en-IN-NeerjaExpressiveNeural": ["en-IN-NeerjaNeural", "en-IN-PrabhatNeural"],
 }
 
 
@@ -93,8 +94,8 @@ def _synthesize_gtts_fallback(text: str, lang_prefix: str, out_path: Path) -> tu
     from gtts import gTTS  # type: ignore
 
     lang = lang_prefix if lang_prefix in {"hi", "mr", "en"} else "hi"
-    print(f"[tts] Using gTTS fallback (lang={lang})...")
-    tts = gTTS(text=text, lang=lang, slow=False)
+    print(f"[tts] Using gTTS Indian accent fallback (lang={lang}, tld=co.in)...")
+    tts = gTTS(text=text, lang=lang, tld="co.in", slow=False)
     tts.save(str(out_path))
     duration = get_audio_duration(out_path)
     return duration, _estimate_word_timings(text, duration)

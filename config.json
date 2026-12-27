@@ -21,7 +21,7 @@
     "mr": "mr-IN-AarohiNeural",
     "mr_male": "mr-IN-ManoharNeural",
     "en": "en-IN-PrabhatNeural",
-    "en_female": "en-US-AvaMultilingualNeural"
+    "en_female": "en-IN-NeerjaExpressiveNeural"
   },
   "gemini": {
     "models": [

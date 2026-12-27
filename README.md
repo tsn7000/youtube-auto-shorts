@@ -60,7 +60,8 @@ By default uploads **`unlisted`** jatat (safe testing sathi). Quality आवड�
 - Hindi Female: `hi-IN-SwaraNeural`
 - Marathi Female: `mr-IN-AarohiNeural`
 - Marathi Male: `mr-IN-ManoharNeural`
-- English (India): `en-IN-PrabhatNeural`
+- English (India) Male: `en-IN-PrabhatNeural`
+- English (India) Female Expressive: `en-IN-NeerjaExpressiveNeural`
 
 ---
 
