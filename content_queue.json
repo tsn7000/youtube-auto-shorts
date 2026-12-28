@@ -238,7 +238,7 @@
     "mood": "emotional",
     "total_parts": 10,
     "part_number": 3,
-    "status": "pending",
+    "status": "uploaded",
     "scheduled_date": "2026-12-29",
     "title": "One Unlucky Boy (Part 3) — माँ के टूटे चश्मे का वो सच! #Shorts",
     "description": "जब रोहन ने आधी रात को माँ को चुपचाप सिलाई करते देखा... तो उसकी आँखों से आँसू नहीं रुके।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #MaaKaPyaar",
@@ -339,7 +339,10 @@
         "motion": "zoom_in_fast",
         "sfx": "pop"
       }
-    ]
+    ],
+    "video_id": "eS11ePBK4b0",
+    "youtube_url": "https://youtube.com/shorts/eS11ePBK4b0",
+    "uploaded_at": "2026-12-28T12:09:47.749387+00:00"
   },
   {
     "series_id": "series_unlucky_boy_001",
