@@ -10,6 +10,8 @@ thumbnail.jpg
 metadata.json
 free_studio/work/
 free_studio/final_short.mp4
+*.agnes.url.json
+clips/**/agnes_cache/
 
 # Python
 __pycache__/

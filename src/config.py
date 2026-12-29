@@ -24,7 +24,35 @@ LANGUAGE_LABELS = {
 }
 
 
+def load_dotenv_file(env_path: Path | None = None) -> dict[str, str]:
+    """Load key=value pairs from .env without overriding already-set environment variables."""
+    target = env_path or (ROOT_DIR / ".env")
+    loaded: dict[str, str] = {}
+    if not target.exists():
+        return loaded
+    for raw_line in target.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].strip()
+        if "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip()
+        if not key:
+            continue
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in {'"', "'"}:
+            val = val[1:-1]
+        if key not in os.environ:
+            os.environ[key] = val
+            loaded[key] = val
+    return loaded
+
+
 def load_config() -> dict[str, Any]:
+    load_dotenv_file()
     with open(CONFIG_PATH, "r", encoding="utf-8") as f:
         cfg = json.load(f)
 
@@ -59,6 +87,24 @@ def load_config() -> dict[str, Any]:
         cfg["animation"]["enable_hf_video"] = True
     elif env_hf_anim in {"false", "0", "no"}:
         cfg["animation"]["enable_hf_video"] = False
+
+    agnes_cfg = cfg.setdefault("agnes", {})
+    env_agnes_enabled = os.getenv("AGNES_ENABLED", "").strip().lower()
+    if env_agnes_enabled in {"true", "1", "yes"}:
+        agnes_cfg["enabled"] = True
+    elif env_agnes_enabled in {"false", "0", "no"}:
+        agnes_cfg["enabled"] = False
+    if os.getenv("AGNES_VIDEO_MODEL", "").strip():
+        agnes_cfg["model"] = os.getenv("AGNES_VIDEO_MODEL", "").strip()
+    if os.getenv("AGNES_DOMAIN", "").strip():
+        agnes_cfg["domain"] = os.getenv("AGNES_DOMAIN", "").strip().lower()
+    if os.getenv("AGNES_BASE_URL", "").strip():
+        agnes_cfg["base_url"] = os.getenv("AGNES_BASE_URL", "").strip().rstrip("/")
+    if os.getenv("AGNES_MODE", "").strip().lower() in {"keyframe", "reference", "text"}:
+        agnes_cfg["mode"] = os.getenv("AGNES_MODE", "").strip().lower()
+    env_max_shots = os.getenv("AGNES_MAX_SHOTS", "").strip()
+    if env_max_shots.isdigit():
+        agnes_cfg["max_shots"] = int(env_max_shots)
 
     return cfg
 

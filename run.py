@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from src.agnes_client import AgnesVideoClient
 from src.audio_assets import ensure_assets
 from src.config import (
     OUTPUT_METADATA,
@@ -53,6 +54,8 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     v_cfg = cfg["video"]
     tts_cfg = cfg.get("tts", {})
     anim_cfg = cfg.get("animation", {})
+    agnes_cfg = cfg.get("agnes", {})
+    agnes_client = AgnesVideoClient(agnes_cfg)
     width = int(v_cfg.get("width", 720))
     height = int(v_cfg.get("height", 1280))
     fps = int(v_cfg.get("fps", 24))
@@ -76,11 +79,16 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         else str(item.get("series_id", "series"))
     )
     external_clips_dir = repo_root / "clips" / series_slug / f"part_{part_num:02d}"
+    agnes_cache_dir = external_clips_dir / "agnes_cache"
     keyframes_dir = repo_root / "keyframes" / series_slug / f"part_{part_num:02d}"
     characters_reg = load_characters()
 
     print(f"\n[run] Producing (Audio-First Multi-Character): {item['title']}", flush=True)
-    print(f"[run] Output={width}x{height}@{fps}fps | Audio={audio_sr}Hz stereo | Mood={mood} | Scenes={len(scenes)}", flush=True)
+    print(
+        f"[run] Output={width}x{height}@{fps}fps | Audio={audio_sr}Hz stereo | Mood={mood} | "
+        f"Scenes={len(scenes)} | Agnes={'ON (' + agnes_client.model + ')' if agnes_client.is_enabled else 'OFF (set AGNES_API_KEY in .env)'}",
+        flush=True,
+    )
 
     # === PHASE 1: EMOTIONAL MULTI-CHARACTER VOICEOVER (24 kHz WAV per dialogue line) ===
     tts_out = synthesize_episode_dialogue(
@@ -158,10 +166,11 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         total_duration_override=total_audio_dur,
     )
 
-    # === PHASE 3: CONSISTENT KEYFRAME FIRST + ANTI-MORPHING MOTION + EXACT CLIP SYNC ===
+    # === PHASE 3: CONSISTENT KEYFRAME FIRST + AGNES MULTI-SHOT CLIPS + EXACT SYNC ===
     scene_clips: list[Path] = []
     visual_backends: list[str] = []
     motion_prompts_log: list[dict[str, Any]] = []
+    agnes_stats = {"generated": 0, "cached": 0, "failed": 0}
     hero_image: Path | None = None
 
     for idx, (scene, sc_dur, kw) in enumerate(zip(scenes, scene_durations, scene_keywords)):
@@ -204,6 +213,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         # Always check/save a consistent Keyframe image FIRST for each scene
         saved_kf = keyframes_dir / f"scene_{idx + 1:02d}.jpg"
         ext_clip = external_clips_dir / f"scene_{idx + 1:02d}.mp4"
+        agnes_cached_clip = agnes_cache_dir / f"scene_{idx + 1:02d}.mp4"
         has_ext_clip = ext_clip.exists() and ext_clip.stat().st_size > 20_000
 
         if has_ext_clip:
@@ -249,10 +259,56 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
                 width=width,
                 height=height,
             )
-        visual_backends.append(backend)
         if hero_image is None:
             hero_image = kf_path
 
+        # Check Agnes cache first (resumable), else generate fresh multi-shot clip via Agnes API
+        agnes_clip: Path | None = None
+        if agnes_cached_clip.exists() and agnes_cached_clip.stat().st_size > 20_000:
+            agnes_clip = agnes_cached_clip
+            agnes_stats["cached"] += 1
+            print(
+                f"[run] Visual {idx + 1}/{len(scenes)}: CACHED AGNES CLIP {agnes_cached_clip.name} "
+                f"(muted -an, setpts/cuts -> {clip_dur:.3f}s @ {fps}fps)",
+                flush=True,
+            )
+        elif agnes_client.is_enabled:
+            try:
+                agnes_raw_out = agnes_cache_dir / f"scene_{idx + 1:02d}.mp4"
+                agnes_clip = agnes_client.generate_shot(
+                    prompt=motion_prompt,
+                    out_path=agnes_raw_out,
+                    width=width,
+                    height=height,
+                    duration_sec=int(round(motion_len)),
+                    keyframe_path=kf_path,
+                    reference_image_paths=[ref_img] if ref_img else None,
+                    seed=1000 + part_num * 100 + idx,
+                )
+                if agnes_clip is not None:
+                    agnes_stats["generated"] += 1
+            except Exception as exc:
+                agnes_stats["failed"] += 1
+                print(f"[agnes] Shot {idx + 1}/{len(scenes)} failed: {exc}", flush=True)
+                if not agnes_client.fallback_to_local_render:
+                    raise
+
+        if agnes_clip is not None:
+            prepare_external_clip(
+                src_clip=agnes_clip,
+                duration=clip_dur,
+                out_path=clip_path,
+                width=width,
+                height=height,
+                fps=fps,
+                crf=int(v_cfg.get("crf", 20)),
+                preset=str(v_cfg.get("preset", "veryfast")),
+            )
+            visual_backends.append("agnes_video")
+            scene_clips.append(clip_path)
+            continue
+
+        visual_backends.append(backend)
         is_closeup = "close-up" in scene["image_prompt"].lower() or idx == 0
         animated_clip = try_animate_character(
             image_path=kf_path,
@@ -349,6 +405,8 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         "sync_diff_seconds": round(diff, 4),
         "sync_status": "PASS" if sync_ok else "FAIL",
         "visual_backends": visual_backends,
+        "agnes_model": agnes_client.model if agnes_client.is_enabled else None,
+        "agnes_stats": agnes_stats,
     }
     save_json(OUTPUT_METADATA, metadata)
     print(f"[run] Rendered {OUTPUT_VIDEO} ({OUTPUT_VIDEO.stat().st_size / (1024*1024):.2f} MB, {v_dur:.2f}s, sync={metadata['sync_status']})", flush=True)

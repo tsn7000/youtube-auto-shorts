@@ -74,5 +74,23 @@
     "hf_video_space": "vinthony/SadTalker",
     "max_animated_scenes": 1,
     "clip_duration_sec": 5.0
+  },
+  "agnes": {
+    "enabled": "auto",
+    "domain": "com",
+    "base_url": "",
+    "model": "agnes-video-2.5-flash",
+    "image_host_model": "agnes-image-2.5-flash",
+    "mode": "keyframe",
+    "size": "720P",
+    "clip_duration_sec": 5,
+    "max_shots": 0,
+    "min_submit_interval_sec": 62,
+    "poll_interval_sec": 20,
+    "poll_timeout_sec": 600,
+    "busy_retry_attempts": 4,
+    "busy_retry_delay_sec": 30,
+    "fix_portrait_rotation": true,
+    "fallback_to_local_render": true
   }
 }
