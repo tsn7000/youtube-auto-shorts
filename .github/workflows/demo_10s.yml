@@ -88,19 +88,19 @@ jobs:
           fps = int(v_cfg.get("fps", 24))
           audio_sr = int(v_cfg.get("audio_sample_rate", 48000))
 
-          # Tight 2-shot (~10s total) emotional Hindi demo using Part 5 characters (Rohan + Vikram)
+          # Tight 2-shot (~10-12s total) emotional Hindi demo using Part 5 characters (Rohan + Vikram)
           scenes = [
               {
-                  "narration": "रोहन ने धीमी आवाज़ में पूछा — भाई, तेरे ऑफिस में कोई छोटी जगह खाली है क्या?",
-                  "tts_text": "रोहन ने धीमी आवाज़ में पूछा <short pause> भाई, तेरे ऑफिस में कोई छोटी जगह खाली है क्या?",
+                  "narration": "[ROHAN]: भाई, तेरे ऑफिस में कोई छोटी जगह खाली है क्या?",
+                  "tts_text": "भाई, <short pause> तेरे ऑफिस में कोई छोटी जगह खाली है क्या?",
                   "emotion_style": "vulnerable, soft, hesitant, heartfelt emotional Hindi",
                   "image_prompt": "Close-up of Rohan holding a smartphone to his ear in a dim middle-class room at evening, hopeful tired eyes, soft warm window light, emotional 3D Pixar style",
                   "motion": "zoom_in_slow",
                   "sfx": "whoosh",
               },
               {
-                  "narration": "विक्रम ने ठंडे लहजे में कहा — यार रोहन, यहाँ सब प्रोफेशनल लोग हैं। तू समझेगा नहीं।",
-                  "tts_text": "विक्रम ने ठंडे लहजे में कहा <short pause> यार रोहन, यहाँ सब प्रोफेशनल लोग हैं। <sigh> तू समझेगा नहीं।",
+                  "narration": "[VIKRAM]: यार रोहन, यहाँ सब प्रोफेशनल लोग हैं। तू समझेगा नहीं।",
+                  "tts_text": "यार रोहन, यहाँ सब प्रोफेशनल लोग हैं। <sigh> तू समझेगा नहीं।",
                   "emotion_style": "cold, distant, slightly uncomfortable serious Hindi",
                   "image_prompt": "Vikram standing inside a sleek glass corporate office corridor holding his phone, looking away awkwardly, cool blue evening city lights outside, emotional 3D Pixar style",
                   "motion": "zoom_in_slow",
@@ -168,7 +168,9 @@ jobs:
           agnes_cfg = dict(cfg.get("agnes", {}))
           agnes_cfg["max_shots"] = 2
           agnes_cfg["clip_duration_sec"] = 5
-          agnes_cfg["poll_timeout_sec"] = 420
+          agnes_cfg["busy_retry_attempts"] = 1
+          agnes_cfg["busy_retry_delay_sec"] = 15
+          agnes_cfg["poll_timeout_sec"] = 360
           agnes = AgnesVideoClient(agnes_cfg)
           print(f"Agnes enabled={agnes.is_enabled} | model={agnes.model} | root={agnes.root_url} | mode={agnes.mode}", flush=True)
 

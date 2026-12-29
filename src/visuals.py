@@ -146,6 +146,76 @@ def _fit_vertical(img: Image.Image, width: int = 1080, height: int = 1920) -> Im
     return img.resize((width, height), Image.Resampling.LANCZOS)
 
 
+def _download_agnes_image(prompt: str, out_path: Path, width: int, height: int, seed: int) -> bool:
+    """Generate a vertical 3D Pixar keyframe using Agnes AI's free agnes-image-2.5-flash model."""
+    api_key = os.getenv("AGNES_API_KEY", "").strip()
+    if not api_key:
+        return False
+    domain = os.getenv("AGNES_DOMAIN", "com").strip().lower()
+    root_map = {
+        "com": "https://apihub.agnes-ai.com",
+        "cn": "https://api.agnes-ai.cn",
+        "cn_bak": "https://apihub.agnes-ai.cn",
+    }
+    base_override = os.getenv("AGNES_BASE_URL", "").strip().rstrip("/")
+    if base_override:
+        root = base_override[:-3] if base_override.endswith("/v1") else base_override
+    else:
+        root = root_map.get(domain, root_map["com"])
+    model = os.getenv("AGNES_IMAGE_MODEL", "agnes-image-2.5-flash").strip() or "agnes-image-2.5-flash"
+
+    scale = min(1.0, 1280 / max(width, height, 1))
+    up_w = max(64, int(round(width * scale / 32)) * 32)
+    up_h = max(64, int(round(height * scale / 32)) * 32)
+    size_str = f"{up_w}x{up_h}"
+
+    payload = {
+        "model": model,
+        "prompt": prompt.strip()[:1200],
+        "n": 1,
+        "size": size_str,
+        "extra_body": {"response_format": "url"},
+    }
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    for attempt in range(1, 3):
+        try:
+            resp = requests.post(f"{root}/v1/images/generations", headers=headers, json=payload, timeout=(20, 120))
+            if resp.status_code in {401, 403}:
+                print(f"[visuals] Agnes Image auth HTTP {resp.status_code}; skipping.")
+                return False
+            if resp.status_code == 200:
+                items = (resp.json() or {}).get("data") or []
+                if items:
+                    img_url = str(items[0].get("url") or "").strip()
+                    b64 = str(items[0].get("b64_json") or "").strip()
+                    if img_url.startswith(("http://", "https://")):
+                        dl = requests.get(img_url, timeout=(20, 90))
+                        if dl.status_code == 200 and len(dl.content) > 12_000:
+                            img = Image.open(io.BytesIO(dl.content))
+                            _fit_vertical(img, width, height).save(out_path, "JPEG", quality=93)
+                            # Cache hosted URL so AgnesVideoClient can reuse it without re-uploading
+                            try:
+                                cache_path = out_path.with_name(f"{out_path.name}.agnes.url.json")
+                                cache_path.write_text(
+                                    json.dumps({"url": img_url, "ts": time.time(), "size": size_str}),
+                                    encoding="utf-8",
+                                )
+                            except Exception:
+                                pass
+                            print(f"[visuals] Agnes Image OK ({size_str}): {out_path.name}")
+                            return True
+                    elif b64:
+                        img = Image.open(io.BytesIO(base64.b64decode(b64)))
+                        _fit_vertical(img, width, height).save(out_path, "JPEG", quality=93)
+                        print(f"[visuals] Agnes Image b64 OK ({size_str}): {out_path.name}")
+                        return True
+            print(f"[visuals] Agnes Image HTTP {resp.status_code}: {resp.text[:160]}")
+        except Exception as exc:
+            print(f"[visuals] Agnes Image attempt {attempt} failed: {exc}")
+        time.sleep(3 * attempt)
+    return False
+
+
 def _download_cloudflare_ai(prompt: str, out_path: Path, width: int, height: int) -> bool:
     global _CLOUDFLARE_AUTH_FAILED
     if _CLOUDFLARE_AUTH_FAILED:
@@ -328,6 +398,8 @@ def generate_scene_image(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     seed_int = int(hashlib.md5(f"{scene_index}:{prompt}".encode("utf-8")).hexdigest()[:8], 16) % 999999
 
+    if _download_agnes_image(prompt, out_path, width, height, seed=seed_int):
+        return "agnes_image"
     if _download_cloudflare_ai(prompt, out_path, width, height):
         return "cloudflare_flux"
     if _download_pollinations_auth(prompt, out_path, width, height, seed=seed_int):
