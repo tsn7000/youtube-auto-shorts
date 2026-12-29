@@ -1,0 +1,81 @@
+{
+  "art_style": "3D Pixar Disney style animation render, Unreal Engine 5, realistic soft volumetric lighting, deep emotional storytelling atmosphere, cinematic depth of field, no text, no watermark, no subtitles",
+  "voices": {
+    "narrator": "Puck",
+    "male_lead": "Fenrir",
+    "female_lead": "Aoede",
+    "serious": "Charon",
+    "friend_1": "Orus",
+    "friend_2": "Zephyr"
+  },
+  "characters": {
+    "narrator": {
+      "display_name": "Narrator",
+      "role": "narrator",
+      "voice": "Puck",
+      "aliases": [],
+      "visual_description": ""
+    },
+    "rohan": {
+      "display_name": "Rohan",
+      "role": "male_lead",
+      "voice": "Fenrir",
+      "aliases": ["rohan", "रोहन", "रोहनने", "रोहनला"],
+      "visual_description": "Rohan, an ordinary 21-year-old Indian young man with slightly messy dark black hair, deep soulful tired brown eyes, gentle expressive face, light wheatish skin, clean-shaven with subtle natural brow line, wearing a faded olive-grey cotton hoodie with drawstrings, dark slim jeans, and his late father's thin silver wristwatch on his left wrist"
+    },
+    "maa": {
+      "display_name": "Maa",
+      "role": "female_lead",
+      "voice": "Aoede",
+      "aliases": ["maa", "mother", "माँ", "माता", "आई", "आईने"],
+      "visual_description": "Rohan's mother, a loving tired 48-year-old Indian woman with dark hair tied neatly in a low bun, warm gentle dark eyes, tiny red bindi on her forehead, small pearl earrings, simple cream-and-red-border cotton saree over a muted dark blouse"
+    },
+    "papa": {
+      "display_name": "Papa",
+      "role": "serious",
+      "voice": "Charon",
+      "aliases": ["papa", "father", "पिता", "पिताजी", "पापा", "बाबा"],
+      "visual_description": "Rohan's late father, a kind dignified 50-year-old Indian man with short salt-and-pepper hair, warm steady brown eyes, neat mustache, wearing a simple pale-blue cotton shirt and thin silver wristwatch"
+    },
+    "vikram": {
+      "display_name": "Vikram",
+      "role": "friend_1",
+      "voice": "Orus",
+      "aliases": ["vikram", "विक्रम", "विक्रमने"],
+      "visual_description": "Vikram, a 21-year-old Indian young man with neatly side-parted dark hair, sharp confident brown eyes, clean-shaven face, wearing a crisp light-blue collared button-down shirt and dark trousers"
+    },
+    "older_man": {
+      "display_name": "Mentor",
+      "role": "serious",
+      "voice": "Charon",
+      "aliases": ["older man", "businessman", "mentor", "बुज़ुर्ग", "सर", "मालिक"],
+      "visual_description": "a gentle silver-haired 58-year-old Indian businessman with warm thoughtful eyes, neat short grey beard, wearing a clean beige cotton kurta-shirt with rolled cuffs"
+    },
+    "doctor": {
+      "display_name": "Doctor",
+      "role": "serious",
+      "voice": "Charon",
+      "aliases": ["doctor", "डॉक्टर"],
+      "visual_description": "a calm middle-aged Indian doctor with short dark hair, round thin glasses, compassionate serious expression, wearing a crisp white doctor coat over a dark teal shirt with a stethoscope around his neck"
+    },
+    "guard": {
+      "display_name": "Guard",
+      "role": "friend_2",
+      "voice": "Zephyr",
+      "aliases": ["guard", "गार्ड", "watchman", "चौकीदार"],
+      "visual_description": "a 42-year-old Indian office security guard with neat short hair, subtle mustache, firm neutral expression, wearing a crisp dark navy security uniform shirt with shoulder epaulets"
+    },
+    "aarav": {
+      "display_name": "Aarav",
+      "role": "male_lead",
+      "voice": "Fenrir",
+      "aliases": ["aarav", "आरव"],
+      "visual_description": "Aarav, a determined 20-year-old Indian young man with short messy dark hair, warm brown expressive big eyes, wearing a faded navy blue hoodie and round thin glasses"
+    }
+  },
+  "motion_rules": {
+    "prefix": "Keep all characters' exact faces, hairstyles, and clothing strictly identical to the starting image. Do not morph or change any character.",
+    "clip_min_seconds": 4.0,
+    "clip_max_seconds": 5.0
+  }
+}

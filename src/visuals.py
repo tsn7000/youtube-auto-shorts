@@ -12,11 +12,12 @@ from __future__ import annotations
 import base64
 import hashlib
 import io
+import json
 import os
 import time
 import urllib.parse
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 import numpy as np
 import requests
@@ -25,8 +26,108 @@ from PIL import Image, ImageDraw, ImageFilter
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; youtube-auto-shorts/1.0)"
 }
+CHARACTERS_PATH = Path(__file__).resolve().parent.parent / "characters.json"
+MOTION_LOCK_PREFIX = (
+    "Keep all characters' exact faces, hairstyles, and clothing strictly identical "
+    "to the starting image. Do not morph or change any character."
+)
 _POLLINATIONS_LEGACY_BLOCKED = False
 _CLOUDFLARE_AUTH_FAILED = False
+
+
+def load_characters() -> dict[str, Any]:
+    """Load single source of truth character registry from characters.json."""
+    if CHARACTERS_PATH.exists():
+        return json.loads(CHARACTERS_PATH.read_text(encoding="utf-8"))
+    return {"art_style": "", "characters": {}, "motion_rules": {"prefix": MOTION_LOCK_PREFIX, "clip_max_seconds": 5.0}}
+
+
+def detect_scene_characters(prompt: str, narration: str, registry: dict[str, Any]) -> list[str]:
+    """Return ordered list of recurring character IDs appearing in a scene."""
+    import re
+
+    # Strip possessive prop references (e.g. "his late father's thin silver wristwatch")
+    # so Rohan's watch never falsely injects Papa into solo scenes.
+    cleaned_prompt = re.sub(r"\b(?:his\s+)?(?:late\s+)?father's\s+(?:\w+\s+){0,3}(?:watch|wristwatch|shirt|photo|glasses)\b", "", prompt, flags=re.IGNORECASE)
+    cleaned_narration = re.sub(r"(?:पापा|पिता|पिताजी)\s+की\s+(?:पुरानी\s+|दी\s+हुई\s+)?(?:घड़ी|याद|निशानी)", "", narration)
+    haystack = f"{cleaned_prompt} {cleaned_narration}".lower()
+    # Check primary prompt mentions separately so characters named only as props/memories aren't forced in
+    found: list[str] = []
+    for cid, info in (registry.get("characters") or {}).items():
+        if cid == "narrator":
+            continue
+        aliases = [str(a).lower() for a in (info.get("aliases") or []) if str(a).strip()]
+        matched = False
+        for alias in aliases:
+            if alias.isascii():
+                if re.search(rf"\b{re.escape(alias)}\b", haystack):
+                    matched = True
+                    break
+            elif alias in haystack:
+                matched = True
+                break
+        if matched:
+            found.append(cid)
+    return found
+
+
+def build_keyframe_prompt(
+    scene_prompt: str,
+    narration: str = "",
+    registry: dict[str, Any] | None = None,
+    width: int = 720,
+    height: int = 1280,
+) -> str:
+    """Compose a consistent Keyframe image prompt using locked characters.json visual descriptions."""
+    reg = registry if registry is not None else load_characters()
+    art_style = str(reg.get("art_style") or "").strip()
+    aspect = "vertical 9:16 portrait composition" if height >= width else "horizontal 16:9 widescreen composition"
+
+    matched_ids = detect_scene_characters(scene_prompt, narration, reg)
+    locked_blocks: list[str] = []
+    low_prompt = scene_prompt.lower()
+    for cid in matched_ids:
+        desc = str((reg.get("characters") or {}).get(cid, {}).get("visual_description") or "").strip()
+        # Prepend locked description only when not already spelled out verbatim
+        if desc and desc[:36].lower() not in low_prompt:
+            locked_blocks.append(desc)
+
+    parts = []
+    if locked_blocks:
+        parts.append("LOCKED CHARACTERS: " + "; ".join(locked_blocks))
+    parts.append(scene_prompt.strip())
+    if aspect not in low_prompt:
+        parts.append(aspect)
+    if art_style and "pixar" not in low_prompt:
+        parts.append(art_style)
+    if "no text" not in low_prompt:
+        parts.append("no text, no watermark, no subtitles")
+    return ". ".join(p.rstrip(". ") for p in parts if p)
+
+
+def build_motion_prompt(action_prompt: str, duration_sec: float = 5.0, registry: dict[str, Any] | None = None) -> tuple[str, float]:
+    """Build an anti-morphing Image-to-Video prompt capped to 4-5s with a subtle single action."""
+    reg = registry if registry is not None else load_characters()
+    rules = reg.get("motion_rules") or {}
+    prefix = str(rules.get("prefix") or MOTION_LOCK_PREFIX).strip()
+    min_s = float(rules.get("clip_min_seconds", 4.0))
+    max_s = float(rules.get("clip_max_seconds", 5.0))
+    clamped_dur = max(min_s, min(max_s, float(duration_sec)))
+
+    action = action_prompt.strip().rstrip(".")
+    prompt = f"{prefix} {clamped_dur:.0f}-second subtle single-action shot: {action}."
+    return prompt, clamped_dur
+
+
+def find_character_reference_image(character_ids: list[str], refs_dir: Path | None = None) -> Path | None:
+    """Locate optional saved character reference image for img2img/i2v consistency."""
+    base = refs_dir or (Path(__file__).resolve().parent.parent / "keyframes" / "refs")
+    for cid in character_ids:
+        for ext in (".png", ".jpg", ".jpeg"):
+            p = base / f"{cid}{ext}"
+            if p.exists() and p.stat().st_size > 10_000:
+                return p
+    return None
 
 
 def _fit_vertical(img: Image.Image, width: int = 1080, height: int = 1920) -> Image.Image:

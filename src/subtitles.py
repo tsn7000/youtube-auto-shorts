@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-TAG_RE = re.compile(r"\[FEMALE\]", re.IGNORECASE)
+TAG_RE = re.compile(r"\[(?:FEMALE|[A-Za-z0-9_]+)\]\s*:?|<[^>]+>", re.IGNORECASE)
 
 
 def _fmt_ass_time(seconds: float) -> str:
@@ -29,6 +29,7 @@ def _fmt_ass_time(seconds: float) -> str:
 
 def _ass_escape(text: str) -> str:
     cleaned = TAG_RE.sub("", text)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned)
     return cleaned.replace("{", "(").replace("}", ")").replace("\n", " ").strip()
 
 
@@ -104,8 +105,18 @@ def generate_ass_subtitles(
     aligned_words = align_words_whisperx(master_audio_path, language=language) if master_audio_path else None
     active_events = aligned_words if aligned_words else word_events
 
+    is_vertical = height >= width
+    scale = (height / 1920.0) if is_vertical else (height / 1080.0)
     font_name = "Noto Sans Devanagari" if language in {"hi", "mr"} else "Noto Sans"
-    font_size = 88 if language in {"hi", "mr"} else 92
+    font_size = max(32, int(round((88 if language in {"hi", "mr"} else 92) * scale)))
+    outline = max(3, int(round(10 * scale)))
+    shadow = max(1, int(round(4 * scale)))
+    margin_lr = max(36, int(round(72 * scale)))
+    margin_v = max(70, int(round((440 if is_vertical else 110) * scale)))
+    badge_font = max(18, int(round(42 * scale)))
+    badge_outline = max(6, int(round(16 * scale)))
+    badge_mlr = max(28, int(round(64 * scale)))
+    badge_mv = max(36, int(round((130 if is_vertical else 48) * scale)))
 
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -116,8 +127,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Caption,{font_name},{font_size},&H00FFFFFF,&H0000D7FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,10,4,2,72,72,440,1
-Style: Badge,Noto Sans,42,&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,-1,0,0,0,100,100,2,0,3,16,0,7,64,64,130,1
+Style: Caption,{font_name},{font_size},&H00FFFFFF,&H0000D7FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,{outline},{shadow},2,{margin_lr},{margin_lr},{margin_v},1
+Style: Badge,Noto Sans,{badge_font},&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,-1,0,0,0,100,100,2,0,3,{badge_outline},0,7,{badge_mlr},{badge_mlr},{badge_mv},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

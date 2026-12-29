@@ -16,33 +16,34 @@
     "max_scenes": 15
   },
   "voices": {
-    "hi": "hi-IN-MadhurNeural",
-    "hi_female": "hi-IN-SwaraNeural",
-    "mr": "mr-IN-AarohiNeural",
-    "mr_male": "mr-IN-ManoharNeural",
-    "en": "en-IN-PrabhatNeural",
-    "en_female": "en-IN-NeerjaExpressiveNeural"
+    "narrator": "Puck",
+    "male_lead": "Fenrir",
+    "female_lead": "Aoede",
+    "serious": "Charon",
+    "friend_1": "Orus",
+    "friend_2": "Zephyr"
   },
   "tts": {
     "provider": "gemini_tts",
-    "strict_single_voice": true,
-    "gemini_model": "gemini-3.8-flash-lite-tts",
-    "gemini_max_gap_sec": 0.65,
-    "gemini_style": "deeply emotional, soft, intimate Hindi storyteller speaking slowly from the heart with real human warmth, subtle sadness, and natural breathing pauses",
-    "gemini_voices": {
-      "hi": "Charon",
-      "hi_female": "Kore",
-      "en": "Orus",
-      "en_female": "Aoede"
-    },
-    "pollinations_model": "microsoft/mai-voice-2.1",
-    "pollinations_tempo": 1.0,
-    "pollinations_voices": {
-      "hi": "hi-IN-Arjun",
-      "hi_female": "hi-IN-Kavya",
-      "hi_alt": "hi-IN-Dhruv",
-      "en": "en-IN-Dhruv",
-      "en_female": "en-IN-Priya"
+    "gemini_model": "gemini-3.8-flash-tts",
+    "gemini_fallback_models": [
+      "gemini-3.8-flash-lite-tts",
+      "gemini-3.1-flash-tts-preview",
+      "gemini-2.5-flash-preview-tts"
+    ],
+    "sample_rate": 24000,
+    "pause_between_lines_sec": 0.28,
+    "pause_between_scenes_sec": 0.35,
+    "gemini_max_gap_sec": 0.55,
+    "gemini_style": "deeply emotional, natural storyteller speaking from the heart with expressive human warmth, clear diction, and organic pauses",
+    "per_line_mode": false,
+    "character_voices": {
+      "narrator": "Puck",
+      "male_lead": "Fenrir",
+      "female_lead": "Aoede",
+      "serious": "Charon",
+      "friend_1": "Orus",
+      "friend_2": "Zephyr"
     }
   },
   "gemini": {
@@ -55,20 +56,23 @@
     ]
   },
   "video": {
-    "width": 1080,
-    "height": 1920,
-    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
     "crf": 20,
     "preset": "veryfast",
-    "crossfade_seconds": 0.40,
-    "bgm_volume": 0.10,
-    "sfx_volume": 0.18,
+    "crossfade_seconds": 0.0,
+    "audio_sample_rate": 48000,
+    "bgm_volume": 0.14,
+    "sfx_volume": 0.12,
+    "loudnorm": "I=-16:TP=-1.5:LRA=11",
     "enable_particles": true,
     "enable_vignette": true
   },
   "animation": {
     "enable_hf_video": false,
     "hf_video_space": "vinthony/SadTalker",
-    "max_animated_scenes": 1
+    "max_animated_scenes": 1,
+    "clip_duration_sec": 5.0
   }
 }

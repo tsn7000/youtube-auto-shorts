@@ -341,45 +341,142 @@ def prepare_external_clip(
     src_clip: Path,
     duration: float,
     out_path: Path,
-    width: int = 1080,
-    height: int = 1920,
-    fps: int = 30,
+    width: int = 720,
+    height: int = 1280,
+    fps: int = 24,
     crf: int = 20,
     preset: str = "veryfast",
 ) -> Path:
-    """Normalize an external moving clip (e.g., Google Flow / Colab) to 9:16 exact duration (muted)."""
-    vf = (
+    """Normalize an external moving clip (muted -an) to exact duration via smooth setpts + subtle speaker zoom/crop cuts."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    src_dur = max(0.5, probe_duration(src_clip))
+    target_dur = max(0.25, float(duration))
+    speed_ratio = target_dur / src_dur
+
+    base_fit = (
         f"scale={width}:{height}:force_original_aspect_ratio=increase,"
-        f"crop={width}:{height},fps={fps},format=yuv420p"
+        f"crop={width}:{height}"
+    )
+
+    if 0.55 <= speed_ratio <= 1.85:
+        # Smooth setpts speed adjustment for exact duration match (no harsh cuts)
+        vf = f"{base_fit},setpts={speed_ratio:.6f}*PTS,fps={fps},format=yuv420p"
+        cmd = [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-i", str(src_clip),
+            "-t", f"{target_dur:.4f}",
+            "-an",
+            "-vf", vf,
+            "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
+            "-r", str(fps), "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+            str(out_path),
+        ]
+        subprocess.run(cmd, check=True)
+        return out_path
+
+    # Longer dialogue line: build clean muted base + subtle zoom/crop cuts on active speaker
+    cut_len = max(3.5, min(5.0, src_dur))
+    n_cuts = max(2, int(math.ceil(target_dur / cut_len)))
+    per_cut = target_dur / n_cuts
+    seg_paths: list[Path] = []
+    # Alternate natural wide vs subtle active-speaker close-up framing
+    framings = [
+        base_fit,
+        f"scale={int(width * 1.12)}:{int(height * 1.12)}:force_original_aspect_ratio=increase,"
+        f"crop={width}:{height}:(iw-{width})/2:(ih-{height})*0.28",
+        f"scale={int(width * 1.07)}:{int(height * 1.07)}:force_original_aspect_ratio=increase,"
+        f"crop={width}:{height}:(iw-{width})/2:(ih-{height})*0.35",
+    ]
+    try:
+        for i in range(n_cuts):
+            seg = out_path.with_suffix(f".seg{i}.mp4")
+            seg_ratio = max(0.55, min(1.85, per_cut / src_dur))
+            vf = f"{framings[i % len(framings)]},setpts={seg_ratio:.6f}*PTS,fps={fps},format=yuv420p"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-loglevel", "error",
+                    "-stream_loop", "-1",
+                    "-i", str(src_clip),
+                    "-t", f"{per_cut:.4f}",
+                    "-an",
+                    "-vf", vf,
+                    "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
+                    "-r", str(fps), "-pix_fmt", "yuv420p",
+                    str(seg),
+                ],
+                check=True,
+            )
+            seg_paths.append(seg)
+        list_file = out_path.with_suffix(".concat.txt")
+        list_file.write_text("".join(f"file '{p.resolve()}'\n" for p in seg_paths), encoding="utf-8")
+        try:
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-loglevel", "error",
+                    "-f", "concat", "-safe", "0", "-i", str(list_file),
+                    "-t", f"{target_dur:.4f}",
+                    "-an",
+                    "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
+                    "-r", str(fps), "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                    str(out_path),
+                ],
+                check=True,
+            )
+        finally:
+            if list_file.exists():
+                list_file.unlink()
+    finally:
+        for seg in seg_paths:
+            if seg.exists():
+                seg.unlink()
+    return out_path
+
+
+def concat_dialogue_wavs(
+    wav_files: list[Path],
+    pauses_after: list[float],
+    out_wav: Path,
+    sample_rate: int = 48000,
+) -> tuple[list[float], float]:
+    """Concatenate 24 kHz dialogue WAVs with natural 0.2-0.35s pauses, resampled to 48 kHz stereo."""
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    start_times: list[float] = []
+    inputs: list[str] = []
+    filter_parts: list[str] = []
+    concat_labels: list[str] = []
+    cursor = 0.0
+    in_idx = 0
+
+    for i, (wf, pause_s) in enumerate(zip(wav_files, pauses_after)):
+        dur = probe_duration(wf)
+        start_times.append(cursor)
+        inputs.extend(["-i", str(wf)])
+        filter_parts.append(f"[{in_idx}:a]aresample={sample_rate},aformat=sample_rates={sample_rate}:channel_layouts=stereo[d{i}]")
+        concat_labels.append(f"[d{i}]")
+        in_idx += 1
+        cursor += dur
+        if pause_s > 0.01:
+            filter_parts.append(
+                f"anullsrc=r={sample_rate}:cl=stereo:d={pause_s:.4f}[p{i}]"
+            )
+            concat_labels.append(f"[p{i}]")
+            cursor += pause_s
+
+    filter_parts.append(
+        f"{''.join(concat_labels)}concat=n={len(concat_labels)}:v=0:a=1[dlg_raw]"
     )
     subprocess.run(
         [
-            "ffmpeg",
-            "-y",
-            "-loglevel",
-            "error",
-            "-stream_loop",
-            "-1",
-            "-i",
-            str(src_clip),
-            "-t",
-            f"{duration:.4f}",
-            "-an",
-            "-vf",
-            vf,
-            "-c:v",
-            "libx264",
-            "-preset",
-            preset,
-            "-crf",
-            str(crf),
-            "-pix_fmt",
-            "yuv420p",
-            str(out_path),
+            "ffmpeg", "-y", "-loglevel", "error",
+            *inputs,
+            "-filter_complex", ";".join(filter_parts),
+            "-map", "[dlg_raw]",
+            "-ar", str(sample_rate), "-ac", "2",
+            str(out_wav),
         ],
         check=True,
     )
-    return out_path
+    return start_times, probe_duration(out_wav)
 
 
 def verify_av_sync(video_path: Path, audio_path: Path, tolerance: float = 0.1) -> tuple[bool, float, float, float]:
@@ -400,15 +497,45 @@ def _concat_with_xfade(
     clips: list[Path],
     audio_durations: list[float],
     out_video: Path,
-    crossfade: float = 0.25,
+    crossfade: float = 0.0,
+    fps: int = 24,
     crf: int = 20,
     preset: str = "veryfast",
 ) -> None:
-    """Stitch clips via ffmpeg-python xfade so total duration strictly equals sum(audio_durations)."""
+    """Stitch muted video clips strictly matching audio durations (straight concat when crossfade<=0, xfade otherwise)."""
     import ffmpeg
 
     if len(clips) == 1:
-        out_video.write_bytes(clips[0].read_bytes())
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-i", str(clips[0]), "-an",
+                "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
+                "-r", str(fps), "-pix_fmt", "yuv420p",
+                str(out_video),
+            ],
+            check=True,
+        )
+        return
+
+    if crossfade <= 0.01:
+        list_file = out_video.with_suffix(".concat.txt")
+        list_file.write_text("".join(f"file '{c.resolve()}'\n" for c in clips), encoding="utf-8")
+        try:
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-loglevel", "error",
+                    "-f", "concat", "-safe", "0", "-i", str(list_file),
+                    "-an",
+                    "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
+                    "-r", str(fps), "-pix_fmt", "yuv420p",
+                    str(out_video),
+                ],
+                check=True,
+            )
+        finally:
+            if list_file.exists():
+                list_file.unlink()
         return
 
     streams = [ffmpeg.input(str(c)).video for c in clips]
@@ -416,7 +543,6 @@ def _concat_with_xfade(
     cur = streams[0]
     offset = 0.0
     for i in range(1, len(streams)):
-        # Single source of truth: exact preceding audio duration
         offset += float(audio_durations[i - 1])
         transition = transitions[(i - 1) % len(transitions)]
         xf = min(crossfade, max(0.05, float(audio_durations[i - 1]) * 0.28), max(0.05, float(audio_durations[i]) * 0.28))
@@ -424,7 +550,7 @@ def _concat_with_xfade(
 
     (
         ffmpeg
-        .output(cur, str(out_video), vcodec="libx264", preset=preset, crf=crf, pix_fmt="yuv420p")
+        .output(cur, str(out_video), vcodec="libx264", preset=preset, crf=crf, r=fps, pix_fmt="yuv420p")
         .overwrite_output()
         .run(quiet=True)
     )
@@ -443,12 +569,15 @@ def mix_master_audio(
     mood: str,
     mixed_audio_out: Path,
     cfg: dict[str, Any],
+    total_duration_override: float | None = None,
 ) -> Path:
-    """Mix Voice (0dB), BGM (-20dB sidechain-ducked), and keyword SFX (-15dB) into mixed_audio.wav."""
+    """Resample dialogue to 48 kHz stereo, normalize loudnorm=I=-16:TP=-1.5:LRA=11, and mix soft BGM (0.14)."""
     v_cfg = cfg["video"]
-    bgm_vol = float(v_cfg.get("bgm_volume", 0.10))   # -20 dB
-    sfx_vol = float(v_cfg.get("sfx_volume", 0.18))   # ~ -15 dB
-    total_dur = float(sum(audio_durations))
+    sr = int(v_cfg.get("audio_sample_rate", 48000))
+    bgm_vol = float(v_cfg.get("bgm_volume", 0.14))
+    sfx_vol = float(v_cfg.get("sfx_volume", 0.12))
+    loudnorm_cfg = str(v_cfg.get("loudnorm", "I=-16:TP=-1.5:LRA=11"))
+    total_dur = float(total_duration_override if total_duration_override is not None else sum(audio_durations))
 
     audio_inputs: list[str] = []
     filter_parts: list[str] = []
@@ -459,19 +588,18 @@ def mix_master_audio(
         audio_inputs.extend(["-i", str(vf)])
         delay_ms = max(0, int(round(start_t * 1000)))
         lbl = f"[vo{idx}]"
-        filter_parts.append(f"[{input_idx}:a]adelay={delay_ms}|{delay_ms},volume=1.0{lbl}")
+        filter_parts.append(f"[{input_idx}:a]aresample={sr},adelay={delay_ms}|{delay_ms},volume=1.0{lbl}")
         voice_labels.append(lbl)
         input_idx += 1
 
-    # Primary Voiceover: broadcast warmth EQ + gentle compression + 0 dB normalized clear speech, 44.1 kHz stereo
+    # Primary dialogue track: clean warmth + loudnorm=I=-16:TP=-1.5:LRA=11, 48 kHz stereo
     filter_parts.append(
         f"{''.join(voice_labels)}amix=inputs={len(voice_labels)}:duration=longest:dropout_transition=0:normalize=0,"
         f"apad=whole_dur={total_dur:.4f},atrim=0:{total_dur:.4f},"
-        f"highpass=f=75,equalizer=f=180:width_type=o:width=1.2:g=3.0,"
-        f"equalizer=f=3200:width_type=o:width=1.5:g=2.0,"
-        f"acompressor=threshold=-20dB:ratio=2.5:attack=15:release=140:makeup=2dB,"
-        f"loudnorm=I=-14:TP=-1.5:LRA=11,"
-        f"aformat=sample_rates=44100:channel_layouts=stereo[vo_norm]"
+        f"highpass=f=75,equalizer=f=180:width_type=o:width=1.2:g=2.5,"
+        f"equalizer=f=3200:width_type=o:width=1.5:g=1.8,"
+        f"loudnorm={loudnorm_cfg},"
+        f"aformat=sample_rates={sr}:channel_layouts=stereo[vo_norm]"
     )
     mix_labels = ["[vo_norm]"]
 
@@ -482,26 +610,25 @@ def mix_master_audio(
         audio_inputs.extend(["-stream_loop", "-1", "-i", str(bgm_file)])
         bgm_idx = input_idx
         input_idx += 1
-        fade_out_start = max(0.0, total_dur - 1.4)
+        fade_in_d = min(1.0, total_dur * 0.1)
+        fade_out_d = min(1.8, total_dur * 0.15)
+        fade_out_start = max(0.0, total_dur - fade_out_d)
         filter_parts.append(
-            f"[{bgm_idx}:a]atrim=0:{total_dur:.4f},asetpts=PTS-STARTPTS,"
+            f"[{bgm_idx}:a]aresample={sr},atrim=0:{total_dur:.4f},asetpts=PTS-STARTPTS,"
+            f"aformat=sample_rates={sr}:channel_layouts=stereo,"
             f"volume={bgm_vol:.3f},"
-            f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.4f}:d=1.4[bgm_raw]"
+            f"afade=t=in:st=0:d={fade_in_d:.2f},afade=t=out:st={fade_out_start:.4f}:d={fade_out_d:.2f}[bgm_raw]"
         )
-        filter_parts.append("[vo_norm]asplit=2[vo_main][vo_sc]")
-        filter_parts.append(
-            "[bgm_raw][vo_sc]sidechaincompress=threshold=0.03:ratio=4:attack=40:release=360[bgm_duck]"
-        )
-        mix_labels = ["[vo_main]", "[bgm_duck]"]
+        mix_labels.append("[bgm_raw]")
 
     sfx_events: list[tuple[str, float, float]] = []
     for sfx_name, start_t, kw, sc_dur in zip(scene_sfx, scene_start_times, scene_keywords, audio_durations):
         if sfx_name and sfx_name != "none":
-            sfx_events.append((sfx_name, max(0.0, start_t - (0.12 if sfx_name == "whoosh" else 0.0)), sfx_vol))
+            sfx_events.append((sfx_name, max(0.0, start_t - (0.08 if sfx_name == "whoosh" else 0.0)), sfx_vol))
         if "rain" in kw:
-            sfx_events.append(("rain", start_t, sfx_vol * 0.72))
+            sfx_events.append(("rain", start_t, sfx_vol * 0.65))
         if "notification" in kw:
-            sfx_events.append(("notification", start_t + min(1.0, sc_dur * 0.25), sfx_vol * 0.95))
+            sfx_events.append(("notification", start_t + min(1.0, sc_dur * 0.25), sfx_vol * 0.85))
 
     for idx, (sfx_name, offset_sec, vol) in enumerate(sfx_events):
         sfx_path = SFX_DIR / f"{sfx_name}.mp3"
@@ -512,7 +639,10 @@ def mix_master_audio(
         input_idx += 1
         delay_ms = int(round(offset_sec * 1000))
         lbl = f"[sfx{idx}]"
-        filter_parts.append(f"[{s_idx}:a]adelay={delay_ms}|{delay_ms},volume={vol:.3f}{lbl}")
+        filter_parts.append(
+            f"[{s_idx}:a]aresample={sr},aformat=sample_rates={sr}:channel_layouts=stereo,"
+            f"adelay={delay_ms}|{delay_ms},volume={vol:.3f}{lbl}"
+        )
         mix_labels.append(lbl)
 
     filter_parts.append(
@@ -522,21 +652,13 @@ def mix_master_audio(
 
     subprocess.run(
         [
-            "ffmpeg",
-            "-y",
-            "-loglevel",
-            "error",
+            "ffmpeg", "-y", "-loglevel", "error",
             *audio_inputs,
-            "-filter_complex",
-            ";".join(filter_parts),
-            "-map",
-            "[aout]",
-            "-t",
-            f"{total_dur:.4f}",
-            "-ar",
-            "44100",
-            "-ac",
-            "2",
+            "-filter_complex", ";".join(filter_parts),
+            "-map", "[aout]",
+            "-t", f"{total_dur:.4f}",
+            "-ar", str(sr),
+            "-ac", "2",
             str(mixed_audio_out),
         ],
         check=True,
@@ -555,16 +677,19 @@ def assemble_final_short(
     cfg: dict[str, Any],
     work_dir: Path,
 ) -> Path:
-    """Concatenate scenes via ffmpeg-python, burn #FFD700 ASS subtitles, and merge mixed_audio.wav."""
+    """Concatenate muted clips, burn #FFD700 ASS subtitles, export 720x1280/1280x720 24fps H.264 yuv420p AAC 192k +faststart."""
     import ffmpeg
 
     v_cfg = cfg["video"]
-    crossfade = float(v_cfg.get("crossfade_seconds", 0.25))
+    width = int(v_cfg.get("width", 720))
+    height = int(v_cfg.get("height", 1280))
+    fps = int(v_cfg.get("fps", 24))
+    crossfade = float(v_cfg.get("crossfade_seconds", 0.0))
     crf = int(v_cfg.get("crf", 20))
     preset = str(v_cfg.get("preset", "veryfast"))
 
     merged_video = work_dir / "merged_silent.mp4"
-    _concat_with_xfade(scene_clips, audio_durations, merged_video, crossfade=crossfade, crf=crf, preset=preset)
+    _concat_with_xfade(scene_clips, audio_durations, merged_video, crossfade=crossfade, fps=fps, crf=crf, preset=preset)
 
     in_v = ffmpeg.input(str(merged_video))
     in_a = ffmpeg.input(str(mixed_audio))
@@ -578,9 +703,12 @@ def assemble_final_short(
             vcodec="libx264",
             preset=preset,
             crf=crf,
+            r=fps,
             pix_fmt="yuv420p",
             acodec="aac",
             audio_bitrate="192k",
+            ar=int(v_cfg.get("audio_sample_rate", 48000)),
+            ac=2,
             shortest=None,
             movflags="+faststart",
         )
@@ -588,6 +716,6 @@ def assemble_final_short(
         .run(quiet=True)
     )
 
-    thumb = Image.open(thumbnail_source).convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS)
+    thumb = Image.open(thumbnail_source).convert("RGB").resize((width, height), Image.Resampling.LANCZOS)
     thumb.save(thumbnail_out, "JPEG", quality=92)
     return out_video

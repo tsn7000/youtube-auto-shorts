@@ -1,33 +1,114 @@
-"""Studio-quality Audio-First TTS with auto-editor silence trimming and single-voice lock.
+"""Emotional multi-character TTS powered by google-genai SDK (gemini-3.8-flash-tts).
 
-Rules enforced:
-- Uses ONE single fixed voice_id across the entire narration.
-- Never switches voices randomly — switches to the configured female voice ONLY when an
-  explicit `[FEMALE]` tag appears in the narration text (and strips the tag before speaking).
-- Trims dead silence > 0.35s on EVERY generated clip via `WyattBlue/auto-editor` (when installed)
-  or FFmpeg `silenceremove`, then rescales word timestamps and measures exact duration via ffprobe.
+Replaces edge-tts and gTTS completely:
+- Reads GEMINI_API_KEY from environment variables.
+- Auto-detects script language (Marathi vs Hindi) across the episode.
+- Assigns a consistent prebuilt voice per character from characters.json across ALL episodes:
+    narrator -> Puck
+    male_lead -> Fenrir
+    female_lead -> Aoede
+    serious / deep / villain -> Charon
+    friend_1 -> Orus
+    friend_2 -> Zephyr
+- Adds scene-appropriate emotional `style` annotations in `speech_metadata` plus inline vocal
+  cues (<laugh>, <sigh>, <short pause>, <breath>) stripped from displayed subtitles.
+- Outputs 24 kHz mono 16-bit PCM WAV per dialogue line.
+- Batches lines by unique speaker voice (1 SDK call per speaking character per episode) so
+  multi-character episodes stay safely under Gemini Free Tier daily request limits (10 RPD/model),
+  with optional per-line mode via GEMINI_TTS_PER_LINE=true.
 """
 from __future__ import annotations
 
-import asyncio
+import base64
+import io
 import json
 import os
 import re
-import shutil
 import subprocess
+import threading
 import time
+import wave
 from pathlib import Path
 from typing import Any
 
-import edge_tts
 import ffmpeg
-import requests
+from google import genai
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+CHARACTERS_PATH = ROOT_DIR / "characters.json"
+
+SAMPLE_RATE_24K = 24000
+INLINE_TAG_RE = re.compile(r"<[^>]+>")
 FEMALE_TAG_RE = re.compile(r"\[FEMALE\]", re.IGNORECASE)
+EXPLICIT_SPEAKER_RE = re.compile(r"^\s*\[([A-Za-z0-9_]+)\]\s*:?\s*(.+)$", re.DOTALL)
+
+# Common Devanagari cues distinguishing Marathi from Hindi reliably
+_MARATHI_WORDS = {
+    "आहे", "आहेत", "नाही", "नाहीत", "आणि", "पण", "त्याने", "त्याची", "त्याचा", "त्याचे",
+    "तिने", "तिची", "मला", "तुम्ही", "तुला", "माझी", "माझा", "आईने", "होते", "होता",
+    "झाले", "झाला", "झाली", "काय", "कसे", "कधी", "आता", "पुढे", "मग", "म्हणून", "म्हणाली",
+    "म्हणाला", "पाहिजे", "करायचे", "केले", "केला", "घरात", "मध्ये", "वर", "ह्या", "त्याला",
+}
+_HINDI_WORDS = {
+    "है", "हैं", "था", "थी", "थे", "नहीं", "और", "लेकिन", "पर", "उसने", "उसकी", "उसका",
+    "उसके", "उसको", "मुझे", "तुम", "मैं", "माँ", "क्योंकि", "फिर", "गया", "गई", "गए",
+    "रहा", "रही", "रहे", "बोला", "बोली", "बोले", "कहा", "कही", "किया", "किये", "क्या",
+    "कैसे", "अब", "जब", "तब", "भी", "था", "थी", "होगा", "होगी", "लिए", "साथ",
+}
+
+DEFAULT_CHARACTER_VOICES: dict[str, str] = {
+    "narrator": "Puck",
+    "male_lead": "Fenrir",
+    "female_lead": "Aoede",
+    "serious": "Charon",
+    "friend_1": "Orus",
+    "friend_2": "Zephyr",
+}
+
+
+def load_characters_registry() -> dict[str, Any]:
+    if CHARACTERS_PATH.exists():
+        return json.loads(CHARACTERS_PATH.read_text(encoding="utf-8"))
+    return {
+        "voices": dict(DEFAULT_CHARACTER_VOICES),
+        "characters": {
+            "narrator": {"display_name": "Narrator", "role": "narrator", "voice": "Puck", "aliases": []}
+        },
+    }
+
+
+def strip_inline_tags(text: str) -> str:
+    """Remove inline vocal tags (<sigh>, <laugh>, <short pause>) and [TAG] prefixes for clean captions."""
+    cleaned = FEMALE_TAG_RE.sub("", text)
+    cleaned = INLINE_TAG_RE.sub("", cleaned)
+    cleaned = re.sub(r"^\s*\[[A-Za-z0-9_]+\]\s*:?\s*", "", cleaned)
+    return re.sub(r"\s{2,}", " ", cleaned).strip()
+
+
+def detect_script_language(text: str, hint: str = "hi") -> str:
+    """Auto-detect Marathi ('mr') vs Hindi ('hi') from Devanagari script text."""
+    if not text or not text.strip():
+        return hint or "hi"
+    if "ळ" in text or "ॲ" in text:
+        return "mr"
+    tokens = re.findall(r"[\u0900-\u097F]+", text)
+    if not tokens:
+        return hint if hint in {"hi", "mr", "en"} else "en"
+    mr_score = sum(1 for t in tokens if t in _MARATHI_WORDS)
+    hi_score = sum(1 for t in tokens if t in _HINDI_WORDS)
+    if mr_score > hi_score:
+        return "mr"
+    if hi_score > mr_score:
+        return "hi"
+    return hint if hint in {"hi", "mr"} else "hi"
+
+
+def _lang_name(lang_code: str) -> str:
+    return {"mr": "Marathi", "hi": "Hindi", "en": "Indian English"}.get(lang_code, "Hindi")
 
 
 def get_audio_duration(audio_path: Path) -> float:
-    """Read exact media duration in seconds using kkroening/ffmpeg-python (ffprobe)."""
+    """Read exact media duration in seconds via ffmpeg-python (ffprobe)."""
     probe = ffmpeg.probe(str(audio_path))
     dur = probe.get("format", {}).get("duration")
     if dur is None:
@@ -38,78 +119,53 @@ def get_audio_duration(audio_path: Path) -> float:
     return float(dur)
 
 
-def parse_voice_tag(text: str, default_voice: str, female_voice: str) -> tuple[str, str]:
-    """Return (clean_text, voice_id); switches to female_voice ONLY if [FEMALE] tag is present."""
-    if FEMALE_TAG_RE.search(text):
-        cleaned = re.sub(r"\s{2,}", " ", FEMALE_TAG_RE.sub("", text)).strip()
-        return cleaned, female_voice
-    return text.strip(), default_voice
+def _ensure_wav_24k_mono(raw: bytes, sample_rate: int = SAMPLE_RATE_24K) -> bytes:
+    """Guarantee a valid 24 kHz mono 16-bit PCM WAV byte payload (handles raw audio/l16 PCM too)."""
+    if raw[:4] == b"RIFF":
+        return raw
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(raw)
+    return buf.getvalue()
 
 
-def _trim_silence(raw_path: Path, out_path: Path, max_gap_sec: float = 0.35, tempo: float = 1.0) -> str:
-    """Trim dead silence > 0.35s via auto-editor (preferred) or FFmpeg silenceremove."""
-    safe_tempo = max(0.85, min(1.5, float(tempo)))
-    trim_input = raw_path
-    used_tool = "ffmpeg_silenceremove"
-
-    if shutil.which("auto-editor"):
-        ae_out = out_path.with_suffix(".ae.mp3")
-        try:
-            subprocess.run(
-                [
-                    "auto-editor",
-                    str(raw_path),
-                    "--silent-speed",
-                    "99999",
-                    "--margin",
-                    f"{min(0.12, max_gap_sec / 3):.2f}sec",
-                    "--no-open",
-                    "-o",
-                    str(ae_out),
-                ],
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-            if ae_out.exists() and ae_out.stat().st_size > 1000:
-                trim_input = ae_out
-                used_tool = "auto-editor"
-        except Exception as exc:
-            print(f"[tts] auto-editor fallback ({exc}); using FFmpeg silenceremove.")
-
-    try:
-        if used_tool == "auto-editor" and abs(safe_tempo - 1.0) < 0.01:
-            shutil.move(str(trim_input), str(out_path))
-            return used_tool
-
-        af_chain = []
-        if used_tool != "auto-editor":
-            af_chain.append(
-                "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-50dB:"
-                f"stop_periods=-1:stop_silence={max_gap_sec:.2f}:stop_threshold=-50dB"
-            )
-        if abs(safe_tempo - 1.0) >= 0.01:
-            af_chain.append(f"atempo={safe_tempo:.3f}")
-
-        (
-            ffmpeg
-            .input(str(trim_input))
-            .output(str(out_path), af=",".join(af_chain), acodec="libmp3lame", audio_bitrate="160k")
-            .overwrite_output()
-            .run(quiet=True)
-        )
-        return used_tool
-    finally:
-        if used_tool == "auto-editor" and trim_input.exists() and trim_input != out_path:
-            trim_input.unlink()
+def _write_wav_24k_mono(src_path: Path, out_wav: Path, max_gap_sec: float = 0.55) -> None:
+    """Normalize any audio file to crisp 24 kHz mono 16-bit PCM WAV with gentle dead-air trimming."""
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    af = (
+        f"silenceremove=start_periods=1:start_silence=0.06:start_threshold=-52dB:"
+        f"stop_periods=-1:stop_silence={max_gap_sec:.2f}:stop_threshold=-52dB"
+    )
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-i",
+            str(src_path),
+            "-af",
+            af,
+            "-ar",
+            str(SAMPLE_RATE_24K),
+            "-ac",
+            "1",
+            "-sample_fmt",
+            "s16",
+            str(out_wav),
+        ],
+        check=True,
+    )
 
 
 def _estimate_word_timings(text: str, duration: float) -> list[dict[str, Any]]:
-    """Pause-aware proportional word timings used only when WordBoundary/WhisperX are unavailable."""
-    words = [w for w in text.split() if w.strip()]
+    """Pause-aware proportional word timings for caption highlighting."""
+    words = [w for w in strip_inline_tags(text).split() if w.strip()]
     if not words:
         return []
-
     weights: list[float] = []
     for w in words:
         base = max(1.4, float(len(w)))
@@ -120,10 +176,9 @@ def _estimate_word_timings(text: str, duration: float) -> list[dict[str, Any]]:
         elif w.endswith((",", ";", ":", "—")):
             base += 1.8
         weights.append(base)
-
     total_w = sum(weights)
-    lead_in = 0.04
-    usable = max(0.20, duration - 0.10)
+    lead_in = 0.03
+    usable = max(0.20, duration - 0.08)
     cur = lead_in
     timings: list[dict[str, Any]] = []
     for w, wt in zip(words, weights):
@@ -134,222 +189,294 @@ def _estimate_word_timings(text: str, duration: float) -> list[dict[str, Any]]:
     return timings
 
 
-def _rescale_word_timings(words: list[dict[str, Any]], raw_dur: float, trimmed_dur: float) -> list[dict[str, Any]]:
-    """Re-align edge-tts WordBoundary timestamps cleanly after silence trimming."""
-    if not words or raw_dur <= 0 or trimmed_dur >= raw_dur * 0.985:
-        return words
-    lead_shift = float(words[0]["start"]) * 0.80
-    span_in = max(0.1, raw_dur - lead_shift)
-    ratio = trimmed_dur / span_in
-    rescaled: list[dict[str, Any]] = []
-    for w in words:
-        st = max(0.0, (float(w["start"]) - lead_shift) * ratio)
-        en = max(st + 0.06, min(trimmed_dur, (float(w["end"]) - lead_shift) * ratio))
-        rescaled.append({"text": w["text"], "start": round(st, 3), "end": round(en, 3)})
-    return rescaled
+def resolve_character_voice(speaker_key: str, cfg: dict[str, Any], registry: dict[str, Any]) -> tuple[str, str]:
+    """Return (canonical_character_key, prebuilt_voice_id) strictly consistent across all episodes."""
+    role_voices = {
+        **DEFAULT_CHARACTER_VOICES,
+        **(registry.get("voices") or {}),
+        **(cfg.get("tts", {}).get("character_voices") or {}),
+    }
+    chars = registry.get("characters") or {}
+    key_norm = speaker_key.strip().lower()
+
+    if key_norm in chars:
+        ch = chars[key_norm]
+        return key_norm, str(ch.get("voice") or role_voices.get(ch.get("role", "narrator"), "Puck"))
+
+    if key_norm in role_voices:
+        return key_norm, str(role_voices[key_norm])
+
+    for cid, ch in chars.items():
+        aliases = [str(a).lower() for a in (ch.get("aliases") or [])]
+        if key_norm in aliases or key_norm == str(ch.get("display_name", "")).lower():
+            return cid, str(ch.get("voice") or role_voices.get(ch.get("role", "narrator"), "Puck"))
+
+    if key_norm in {"female", "girl", "woman", "mom", "mother", "heroine"}:
+        return "maa", str(role_voices.get("female_lead", "Aoede"))
+    if key_norm in {"male", "boy", "hero", "lead"}:
+        return "rohan", str(role_voices.get("male_lead", "Fenrir"))
+    if key_norm in {"villain", "deep", "boss", "elder", "father", "mentor"}:
+        return "older_man", str(role_voices.get("serious", "Charon"))
+    if key_norm in {"friend", "friend1", "friend_1"}:
+        return "vikram", str(role_voices.get("friend_1", "Orus"))
+    if key_norm in {"friend2", "friend_2", "supporting"}:
+        return "guard", str(role_voices.get("friend_2", "Zephyr"))
+
+    return "narrator", str(role_voices.get("narrator", "Puck"))
 
 
-def _synthesize_pollinations_mai(
-    text: str,
-    model: str,
-    voice: str,
-    out_path: Path,
-    tempo: float = 1.18,
-    retries: int = 4,
-) -> tuple[float, list[dict[str, Any]]] | None:
-    api_key = os.getenv("POLLINATIONS_API_KEY", "").strip()
-    if not api_key:
-        return None
-
-    url = "https://gen.pollinations.ai/v1/audio/speech"
-    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
-    payload = {"model": model, "input": text.strip(), "voice": voice, "response_format": "mp3"}
-
-    raw_tmp = out_path.with_suffix(".raw.mp3")
-    for attempt in range(1, retries + 1):
-        try:
-            resp = requests.post(url, headers=headers, json=payload, timeout=90)
-            if resp.status_code == 200 and len(resp.content) > 2000:
-                out_path.parent.mkdir(parents=True, exist_ok=True)
-                raw_tmp.write_bytes(resp.content)
-                try:
-                    tool = _trim_silence(raw_tmp, out_path, max_gap_sec=0.35, tempo=tempo)
-                finally:
-                    if raw_tmp.exists():
-                        raw_tmp.unlink()
-                dur = get_audio_duration(out_path)
-                print(f"[tts] MAI-Voice ({voice}, {tool}, tempo={tempo:.2f}x) -> {dur:.3f}s")
-                return dur, _estimate_word_timings(text, dur)
-            print(f"[tts] Pollinations MAI HTTP {resp.status_code}: {resp.text[:160]}")
-            if resp.status_code in {401, 402, 403}:
-                return None
-        except Exception as exc:
-            print(f"[tts] Pollinations MAI attempt {attempt}/{retries} failed: {exc}")
-        time.sleep(2.5 * attempt)
+def _match_speaker_in_intro(intro_text: str, registry: dict[str, Any]) -> str | None:
+    """Detect which recurring character is speaking right before 'कहा —' / 'बोले —' / 'पूछा —'."""
+    low = intro_text.lower()
+    # Explicit priority: named speakers / specific roles first
+    for cid in ("vikram", "maa", "doctor", "guard", "older_man", "papa", "aarav", "rohan"):
+        ch = (registry.get("characters") or {}).get(cid)
+        if not ch:
+            continue
+        for alias in ch.get("aliases") or []:
+            if str(alias).lower() in low:
+                return cid
+    # Pronoun fallback for continuation lines ("वो बोलीं —", "उसने कहा —", "उन्होंने पूछा —")
+    if any(p in low for p in ("बोलीं", "कहती", "मम्मी", "माँ")):
+        return "maa"
+    if any(p in low for p in ("उन्होंने", "बुज़ुर्ग", "साहब")):
+        return "older_man"
+    if any(p in low for p in ("उसने", "रोहन")):
+        return "rohan"
     return None
 
 
-async def _synthesize_edge_scene(
-    text: str,
-    voice: str,
-    rate: str,
-    pitch: str,
-    out_path: Path,
+def _inject_vocal_cues(text: str, is_dialogue: bool = False) -> str:
+    """Ensure subtle expressive inline vocal cues without cluttering text that already has cues."""
+    if "<" in text and ">" in text:
+        return text.strip()
+    t = text.strip()
+    # Add natural <short pause> after ellipses or mid-sentence em-dashes
+    t = re.sub(r"\.\.\.\s*", "... <short pause> ", t)
+    low = t.lower()
+    if any(k in low for k in ("हँस", "मुस्कुरा", "मज़ाक", "laugh", "smile", "joke", "हसून", "हसला")):
+        if not is_dialogue:
+            t = f"<short pause> {t}"
+    elif any(k in low for k in ("रो", "आँसू", "टूट", "थक", "माफ़", "अकेला", "उदास", "दुख", "दुःख", "रडला", "अश्रू")):
+        t = f"{t} <sigh>"
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
+def infer_emotion_style(text: str, base_style: str, language: str, speaker_key: str) -> str:
+    """Select nuanced emotional acting instructions in speech_metadata.style."""
+    lang_label = _lang_name(language)
+    if base_style and len(base_style.strip()) >= 12 and "storyteller speaking" not in base_style.lower():
+        style = base_style.strip()
+        if lang_label.lower() not in style.lower():
+            return f"{style} (spoken in natural {lang_label})"
+        return style
+
+    low = text.lower()
+    if any(k in low for k in ("हँस", "मज़ाक", "हाहा", "funny", "laugh", "joke", "हस")):
+        mood = "warm, amused, playful and lively with a gentle smile in the voice"
+    elif any(k in low for k in ("चुपचाप", "अंधेरे", "डर", "whisper", "खामोशी", "सन्नाटा", "आवाज़ नहीं", "रात्री")):
+        mood = "hushed, suspenseful, scary soft whisper with trembling quiet tension"
+    elif any(k in low for k in ("अचानक", "कड़की", "झटके", "फट पड़ा", "गिर पड़ीं", "काँप", "दस मिनट")):
+        mood = "excited, dramatic, urgent and breathless with sharp emotional stakes"
+    elif any(k in low for k in ("रोया", "रो पड़ा", "आँसू", "अकेला", "उदास", "दर्द", "माफ़", "टूट गया", "असफल", "चले गए", "बदकिस्मत", "रडला")):
+        mood = "deeply sad, heartbroken, soft and fragile with genuine human grief and gentle pauses"
+    elif any(k in low for k in ("मुस्कुरा", "दुआ", "गर्व", "शुक्रिया", "सुकून", "खुशी", "उम्मीद", "बर्थडे", "लड्डू", "प्यार")):
+        mood = "tender, heartwarming, hopeful and deeply moved with warm smiling emotion"
+    elif any(k in low for k in ("रिस्क", "प्रोफेशनल", "देर से", "दस हज़ार", "ठंडे लहजे")):
+        mood = "cold, serious, grounded and quietly stinging"
+    else:
+        mood = base_style or "deeply emotional, natural storyteller speaking from the heart with real warmth and pauses"
+
+    role_hint = {
+        "rohan": "young earnest Indian male voice",
+        "aarav": "young earnest Indian male voice",
+        "maa": "loving gentle Indian mother voice",
+        "vikram": "confident slightly distant young friend voice",
+        "doctor": "calm serious empathetic male voice",
+        "older_man": "deep wise kind elder male voice",
+        "papa": "deep warm paternal male voice",
+        "guard": "firm grounded male voice",
+    }.get(speaker_key, "expressive cinematic narrator voice")
+
+    return f"{role_hint}, natural {lang_label}, {mood}"
+
+
+def parse_scene_dialogue(
+    scene: dict[str, Any],
+    scene_index: int,
+    language: str,
+    cfg: dict[str, Any],
+    registry: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    communicate = edge_tts.Communicate(
-        text=text,
-        voice=voice,
-        rate=rate,
-        pitch=pitch,
-        boundary="WordBoundary",
+    """Split a scene into ordered dialogue/narration lines with locked character voices & emotional styles."""
+    base_style = str(scene.get("emotion_style") or cfg.get("tts", {}).get("gemini_style", ""))
+
+    # 1. Explicit structured dialogue array if present on future episodes
+    if isinstance(scene.get("dialogue"), list) and scene["dialogue"]:
+        lines: list[dict[str, Any]] = []
+        for l_idx, entry in enumerate(scene["dialogue"]):
+            raw_txt = str(entry.get("text") or entry.get("line") or "").strip()
+            if not raw_txt:
+                continue
+            sp_raw = str(entry.get("speaker") or entry.get("character") or "narrator")
+            sp_key, voice_id = resolve_character_voice(sp_raw, cfg, registry)
+            display_txt = strip_inline_tags(raw_txt)
+            tts_txt = _inject_vocal_cues(raw_txt, is_dialogue=(sp_key != "narrator"))
+            style = infer_emotion_style(display_txt, str(entry.get("style") or base_style), language, sp_key)
+            lines.append({
+                "scene_index": scene_index,
+                "line_index": l_idx,
+                "speaker": sp_key,
+                "voice": voice_id,
+                "display_text": display_txt,
+                "tts_text": tts_txt,
+                "style": style,
+            })
+        if lines:
+            return lines
+
+    # 2. Explicit [SPEAKER]: prefix or [FEMALE] tag
+    raw_narration = str(scene.get("narration") or "").strip()
+    raw_tts = str(scene.get("tts_text") or raw_narration).strip()
+
+    if FEMALE_TAG_RE.search(raw_narration) or FEMALE_TAG_RE.search(raw_tts):
+        sp_key, voice_id = resolve_character_voice("female_lead", cfg, registry)
+        disp = strip_inline_tags(raw_narration)
+        return [{
+            "scene_index": scene_index,
+            "line_index": 0,
+            "speaker": sp_key,
+            "voice": voice_id,
+            "display_text": disp,
+            "tts_text": _inject_vocal_cues(raw_tts, is_dialogue=True),
+            "style": infer_emotion_style(disp, base_style, language, sp_key),
+        }]
+
+    m_exp = EXPLICIT_SPEAKER_RE.match(raw_narration)
+    if m_exp:
+        sp_key, voice_id = resolve_character_voice(m_exp.group(1), cfg, registry)
+        disp = strip_inline_tags(m_exp.group(2))
+        tts_body = strip_inline_tags(raw_tts) if "<" not in raw_tts else EXPLICIT_SPEAKER_RE.sub(r"\2", raw_tts).strip()
+        return [{
+            "scene_index": scene_index,
+            "line_index": 0,
+            "speaker": sp_key,
+            "voice": voice_id,
+            "display_text": disp,
+            "tts_text": _inject_vocal_cues(tts_body, is_dialogue=(sp_key != "narrator")),
+            "style": infer_emotion_style(disp, base_style, language, sp_key),
+        }]
+
+    # 3. Auto-detect embedded attributed character dialogue inside existing untouched Hindi/Marathi scenes
+    #    Matches patterns like: "...ने कहा — <dialogue>।" or "...बोले — <dialogue>!"
+    attrib_re = re.compile(
+        r"^(.*?(?:कहा|बोले|बोली|बोलीं|बोला|पूछा|म्हणाला|म्हणाली|म्हणाले)\s*(?:—|–|:))\s*(.+)$",
+        re.DOTALL,
     )
-    words: list[dict[str, Any]] = []
-    with open(out_path, "wb") as audio_file:
-        async for chunk in communicate.stream():
-            ctype = chunk.get("type")
-            if ctype == "audio":
-                audio_file.write(chunk["data"])
-            elif ctype == "WordBoundary":
-                start = chunk["offset"] / 10_000_000.0
-                dur = chunk["duration"] / 10_000_000.0
-                token = str(chunk.get("text", "")).strip()
-                if token:
-                    words.append({"text": token, "start": round(start, 3), "end": round(start + max(dur, 0.08), 3)})
-    return words
+    m_attr = attrib_re.match(raw_narration)
+    if m_attr:
+        intro_part = m_attr.group(1).strip()
+        rest_part = m_attr.group(2).strip()
+        detected_sp = _match_speaker_in_intro(intro_part, registry)
+        if detected_sp and len(rest_part) >= 6:
+            # Split trailing narration sentence only if rest clearly contains multiple sentences after dialogue
+            sent_parts = re.split(r"(?<=[।?!])\s+", rest_part, maxsplit=1)
+            spoken_quote = sent_parts[0].strip()
+            outro_part = sent_parts[1].strip() if len(sent_parts) > 1 and any(
+                w in sent_parts[1] for w in ("और फ़ोन", "और फोन", "लेकिन किसी", "उधर से", "पर रोहन", "पर माँ", "और फिर")
+            ) else ""
+            if not outro_part:
+                spoken_quote = rest_part
+
+            lines = []
+            # Clean trailing dash/colon off intro for smooth speech
+            intro_clean = re.sub(r"\s*[—–:]\s*$", "", intro_part).strip()
+            narr_k, narr_v = resolve_character_voice("narrator", cfg, registry)
+            sp_k, sp_v = resolve_character_voice(detected_sp, cfg, registry)
+
+            lines.append({
+                "scene_index": scene_index,
+                "line_index": 0,
+                "speaker": narr_k,
+                "voice": narr_v,
+                "display_text": strip_inline_tags(intro_clean),
+                "tts_text": _inject_vocal_cues(intro_clean, is_dialogue=False),
+                "style": infer_emotion_style(intro_clean, base_style, language, narr_k),
+            })
+            lines.append({
+                "scene_index": scene_index,
+                "line_index": 1,
+                "speaker": sp_k,
+                "voice": sp_v,
+                "display_text": strip_inline_tags(spoken_quote),
+                "tts_text": _inject_vocal_cues(spoken_quote, is_dialogue=True),
+                "style": infer_emotion_style(spoken_quote, "", language, sp_k),
+            })
+            if outro_part:
+                lines.append({
+                    "scene_index": scene_index,
+                    "line_index": 2,
+                    "speaker": narr_k,
+                    "voice": narr_v,
+                    "display_text": strip_inline_tags(outro_part),
+                    "tts_text": _inject_vocal_cues(outro_part, is_dialogue=False),
+                    "style": infer_emotion_style(outro_part, base_style, language, narr_k),
+                })
+            return lines
+
+    # 4. Default: Narrator line (Puck)
+    narr_k, narr_v = resolve_character_voice("narrator", cfg, registry)
+    disp = strip_inline_tags(raw_narration)
+    return [{
+        "scene_index": scene_index,
+        "line_index": 0,
+        "speaker": narr_k,
+        "voice": narr_v,
+        "display_text": disp,
+        "tts_text": _inject_vocal_cues(raw_tts, is_dialogue=False),
+        "style": infer_emotion_style(disp, base_style, language, narr_k),
+    }]
 
 
-def _synthesize_gemini_tts(
-    text: str,
-    model: str,
-    voice: str,
-    style: str,
-    out_path: Path,
-    max_gap_sec: float = 0.65,
-    retries: int = 6,
-) -> tuple[float, list[dict[str, Any]]] | None:
-    """Expressive emotional storytelling TTS via Gemini 3.8 TTS REST API (real socket timeout, zero hanging threads)."""
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        return None
-    import base64
+def _call_with_timeout(fn, timeout_sec: float):
+    """Run SDK call inside a daemon thread so a hung HTTP socket never blocks Python exit."""
+    result_box: dict[str, Any] = {}
+    err_box: dict[str, BaseException] = {}
 
-    url = "https://generativelanguage.googleapis.com/v1beta/interactions"
-    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
-    raw_wav = out_path.with_suffix(".gemini.wav")
-    clean_display = re.sub(r"\s{2,}", " ", re.sub(r"<[^>]+>", "", text)).strip()
-    alt_model = "gemini-3.8-flash-tts" if model == "gemini-3.8-flash-lite-tts" else "gemini-3.8-flash-lite-tts"
-
-    for attempt in range(1, retries + 1):
-        active_model = model if attempt % 2 == 1 else alt_model
-        payload = {
-            "model": active_model,
-            "input": [{
-                "type": "user_input",
-                "content": [{
-                    "type": "text",
-                    "text": text.strip(),
-                    "annotations": [{
-                        "type": "speech_metadata",
-                        "style": style,
-                    }],
-                }],
-            }],
-            "response_format": {"type": "audio"},
-            "generation_config": {"speech_config": [{"voice": voice}]},
-        }
+    def _runner():
         try:
-            resp = requests.post(url, headers=headers, json=payload, timeout=(10, 40))
-            if resp.status_code == 200:
-                body = resp.json()
-                audio_b64 = None
-                for step in body.get("steps", []):
-                    if step.get("type") == "model_output":
-                        for part in step.get("content", []):
-                            if part.get("type") == "audio" and part.get("data"):
-                                audio_b64 = part["data"]
-                if not audio_b64:
-                    oa = body.get("output_audio") or {}
-                    audio_b64 = oa.get("data")
-                if audio_b64:
-                    out_path.parent.mkdir(parents=True, exist_ok=True)
-                    raw_wav.write_bytes(base64.b64decode(audio_b64))
-                    try:
-                        tool = _trim_silence(raw_wav, out_path, max_gap_sec=max_gap_sec, tempo=1.0)
-                    finally:
-                        if raw_wav.exists():
-                            raw_wav.unlink()
-                    dur = get_audio_duration(out_path)
-                    print(f"[tts] Gemini-TTS ({active_model}/{voice}, {tool}, gap={max_gap_sec:.2f}s) -> {dur:.3f}s", flush=True)
-                    # Gentle pacing to stay within free-tier RPM burst limits
-                    time.sleep(5.0)
-                    return dur, _estimate_word_timings(clean_display, dur)
-                print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) empty audio payload.", flush=True)
-            else:
-                print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) HTTP {resp.status_code}: {resp.text[:160]}", flush=True)
-        except requests.Timeout:
-            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) timed out (40s).", flush=True)
-        except Exception as exc:
-            print(f"[tts] Gemini-TTS attempt {attempt}/{retries} ({active_model}) failed: {exc}", flush=True)
-        time.sleep(min(20.0, 4.0 * attempt))
-    return None
+            result_box["value"] = fn()
+        except BaseException as exc:  # noqa: BLE001
+            err_box["exc"] = exc
+
+    t = threading.Thread(target=_runner, daemon=True)
+    t.start()
+    t.join(timeout_sec)
+    if t.is_alive():
+        raise TimeoutError(f"Gemini TTS call timed out after {timeout_sec:.0f}s")
+    if "exc" in err_box:
+        raise err_box["exc"]
+    return result_box.get("value")
 
 
-def _ensure_wav_bytes(raw: bytes, sample_rate: int = 24000) -> bytes:
-    """Return valid WAV bytes whether the model output already has a RIFF header or is raw PCM (audio/l16)."""
-    if raw[:4] == b"RIFF":
-        return raw
-    import io
-    import wave
-
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(sample_rate)
-        wf.writeframes(raw)
-    return buf.getvalue()
-
-
-def _detect_silence_midpoints(wav_path: Path, noise_db: str = "-36dB", min_dur: float = 0.35) -> list[tuple[float, float]]:
-    """Return list of (midpoint_sec, gap_duration_sec) from FFmpeg silencedetect."""
+def _detect_silence_midpoints(wav_path: Path, noise_db: str = "-35dB", min_dur: float = 0.25) -> list[tuple[float, float]]:
     proc = subprocess.run(
-        [
-            "ffmpeg",
-            "-i",
-            str(wav_path),
-            "-af",
-            f"silencedetect=noise={noise_db}:d={min_dur}",
-            "-f",
-            "null",
-            "-",
-        ],
+        ["ffmpeg", "-i", str(wav_path), "-af", f"silencedetect=noise={noise_db}:d={min_dur}", "-f", "null", "-"],
         capture_output=True,
         text=True,
     )
     starts = [float(x) for x in re.findall(r"silence_start:\s*([0-9.]+)", proc.stderr)]
     ends = [float(x) for x in re.findall(r"silence_end:\s*([0-9.]+)", proc.stderr)]
-    mids: list[tuple[float, float]] = []
-    for st, en in zip(starts, ends):
-        if en > st:
-            mids.append(((st + en) / 2.0, en - st))
-    return mids
+    return [((st + en) / 2.0, en - st) for st, en in zip(starts, ends) if en > st]
 
 
-def _split_episode_audio(
-    master_wav: Path,
-    clean_texts: list[str],
-    out_paths: list[Path],
-) -> list[float]:
-    """Slice one continuous multi-scene narration WAV into exact per-scene MP3s aligned to silence valleys."""
+def _slice_wav_24k_by_texts(master_wav: Path, clean_texts: list[str], out_wavs: list[Path]) -> list[float]:
+    """Slice a single-voice multi-line 24 kHz WAV into individual 24 kHz line WAVs snapped to silence valleys."""
     total_dur = get_audio_duration(master_wav)
     n = len(clean_texts)
     if n == 1:
-        subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(master_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out_paths[0])],
-            check=True,
-        )
-        return [get_audio_duration(out_paths[0])]
+        _write_wav_24k_mono(master_wav, out_wavs[0])
+        return [get_audio_duration(out_wavs[0])]
 
     weights = [max(4.0, float(len(t))) for t in clean_texts]
     total_w = sum(weights)
@@ -359,31 +486,29 @@ def _split_episode_audio(
         acc += total_dur * (w / total_w)
         expected.append(acc)
 
-    # Prefer longer pauses near each expected boundary
-    mids = _detect_silence_midpoints(master_wav, noise_db="-35dB", min_dur=0.28)
-    cuts: list[float] = [0.0]
+    mids = _detect_silence_midpoints(master_wav, noise_db="-34dB", min_dur=0.22)
+    cuts = [0.0]
     prev_cut = 0.0
     for i, exp_t in enumerate(expected):
-        window = max(2.8, total_dur / n * 0.45)
+        window = max(2.2, total_dur / n * 0.45)
         candidates = [
             (m, d)
             for (m, d) in mids
-            if (prev_cut + 1.5) < m < (total_dur - 1.5 * (n - 1 - i)) and abs(m - exp_t) <= window
+            if (prev_cut + 0.7) < m < (total_dur - 0.7 * (n - 1 - i)) and abs(m - exp_t) <= window
         ]
         if candidates:
-            # Score balances pause length and proximity to expected word-count boundary
             best_m = max(candidates, key=lambda md: md[1] * 2.5 - abs(md[0] - exp_t) * 0.35)[0]
         else:
-            best_m = max(prev_cut + 1.5, min(total_dur - 1.5 * (n - 1 - i), exp_t))
+            best_m = max(prev_cut + 0.7, min(total_dur - 0.7 * (n - 1 - i), exp_t))
         cuts.append(best_m)
         prev_cut = best_m
     cuts.append(total_dur)
 
-    durations: list[float] = []
-    for i, out_p in enumerate(out_paths):
+    durs: list[float] = []
+    for i, out_w in enumerate(out_wavs):
         st = cuts[i]
-        seg_dur = max(1.0, cuts[i + 1] - st)
-        out_p.parent.mkdir(parents=True, exist_ok=True)
+        seg_dur = max(0.5, cuts[i + 1] - st)
+        out_w.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
             [
                 "ffmpeg",
@@ -397,257 +522,232 @@ def _split_episode_audio(
                 "-t",
                 f"{seg_dur:.4f}",
                 "-af",
-                "afade=t=in:st=0:d=0.04",
-                "-c:a",
-                "libmp3lame",
-                "-b:a",
-                "192k",
-                str(out_p),
+                "afade=t=in:st=0:d=0.03",
+                "-ar",
+                str(SAMPLE_RATE_24K),
+                "-ac",
+                "1",
+                "-sample_fmt",
+                "s16",
+                str(out_w),
             ],
             check=True,
         )
-        durations.append(get_audio_duration(out_p))
-    return durations
+        durs.append(get_audio_duration(out_w))
+    return durs
 
 
-def synthesize_episode_gemini_tts(
-    scenes: list[dict[str, Any]],
+def _synthesize_group_via_sdk(
+    client: genai.Client,
+    lines: list[dict[str, Any]],
     voice: str,
-    model: str,
-    default_style: str,
-    out_paths: list[Path],
-    work_dir: Path,
-) -> list[tuple[float, list[dict[str, Any]], str]] | None:
-    """Synthesize ALL scenes of an episode in ONE Gemini TTS API call (uses only 1/10 daily Free Tier RPD!)."""
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        return None
-    import base64
-
-    clean_texts = [re.sub(r"\s{2,}", " ", re.sub(r"<[^>]+>", "", str(s["narration"]))).strip() for s in scenes]
+    model_candidates: list[str],
+    out_wav: Path,
+    timeout_sec: float = 110.0,
+) -> tuple[bytes, str]:
+    """Call google-genai SDK (gemini-3.8-flash-tts primary) with automatic model rotation on 429."""
     content_items: list[dict[str, Any]] = []
-    for idx, s in enumerate(scenes):
-        spoken = str(s.get("tts_text") or s["narration"]).strip()
-        if idx < len(scenes) - 1:
+    for idx, ln in enumerate(lines):
+        spoken = ln["tts_text"].strip()
+        if idx < len(lines) - 1:
             spoken = f"{spoken} ... <short pause> <short pause>"
         content_items.append({
             "type": "text",
             "text": spoken,
             "annotations": [{
                 "type": "speech_metadata",
-                "style": str(s.get("emotion_style") or default_style),
+                "style": ln["style"],
             }],
         })
 
-    # Try models with independent Free Tier daily pools (10 RPD each -> 40 episodes/day capacity!)
-    model_candidates = []
-    for m in [
-        "gemini-3.8-flash-tts",
-        model,
-        "gemini-3.8-flash-lite-tts",
-        "gemini-3.1-flash-tts-preview",
-        "gemini-2.5-flash-preview-tts",
-    ]:
-        if m and m not in model_candidates:
-            model_candidates.append(m)
-
-    master_wav = work_dir / "episode_gemini_master.wav"
-    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
-
+    last_err: Exception | None = None
     for cand in model_candidates:
         try:
             if cand.startswith("gemini-3.8"):
-                # Interactions API (native per-scene speech_metadata + inline vocal tags)
-                url = "https://generativelanguage.googleapis.com/v1beta/interactions"
-                payload = {
-                    "model": cand,
-                    "input": [{"type": "user_input", "content": content_items}],
-                    "response_format": {"type": "audio"},
-                    "generation_config": {"speech_config": [{"voice": voice}]},
-                }
-                resp = requests.post(url, headers=headers, json=payload, timeout=(10, 120))
-                audio_b64 = None
-                if resp.status_code == 200:
-                    body = resp.json()
-                    for step in body.get("steps", []):
-                        if step.get("type") == "model_output":
-                            for part in step.get("content", []):
-                                if part.get("type") == "audio" and part.get("data"):
-                                    audio_b64 = part["data"]
-                    if not audio_b64:
-                        audio_b64 = (body.get("output_audio") or {}).get("data")
-                else:
-                    print(f"[tts] Batch Gemini-TTS ({cand}) HTTP {resp.status_code}: {resp.text[:180]}", flush=True)
-                    continue
+                def _run_interaction():
+                    return client.interactions.create(
+                        model=cand,
+                        input=[{"type": "user_input", "content": content_items}],
+                        response_format={"type": "audio"},
+                        generation_config={"speech_config": [{"voice": voice}]},
+                    )
+
+                interaction = _call_with_timeout(_run_interaction, timeout_sec=timeout_sec)
+                raw_data = getattr(getattr(interaction, "output_audio", None), "data", None)
+                if raw_data:
+                    raw_bytes = base64.b64decode(raw_data) if isinstance(raw_data, str) else bytes(raw_data)
+                    return _ensure_wav_24k_mono(raw_bytes), cand
+                raise RuntimeError(f"Empty audio from {cand}")
             else:
-                # Legacy generateContent TTS models (separate fresh Free Tier RPD pool!)
-                joined = "\n\n... \n\n".join(clean_texts)
+                # Fallback legacy generateContent via google-genai SDK for separate preview quota pool
+                joined = "\n\n... \n\n".join(ln["display_text"] for ln in lines)
+                style_hint = lines[0]["style"]
                 prompt = (
-                    "Read this emotional Hindi story narration slowly from the heart with natural warmth, "
-                    "soft sadness, gentle breaths, and a clear 1-second pause at each blank line. "
-                    f"Speak ONLY the Hindi lines:\n\n{joined}"
+                    f"Speak with this emotional delivery: {style_hint}. "
+                    "Add natural pauses between blank lines. Speak ONLY these lines:\n\n"
+                    f"{joined}"
                 )
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{cand}:generateContent"
-                payload = {
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {
-                        "responseModalities": ["AUDIO"],
-                        "speechConfig": {
-                            "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}
+
+                def _run_legacy():
+                    return client.models.generate_content(
+                        model=cand,
+                        contents=prompt,
+                        config={
+                            "response_modalities": ["AUDIO"],
+                            "speech_config": {
+                                "voice_config": {"prebuilt_voice_config": {"voice_name": voice}}
+                            },
                         },
-                    },
-                }
-                resp = requests.post(url, headers=headers, json=payload, timeout=(10, 120))
-                audio_b64 = None
-                if resp.status_code == 200:
-                    body = resp.json()
-                    for cand_item in body.get("candidates", []):
-                        for part in cand_item.get("content", {}).get("parts", []):
-                            inline = part.get("inlineData") or {}
-                            if inline.get("data"):
-                                audio_b64 = inline["data"]
-                                break
-                else:
-                    print(f"[tts] Batch Gemini-TTS ({cand}) HTTP {resp.status_code}: {resp.text[:180]}", flush=True)
-                    continue
+                    )
 
-            if not audio_b64:
-                print(f"[tts] Batch Gemini-TTS ({cand}) returned empty audio.", flush=True)
-                continue
-
-            wav_bytes = _ensure_wav_bytes(base64.b64decode(audio_b64))
-            master_wav.parent.mkdir(parents=True, exist_ok=True)
-            master_wav.write_bytes(wav_bytes)
-            master_dur = get_audio_duration(master_wav)
-            print(f"[tts] Batch Gemini-TTS SUCCESS ({cand}/{voice}) -> 1 API call = {master_dur:.2f}s total!", flush=True)
-
-            durations = _split_episode_audio(master_wav, clean_texts, out_paths)
-            results: list[tuple[float, list[dict[str, Any]], str]] = []
-            for idx, (dur, txt) in enumerate(zip(durations, clean_texts)):
-                print(f"[tts]   Scene {idx + 1}/{len(scenes)} sliced -> {dur:.3f}s", flush=True)
-                results.append((dur, _estimate_word_timings(txt, dur), voice))
-            return results
-        except requests.Timeout:
-            print(f"[tts] Batch Gemini-TTS ({cand}) timed out (120s).", flush=True)
-        except Exception as exc:
-            print(f"[tts] Batch Gemini-TTS ({cand}) failed: {exc}", flush=True)
-    return None
-
-
-def resolve_tts_provider(cfg: dict[str, Any], lang: str) -> tuple[str, str, str, str]:
-    """Pick ONE fixed provider + (default_voice, female_voice, model) BEFORE generating scenes.
-
-    Default (`auto` / `edge_tts`) uses `edge-tts` because MAI-Voice-2.1 on Pollinations
-    hallucinates extra words and repeats Hindi sentences. `gemini_tts` and `pollinations_mai`
-    remain explicitly selectable via `TTS_PROVIDER`.
-    """
-    forced = os.getenv("TTS_PROVIDER", cfg.get("tts", {}).get("provider", "edge_tts")).strip().lower()
-    tts_cfg = cfg.get("tts", {})
-
-    if forced in {"gemini", "gemini_tts"}:
-        g_model = os.getenv("GEMINI_TTS_MODEL", "").strip() or tts_cfg.get("gemini_model", "gemini-3.8-flash-tts")
-        g_voices = tts_cfg.get("gemini_voices", {})
-        g_voice = os.getenv("GEMINI_TTS_VOICE", "").strip() or g_voices.get(lang, "Charon")
-        g_female = g_voices.get(f"{lang}_female", g_voices.get("hi_female", "Kore"))
-        if os.getenv("GEMINI_API_KEY", "").strip():
-            return ("gemini_tts", g_voice, g_female, g_model)
-        print("[tts] TTS_PROVIDER=gemini_tts requested but GEMINI_API_KEY missing; falling back to edge_tts.")
-
-    if forced in {"pollinations", "pollinations_mai", "mai"}:
-        mai_model = tts_cfg.get("pollinations_model", "microsoft/mai-voice-2.1")
-        mai_voices = tts_cfg.get("pollinations_voices", {})
-        mai_voice = os.getenv("MAI_VOICE", "").strip() or mai_voices.get(lang, "hi-IN-Arjun")
-        mai_female = mai_voices.get(f"{lang}_female", mai_voices.get("hi_female", "hi-IN-Kavya"))
-        if os.getenv("POLLINATIONS_API_KEY", "").strip():
-            return ("pollinations_mai", mai_voice, mai_female, mai_model)
-        print("[tts] TTS_PROVIDER=pollinations_mai requested but POLLINATIONS_API_KEY missing; falling back to edge_tts.")
-
-    edge_voices = cfg.get("voices", {})
-    edge_voice = os.getenv("TTS_VOICE", "").strip() or edge_voices.get(lang, cfg["channel"]["voice"])
-    edge_female = edge_voices.get(f"{lang}_female", edge_voices.get("hi_female", "hi-IN-SwaraNeural"))
-    return ("edge_tts", edge_voice, edge_female, "")
-
-
-def synthesize_voiceover(
-    text: str,
-    voice: str,
-    out_path: Path,
-    rate: str = "+5%",
-    pitch: str = "-2Hz",
-    retries: int = 8,
-    language: str = "hi",
-    provider: str = "edge_tts",
-    female_voice: str = "hi-IN-SwaraNeural",
-    pollinations_model: str = "microsoft/mai-voice-2.1",
-    pollinations_tempo: float = 1.0,
-    strict_single_voice: bool = True,
-    gemini_style: str = "deeply emotional, soft, intimate Hindi storyteller speaking slowly from the heart with real human warmth, subtle sadness, and natural breathing pauses",
-    gemini_max_gap_sec: float = 0.65,
-) -> tuple[float, list[dict[str, Any]], str]:
-    """Generate silence-trimmed audio strictly locked to ONE voice unless [FEMALE] tag is present."""
-    clean_text, active_voice = parse_voice_tag(text, default_voice=voice, female_voice=female_voice)
-
-    if provider == "gemini_tts":
-        res = _synthesize_gemini_tts(
-            clean_text,
-            model=pollinations_model or "gemini-3.8-flash-tts",
-            voice=active_voice,
-            style=gemini_style,
-            out_path=out_path,
-            max_gap_sec=gemini_max_gap_sec,
-            retries=4,
-        )
-        if res is not None:
-            return res[0], res[1], active_voice
-        if strict_single_voice:
-            raise RuntimeError(f"Gemini-TTS ({active_voice}) failed; strict_single_voice blocked voice switch.")
-
-    # Non-Gemini TTS engines cannot interpret inline <pause>/<sigh> tags, so strip them.
-    clean_text = re.sub(r"\s{2,}", " ", re.sub(r"<[^>]+>", "", clean_text)).strip()
-
-    if provider == "pollinations_mai":
-        res = _synthesize_pollinations_mai(
-            clean_text,
-            model=pollinations_model,
-            voice=active_voice,
-            out_path=out_path,
-            tempo=pollinations_tempo,
-            retries=4,
-        )
-        if res is not None:
-            return res[0], res[1], active_voice
-        if strict_single_voice:
-            raise RuntimeError(f"MAI-Voice ({active_voice}) failed; strict_single_voice blocked voice switch.")
-
-    raw_tmp = out_path.with_suffix(".raw.mp3")
-    last_err: Exception | None = None
-    for attempt in range(1, retries + 1):
-        try:
-            words = asyncio.run(_synthesize_edge_scene(clean_text, active_voice, rate, pitch, raw_tmp))
-            if raw_tmp.exists() and raw_tmp.stat().st_size > 1000:
-                raw_dur = get_audio_duration(raw_tmp)
-                try:
-                    tool = _trim_silence(raw_tmp, out_path, max_gap_sec=0.35, tempo=1.0)
-                finally:
-                    if raw_tmp.exists():
-                        raw_tmp.unlink()
-                trimmed_dur = get_audio_duration(out_path)
-                if words:
-                    words = _rescale_word_timings(words, raw_dur, trimmed_dur)
-                else:
-                    words = _estimate_word_timings(clean_text, trimmed_dur)
-                print(f"[tts] edge-tts ({active_voice}, {tool}) -> {trimmed_dur:.3f}s (raw {raw_dur:.3f}s)")
-                time.sleep(0.9)
-                return trimmed_dur, words, active_voice
-            raise RuntimeError("Generated audio file was empty.")
+                resp = _call_with_timeout(_run_legacy, timeout_sec=timeout_sec)
+                for c in (getattr(resp, "candidates", None) or []):
+                    content = getattr(c, "content", None)
+                    for part in (getattr(content, "parts", None) or []):
+                        inline = getattr(part, "inline_data", None)
+                        if inline and getattr(inline, "data", None):
+                            data = inline.data
+                            raw_bytes = base64.b64decode(data) if isinstance(data, str) else bytes(data)
+                            return _ensure_wav_24k_mono(raw_bytes), cand
+                raise RuntimeError(f"Empty audio from {cand}")
         except Exception as exc:
             last_err = exc
-            print(f"[tts] edge-tts {active_voice} attempt {attempt}/{retries} failed: {exc}")
-            time.sleep(min(8.0, 2.0 * attempt))
-
+            msg = str(exc)
+            print(f"[tts] Gemini SDK ({cand}/{voice}) skipped: {msg[:180]}", flush=True)
+            if "429" not in msg and "quota" not in msg.lower():
+                time.sleep(2.5)
     raise RuntimeError(
-        f"edge-tts ({active_voice}) failed after {retries} retries (strict_single_voice prevented random switch): {last_err}"
+        f"All Gemini TTS models failed for voice={voice} ({out_wav.name}). "
+        f"Verify GEMINI_API_KEY and quota. Last error: {last_err}"
     )
+
+
+def synthesize_episode_dialogue(
+    scenes: list[dict[str, Any]],
+    cfg: dict[str, Any],
+    work_dir: Path,
+    language_hint: str = "hi",
+) -> dict[str, Any]:
+    """Synthesize every scene's dialogue lines as 24 kHz mono WAVs using locked character voices.
+
+    Groups lines by voice ID (1 SDK call per unique voice in the episode) to stay within
+    Free Tier daily limits while giving every character their own distinct emotional voice.
+    Set GEMINI_TTS_PER_LINE=true (or tts.per_line_mode=true) to call the SDK once per line.
+    """
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError(
+            "GEMINI_API_KEY is missing. edge-tts and gTTS have been removed; set GEMINI_API_KEY for gemini-3.8-flash-tts."
+        )
+
+    registry = load_characters_registry()
+    tts_cfg = cfg.get("tts", {})
+    primary_model = os.getenv("GEMINI_TTS_MODEL", "").strip() or str(tts_cfg.get("gemini_model", "gemini-3.8-flash-tts"))
+    fallbacks = list(tts_cfg.get("gemini_fallback_models") or [
+        "gemini-3.8-flash-lite-tts",
+        "gemini-3.1-flash-tts-preview",
+        "gemini-2.5-flash-preview-tts",
+    ])
+    model_candidates: list[str] = []
+    for m in [primary_model, *fallbacks]:
+        if m and m not in model_candidates:
+            model_candidates.append(m)
+
+    max_gap_sec = float(tts_cfg.get("gemini_max_gap_sec", 0.55))
+    per_line_mode = (
+        os.getenv("GEMINI_TTS_PER_LINE", "").strip().lower() in {"true", "1", "yes"}
+        or bool(tts_cfg.get("per_line_mode", False))
+    )
+
+    all_text = " ".join(str(s.get("narration", "")) for s in scenes)
+    detected_lang = detect_script_language(all_text, hint=language_hint)
+    print(f"[tts] Detected language: {detected_lang} ({_lang_name(detected_lang)}) | Model: {primary_model}", flush=True)
+
+    # 1. Parse all scenes into structured dialogue lines
+    scene_lines: list[list[dict[str, Any]]] = []
+    flat_lines: list[dict[str, Any]] = []
+    for s_idx, scene in enumerate(scenes):
+        parsed = parse_scene_dialogue(scene, s_idx, detected_lang, cfg, registry)
+        for ln in parsed:
+            wav_path = work_dir / f"scene_{s_idx:02d}_line_{ln['line_index']:02d}_{ln['speaker']}.wav"
+            ln["wav_path"] = wav_path
+            flat_lines.append(ln)
+        scene_lines.append(parsed)
+
+    unique_voices = sorted({ln["voice"] for ln in flat_lines})
+    print(
+        f"[tts] Dialogue plan: {len(flat_lines)} lines across {len(scenes)} scenes | Voices: "
+        + ", ".join(f"{ln['speaker']}={ln['voice']}" for ln in {x["speaker"]: x for x in flat_lines}.values()),
+        flush=True,
+    )
+
+    # 2. Initialize google-genai SDK client (v1beta required for Gemini 3.8 TTS interactions)
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 110_000})
+
+    models_used: set[str] = set()
+    if per_line_mode:
+        for ln in flat_lines:
+            tmp_raw = ln["wav_path"].with_suffix(".raw.wav")
+            wav_bytes, used_m = _synthesize_group_via_sdk(
+                client, [ln], ln["voice"], model_candidates, ln["wav_path"], timeout_sec=60.0
+            )
+            models_used.add(used_m)
+            tmp_raw.write_bytes(wav_bytes)
+            try:
+                _write_wav_24k_mono(tmp_raw, ln["wav_path"], max_gap_sec=max_gap_sec)
+            finally:
+                if tmp_raw.exists():
+                    tmp_raw.unlink()
+            ln["duration"] = get_audio_duration(ln["wav_path"])
+            ln["words"] = _estimate_word_timings(ln["display_text"], ln["duration"])
+            print(f"[tts] Line ({used_m}/{ln['speaker']}={ln['voice']}) -> {ln['duration']:.3f}s", flush=True)
+            time.sleep(2.5)
+    else:
+        # Group by voice ID so every character keeps 100% consistent voice in 1 SDK call per character
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for ln in flat_lines:
+            groups.setdefault(ln["voice"], []).append(ln)
+
+        for voice_id, g_lines in groups.items():
+            group_master = work_dir / f"voice_group_{voice_id}.wav"
+            wav_bytes, used_m = _synthesize_group_via_sdk(
+                client, g_lines, voice_id, model_candidates, group_master, timeout_sec=120.0
+            )
+            models_used.add(used_m)
+            group_master.write_bytes(wav_bytes)
+            out_wavs = [ln["wav_path"] for ln in g_lines]
+            clean_texts = [ln["display_text"] for ln in g_lines]
+            durs = _slice_wav_24k_mono_group(group_master, clean_texts, out_wavs, max_gap_sec)
+            for ln, d in zip(g_lines, durs):
+                ln["duration"] = d
+                ln["words"] = _estimate_word_timings(ln["display_text"], d)
+            print(
+                f"[tts] Voice group {voice_id} ({used_m}): {len(g_lines)} lines -> total {sum(durs):.2f}s (24 kHz WAV)",
+                flush=True,
+            )
+            if len(groups) > 1 and voice_id != unique_voices[-1]:
+                time.sleep(3.0)
+
+    return {
+        "language": detected_lang,
+        "provider": "gemini_tts",
+        "models_used": sorted(models_used),
+        "scene_lines": scene_lines,
+        "flat_lines": flat_lines,
+        "used_voices": unique_voices,
+    }
+
+
+def _slice_wav_24k_mono_group(
+    master_wav: Path,
+    clean_texts: list[str],
+    out_wavs: list[Path],
+    max_gap_sec: float = 0.55,
+) -> list[float]:
+    if len(clean_texts) == 1:
+        _write_wav_24k_mono(master_wav, out_wavs[0], max_gap_sec=max_gap_sec)
+        return [get_audio_duration(out_wavs[0])]
+    return _slice_wav_24k_by_texts(master_wav, clean_texts, out_wavs)
 
 
 def save_timings(timings: list[dict[str, Any]], out_path: Path) -> None:

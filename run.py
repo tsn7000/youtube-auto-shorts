@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refactored Audio-First orchestrator with exact ffprobe sync, single-voice lock, WhisperX hook, and LivePortrait/MuseTalk hooks."""
+"""Audio-First Shorts orchestrator with Gemini 3.8 multi-character TTS, locked characters.json keyframes, and clean 48kHz/24fps FFmpeg assembly."""
 from __future__ import annotations
 
 import argparse
@@ -22,6 +22,7 @@ from src.config import (
 from src.planner import get_next_pending_item
 from src.renderer import (
     assemble_final_short,
+    concat_dialogue_wavs,
     detect_scene_keywords,
     mix_master_audio,
     prepare_external_clip,
@@ -29,9 +30,17 @@ from src.renderer import (
     verify_av_sync,
 )
 from src.subtitles import generate_ass_subtitles
-from src.tts import resolve_tts_provider, synthesize_episode_gemini_tts, synthesize_voiceover
+from src.tts import synthesize_episode_dialogue
 from src.upload import upload_short
-from src.visuals import generate_scene_image, try_animate_character
+from src.visuals import (
+    build_keyframe_prompt,
+    build_motion_prompt,
+    detect_scene_characters,
+    find_character_reference_image,
+    generate_scene_image,
+    load_characters,
+    try_animate_character,
+)
 
 
 def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
@@ -43,139 +52,166 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     ch = cfg["channel"]
     v_cfg = cfg["video"]
     tts_cfg = cfg.get("tts", {})
-    width = int(v_cfg["width"])
-    height = int(v_cfg["height"])
-    fps = int(v_cfg["fps"])
-    crossfade = float(v_cfg.get("crossfade_seconds", 0.25))
+    anim_cfg = cfg.get("animation", {})
+    width = int(v_cfg.get("width", 720))
+    height = int(v_cfg.get("height", 1280))
+    fps = int(v_cfg.get("fps", 24))
+    audio_sr = int(v_cfg.get("audio_sample_rate", 48000))
+    crossfade = float(v_cfg.get("crossfade_seconds", 0.0))
+    pause_line = float(tts_cfg.get("pause_between_lines_sec", 0.28))
+    pause_scene = float(tts_cfg.get("pause_between_scenes_sec", 0.35))
+    clip_cap_sec = float(anim_cfg.get("clip_duration_sec", 5.0))
 
-    lang = str(item.get("language") or ch["language"])
-    rate = ch.get("voice_rate", "+5%")
-    pitch = ch.get("voice_pitch", "-2Hz")
-    mood = str(item.get("mood", "motivational"))
-
-    # Rule 2: ONE single fixed voice ID across the entire narration (unless [FEMALE] tag present)
-    provider, locked_voice, female_voice, mai_model = resolve_tts_provider(cfg, lang)
-    strict_single_voice = bool(tts_cfg.get("strict_single_voice", True))
-    mai_tempo = float(tts_cfg.get("pollinations_tempo", 1.0))
-    gemini_max_gap_sec = float(tts_cfg.get("gemini_max_gap_sec", 0.65))
-    default_gemini_style = str(
-        tts_cfg.get(
-            "gemini_style",
-            "deeply emotional, soft, intimate Hindi storyteller speaking slowly from the heart with real human warmth and natural breathing pauses",
-        )
-    )
-
+    lang_hint = str(item.get("language") or ch["language"])
+    mood = str(item.get("mood", "emotional"))
     scenes = item["scenes"]
     total_parts = int(item.get("total_parts", 1))
     part_num = int(item.get("part_number", 1))
     part_badge = f"PART {part_num} / {total_parts}" if total_parts > 1 else None
 
-    print(f"\n[run] Producing (Audio-First): {item['title']}")
-    print(f"[run] Language={lang} | Provider={provider} | LockedVoice={locked_voice} | Mood={mood} | Scenes={len(scenes)}")
+    repo_root = Path(__file__).resolve().parent
+    series_slug = (
+        "one_unlucky_boy"
+        if "unlucky_boy" in str(item.get("series_id", "")).lower()
+        else str(item.get("series_id", "series"))
+    )
+    external_clips_dir = repo_root / "clips" / series_slug / f"part_{part_num:02d}"
+    keyframes_dir = repo_root / "keyframes" / series_slug / f"part_{part_num:02d}"
+    characters_reg = load_characters()
 
-    # === PHASE 1: GENERATE ALL AUDIO FIRST & KEEP NATURAL EMOTIONAL PAUSES ===
-    voice_files: list[Path] = []
-    audio_durations: list[float] = []
-    voice_words: list[list[dict[str, Any]]] = []
-    used_voices: list[str] = []
+    print(f"\n[run] Producing (Audio-First Multi-Character): {item['title']}", flush=True)
+    print(f"[run] Output={width}x{height}@{fps}fps | Audio={audio_sr}Hz stereo | Mood={mood} | Scenes={len(scenes)}", flush=True)
+
+    # === PHASE 1: EMOTIONAL MULTI-CHARACTER VOICEOVER (24 kHz WAV per dialogue line) ===
+    tts_out = synthesize_episode_dialogue(
+        scenes=scenes,
+        cfg=cfg,
+        work_dir=WORK_DIR,
+        language_hint=lang_hint,
+    )
+    lang = tts_out["language"]
+    flat_lines = tts_out["flat_lines"]
+    scene_lines = tts_out["scene_lines"]
+    used_voices = tts_out["used_voices"]
+
+    # Build natural pauses: 0.28s between lines within a scene, 0.35s between scenes, 0.0s after final line
+    wav_files: list[Path] = []
+    pauses_after: list[float] = []
+    for idx, ln in enumerate(flat_lines):
+        wav_files.append(ln["wav_path"])
+        if idx == len(flat_lines) - 1:
+            pauses_after.append(0.0)
+        elif flat_lines[idx + 1]["scene_index"] != ln["scene_index"]:
+            pauses_after.append(pause_scene)
+        else:
+            pauses_after.append(pause_line)
+
+    dialogue_master_wav = WORK_DIR / "dialogue_master_48k.wav"
+    line_start_times, total_audio_dur = concat_dialogue_wavs(
+        wav_files=wav_files,
+        pauses_after=pauses_after,
+        out_wav=dialogue_master_wav,
+        sample_rate=audio_sr,
+    )
+
+    # Compute exact per-scene start times, exact span durations, and word caption timings
     scene_start_times: list[float] = []
+    scene_durations: list[float] = []
     scene_sfx: list[str] = []
     scene_keywords: list[set[str]] = []
     all_words: list[dict[str, Any]] = []
 
-    batch_results = None
-    out_audio_paths = [WORK_DIR / f"scene_{idx:02d}.mp3" for idx in range(len(scenes))]
-    if provider == "gemini_tts":
-        batch_results = synthesize_episode_gemini_tts(
-            scenes=scenes,
-            voice=locked_voice,
-            model=mai_model or "gemini-3.8-flash-tts",
-            default_style=default_gemini_style,
-            out_paths=out_audio_paths,
-            work_dir=WORK_DIR,
-        )
-
-    cursor = 0.0
-    for idx, scene in enumerate(scenes):
-        aud_path = out_audio_paths[idx]
-        if batch_results is not None:
-            vo_dur, words, used_voice = batch_results[idx]
-        else:
-            spoken_text = str(scene.get("tts_text") or scene["narration"])
-            scene_style = str(scene.get("emotion_style") or default_gemini_style)
-            print(f"[run] Audio {idx + 1}/{len(scenes)}: {scene['narration'][:55]}...")
-            vo_dur, words, used_voice = synthesize_voiceover(
-                text=spoken_text,
-                voice=locked_voice,
-                out_path=aud_path,
-                rate=rate,
-                pitch=pitch,
-                language=lang,
-                provider=provider,
-                female_voice=female_voice,
-                pollinations_model=mai_model,
-                pollinations_tempo=mai_tempo,
-                strict_single_voice=strict_single_voice,
-                gemini_style=scene_style,
-                gemini_max_gap_sec=gemini_max_gap_sec,
-            )
-        scene_start_times.append(cursor)
-        for w in words:
-            all_words.append(
-                {
-                    "text": w["text"],
-                    "start": round(cursor + float(w["start"]), 3),
-                    "end": round(cursor + float(w["end"]), 3),
-                }
-            )
-        voice_files.append(aud_path)
-        audio_durations.append(vo_dur)
-        voice_words.append(words)
-        used_voices.append(used_voice)
+    line_pos = 0
+    for s_idx, (scene, s_lns) in enumerate(zip(scenes, scene_lines)):
+        sc_start = line_start_times[line_pos]
+        scene_start_times.append(sc_start)
+        for ln in s_lns:
+            ln_start = line_start_times[line_pos]
+            for w in ln["words"]:
+                all_words.append(
+                    {
+                        "text": w["text"],
+                        "start": round(ln_start + float(w["start"]), 3),
+                        "end": round(ln_start + float(w["end"]), 3),
+                    }
+                )
+            line_pos += 1
         scene_sfx.append(str(scene.get("sfx", "whoosh")))
         scene_keywords.append(detect_scene_keywords(scene["narration"], scene["image_prompt"]))
-        cursor += vo_dur
 
-    total_audio_dur = cursor
+    for s_idx in range(len(scenes)):
+        st = scene_start_times[s_idx]
+        en = scene_start_times[s_idx + 1] if s_idx + 1 < len(scenes) else total_audio_dur
+        scene_durations.append(max(0.5, en - st))
 
-    # === PHASE 2: BUILD MASTER AUDIO FIRST (so WhisperX can align exact mixed speech if enabled) ===
+    # === PHASE 2: MIX DIALOGUE (48 kHz stereo, loudnorm=-16) + SOFT BGM (0.14) ===
     mixed_audio = WORK_DIR / "mixed_audio.wav"
     mix_master_audio(
-        voice_files=voice_files,
-        scene_start_times=scene_start_times,
-        audio_durations=audio_durations,
+        voice_files=[dialogue_master_wav],
+        scene_start_times=[0.0],
+        audio_durations=scene_durations,
         scene_sfx=scene_sfx,
         scene_keywords=scene_keywords,
         mood=mood,
         mixed_audio_out=mixed_audio,
         cfg=cfg,
+        total_duration_override=total_audio_dur,
     )
 
-    # === PHASE 3: MATCH EVERY SCENE VIDEO STRICTLY TO exact_audio_duration ===
+    # === PHASE 3: CONSISTENT KEYFRAME FIRST + ANTI-MORPHING MOTION + EXACT CLIP SYNC ===
     scene_clips: list[Path] = []
     visual_backends: list[str] = []
+    motion_prompts_log: list[dict[str, Any]] = []
     hero_image: Path | None = None
 
-    series_slug = "one_unlucky_boy" if "unlucky_boy" in str(item.get("series_id", "")).lower() else str(item.get("series_id", "series"))
-    external_clips_dir = Path(__file__).resolve().parent / "clips" / series_slug / f"part_{part_num:02d}"
-
-    for idx, (scene, vo_dur, aud_path, kw) in enumerate(zip(scenes, audio_durations, voice_files, scene_keywords)):
-        img_path = WORK_DIR / f"scene_{idx:02d}.jpg"
+    for idx, (scene, sc_dur, kw) in enumerate(zip(scenes, scene_durations, scene_keywords)):
+        kf_path = WORK_DIR / f"scene_{idx:02d}_keyframe.jpg"
         clip_path = WORK_DIR / f"scene_{idx:02d}.mp4"
+        aud_ref_wav = scene_lines[idx][0]["wav_path"]
 
-        # Non-final clips carry exact xfade overlap tail; final clip == exact vo_dur (zero drift!)
-        if idx < len(scenes) - 1:
-            xf = min(crossfade, max(0.05, vo_dur * 0.28), max(0.05, audio_durations[idx + 1] * 0.28))
-            clip_dur = vo_dur + xf
+        if idx < len(scenes) - 1 and crossfade > 0.01:
+            xf = min(crossfade, max(0.05, sc_dur * 0.28), max(0.05, scene_durations[idx + 1] * 0.28))
+            clip_dur = sc_dur + xf
         else:
-            clip_dur = vo_dur
+            clip_dur = sc_dur
 
-        # Hybrid Google Flow / Colab moving-clip support: strict 1-based scene_01.mp4 .. scene_10.mp4
+        char_ids = detect_scene_characters(scene["image_prompt"], scene["narration"], characters_reg)
+        locked_kf_prompt = build_keyframe_prompt(
+            scene["image_prompt"],
+            narration=scene["narration"],
+            registry=characters_reg,
+            width=width,
+            height=height,
+        )
+        motion_prompt, motion_len = build_motion_prompt(
+            action_prompt=f"subtle breathing, blinking, and gentle emotional expression matching: {scene['image_prompt'][:160]}",
+            duration_sec=min(clip_cap_sec, sc_dur),
+            registry=characters_reg,
+        )
+        ref_img = find_character_reference_image(char_ids)
+        motion_prompts_log.append(
+            {
+                "scene": idx + 1,
+                "characters": char_ids,
+                "reference_image": str(ref_img) if ref_img else None,
+                "keyframe_prompt": locked_kf_prompt,
+                "motion_prompt": motion_prompt,
+                "motion_clip_seconds": motion_len,
+                "target_dialogue_duration": round(sc_dur, 3),
+            }
+        )
+
+        # Always check/save a consistent Keyframe image FIRST for each scene
+        saved_kf = keyframes_dir / f"scene_{idx + 1:02d}.jpg"
         ext_clip = external_clips_dir / f"scene_{idx + 1:02d}.mp4"
-        if not (ext_clip.exists() and ext_clip.stat().st_size > 20_000):
-            ext_clip = None
-        if ext_clip is not None:
-            print(f"[run] Visual {idx + 1}/{len(scenes)}: EXTERNAL MOVING CLIP {ext_clip.name} -> exact {clip_dur:.3f}s")
+        has_ext_clip = ext_clip.exists() and ext_clip.stat().st_size > 20_000
+
+        if has_ext_clip:
+            print(
+                f"[run] Visual {idx + 1}/{len(scenes)}: EXTERNAL MOVING CLIP {ext_clip.name} "
+                f"(muted -an, setpts/cuts -> {clip_dur:.3f}s @ {fps}fps)",
+                flush=True,
+            )
             prepare_external_clip(
                 src_clip=ext_clip,
                 duration=clip_dur,
@@ -188,40 +224,60 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
             )
             visual_backends.append("external_clip")
             if hero_image is None:
-                # Extract clean poster frame for thumbnail
                 subprocess.run(
-                    ["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(ext_clip), "-frames:v", "1", "-q:v", "2", str(img_path)],
+                    ["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(ext_clip), "-frames:v", "1", "-q:v", "2", str(kf_path)],
                     check=False,
                 )
-                if img_path.exists():
-                    hero_image = img_path
+                if kf_path.exists():
+                    hero_image = kf_path
             scene_clips.append(clip_path)
             continue
 
-        print(f"[run] Visual {idx + 1}/{len(scenes)}: audio={vo_dur:.3f}s, render={clip_dur:.3f}s | fx={sorted(kw) or ['bokeh']}")
-        backend = generate_scene_image(
-            prompt=scene["image_prompt"],
-            out_path=img_path,
-            scene_index=idx,
-            width=width,
-            height=height,
-        )
+        if saved_kf.exists() and saved_kf.stat().st_size > 12_000:
+            shutil.copy2(saved_kf, kf_path)
+            backend = "saved_keyframe"
+        else:
+            print(
+                f"[run] Keyframe {idx + 1}/{len(scenes)} (chars={char_ids or ['none']}): "
+                f"target={clip_dur:.3f}s | fx={sorted(kw) or ['bokeh']}",
+                flush=True,
+            )
+            backend = generate_scene_image(
+                prompt=locked_kf_prompt,
+                out_path=kf_path,
+                scene_index=idx,
+                width=width,
+                height=height,
+            )
         visual_backends.append(backend)
         if hero_image is None:
-            hero_image = img_path
+            hero_image = kf_path
 
         is_closeup = "close-up" in scene["image_prompt"].lower() or idx == 0
         animated_clip = try_animate_character(
-            image_path=img_path,
-            audio_path=aud_path,
+            image_path=kf_path,
+            audio_path=aud_ref_wav,
             out_video_path=clip_path,
             cfg=cfg,
             is_closeup=is_closeup,
         )
-
-        if animated_clip is None:
+        if animated_clip is not None:
+            # Ensure any hook-generated animated clip is strictly muted (-an) and exact duration
+            norm_clip = WORK_DIR / f"scene_{idx:02d}_norm.mp4"
+            prepare_external_clip(
+                src_clip=animated_clip,
+                duration=clip_dur,
+                out_path=norm_clip,
+                width=width,
+                height=height,
+                fps=fps,
+                crf=int(v_cfg.get("crf", 20)),
+                preset=str(v_cfg.get("preset", "veryfast")),
+            )
+            shutil.move(str(norm_clip), str(clip_path))
+        else:
             render_scene_clip(
-                image_path=img_path,
+                image_path=kf_path,
                 duration=clip_dur,
                 out_path=clip_path,
                 motion=str(scene.get("motion", "zoom_in_slow")),
@@ -239,7 +295,9 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
 
         scene_clips.append(clip_path)
 
-    # === PHASE 4: WHISPERX (OPTIONAL) + #FFD700 ASS SUBTITLES + FINAL MERGE ===
+    save_json(WORK_DIR / "motion_prompts.json", motion_prompts_log)
+
+    # === PHASE 4: ASS SUBTITLES + FINAL 720x1280 24fps H.264/AAC EXPORT ===
     ass_path = WORK_DIR / "captions.ass"
     generate_ass_subtitles(
         word_events=all_words,
@@ -254,7 +312,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     assert hero_image is not None
     assemble_final_short(
         scene_clips=scene_clips,
-        audio_durations=audio_durations,
+        audio_durations=scene_durations,
         mixed_audio=mixed_audio,
         ass_path=ass_path,
         out_video=OUTPUT_VIDEO,
@@ -273,15 +331,19 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         "part_number": part_num,
         "total_parts": total_parts,
         "language": lang,
-        "tts_provider": provider,
-        "voice_id": locked_voice,
-        "used_voices": sorted(set(used_voices)),
+        "tts_provider": "gemini_tts",
+        "tts_models_used": tts_out["models_used"],
+        "used_voices": used_voices,
+        "dialogue_line_count": len(flat_lines),
         "mood": mood,
         "title": item["title"],
         "description": item["description"],
         "tags": item["tags"],
         "category_id": ch.get("category_id", "24"),
         "privacy_status": ch.get("privacy_status", "unlisted"),
+        "resolution": f"{width}x{height}",
+        "fps": fps,
+        "audio_sample_rate": audio_sr,
         "duration_seconds": round(v_dur, 3),
         "audio_duration_seconds": round(a_dur, 3),
         "sync_diff_seconds": round(diff, 4),
@@ -289,7 +351,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         "visual_backends": visual_backends,
     }
     save_json(OUTPUT_METADATA, metadata)
-    print(f"[run] Rendered {OUTPUT_VIDEO} ({OUTPUT_VIDEO.stat().st_size / (1024*1024):.2f} MB, {v_dur:.2f}s, sync={metadata['sync_status']})")
+    print(f"[run] Rendered {OUTPUT_VIDEO} ({OUTPUT_VIDEO.stat().st_size / (1024*1024):.2f} MB, {v_dur:.2f}s, sync={metadata['sync_status']})", flush=True)
     if not sync_ok:
         raise RuntimeError(f"Audio-video sync check FAILED: diff={diff:.4f}s > 0.10s")
     return metadata
