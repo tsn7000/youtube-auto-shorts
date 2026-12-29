@@ -736,6 +736,128 @@ def poll_and_download_agnes(video_id: str, api_key: str, out_mp4: Path, timeout_
 
 
 # ---------------------------------------------------------------------------
+# 3b. HuggingFace ZeroGPU Real Moving I2V (Wan 2.1 Fast + LTX-Video Distilled)
+# ---------------------------------------------------------------------------
+def _extract_gradio_video_path(result: Any) -> str | None:
+    if isinstance(result, str) and result.endswith((".mp4", ".webm", ".mov")):
+        return result
+    if isinstance(result, dict):
+        vid = result.get("video") or result.get("path") or result.get("url")
+        if isinstance(vid, str):
+            return vid
+        if isinstance(vid, dict):
+            return vid.get("path") or vid.get("url")
+    if isinstance(result, (list, tuple)):
+        for item in result:
+            found = _extract_gradio_video_path(item)
+            if found:
+                return found
+    return None
+
+
+def _save_gradio_video(src_path_or_url: str, out_mp4: Path) -> Path:
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    if src_path_or_url.startswith(("http://", "https://")):
+        tmp_mp4 = out_mp4.with_suffix(".hf.mp4")
+        with requests.get(src_path_or_url, stream=True, timeout=(20, 180)) as dl:
+            dl.raise_for_status()
+            with open(tmp_mp4, "wb") as f:
+                for chunk in dl.iter_content(chunk_size=1024 * 256):
+                    if chunk:
+                        f.write(chunk)
+        os.replace(tmp_mp4, out_mp4)
+    else:
+        import shutil
+        shutil.copy2(src_path_or_url, out_mp4)
+    if not out_mp4.exists() or out_mp4.stat().st_size < 10_000:
+        raise RuntimeError(f"HF generated video looks empty/corrupt: {out_mp4}")
+    return out_mp4
+
+
+def generate_hf_i2v_clip(image_path: Path, motion_prompt: str, seconds: int, out_mp4: Path) -> str:
+    """Generate a real moving Image-to-Video clip on HuggingFace ZeroGPU via HF_TOKEN."""
+    hf_token = os.environ.get("HF_TOKEN", "").strip()
+    if not hf_token:
+        raise RuntimeError("HF_TOKEN is not set.")
+
+    from gradio_client import Client, handle_file
+
+    neg_prompt = (
+        "static picture, still image, blurry, distorted face, extra limbs, text, watermark, "
+        "subtitles, overexposed, low quality, flickering artifacts"
+    )
+    dur = float(max(2.0, min(5.0, float(seconds or 4))))
+    errors: list[str] = []
+
+    # Engine 1: multimodalart/wan2-1-fast (ZeroGPU A10G, crisp anime/cinematic motion)
+    try:
+        print(f"[HF] Trying multimodalart/wan2-1-fast ({dur:.1f}s, 480x640 3:4) for {out_mp4.name}...", flush=True)
+        client = Client("multimodalart/wan2-1-fast", token=hf_token)
+        result = _call_with_timeout(
+            lambda: client.predict(
+                input_image=handle_file(str(image_path)),
+                prompt=motion_prompt,
+                height=640,
+                width=480,
+                negative_prompt=neg_prompt,
+                duration_seconds=min(4.0, dur),
+                guidance_scale=1.0,
+                steps=4,
+                seed=42,
+                randomize_seed=True,
+                api_name="/generate_video",
+            ),
+            timeout_sec=300.0,
+        )
+        vid_path = _extract_gradio_video_path(result)
+        if not vid_path:
+            raise RuntimeError(f"No video returned by wan2-1-fast: {str(result)[:240]}")
+        _save_gradio_video(vid_path, out_mp4)
+        print(f"[HF] wan2-1-fast SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
+        return "hf_wan2_1_fast"
+    except Exception as exc:
+        msg = f"wan2-1-fast: {exc}"
+        errors.append(msg)
+        print(f"[HF] {msg}", flush=True)
+
+    # Engine 2: Lightricks/ltx-video-distilled (ZeroGPU A10G, image-to-video)
+    try:
+        print(f"[HF] Trying Lightricks/ltx-video-distilled ({dur:.1f}s, 512x704 3:4) for {out_mp4.name}...", flush=True)
+        client = Client("Lightricks/ltx-video-distilled", token=hf_token)
+        result = _call_with_timeout(
+            lambda: client.predict(
+                prompt=motion_prompt,
+                negative_prompt=neg_prompt,
+                input_image_filepath=handle_file(str(image_path)),
+                input_video_filepath=None,
+                height_ui=704,
+                width_ui=512,
+                mode="image-to-video",
+                duration_ui=min(4.0, dur),
+                ui_frames_to_use=9,
+                seed_ui=42,
+                randomize_seed=True,
+                ui_guidance_scale=1.0,
+                improve_texture_flag=True,
+                api_name="/text_to_video",
+            ),
+            timeout_sec=300.0,
+        )
+        vid_path = _extract_gradio_video_path(result)
+        if not vid_path:
+            raise RuntimeError(f"No video returned by ltx-video-distilled: {str(result)[:240]}")
+        _save_gradio_video(vid_path, out_mp4)
+        print(f"[HF] ltx-video-distilled SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
+        return "hf_ltx_video_distilled"
+    except Exception as exc:
+        msg = f"ltx-video-distilled: {exc}"
+        errors.append(msg)
+        print(f"[HF] {msg}", flush=True)
+
+    raise RuntimeError("All HuggingFace I2V Spaces failed: " + " | ".join(errors))
+
+
+# ---------------------------------------------------------------------------
 # 4. FFmpeg Assembly + Marathi Subtitles + Sync Check
 # ---------------------------------------------------------------------------
 def audio_duration(path: Path) -> float:
@@ -962,6 +1084,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Parallel Marathi 2D anime horror daily automation (Last ST Bus)")
     parser.add_argument("--episode", type=str, default="auto", help="'auto' (reads state_horror.json) or 1..10")
     parser.add_argument("--only-shot", type=str, default="", help="Optional single shot ID for quick test")
+    parser.add_argument("--upload-test", action="store_true", help="Upload --only-shot animated clip as unlisted demo (no state change)")
     parser.add_argument("--dry-run", action="store_true", help="Render animated MP4 without YouTube upload or state update")
     parser.add_argument("--privacy", choices=["public", "unlisted", "private"], default=None)
     args = parser.parse_args()
@@ -981,8 +1104,15 @@ def main() -> int:
     if not ep_data:
         raise ValueError(f"Episode {ep_num} not found in {EPISODES_FILE}")
 
-    api_keys = load_agnes_api_keys()
-    print(f"[horror] Starting EP {ep_num}/10: {ep_data['title_mr']} | Agnes keys loaded: {len(api_keys)}", flush=True)
+    api_keys = load_agnes_api_keys() if (os.environ.get("AGNES_API_KEY", "").strip()) else []
+    has_hf = bool(os.environ.get("HF_TOKEN", "").strip())
+    if not api_keys and not has_hf:
+        raise RuntimeError("Need AGNES_API_KEY and/or HF_TOKEN for real moving animation (no static fallback allowed).")
+    print(
+        f"[horror] Starting EP {ep_num}/10: {ep_data['title_mr']} | "
+        f"Agnes keys={len(api_keys)} | HF_TOKEN={'SET' if has_hf else 'UNSET'} | MODE=ONLY_MOVING_ANIMATION",
+        flush=True,
+    )
 
     ep_out = OUT_DIR / f"ep{ep_num:02d}"
     raw_dir = ep_out / "raw_clips"
@@ -999,6 +1129,8 @@ def main() -> int:
     segments: list[Path] = []
     seg_durs: list[float] = []
     key_idx = 0
+    agnes_queue_full = False
+    video_backends: list[str] = []
 
     for s_idx, shot in enumerate(shots):
         img_path = ensure_shot_image(shot, ep_num, s_idx, characters_cfg, api_keys, ep_img_dir)
@@ -1008,18 +1140,67 @@ def main() -> int:
         seg_mp4 = seg_dir / f"{shot['id']}_seg.mp4"
 
         if raw_mp4.exists() and raw_mp4.stat().st_size > 10_000:
-            print(f"[Agnes] Using cached animated clip: {raw_mp4}", flush=True)
+            print(f"[Cache] Using cached animated clip: {raw_mp4}", flush=True)
+            video_backends.append("cached_animated_clip")
         else:
-            vid, used_idx = submit_agnes_i2v(img_path, shot["motion_prompt"], int(shot.get("seconds", 8)), api_keys, key_idx)
-            poll_and_download_agnes(vid, api_keys[used_idx % len(api_keys)], raw_mp4)
-            key_idx = used_idx + 1
+            provider_errs: list[str] = []
+            got_moving = False
+
+            # Provider 1: Agnes AI (agnes-video-2.5-flash, key rotation)
+            if api_keys and not agnes_queue_full:
+                try:
+                    vid, used_idx = submit_agnes_i2v(
+                        img_path, shot["motion_prompt"], int(shot.get("seconds", 8)), api_keys, key_idx
+                    )
+                    poll_and_download_agnes(vid, api_keys[used_idx % len(api_keys)], raw_mp4)
+                    key_idx = used_idx + 1
+                    video_backends.append("agnes_video_2_5_flash")
+                    got_moving = True
+                except Exception as exc:
+                    err_s = str(exc)
+                    provider_errs.append(f"Agnes: {err_s}")
+                    print(f"[Agnes] Failed for {shot['id']}: {err_s}", flush=True)
+                    if "video_queue_full" in err_s.lower() or "503" in err_s:
+                        agnes_queue_full = True
+
+            # Provider 2 & 3: HuggingFace ZeroGPU (Wan 2.1 Fast -> LTX-Video Distilled)
+            if not got_moving and has_hf:
+                try:
+                    backend = generate_hf_i2v_clip(
+                        img_path, shot["motion_prompt"], int(shot.get("seconds", 4)), raw_mp4
+                    )
+                    video_backends.append(backend)
+                    got_moving = True
+                except Exception as exc:
+                    provider_errs.append(f"HF: {exc}")
+                    print(f"[HF] Failed for {shot['id']}: {exc}", flush=True)
+
+            # STRICT NO STATIC FALLBACK
+            if not got_moving:
+                raise RuntimeError(
+                    f"ALL moving-video providers failed for {shot['id']} "
+                    f"(strict no-static-fallback enforced): {' || '.join(provider_errs)}"
+                )
 
         seg_dur = build_shot_segment(raw_mp4, aud_path, seg_mp4)
         segments.append(seg_mp4)
         seg_durs.append(seg_dur)
 
+    print(f"[horror] Animated clip backends used: {video_backends}", flush=True)
+
     if args.only_shot:
-        print(f"TEST ANIMATED CLIP READY: {segments[0]} ({seg_durs[0]:.2f}s)", flush=True)
+        ass_path = _build_marathi_ass(shots, seg_durs, ep_num, ep_out / f"{args.only_shot}.ass")
+        test_final = ep_out / f"{args.only_shot}_demo_final.mp4"
+        assemble_episode(segments, ass_path, test_final)
+        print(f"TEST ANIMATED CLIP READY: {test_final} ({seg_durs[0]:.2f}s, backend={video_backends[0]})", flush=True)
+        if args.upload_test:
+            test_meta = {
+                "title_mr": f"रात्री ११:५५ ची शेवटची ST | EP {ep_num}/10 DEMO #Shorts #Video #MarathiHorror",
+                "description_mr": ep_data["description_mr"],
+                "tags": ep_data.get("tags", ["Shorts", "Video", "MarathiHorror", "STBus"]),
+            }
+            vid_id = upload_to_youtube(test_final, test_meta, ep_num, "unlisted")
+            print(f"TEST_DEMO_YOUTUBE_URL=https://youtube.com/shorts/{vid_id}", flush=True)
         return 0
 
     ass_path = _build_marathi_ass(shots, seg_durs, ep_num, ep_out / f"ep{ep_num:02d}.ass")
