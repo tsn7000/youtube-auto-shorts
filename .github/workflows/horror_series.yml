@@ -1,0 +1,62 @@
+name: Horror Series - Last ST Bus (Animated)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode number to generate"
+        required: true
+        default: "1"
+      only_shot:
+        description: "Optional single shot ID for quick test (e.g. ep1_01_narrator)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  render-horror-episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Render animated episode via Agnes AI
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_API_KEY_2: ${{ secrets.AGNES_API_KEY_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AGNES_VIDEO_MODEL: agnes-video-2.5-flash
+        run: |
+          if [ -n "${{ github.event.inputs.only_shot }}" ]; then
+            python horror_video_gen.py --episode "${{ github.event.inputs.episode }}" --only-shot "${{ github.event.inputs.only_shot }}"
+          else
+            python horror_video_gen.py --episode "${{ github.event.inputs.episode }}"
+          fi
+
+      - name: Upload generated animated video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: last-st-bus-ep${{ github.event.inputs.episode }}
+          path: series/last_st_bus/outputs/
+          retention-days: 7
+
+      - name: Commit updated state_horror.json
+        if: github.event.inputs.only_shot == ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add series/last_st_bus/state_horror.json
+          git diff --cached --quiet || git commit -m "chore(horror): update state after ep${{ github.event.inputs.episode }}"
+          git push
