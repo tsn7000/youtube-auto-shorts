@@ -1,0 +1,751 @@
+{
+  "series_title_mr": "रात्री ११:५५ ची शेवटची ST",
+  "hashtags": "#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+  "episodes": [
+    {
+      "episode": 1,
+      "title_mr": "रात्री ११:५५ ची शेवटची ST | EP 1/10 — तो बंद घाट रस्ता #Shorts #Video #MarathiHorror",
+      "description_mr": "कोकणातल्या पावसाळी रात्री ११:५५ ला सुटणारी एकच ST बस... जी नकाशावर नाहीये! दिनेशने केलेली एक चूक आणि कंडक्टर शंकर काकांचा थरारक इशारा. पुढे काय झालं? EP 2 उद्या सकाळी ६ वाजता!\n\n#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+      "tags": [
+        "Shorts",
+        "Video",
+        "MarathiHorror",
+        "STBus",
+        "MarathiGhostStory",
+        "KonkanHorror",
+        "BhootKatha",
+        "MarathiVideo",
+        "ViralShorts",
+        "ViralVideo",
+        "HorrorStory",
+        "ScaryStory",
+        "TrendingMarathi",
+        "YouTubeShorts",
+        "MarathiKahani"
+      ],
+      "shots": [
+        {
+          "id": "ep1_01_narrator",
+          "speaker": "narrator",
+          "image": "st_bus_ghat.png",
+          "audio": "ep1_01_narrator.wav",
+          "seconds": 8,
+          "emotion_style": "deep spine-chilling Marathi horror narration, slow dread, rainy night atmosphere",
+          "dialogue_mr": "कोकणातला पाऊस आणि रात्री बरोबर अकरा पंचावन्न... त्या घाटावर शेवटची लाल ST कधीच थांबायला नको होती.",
+          "scene_prompt": "Old red Maharashtra ST bus driving alone through a pitch-dark foggy Konkan ghat mountain road in heavy monsoon rain, flickering yellow headlights cutting through dense trees and swirling mist, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, dramatic rainy night on a foggy Konkan ghat road, heavy rain streaks falling across flickering yellow headlights of a red ST bus, thick mist swirling around trees, subtle camera push-in, bus vibrating slightly."
+        },
+        {
+          "id": "ep1_02_dinesh",
+          "speaker": "dinesh",
+          "image": "dinesh.png",
+          "audio": "ep1_02_dinesh.wav",
+          "seconds": 8,
+          "emotion_style": "nervous breathless fear, confused whisper inside a dark rattling bus",
+          "dialogue_mr": "अरे... या बसमध्ये एकही प्रवासी नाहीये? आणि ही गाडी एवढ्या वेगात कुठे निघालीय?",
+          "scene_prompt": "Dinesh sitting alone on a torn wet bus seat inside a dimly lit empty vintage red ST bus at night, rain sliding down the dark window beside him, anxious expression looking around, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, nervous young Indian man blinking and breathing heavily inside a dim moving bus, eyes darting side to side in fear, raindrops sliding down the window behind him, slight head turn, subtle handheld camera shake."
+        },
+        {
+          "id": "ep1_03_shankar_kaka",
+          "speaker": "shankar_kaka",
+          "image": "shankar_kaka.png",
+          "audio": "ep1_03_shankar_kaka.wav",
+          "seconds": 8,
+          "emotion_style": "eerie hollow calm gravelly Marathi conductor warning, chilling pause before final words",
+          "dialogue_mr": "तिकीट घ्यायचं नाही बाळ... फक्त बारा वाजेपर्यंत खिडकीबाहेर अजिबात बघू नकोस.",
+          "scene_prompt": "Shankar Kaka standing in the narrow shadowy aisle of a vintage ST bus under a single flickering yellowish ceiling bulb, eerie half-shadow across his weathered face, holding an old ticket punch, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, eerie older Marathi bus conductor slowly tilting his head with a chilling calm stare, dim flickering overhead bus light casting shadows across his face, subtle slow zoom in, dust particles drifting."
+        },
+        {
+          "id": "ep1_04_narrator_twist",
+          "speaker": "narrator",
+          "image": "kali_savli.png",
+          "audio": "ep1_04_narrator_twist.wav",
+          "seconds": 8,
+          "emotion_style": "tense rising horror suspense, hushed fearful whisper",
+          "dialogue_mr": "अचानक बसच्या खिडकीवर कोणीतरी तीन वेळा ठकठक केलं... बाहेर दाट धुक्यात एक काळी सावली धावत होती.",
+          "scene_prompt": "Kali Savli visible just outside a rain-streaked ST bus window in dense moonlit Konkan forest fog, ghostly dark silhouette with faint pale eyes peering inward, chilling red taillight glow in mist, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, shadowy ghostly figure standing outside the bus in thick moonlit fog, glowing faint eyes, rain falling heavily, dark mist undulating around the figure, slow suspenseful camera creep forward."
+        },
+        {
+          "id": "ep1_05_whisper",
+          "speaker": "kali_savli",
+          "image": "mirror_cliffhanger.png",
+          "audio": "ep1_05_whisper.wav",
+          "seconds": 5,
+          "emotion_style": "echoing supernatural chilling female whisper, sudden cliffhanger dread",
+          "dialogue_mr": "माझी सीट... परत दे.",
+          "scene_prompt": "Close-up of a cracked vintage ST bus rear-view mirror glowing briefly in a white lightning flash, revealing empty bus seats and one shadowy blurred figure standing directly behind Dinesh, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, suspenseful close-up of bus rear-view mirror vibrating, lightning flash illuminating the dark rainy night inside the mirror, eerie shadow shifting briefly, rapid dramatic tension."
+        }
+      ]
+    },
+    {
+      "episode": 2,
+      "title_mr": "रिकामी बस पण एक जादा तिकीट! | EP 2/10 — रात्री ११:५५ ची शेवटची ST #Shorts #Video #MarathiHorror",
+      "description_mr": "शंकर काकांच्या बॅगेत शेवटचं तिकीट कुणाच्या नावावर फाडलं गेलं? ड्रायव्हरच्या केबिनमध्ये दिनेशने जे पाहिलं त्याने त्याचे पाय थरथरले! EP 3 उद्या सकाळी ६ वाजता.\n\n#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+      "tags": [
+        "Shorts",
+        "Video",
+        "MarathiHorror",
+        "STBus",
+        "MarathiGhostStory",
+        "KonkanHorror",
+        "BhootKatha",
+        "MarathiVideo",
+        "ViralShorts",
+        "ViralVideo",
+        "HorrorStory",
+        "ScaryStory",
+        "TrendingMarathi",
+        "YouTubeShorts",
+        "MarathiKahani"
+      ],
+      "shots": [
+        {
+          "id": "ep2_01_narrator",
+          "speaker": "narrator",
+          "image": "ep2_01_bell.png",
+          "seconds": 8,
+          "emotion_style": "slow suspenseful Marathi horror narration, tense silence",
+          "dialogue_mr": "दिनेशने आरशाकडे बघताच बसची घंटी स्वतःहून दोनदा वाजली... पण आजूबाजूला कोणीच नव्हतं.",
+          "scene_prompt": "Old brass hanging bell cord inside a dark empty vintage Maharashtra ST bus swaying violently by itself under flickering yellow bulb, moody shadows and wet floor reflections, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, brass bell cord swinging on its own inside a dim vibrating ST bus, flickering amber light casting moving shadows, dust floating in damp air, slow tense camera zoom."
+        },
+        {
+          "id": "ep2_02_dinesh",
+          "speaker": "dinesh",
+          "image": "ep2_02_dinesh_ticket.png",
+          "seconds": 8,
+          "emotion_style": "trembling panicked Marathi whisper",
+          "dialogue_mr": "काका, ही गाडी आता थांबवा! माझ्या पायाशी हे ओलं तिकीट कुठून पडलं? यावर तर १९९८ ची तारीख आहे!",
+          "scene_prompt": "Dinesh crouching in fear holding a soaked yellowed vintage ST bus ticket stamped 1998, trembling hands lit by dim flickering aisle light, terrified wide eyes, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, trembling young man staring down at a wet old bus ticket in his shaking hands, raindrops dripping from his wet hair, blinking rapidly in shock, subtle handheld camera shake."
+        },
+        {
+          "id": "ep2_03_shankar_kaka",
+          "speaker": "shankar_kaka",
+          "image": "ep2_03_kaka_smile.png",
+          "seconds": 8,
+          "emotion_style": "chilling hollow calm voice, eerie slight pause",
+          "dialogue_mr": "तीच तर रात्र होती जेव्हा ही बस दरीत कोसळली होती... आणि तेव्हापासून कोणीच उतरलेलं नाही.",
+          "scene_prompt": "Extreme dramatic shadow-lit close-up of Shankar Kaka standing half-in darkness holding an old brass whistle and damp khaki ticket bag, unsettling glassy eyes staring calmly, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, gaunt older bus conductor breathing slowly in flickering light, eyes widening slightly with an eerie still expression, rain streaks gleaming on the dark window behind him, slow creeping zoom."
+        },
+        {
+          "id": "ep2_04_narrator",
+          "speaker": "narrator",
+          "image": "ep2_04_empty_cabin.png",
+          "seconds": 8,
+          "emotion_style": "terrified breathless horror revelation",
+          "dialogue_mr": "दिनेश धावत पुढच्या केबिनकडे गेला... आणि स्टीअरिंग पाहून त्याची किंकाळीच अडकली.",
+          "scene_prompt": "Rear over-the-shoulder view of Dinesh freezing in the ST bus aisle staring into the driver cabin where the steering wheel is turning by itself through thick green-blue windshield fog and heavy rain, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, vintage bus steering wheel spinning slowly by itself in dark rainy cabin, windshield wipers dragging heavily across rain and fog, dramatic lighting flashes, tense slow dolly forward."
+        },
+        {
+          "id": "ep2_05_kali_savli",
+          "speaker": "kali_savli",
+          "image": "ep2_05_stop_board.png",
+          "seconds": 5,
+          "emotion_style": "haunting echoing Marathi whisper",
+          "dialogue_mr": "पुढचा थांबा... स्मशान घाट.",
+          "scene_prompt": "Weathered rusty red Marathi bus stop signboard standing alone in pouring night rain and knee-deep fog beside dense black Konkan banyan trees, faint silhouette of Kali Savli behind it, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, heavy rain splashing off a rusty bus stop sign in dense fog, ghostly dark woman's silhouette slowly stepping out from behind the sign, flickering distant yellow glare, eerie camera push-in."
+        }
+      ]
+    },
+    {
+      "episode": 3,
+      "title_mr": "ड्रायव्हर सीट रिकामी होती! | EP 3/10 — रात्री ११:५५ ची शेवटची ST #Shorts #Video #MarathiHorror",
+      "description_mr": "चालक नसतानाही ST बस घाटावरून वेगात धावतेय! दिनेशने दरवाजा ओढण्याचा प्रयत्न केला पण... EP 4 उद्या सकाळी ६ वाजता.\n\n#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+      "tags": [
+        "Shorts",
+        "Video",
+        "MarathiHorror",
+        "STBus",
+        "MarathiGhostStory",
+        "KonkanHorror",
+        "BhootKatha",
+        "MarathiVideo",
+        "ViralShorts",
+        "ViralVideo",
+        "HorrorStory",
+        "ScaryStory",
+        "TrendingMarathi",
+        "YouTubeShorts",
+        "MarathiKahani"
+      ],
+      "shots": [
+        {
+          "id": "ep3_01_narrator",
+          "speaker": "narrator",
+          "image": "ep3_01_cliff_road.png",
+          "seconds": 8,
+          "emotion_style": "urgent pounding-heart horror suspense",
+          "dialogue_mr": "ड्रायव्हरची सीट रिकामी होती... तरीही गाडी घाटाच्या वळणावर साठच्या वेगाने धावत होती!",
+          "scene_prompt": "Dramatic aerial side anime view of a glowing vintage red ST bus speeding dangerously along the edge of a steep foggy Konkan mountain cliff in thunderous monsoon rain, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, red ST bus rushing around a misty mountain cliff hairpin turn, heavy rain sheets blowing sideways, distant lightning illuminating deep dark valley fog, dramatic panning camera."
+        },
+        {
+          "id": "ep3_02_dinesh",
+          "speaker": "dinesh",
+          "image": "ep3_02_dinesh_door.png",
+          "seconds": 8,
+          "emotion_style": "desperate breathless panic, pounding on metal",
+          "dialogue_mr": "दरवाजा उघडा! मला इथेच उतरायचंय... देवा, हा लोखंडी दरवाजा का हलायचा नाहीये?",
+          "scene_prompt": "Dinesh frantically pulling at the rusted jammed folding metal door of the dark moving ST bus, sweat and rainwater streaming down his face, dark misty road rushing past outside the glass, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, panicked young man slamming and pulling a rattling iron bus door, breath visible in cold air, raindrops streaking across glass beside him, shaky urgent camera movement."
+        },
+        {
+          "id": "ep3_03_narrator",
+          "speaker": "narrator",
+          "image": "ep3_03_wet_footprints.png",
+          "seconds": 8,
+          "emotion_style": "creeping cold dread, hushed slow voice",
+          "dialogue_mr": "पायथ्याशी अचानक ओल्या चिखलाचे पाऊलठसे उमटू लागले... एक, दोन, तीन... थेट दिनेशच्या मागे थांबले.",
+          "scene_prompt": "Low angle inside a dimly lit ST bus showing fresh wet muddy bare footprints appearing one by one along the metal floor leading toward Dinesh's shoes in eerie cold blue shadow, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, dim flickering light revealing dark muddy floor and creeping mist swirling along the bus aisle, water dripping ominously, slow crawling camera backward toward shadowed feet."
+        },
+        {
+          "id": "ep3_04_kali_savli",
+          "speaker": "kali_savli",
+          "image": "ep3_04_shadow_hand.png",
+          "seconds": 8,
+          "emotion_style": "chilling cold whisper close to ear",
+          "dialogue_mr": "अरे दिनेश... पळून कुठे जाशील? या बसमध्ये जागा अजून रिकामी नाहीये.",
+          "scene_prompt": "Eerie ghostly pale hand slowly reaching out of swirling dark mist toward Dinesh's trembling shoulder inside the dark ST bus, long wet black hair silhouetted behind him, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, chilling ghostly hand drifting slowly closer through thick mist inside a shadowy bus, Dinesh's shoulder trembling slightly, flickering dim yellow bulb, slow suffocating zoom-in."
+        },
+        {
+          "id": "ep3_05_shankar_kaka",
+          "speaker": "shankar_kaka",
+          "image": "ep3_05_whistle.png",
+          "seconds": 5,
+          "emotion_style": "sharp terrifying warning bark",
+          "dialogue_mr": "मागे वळून बघू नकोस!",
+          "scene_prompt": "Dramatic lightning-lit close-up of Shankar Kaka shouting urgently with widened shadowed eyes in the dark bus aisle, raindrops glistening on the window behind him, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, stark lightning flash illuminating an older conductor's alarmed face, hair and damp khaki collar trembling slightly from bus vibration, quick tense push-in."
+        }
+      ]
+    },
+    {
+      "episode": 4,
+      "title_mr": "माझं नाव त्या काळ्या सावलीला कसं माहीत? | EP 4/10 — रात्री ११:५५ ची शेवटची ST #Shorts #Video",
+      "description_mr": "दिनेशच्या फोनमध्ये अचानक कोणाचा फोटो आला? त्या फोटोने रात्री ११:५५ चं खरं रहस्य उघड केलं! EP 5 उद्या सकाळी ६ वाजता.\n\n#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+      "tags": [
+        "Shorts",
+        "Video",
+        "MarathiHorror",
+        "STBus",
+        "MarathiGhostStory",
+        "KonkanHorror",
+        "BhootKatha",
+        "MarathiVideo",
+        "ViralShorts",
+        "ViralVideo",
+        "HorrorStory",
+        "ScaryStory",
+        "TrendingMarathi",
+        "YouTubeShorts",
+        "MarathiKahani"
+      ],
+      "shots": [
+        {
+          "id": "ep4_01_narrator",
+          "speaker": "narrator",
+          "image": "ep4_01_phone_glow.png",
+          "seconds": 8,
+          "emotion_style": "hushed mysterious suspense narration",
+          "dialogue_mr": "नेटवर्क शून्य होतं... तरीही अचानक दिनेशच्या खिशातला फोन जोरात थरथरला.",
+          "scene_prompt": "Dinesh sitting frozen in pitch darkness as the eerie pale blue screen of his smartphone lights up his fearful face inside the dark rattling ST bus at night, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, harsh blue smartphone light pulsing softly on a frightened young man's face inside a dark rainy bus, eyes blinking quickly, faint fog creeping around the seat edge, slow camera push-in."
+        },
+        {
+          "id": "ep4_02_dinesh",
+          "speaker": "dinesh",
+          "image": "ep4_02_dinesh_screen.png",
+          "seconds": 8,
+          "emotion_style": "choked shocked whisper of disbelief",
+          "dialogue_mr": "हा माझा फोटो कुणी काढला? माझ्याच शेजारच्या सीटवर... ती स्त्री बसलेली दिसतेय!",
+          "scene_prompt": "Close-up over Dinesh's trembling fingers holding a glowing phone screen showing a grainy photo of himself sitting beside Kali Savli's ghostly shadowed figure inside the exact same bus seat, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, shaking hands holding a glowing cracked phone inside a dark vibrating bus, faint screen flicker illuminating the eerie blurry face beside Dinesh in the photo, slow dramatic zoom."
+        },
+        {
+          "id": "ep4_03_shankar_kaka",
+          "speaker": "shankar_kaka",
+          "image": "ep4_03_kaka_diary.png",
+          "seconds": 8,
+          "emotion_style": "sad solemn haunting older Marathi voice",
+          "dialogue_mr": "ती माझीच बहीण होती, मीना... १९९८ ला याच सीटवर ती आपल्या बाळाला शोधत बसली होती.",
+          "scene_prompt": "Shankar Kaka sitting heavily under a dim amber bulb holding a worn soggy faded photograph near his chest, deep sorrowful shadows across his weathered anime face, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, weary old conductor lowering his head softly with glistening eyes under warm flickering light, rain trickling steadily outside the window, slow emotional camera drift."
+        },
+        {
+          "id": "ep4_04_narrator",
+          "speaker": "narrator",
+          "image": "ep4_04_rain_window.png",
+          "seconds": 8,
+          "emotion_style": "rising ominous chills",
+          "dialogue_mr": "तेवढ्यात खिडकीच्या काचेवर वाफेमध्ये कोणीतरी उलट्या अक्षरांत नाव लिहायला सुरुवात केली...",
+          "scene_prompt": "Foggy rain-streaked ST bus glass window illuminated by pale moonlight as eerie dripping condensation trails form mysterious smudged Devanagari letters from outside, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, thick condensation on dark bus window glass slowly streaked with cold dripping shapes from outside, moonlight shifting across heavy falling rain, slow unsettling push-in."
+        },
+        {
+          "id": "ep4_05_kali_savli",
+          "speaker": "kali_savli",
+          "image": "ep4_05_face_glass.png",
+          "seconds": 5,
+          "emotion_style": "piercing mournful ghostly whisper",
+          "dialogue_mr": "तू माझ्या भावाचा आवाज ऐकतोस ना?",
+          "scene_prompt": "Sudden chilling anime close-up of Kali Savli pressing her misty shadowed face very close against the exterior rain-soaked bus glass, glowing pale eyes locked onto the viewer, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, haunting ghostly face emerging out of fog against dark rain-beaten bus glass, wet dark hair swaying gently, faint pale eyes glowing slightly, tense fast zoom-in."
+        }
+      ]
+    },
+    {
+      "episode": 5,
+      "title_mr": "अकरा पंचावन्न ते बारा... फक्त ५ मिनिटं! | EP 5/10 — रात्री ११:५५ ची शेवटची ST #Shorts #Video",
+      "description_mr": "घाटातली वेळ थांबली आहे! बारा वाजण्याच्या आधी ही बस कोकणातून बाहेर पडेल का की दिनेशही तिथेच अडकणार? EP 6 उद्या सकाळी ६ वाजता.\n\n#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+      "tags": [
+        "Shorts",
+        "Video",
+        "MarathiHorror",
+        "STBus",
+        "MarathiGhostStory",
+        "KonkanHorror",
+        "BhootKatha",
+        "MarathiVideo",
+        "ViralShorts",
+        "ViralVideo",
+        "HorrorStory",
+        "ScaryStory",
+        "TrendingMarathi",
+        "YouTubeShorts",
+        "MarathiKahani"
+      ],
+      "shots": [
+        {
+          "id": "ep5_01_narrator",
+          "speaker": "narrator",
+          "image": "ep5_01_clock.png",
+          "seconds": 8,
+          "emotion_style": "tense rhythmic ticking dread",
+          "dialogue_mr": "बसच्या जुन्या घड्याळाचा काटा अकरा उनसष्ट वर अडकून पडला... बाहेर फक्त पाण्याचा आवाज.",
+          "scene_prompt": "Close-up of a cracked rusted circular clock mounted above the ST bus windshield stuck at 11:59 PM in eerie red-yellow dashboard glow, heavy monsoon fog looming through the glass, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, vintage cracked bus clock trembling slightly at 11:59 PM, flickering dim red bulb reflecting on glass, heavy rain sweeping across windshield beyond, tight suspenseful zoom."
+        },
+        {
+          "id": "ep5_02_dinesh",
+          "speaker": "dinesh",
+          "image": "ep5_02_dinesh_window.png",
+          "seconds": 8,
+          "emotion_style": "shaking determined fear, urgent voice",
+          "dialogue_mr": "काका, मी तिला मदत करतो... पण बारा वाजायच्या आत ही गाडी बाहेर कशी काढायची?",
+          "scene_prompt": "Dinesh standing beside Shankar Kaka in the foggy dim bus aisle, rainwater soaking his navy jacket, looking intensely determined yet frightened in flickering amber light, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, determined terrified young man breathing heavily and turning sharply toward the old conductor inside a swaying bus, shadows pulsing overhead, smooth subtle pan."
+        },
+        {
+          "id": "ep5_03_shankar_kaka",
+          "speaker": "shankar_kaka",
+          "image": "ep5_03_kaka_key.png",
+          "seconds": 8,
+          "emotion_style": "grave deep urgent whisper",
+          "dialogue_mr": "दरीपाशी वळण आलं की डाव्या खिशातली पिवळी पावती बाहेर टाक... मागे कोणी आवाज दिला तरी थांबू नकोस!",
+          "scene_prompt": "Close-up of Shankar Kaka's weathered trembling hand passing a glowing aged yellow stamped receipt to Dinesh amid swirling pale bus mist and dark shadows, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, weathered older hand carefully handing a damp yellow paper slip toward a younger shaking hand, dust and cold mist drifting past the flickering light, slow tense push-in."
+        },
+        {
+          "id": "ep5_04_narrator",
+          "speaker": "narrator",
+          "image": "ep5_04_fog_bridge.png",
+          "seconds": 8,
+          "emotion_style": "sweeping atmospheric terror",
+          "dialogue_mr": "पुढे कोकणातला तुटलेला जुना पूल दिसला... आणि दोन्ही बाजूंनी शेकडो काळ्या सावल्या उभ्या होत्या.",
+          "scene_prompt": "Haunting wide anime view of a broken misty stone bridge in Konkan mountain gorge during lightning storm, rows of faint shadowy figures standing along the fog-covered parapet while red ST bus approaches, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, red ST bus headlights piercing dense fog over a narrow stone mountain bridge, faint silhouettes swaying slowly along both edges in heavy rain, thunder flash lighting clouds, dramatic slow pan."
+        },
+        {
+          "id": "ep5_05_kali_savli",
+          "speaker": "kali_savli",
+          "image": "ep5_05_bridge_scream.png",
+          "seconds": 5,
+          "emotion_style": "piercing echoing sorrowful cry",
+          "dialogue_mr": "इथेच थांबा... कोणी जाऊ नका!",
+          "scene_prompt": "Dramatic towering shot of Kali Savli standing directly in the center of the rain-soaked foggy bridge blocking the bright yellow bus headlights, dark saree fluttering wildly in storm wind, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, ghostly woman standing against glaring yellow bus headlights in whipping storm rain, long wet hair and dark saree billowing violently, lightning flaring behind her, fast tense zoom."
+        }
+      ]
+    },
+    {
+      "episode": 6,
+      "title_mr": "मीनाचा शेवटचा संदेश! | EP 6/10 — रात्री ११:५५ ची शेवटची ST #Shorts #Video #MarathiHorror",
+      "description_mr": "दिनेशने ती पिवळी पावती का फेकली नाही? काळ्या सावलीने पहिल्यांदाच आपलं खरं रूप दाखवलं! EP 7 उद्या सकाळी ६ वाजता.\n\n#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+      "tags": [
+        "Shorts",
+        "Video",
+        "MarathiHorror",
+        "STBus",
+        "MarathiGhostStory",
+        "KonkanHorror",
+        "BhootKatha",
+        "MarathiVideo",
+        "ViralShorts",
+        "ViralVideo",
+        "HorrorStory",
+        "ScaryStory",
+        "TrendingMarathi",
+        "YouTubeShorts",
+        "MarathiKahani"
+      ],
+      "shots": [
+        {
+          "id": "ep6_01_narrator",
+          "speaker": "narrator",
+          "image": "ep6_01_brakes.png",
+          "seconds": 8,
+          "emotion_style": "intense visceral horror action",
+          "dialogue_mr": "कर्र्र... ब्रेकच्या आवाजाने घाट हादरला! बस पुलाच्या अगदी काठावर लटकत थांबली.",
+          "scene_prompt": "Red vintage ST bus stopped perilously with its front tires skidding at the crumbling edge of a foggy Konkan cliff bridge in pouring rain, sparks fading near wet gravel, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, headlights flickering wildly over a misty cliff drop below the red bus front bumper, rain lashing across shattered puddles, faint fog swirling beneath the edge, dramatic handheld shake."
+        },
+        {
+          "id": "ep6_02_kali_savli",
+          "speaker": "kali_savli",
+          "image": "ep6_02_meena_face.png",
+          "seconds": 8,
+          "emotion_style": "deeply tragic weeping ghostly Marathi voice",
+          "dialogue_mr": "मी कुणाला मारायचं नव्हतं रे... मला फक्त एकदा माझ्या भावाला घरी पोहोचवायचं होतं.",
+          "scene_prompt": "Emotional haunting anime close-up of Kali Savli gently parting her wet dark hair under soft silver moonlight and gentle falling rain, revealing sorrowful tear-filled ghostly eyes dissolving into mist, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, ghostly woman in moonlight lowering her gaze gently as rain slides down her pale misty face, faint silver mist curling softly around her shoulders, slow emotional zoom-in."
+        },
+        {
+          "id": "ep6_03_shankar_kaka",
+          "speaker": "shankar_kaka",
+          "image": "ep6_03_kaka_tears.png",
+          "seconds": 8,
+          "emotion_style": "breaking emotional gravelly voice filled with guilt",
+          "dialogue_mr": "मीच त्या रात्री बस वेगाने चालवली होती मीना... सव्वीस वर्षं मलाही शांती मिळाली नाही.",
+          "scene_prompt": "Shankar Kaka standing in the open doorway of the red ST bus in pouring rain looking directly out at the glowing misty silhouette, tears glistening on his weathered face under amber doorway light, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, older conductor stepping slightly toward open bus door into misty night rain, warm light behind him meeting cold blue fog outside, gentle trembling breath, slow dolly in."
+        },
+        {
+          "id": "ep6_04_dinesh",
+          "speaker": "dinesh",
+          "image": "ep6_04_dinesh_realize.png",
+          "seconds": 8,
+          "emotion_style": "stunned quiet horror realization",
+          "dialogue_mr": "एक मिनिट काका... म्हणजे तुम्ही सुद्धा या अपघातातून... परत गेलाच नव्हता?",
+          "scene_prompt": "Shocked close-up of Dinesh inside the doorway looking back and noticing Shankar Kaka's wet shoes cast no shadow on the yellow-lit metal bus steps, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, stunned young man blinking slowly with wide realizing eyes, glancing down toward the shadowy floor, rain mist blowing gently across his wet jacket, subtle slow zoom."
+        },
+        {
+          "id": "ep6_05_narrator",
+          "speaker": "narrator",
+          "image": "ep6_05_fade_kaka.png",
+          "seconds": 5,
+          "emotion_style": "hollow chilling final reveal whisper",
+          "dialogue_mr": "आणि दिनेशच्या डोळ्यांसमोर शंकर काका धुक्यात विरघळू लागले.",
+          "scene_prompt": "Eerie poignant anime frame of Shankar Kaka fading into swirling pale blue mist on the bus steps while heavy rain drops pass straight through his translucent silhouette, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, older conductor silhouette slowly dissolving into shimmering blue fog as rain streaks pass through him under flickering bus door lamp, slow haunting drift."
+        }
+      ]
+    },
+    {
+      "episode": 7,
+      "title_mr": "कंडक्टर सुद्धा जिवंत नव्हता! | EP 7/10 — रात्री ११:५५ ची शेवटची ST #Shorts #Video #MarathiHorror",
+      "description_mr": "आता या भुताटकीच्या बसमध्ये दिनेश एकटा उरलाय... आणि समोरून दुसरं काहीतरी येत आहे! EP 8 उद्या सकाळी ६ वाजता.\n\n#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+      "tags": [
+        "Shorts",
+        "Video",
+        "MarathiHorror",
+        "STBus",
+        "MarathiGhostStory",
+        "KonkanHorror",
+        "BhootKatha",
+        "MarathiVideo",
+        "ViralShorts",
+        "ViralVideo",
+        "HorrorStory",
+        "ScaryStory",
+        "TrendingMarathi",
+        "YouTubeShorts",
+        "MarathiKahani"
+      ],
+      "shots": [
+        {
+          "id": "ep7_01_narrator",
+          "speaker": "narrator",
+          "image": "ep7_01_dark_bus.png",
+          "seconds": 8,
+          "emotion_style": "cold suffocating horror dread",
+          "dialogue_mr": "सगळे दिवे अचानक विझले... आणि दरीच्या खालून शंभर पावलांचा आवाज बसकडे चढू लागला.",
+          "scene_prompt": "Completely dark vintage ST bus hanging silently beside a misty cliff edge, pitch black interior broken only by pale moonlight and dozens of glowing distant faint orbs rising from the foggy gorge below, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, eerie pale mist rising slowly up from a deep mountain ravine toward a darkened red bus, heavy rain falling steadily, faint white glows floating upward in shadows, slow ominous pan."
+        },
+        {
+          "id": "ep7_02_dinesh",
+          "speaker": "dinesh",
+          "image": "ep7_02_dinesh_torch.png",
+          "seconds": 8,
+          "emotion_style": "panicked desperate breathing, trembling Marathi whisper",
+          "dialogue_mr": "काका? शंकर काका कुठे गेलात? ही माझी बॅग... इथे कुणीच का नाहीये?",
+          "scene_prompt": "Dinesh shining his flickering smartphone flashlight blindly down the empty eerie aisle of the darkened red ST bus, shadows stretching monstrously behind empty rusted seats, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, frightened young man sweeping a narrow flickering white phone beam across dark empty bus seats, rapid panicked breathing, dust glowing in the beam, subtle shaky handheld camera."
+        },
+        {
+          "id": "ep7_03_narrator",
+          "speaker": "narrator",
+          "image": "ep7_03_floor_bag.png",
+          "seconds": 8,
+          "emotion_style": "slow chilling discovery tone",
+          "dialogue_mr": "बसमधल्या तिसऱ्या सीटवर फक्त शंकर काकांची जुनी लेदर बॅग आणि एक न फाडलेलं तिकीट उरलं होतं.",
+          "scene_prompt": "Dramatic flashlight beam resting on an old rain-damp leather conductor ticket bag and a single crisp unused vintage ticket lying on seat number 3 inside the silent bus, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, flickering flashlight beam settling slowly over a wet leather conductor bag and a glowing paper ticket on an empty bus seat, rain shadows moving gently across the leather, slow zoom-in."
+        },
+        {
+          "id": "ep7_04_kali_savli",
+          "speaker": "kali_savli",
+          "image": "ep7_04_window_crowd.png",
+          "seconds": 8,
+          "emotion_style": "chorus-like eerie hushed whisper",
+          "dialogue_mr": "तीच पावती दरवाजावर बांध दिनेश... नाहीतर रात्र कधीच संपणार नाही!",
+          "scene_prompt": "Exterior rain-soaked ST bus surrounded by faint towering misty silhouettes standing silently under gnarled Konkan banyan trees in blue moonlight, Kali Savli gesturing softly toward the front door, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, dozens of shadowed figures barely visible in swirling mountain fog around the dark red bus, heavy monsoon rain falling through blue moonlight, slow atmospheric push-in."
+        },
+        {
+          "id": "ep7_05_dinesh",
+          "speaker": "dinesh",
+          "image": "ep7_05_run_step.png",
+          "seconds": 5,
+          "emotion_style": "urgent adrenaline-filled shout",
+          "dialogue_mr": "पण दरवाजा पुन्हा लॉक झालाय!",
+          "scene_prompt": "Action anime shot of Dinesh lunging forward holding the glowing yellow ticket toward the slammed metal front door while shadowy mist curls through the floor cracks, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, young man lunging toward a trembling iron door holding a glowing yellow slip as dark fog surges across the floor around his ankles, intense shaky motion."
+        }
+      ]
+    },
+    {
+      "episode": 8,
+      "title_mr": "पुलाखालचं १९९८ चं रहस्य! | EP 8/10 — रात्री ११:५५ ची शेवटची ST #Shorts #Video #MarathiHorror",
+      "description_mr": "खालच्या दरीत आजही तीच जुनी ST पडलेली आहे! मग दिनेश कोणत्या बसमध्ये उभा आहे? EP 9 उद्या सकाळी ६ वाजता.\n\n#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+      "tags": [
+        "Shorts",
+        "Video",
+        "MarathiHorror",
+        "STBus",
+        "MarathiGhostStory",
+        "KonkanHorror",
+        "BhootKatha",
+        "MarathiVideo",
+        "ViralShorts",
+        "ViralVideo",
+        "HorrorStory",
+        "ScaryStory",
+        "TrendingMarathi",
+        "YouTubeShorts",
+        "MarathiKahani"
+      ],
+      "shots": [
+        {
+          "id": "ep8_01_narrator",
+          "speaker": "narrator",
+          "image": "ep8_01_wreckage.png",
+          "seconds": 8,
+          "emotion_style": "deep spine-tingling cinematic reveal",
+          "dialogue_mr": "विजा चमकल्या तेव्हा दिनेशने दरीत खाली पाहिलं... तिथे सव्वीस वर्षांपूर्वीची गंजलेली लाल ST पडलेली होती.",
+          "scene_prompt": "High lightning-illuminated anime angle looking down into a deep dark Konkan gorge covered in wet jungle vines revealing the rusted mossy wreckage of an old 1998 red Maharashtra ST bus half-submerged in fog, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, blinding lightning flash briefly illuminating a rusted mossy wrecked red ST bus deep inside a dark rainy canyon, swirling fog rolling over broken metal, slow dramatic downward tilt."
+        },
+        {
+          "id": "ep8_02_dinesh",
+          "speaker": "dinesh",
+          "image": "ep8_02_dinesh_gasp.png",
+          "seconds": 8,
+          "emotion_style": "breathless shivering disbelief",
+          "dialogue_mr": "माझ्या खिशातला हा नंबरप्लेटचा फोटो... या दोन्ही गाड्यांचा नंबर अगदी एकच आहे!",
+          "scene_prompt": "Dinesh staring horrified out the broken cracked rain-soaked bus window comparing a blurred phone image with the rusted chassis number gleaming in pale lightning outside, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, trembling young man gasping at the cracked bus window as rain lashes his cheek and lightning flickers across the dark valley behind him, tight emotional zoom."
+        },
+        {
+          "id": "ep8_03_shankar_kaka",
+          "speaker": "shankar_kaka",
+          "image": "ep8_03_kaka_echo.png",
+          "seconds": 8,
+          "emotion_style": "distant echoing radio-like older voice",
+          "dialogue_mr": "एकदाच शेवटची घंटी वाजव दिनेश... दरीतल्या त्या रात्रीला आज पूर्णविराम दे.",
+          "scene_prompt": "Ghostly translucent reflection of Shankar Kaka appearing calmly on the dark wet bus glass pointing softly upward toward the brass hanging bell cord, warm faint gold halo around the cord, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, ghostly conductor reflection shimmering softly inside dark rain-beaten bus window while a warm golden glimmer pulses near the hanging bell cord, mist swirling gently, slow upward pan."
+        },
+        {
+          "id": "ep8_04_narrator",
+          "speaker": "narrator",
+          "image": "ep8_04_dinesh_pull_bell.png",
+          "seconds": 8,
+          "emotion_style": "crescendo suspense, pounding tension",
+          "dialogue_mr": "दिनेशने थरथरत्या हाताने पिवळी पावती घंटीला बांधली... आणि संपूर्ण शक्तीने दोरी ओढली!",
+          "scene_prompt": "Dramatic dynamic anime close-up of Dinesh grabbing the swinging brass bell cord wrapped with the glowing yellow stamped ticket as storm wind whips through cracked windows, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, trembling hand gripping and pulling a wet brass bell cord tightly wrapped with a glowing yellow slip, rain whipping sideways through open glass, dramatic bright rim light."
+        },
+        {
+          "id": "ep8_05_narrator_sfx",
+          "speaker": "narrator",
+          "image": "ep8_05_bell_ring.png",
+          "seconds": 5,
+          "emotion_style": "shocking dramatic loud resonance",
+          "dialogue_mr": "टण्ण... आणि आकाशातून वीज थेट त्या बसवर कोसळली!",
+          "scene_prompt": "Explosive brilliant white lightning bolt striking directly above the red ST bus on the foggy Konkan bridge, dramatic stark anime silhouette framing and soaring glowing shockwave mist, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, massive white-blue lightning flash slamming onto a stormy mountain bridge above the red ST bus, glowing misty shockwave bursting outward across heavy rain, rapid high-tension shake."
+        }
+      ]
+    },
+    {
+      "episode": 9,
+      "title_mr": "शेवटची घंटी आणि ११:५९ चा शेवट! | EP 9/10 — रात्री ११:५५ ची शेवटची ST #Shorts #Video #MarathiHorror",
+      "description_mr": "वीज कोसळताच बस हवेत गायब झाली! दिनेश डोळे उघडतो तेव्हा तो कुठे आहे? EP 10 महा-क्लायमॅक्स उद्या सकाळी ६ वाजता!\n\n#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+      "tags": [
+        "Shorts",
+        "Video",
+        "MarathiHorror",
+        "STBus",
+        "MarathiGhostStory",
+        "KonkanHorror",
+        "BhootKatha",
+        "MarathiVideo",
+        "ViralShorts",
+        "ViralVideo",
+        "HorrorStory",
+        "ScaryStory",
+        "TrendingMarathi",
+        "YouTubeShorts",
+        "MarathiKahani"
+      ],
+      "shots": [
+        {
+          "id": "ep9_01_narrator",
+          "speaker": "narrator",
+          "image": "ep9_01_white_fog.png",
+          "seconds": 8,
+          "emotion_style": "hushed surreal eerie silence after storm",
+          "dialogue_mr": "डोळे उघडले तेव्हा पाऊस थांबला होता... गाडीचं चाक नाही, फक्त शांत धुक्याचं जंगल होतं.",
+          "scene_prompt": "Eerie quiet pre-dawn Konkan mountain road blanketed in soft pale blue mist after storm, wet asphalt glistening under faint violet morning sky, empty stillness, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, soft blue-violet mist drifting slowly across an empty wet mountain road at dawn, tiny droplets dripping peacefully off dark overhanging leaves, slow calm panning camera."
+        },
+        {
+          "id": "ep9_02_dinesh",
+          "speaker": "dinesh",
+          "image": "ep9_02_dinesh_road.png",
+          "seconds": 8,
+          "emotion_style": "weak exhausted shaky relief and confusion",
+          "dialogue_mr": "मी... मी जिवंत आहे? पण ती लाल बस आणि शंकर काका कुठे गेले?",
+          "scene_prompt": "Dinesh sitting stunned on wet roadside gravel with his soaked backpack at dawn, squinting around at the empty mountain road as pale light breaks through the trees, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, exhausted young man blinking weakly and slowly turning his head along a misty dawn road, cold breath rising in cool morning air, gentle slow pullback."
+        },
+        {
+          "id": "ep9_03_kali_savli",
+          "speaker": "kali_savli",
+          "image": "ep9_03_meena_peace.png",
+          "seconds": 8,
+          "emotion_style": "soft peaceful thankful ethereal Marathi whisper",
+          "dialogue_mr": "धन्यवाद दिनेश... आज आमची ही शेवटची फेरी पूर्ण झाली.",
+          "scene_prompt": "Poignant golden-blue dawn anime scene of Meena and Shankar Kaka's faint peaceful glowing silhouettes standing softly side-by-side at the edge of the misty clearing fading happily into warm morning sunbeams, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, two gentle glowing translucent silhouettes standing peacefully in golden morning fog, smiling faintly as their outlines dissolve softly into drifting sunlit mist, slow serene zoom."
+        },
+        {
+          "id": "ep9_04_narrator",
+          "speaker": "narrator",
+          "image": "ep9_04_clock_12.png",
+          "seconds": 8,
+          "emotion_style": "quiet eerie breath before twist",
+          "dialogue_mr": "दिनेशने फोनकडे पाहिलं... बरोबर बारा वाजून एक मिनिट झालं होतं. तो चालत घराकडे निघाला...",
+          "scene_prompt": "Close-up of Dinesh's mud-streaked smartphone screen reading 12:01 AM with full signal bars returning in the soft blue-pink dawn glow above wet Konkan hills, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, cracked phone screen glowing quietly in cool morning air as signal bars light up softly, gentle mist blowing behind the hand holding it, subtle calm drift."
+        },
+        {
+          "id": "ep9_05_shankar_kaka",
+          "speaker": "shankar_kaka",
+          "image": "ep9_05_brass_bell_gift.png",
+          "seconds": 5,
+          "emotion_style": "warm haunting lingering distant echo",
+          "dialogue_mr": "आता कधीच रात्री ११:५५ ची बस पकडू नकोस.",
+          "scene_prompt": "Chilling quiet close-up of Dinesh's open canvas backpack pocket containing the wet leather ticket punch and old brass conductor whistle gleaming eerily in dawn light, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, dim golden morning ray gliding slowly across an antique brass whistle resting inside a damp backpack pocket, subtle mist particles floating upward, eerie slow push-in."
+        }
+      ]
+    },
+    {
+      "episode": 10,
+      "title_mr": "घरी पोहोचला पण... शेवटचा ट्विस्ट! | EP 10/10 FINALE — रात्री ११:५५ ची शेवटची ST #Shorts #Video",
+      "description_mr": "दिनेश सुरक्षित घरी पोहोचला खरा... पण त्याच्या हातातलं ते तिकीट पाहून आजही अंगावर काटा येतो! रात्री ११:५५ ची शेवटची ST — महाअंतिम भाग.\n\n#Shorts #Video #MarathiHorror #STBus #MarathiGhostStory #KonkanHorror #BhootKatha #MarathiVideo #ViralShorts #ViralVideo #HorrorStories #ScaryStory #TrendingMarathi #YouTubeShorts #MarathiKahani",
+      "tags": [
+        "Shorts",
+        "Video",
+        "MarathiHorror",
+        "STBus",
+        "MarathiGhostStory",
+        "KonkanHorror",
+        "BhootKatha",
+        "MarathiVideo",
+        "ViralShorts",
+        "ViralVideo",
+        "HorrorStory",
+        "ScaryStory",
+        "TrendingMarathi",
+        "YouTubeShorts",
+        "MarathiKahani"
+      ],
+      "shots": [
+        {
+          "id": "ep10_01_narrator",
+          "speaker": "narrator",
+          "image": "ep10_01_village_morning.png",
+          "seconds": 8,
+          "emotion_style": "calm nostalgic Marathi storytelling with hidden unease",
+          "dialogue_mr": "सकाळी सहा वाजता दिनेश कोकणातल्या आपल्या जुन्या घराच्या दाराशी पोहोचला... पण घर खूप शांत होतं.",
+          "scene_prompt": "Quiet misty Konkan tiled-roof village house at early golden sunrise, damp stone courtyard and closed wooden door framed by green monsoon palms, calm yet subtly eerie stillness, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, serene misty morning courtyard outside a traditional Konkan home, warm golden light breaking through thin fog, leaves glistening with fresh rain droplets, slow gentle push-in."
+        },
+        {
+          "id": "ep10_02_dinesh",
+          "speaker": "dinesh",
+          "image": "ep10_02_dinesh_tea.png",
+          "seconds": 8,
+          "emotion_style": "soft relieved voice turning suddenly cold",
+          "dialogue_mr": "मी परत आलो... पण या वर्तमानपत्रावर ही काय बातमी छापली आहे?",
+          "scene_prompt": "Dinesh standing on the stone verandah holding a crisp damp Marathi morning newspaper, eyes widening in sudden cold shock as morning shadows stretch across his pale face, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, young man slowly lifting a morning newspaper in soft sunrise light, eyes opening wide in stunned disbelief, faint cold wind fluttering the paper corner, slow dramatic zoom."
+        },
+        {
+          "id": "ep10_03_narrator",
+          "speaker": "narrator",
+          "image": "ep10_03_newspaper.png",
+          "seconds": 8,
+          "emotion_style": "jaw-dropping chilling slow finale revelation",
+          "dialogue_mr": "पहिल्या पानावर बातमी होती — काल रात्री घाट रस्त्यावर अकरा पंचावन्न ची लाल ST दरीत कोसळली...",
+          "scene_prompt": "Dramatic close-up of a damp Marathi newspaper front page edge framed by dark shadows and a grainy black-and-white thumbnail photo of a red ST bus crash site at Konkan ghat, no legible small text, ominous mood, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, dramatic slow zoom onto a trembling rain-damp newspaper held against morning shadows, wind rippling paper edge slightly as cool blue tone overtakes warm sunrise, chilling tension."
+        },
+        {
+          "id": "ep10_04_narrator_twist",
+          "speaker": "narrator",
+          "image": "ep10_04_mirror_empty.png",
+          "seconds": 8,
+          "emotion_style": "spine-freezing hushed final twist",
+          "dialogue_mr": "आणि दिनेशने स्वतःकडे आरशात पाहिलं... त्या आरशात मागे फक्त एक रिकामा लाल बस स्टॉप दिसत होता.",
+          "scene_prompt": "Chilling anime final twist shot of a vintage wooden hallway mirror inside the house where Dinesh stands in front, yet the reflection shows an empty rain-soaked foggy ST bus stop at midnight behind a fading outline, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, eerie hallway mirror flickering subtly from pale morning light to dark midnight rain inside the reflection, mist creeping softly out around the mirror frame, chilling slow zoom-in."
+        },
+        {
+          "id": "ep10_05_whisper",
+          "speaker": "shankar_kaka",
+          "image": "ep10_05_final_bus.png",
+          "seconds": 5,
+          "emotion_style": "distant ghostly smiling whisper closing the series",
+          "dialogue_mr": "तिकीट सांभाळून ठेव... पुढची फेरी ११:५५ ला सुटेल!",
+          "scene_prompt": "Final haunting anime frame of the vintage red ST bus slowly driving away down a pitch-dark foggy Konkan road, glowing crimson taillights fading into swirling mist and monsoon rain, 3:4 portrait framing",
+          "motion_prompt": "2D Indian anime horror animation, red ST bus driving slowly deeper into thick midnight Konkan fog, glowing crimson taillights fading into pouring rain and lightning shimmer, eerie slow pullback."
+        }
+      ]
+    }
+  ]
+}

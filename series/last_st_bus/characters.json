@@ -1,0 +1,35 @@
+{
+  "style_tag": "2D Indian anime horror illustration, dark moody Konkan monsoon night palette, crisp hand-drawn cel-shaded anime linework, dramatic chiaroscuro rain and flickering yellow streetlight shadows, eerie supernatural fog atmosphere, expressive fearful eyes, no text, no subtitles, no watermark, no 3D render",
+  "voices": {
+    "narrator": "Charon",
+    "dinesh": "Fenrir",
+    "shankar_kaka": "Orus",
+    "kali_savli": "Aoede"
+  },
+  "characters": {
+    "narrator": {
+      "display_name": "Narrator",
+      "voice": "Charon",
+      "default_style": "deep, slow, spine-chilling Marathi horror storyteller voice with hushed suspenseful pauses and trembling dread",
+      "visual_description": ""
+    },
+    "dinesh": {
+      "display_name": "Dinesh",
+      "voice": "Fenrir",
+      "default_style": "young nervous 24-year-old Marathi man, breathless fear, urgent whisper, shaky emotional voice",
+      "visual_description": "Dinesh, a 24-year-old Marathi young man with messy wet black hair, tired anxious dark eyes, light wheatish skin, thin stubble, wearing a soaked dark navy denim jacket over a grey t-shirt, worn canvas backpack strap across his shoulder"
+    },
+    "shankar_kaka": {
+      "display_name": "Shankar Kaka",
+      "voice": "Orus",
+      "default_style": "older 58-year-old eerie calm Marathi ST bus conductor, gravelly hollow voice, unnervingly steady slow delivery",
+      "visual_description": "Shankar Kaka, a gaunt 58-year-old Marathi ST bus conductor with sunken shadowy eyes, silver-grey mustache, hollow weathered cheeks, wearing a damp faded khaki conductor uniform shirt with metal badge and old leather ticket bag across his chest"
+    },
+    "kali_savli": {
+      "display_name": "Kali Savli",
+      "voice": "Aoede",
+      "default_style": "haunting ghostly female Marathi whisper echoing from fog, soft chilling sigh, eerie calm supernatural tone",
+      "visual_description": "Kali Savli, an eerie tall ghostly silhouette of a Marathi woman half-hidden in thick moonlit Konkan fog, long wet dark hair obscuring most of her face, faint pale glowing eyes, tattered dark red-and-black traditional saree edge dissolving into mist"
+    }
+  }
+}
