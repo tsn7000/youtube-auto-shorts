@@ -353,7 +353,7 @@
     "mood": "suspense",
     "total_parts": 10,
     "part_number": 4,
-    "status": "pending",
+    "status": "uploaded",
     "scheduled_date": "2026-12-30",
     "title": "One Unlucky Boy (Part 4) — इंटरव्यू से 10 मिनट पहले सब रुक गया! #Shorts",
     "description": "बारिश, टूटा फोन, और छूटती हुई आखिरी बस... क्या रोहन समय पर पहुँच पाएगा?\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #NeverGiveUp",
@@ -454,7 +454,10 @@
         "motion": "zoom_in_fast",
         "sfx": "pop"
       }
-    ]
+    ],
+    "video_id": "Q-6sEdK2778",
+    "youtube_url": "https://youtube.com/shorts/Q-6sEdK2778",
+    "uploaded_at": "2026-12-29T11:35:33.398856+00:00"
   },
   {
     "series_id": "series_unlucky_boy_001",
