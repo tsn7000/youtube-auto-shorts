@@ -27,6 +27,7 @@ from src.renderer import (
     detect_scene_keywords,
     mix_master_audio,
     prepare_external_clip,
+    render_multi_angle_scene_clip,
     render_scene_clip,
     verify_av_sync,
 )
@@ -34,6 +35,7 @@ from src.subtitles import generate_ass_subtitles
 from src.tts import synthesize_episode_dialogue
 from src.upload import upload_short
 from src.visuals import (
+    build_angle_keyframe_prompts,
     build_keyframe_prompt,
     build_motion_prompt,
     detect_scene_characters,
@@ -166,11 +168,17 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         total_duration_override=total_audio_dur,
     )
 
-    # === PHASE 3: CONSISTENT KEYFRAME FIRST + AGNES MULTI-SHOT CLIPS + EXACT SYNC ===
+    # === PHASE 3: CONSISTENT KEYFRAME FIRST + AGNES MULTI-SHOT / MULTI-ANGLE 3D SHOTS ===
     scene_clips: list[Path] = []
     visual_backends: list[str] = []
     motion_prompts_log: list[dict[str, Any]] = []
-    agnes_stats = {"generated": 0, "cached": 0, "failed": 0}
+    agnes_stats = {"generated": 0, "cached": 0, "failed": 0, "skipped_queue_full": 0}
+    agnes_queue_full_tripped = False
+    total_keyframe_photos = 0
+    multi_angle_enabled = bool(v_cfg.get("multi_angle_shots", True))
+    min_photos = int(v_cfg.get("min_photos_per_scene", 2))
+    max_photos = int(v_cfg.get("max_photos_per_scene", 3))
+    target_shot_sec = float(v_cfg.get("target_shot_seconds", 4.0))
     hero_image: Path | None = None
 
     for idx, (scene, sc_dur, kw) in enumerate(zip(scenes, scene_durations, scene_keywords)):
@@ -262,7 +270,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         if hero_image is None:
             hero_image = kf_path
 
-        # Check Agnes cache first (resumable), else generate fresh multi-shot clip via Agnes API
+        # Check Agnes cache first (resumable), else try Agnes Video (skipping rest of run if queue is full)
         agnes_clip: Path | None = None
         if agnes_cached_clip.exists() and agnes_cached_clip.stat().st_size > 20_000:
             agnes_clip = agnes_cached_clip
@@ -272,7 +280,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
                 f"(muted -an, setpts/cuts -> {clip_dur:.3f}s @ {fps}fps)",
                 flush=True,
             )
-        elif agnes_client.is_enabled:
+        elif agnes_client.is_enabled and not agnes_queue_full_tripped:
             try:
                 agnes_raw_out = agnes_cache_dir / f"scene_{idx + 1:02d}.mp4"
                 agnes_clip = agnes_client.generate_shot(
@@ -289,9 +297,19 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
                     agnes_stats["generated"] += 1
             except Exception as exc:
                 agnes_stats["failed"] += 1
-                print(f"[agnes] Shot {idx + 1}/{len(scenes)} failed: {exc}", flush=True)
+                err_str = str(exc)
+                print(f"[agnes] Shot {idx + 1}/{len(scenes)} failed: {err_str}", flush=True)
                 if not agnes_client.fallback_to_local_render:
                     raise
+                if "video_queue_full" in err_str.lower() or "503" in err_str:
+                    agnes_queue_full_tripped = True
+                    print(
+                        "[agnes] SMART MODE: Shared Agnes video queue is full (HTTP 503). "
+                        "Skipping video queue retries for remaining scenes and generating multi-angle 3D Pixar shots!",
+                        flush=True,
+                    )
+        elif agnes_client.is_enabled and agnes_queue_full_tripped:
+            agnes_stats["skipped_queue_full"] += 1
 
         if agnes_clip is not None:
             prepare_external_clip(
@@ -305,10 +323,40 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
                 preset=str(v_cfg.get("preset", "veryfast")),
             )
             visual_backends.append("agnes_video")
+            total_keyframe_photos += 1
             scene_clips.append(clip_path)
             continue
 
-        visual_backends.append(backend)
+        # Multi-angle 3D Pixar camera shots (2-3 distinct angles per scene with locked character descriptions)
+        scene_photo_paths: list[Path] = [kf_path]
+        if multi_angle_enabled and clip_dur > 4.8:
+            angle_specs = build_angle_keyframe_prompts(
+                base_keyframe_prompt=locked_kf_prompt,
+                scene_duration=clip_dur,
+                scene_index=idx,
+                min_photos=min_photos,
+                max_photos=max_photos,
+                target_shot_sec=target_shot_sec,
+            )
+            for a_idx, (angle_tag, angle_prompt) in enumerate(angle_specs[1:], start=2):
+                angle_path = WORK_DIR / f"scene_{idx:02d}_angle_{a_idx}_{angle_tag}.jpg"
+                try:
+                    generate_scene_image(
+                        prompt=angle_prompt,
+                        out_path=angle_path,
+                        scene_index=idx * 10 + a_idx,
+                        width=width,
+                        height=height,
+                    )
+                    if angle_path.exists() and angle_path.stat().st_size > 12_000:
+                        scene_photo_paths.append(angle_path)
+                        print(f"[run] Angle {a_idx}/{len(angle_specs)} ({angle_tag}) ready for scene {idx + 1}", flush=True)
+                except Exception as exc:
+                    print(f"[run] Extra angle {a_idx} ({angle_tag}) skipped for scene {idx + 1}: {exc}", flush=True)
+
+        total_keyframe_photos += len(scene_photo_paths)
+        visual_backends.append(f"{backend}_x{len(scene_photo_paths)}" if len(scene_photo_paths) > 1 else backend)
+
         is_closeup = "close-up" in scene["image_prompt"].lower() or idx == 0
         animated_clip = try_animate_character(
             image_path=kf_path,
@@ -318,7 +366,6 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
             is_closeup=is_closeup,
         )
         if animated_clip is not None:
-            # Ensure any hook-generated animated clip is strictly muted (-an) and exact duration
             norm_clip = WORK_DIR / f"scene_{idx:02d}_norm.mp4"
             prepare_external_clip(
                 src_clip=animated_clip,
@@ -331,6 +378,28 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
                 preset=str(v_cfg.get("preset", "veryfast")),
             )
             shutil.move(str(norm_clip), str(clip_path))
+        elif len(scene_photo_paths) > 1:
+            print(
+                f"[run] Rendering scene {idx + 1}/{len(scenes)}: {len(scene_photo_paths)} camera angles "
+                f"with cross-dissolve + zoom/pan/tilt ({clip_dur:.2f}s)",
+                flush=True,
+            )
+            render_multi_angle_scene_clip(
+                image_paths=scene_photo_paths,
+                duration=clip_dur,
+                out_path=clip_path,
+                motion=str(scene.get("motion", "zoom_in_slow")),
+                sfx=str(scene.get("sfx", "whoosh")),
+                scene_index=idx,
+                keywords=kw,
+                width=width,
+                height=height,
+                fps=fps,
+                crf=int(v_cfg.get("crf", 20)),
+                preset=str(v_cfg.get("preset", "veryfast")),
+                enable_particles=bool(v_cfg.get("enable_particles", True)),
+                enable_vignette=bool(v_cfg.get("enable_vignette", True)),
+            )
         else:
             render_scene_clip(
                 image_path=kf_path,
@@ -405,6 +474,7 @@ def produce_video(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         "sync_diff_seconds": round(diff, 4),
         "sync_status": "PASS" if sync_ok else "FAIL",
         "visual_backends": visual_backends,
+        "total_keyframe_photos": total_keyframe_photos,
         "agnes_model": agnes_client.model if agnes_client.is_enabled else None,
         "agnes_stats": agnes_stats,
     }

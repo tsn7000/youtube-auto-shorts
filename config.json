@@ -67,7 +67,11 @@
     "sfx_volume": 0.12,
     "loudnorm": "I=-16:TP=-1.5:LRA=11",
     "enable_particles": true,
-    "enable_vignette": true
+    "enable_vignette": true,
+    "multi_angle_shots": true,
+    "min_photos_per_scene": 2,
+    "max_photos_per_scene": 3,
+    "target_shot_seconds": 4.0
   },
   "animation": {
     "enable_hf_video": false,
@@ -87,10 +91,10 @@
     "max_shots": 0,
     "min_submit_interval_sec": 62,
     "poll_interval_sec": 20,
-    "poll_timeout_sec": 600,
-    "busy_retry_attempts": 4,
-    "busy_retry_delay_sec": 30,
+    "poll_timeout_sec": 420,
+    "busy_retry_attempts": 1,
+    "busy_retry_delay_sec": 15,
     "fix_portrait_rotation": true,
-    "fallback_to_local_render": false
+    "fallback_to_local_render": true
   }
 }

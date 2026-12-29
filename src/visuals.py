@@ -105,6 +105,73 @@ def build_keyframe_prompt(
     return ". ".join(p.rstrip(". ") for p in parts if p)
 
 
+_CAMERA_ANGLE_DIRECTIVES = [
+    (
+        "wide_establishing",
+        "CAMERA ANGLE: wide establishing cinematic shot showing the full environment and mood, "
+        "natural rule-of-thirds framing, rich atmospheric depth",
+    ),
+    (
+        "closeup_3quarter",
+        "CAMERA ANGLE: tight emotional close-up portrait from a 3/4 side angle, shallow depth of field, "
+        "sharp focus on expressive eyes and genuine emotion. Keep every character's exact face, hairstyle, "
+        "clothing, and lighting strictly identical",
+    ),
+    (
+        "low_ots",
+        "CAMERA ANGLE: dramatic low-angle over-the-shoulder cinematic shot looking slightly upward, "
+        "soft volumetric rim lighting and dreamy background bokeh. Keep every character's exact face, "
+        "hairstyle, clothing, and setting strictly identical",
+    ),
+    (
+        "high_vulnerable",
+        "CAMERA ANGLE: emotional slightly high-angle medium shot capturing vulnerability and surroundings, "
+        "soft cinematic shadows. Keep every character's exact face, hairstyle, clothing, and lighting strictly identical",
+    ),
+    (
+        "side_profile",
+        "CAMERA ANGLE: intimate side-profile shot with glowing rim light outlining the face and shoulders, "
+        "deep emotional film atmosphere. Keep every character's exact face, hairstyle, clothing, and setting strictly identical",
+    ),
+    (
+        "detail_medium",
+        "CAMERA ANGLE: expressive medium-close framing highlighting hands, posture, and subtle eye contact "
+        "with warm/cool color contrast. Keep every character's exact face, hairstyle, clothing, and lighting strictly identical",
+    ),
+]
+
+
+def build_angle_keyframe_prompts(
+    base_keyframe_prompt: str,
+    scene_duration: float,
+    scene_index: int = 0,
+    min_photos: int = 2,
+    max_photos: int = 3,
+    target_shot_sec: float = 4.0,
+) -> list[tuple[str, str]]:
+    """Return list of (angle_tag, prompt) pairs so long scenes cut across multiple consistent 3D angles."""
+    wanted = max(min_photos, min(max_photos, int(round(scene_duration / max(2.2, target_shot_sec)))))
+    # Keep shot count proportional to scene length (e.g. <=4.8s -> 1, 5-8.5s -> 2, >8.5s -> 3)
+    if scene_duration <= 4.8:
+        wanted = 1
+    elif scene_duration <= 8.8:
+        wanted = max(1, min(max_photos, max(min_photos, 2)))
+    else:
+        wanted = max(1, min(max_photos, max(min_photos, 3)))
+
+    results: list[tuple[str, str]] = [("base_shot", base_keyframe_prompt)]
+    if wanted <= 1:
+        return results
+
+    # Pick distinct non-repeating camera angles rotated by scene_index
+    secondary_pool = _CAMERA_ANGLE_DIRECTIVES[1:]
+    start_off = scene_index % len(secondary_pool)
+    for k in range(wanted - 1):
+        tag, directive = secondary_pool[(start_off + k * 2) % len(secondary_pool)]
+        results.append((tag, f"{base_keyframe_prompt}. {directive}"))
+    return results
+
+
 def build_motion_prompt(action_prompt: str, duration_sec: float = 5.0, registry: dict[str, Any] | None = None) -> tuple[str, float]:
     """Build an anti-morphing Image-to-Video prompt capped to 4-5s with a subtle single action."""
     reg = registry if registry is not None else load_characters()

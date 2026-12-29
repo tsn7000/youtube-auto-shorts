@@ -143,6 +143,14 @@ def _camera_box(
         scale = 1.34 - 0.28 * _ease_in_out(p)
         cx_off = 0.02 * (1.0 - p)
         cy_off = -0.05 * (1.0 - p)
+    elif shot_type == "tilt_up_reveal":
+        scale = 1.24 - 0.08 * _ease_in_out(p)
+        cx_off = -0.015 + 0.03 * _ease_in_out(p)
+        cy_off = 0.085 - 0.145 * _ease_in_out(p)
+    elif shot_type == "tilt_down_focus":
+        scale = 1.14 + 0.18 * _ease_in_out(p)
+        cx_off = 0.015 * math.sin(p * math.pi)
+        cy_off = -0.075 + 0.065 * _ease_in_out(p)
     else:
         scale = 1.06 + 0.18 * _ease_in_out(p)
         cx_off = -0.04 + 0.08 * p
@@ -319,6 +327,163 @@ def render_scene_clip(
         ret = proc.wait()
         if ret != 0:
             raise RuntimeError(f"FFmpeg scene encoding failed with exit code {ret}")
+
+    return out_path
+
+
+_MULTI_ANGLE_MOVES = (
+    "zoom_in_slow",
+    "closeup_push",
+    "pan_right",
+    "tilt_up_reveal",
+    "dramatic_pullback",
+    "pan_left",
+    "tilt_down_focus",
+    "zoom_in_fast",
+)
+
+
+def render_multi_angle_scene_clip(
+    image_paths: list[Path],
+    duration: float,
+    out_path: Path,
+    motion: str,
+    sfx: str,
+    scene_index: int,
+    keywords: set[str] | None = None,
+    width: int = 720,
+    height: int = 1280,
+    fps: int = 24,
+    crf: int = 20,
+    preset: str = "veryfast",
+    enable_particles: bool = True,
+    enable_vignette: bool = True,
+    dissolve_seconds: float = 0.22,
+) -> Path:
+    """Render one scene from multiple distinct camera-angle photos with smooth cross-dissolve cuts and dynamic zoom/pan/tilt."""
+    valid_paths = [p for p in image_paths if p and p.exists()]
+    if len(valid_paths) <= 1:
+        return render_scene_clip(
+            image_path=valid_paths[0],
+            duration=duration,
+            out_path=out_path,
+            motion=motion,
+            sfx=sfx,
+            scene_index=scene_index,
+            keywords=keywords,
+            width=width,
+            height=height,
+            fps=fps,
+            crf=crf,
+            preset=preset,
+            enable_particles=enable_particles,
+            enable_vignette=enable_vignette,
+        )
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    kw = keywords or set()
+    has_rain = "rain" in kw
+    has_thunder = "thunder" in kw
+
+    oversample_w, oversample_h = int(width * 1.4), int(height * 1.4)
+    base_imgs = [
+        Image.open(p).convert("RGB").resize((oversample_w, oversample_h), Image.Resampling.LANCZOS)
+        for p in valid_paths
+    ]
+    n_shots = len(base_imgs)
+    shot_len = duration / n_shots
+    shot_moves = [
+        motion if i == 0 else _MULTI_ANGLE_MOVES[(scene_index + i * 2) % len(_MULTI_ANGLE_MOVES)]
+        for i in range(n_shots)
+    ]
+
+    n_frames = max(int(round(duration * fps)), fps // 2)
+    vignette = _build_vignette(width, height, strength=0.38) if enable_vignette else None
+    particles = _prepare_particles(seed=42 + scene_index * 17) if enable_particles else []
+    raindrops = _prepare_raindrops(seed=99 + scene_index * 11) if has_rain else []
+    shake_intro = sfx == "boom" or has_thunder or scene_index == 0
+    fade_half = min(dissolve_seconds, shot_len * 0.22)
+
+    cmd = [
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}", "-r", str(fps), "-i", "-",
+        "-an", "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
+        str(out_path),
+    ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    assert proc.stdin is not None
+
+    def _sample_shot(s_idx: int, t_sec: float, shot_t: float) -> Image.Image:
+        p = max(0.0, min(1.0, shot_t / max(shot_len, 0.01)))
+        box = _camera_box(
+            oversample_w, oversample_h, width, height,
+            shot_moves[s_idx], p, t_sec, shot_t, shake_intro and s_idx == 0,
+        )
+        return base_imgs[s_idx].transform(
+            (width, height), Image.Transform.EXTENT, box, resample=Image.Resampling.BILINEAR
+        )
+
+    try:
+        for f_idx in range(n_frames):
+            t_sec = f_idx / fps
+            cur_idx = min(n_shots - 1, int(t_sec / max(shot_len, 0.01)))
+            shot_t = max(0.0, t_sec - cur_idx * shot_len)
+            frame = _sample_shot(cur_idx, t_sec, shot_t)
+
+            if cur_idx < n_shots - 1 and fade_half > 0.02:
+                time_left = (cur_idx + 1) * shot_len - t_sec
+                if 0.0 <= time_left < fade_half:
+                    alpha = 1.0 - (time_left / fade_half)
+                    nxt_frame = _sample_shot(cur_idx + 1, t_sec, 0.0)
+                    frame = Image.blend(frame, nxt_frame, _ease_in_out(max(0.0, min(1.0, alpha))))
+
+            if t_sec < 0.45:
+                blur_r = (1.0 - t_sec / 0.45) ** 2 * 6.5
+                if blur_r >= 0.4:
+                    frame = frame.filter(ImageFilter.GaussianBlur(radius=blur_r))
+
+            overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+            draw = ImageDraw.Draw(overlay)
+
+            if raindrops:
+                for dr in raindrops:
+                    rx = ((dr["x0"] - t_sec * 0.24 * dr["speed"]) % 1.0) * width
+                    ry = ((dr["y0"] + t_sec * dr["speed"]) % 1.0) * height
+                    ln = dr["length"]
+                    draw.line((rx, ry, rx - ln * 0.24, ry + ln), fill=(210, 232, 255, int(255 * dr["alpha"])), width=2)
+
+            if particles:
+                for pt in particles:
+                    px = ((pt["x0"] + pt["vx"] * t_sec + 0.014 * math.sin(t_sec * 1.4 + pt["phase"])) % 1.0) * width
+                    py = ((pt["y0"] + pt["vy"] * t_sec) % 1.0) * height
+                    twinkle = 0.62 + 0.38 * math.sin(t_sec * 3.1 + pt["phase"])
+                    r = pt["radius"]
+                    alpha = int(255 * pt["alpha"] * twinkle * (0.55 if has_rain else 1.0))
+                    color = (255, 228, 175, alpha) if pt["warm"] > 0.5 else (180, 225, 255, alpha)
+                    draw.ellipse((px - r, py - r, px + r, py + r), fill=color)
+
+            frame = Image.alpha_composite(frame.convert("RGBA"), overlay).convert("RGB")
+            arr = np.asarray(frame, dtype=np.float32)
+
+            if has_rain:
+                arr[:, :, 0] *= 0.90
+                arr[:, :, 2] *= 1.08
+
+            arr *= 1.0 + 0.032 * math.sin(t_sec * 2.1 + scene_index)
+            if vignette is not None:
+                arr *= vignette
+
+            if t_sec < 0.14 and (shake_intro or has_thunder):
+                flash_amt = (1.0 - t_sec / 0.14) ** 2 * (0.38 if has_thunder else 0.22)
+                arr = arr * (1.0 - flash_amt) + 255.0 * flash_amt
+
+            proc.stdin.write(np.clip(arr, 0, 255).astype(np.uint8).tobytes())
+    finally:
+        proc.stdin.close()
+        ret = proc.wait()
+        if ret != 0:
+            raise RuntimeError(f"FFmpeg multi-angle scene encoding failed with exit code {ret}")
 
     return out_path
 
