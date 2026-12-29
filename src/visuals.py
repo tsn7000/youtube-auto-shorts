@@ -398,8 +398,13 @@ def generate_scene_image(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     seed_int = int(hashlib.md5(f"{scene_index}:{prompt}".encode("utf-8")).hexdigest()[:8], 16) % 999999
 
-    if _download_agnes_image(prompt, out_path, width, height, seed=seed_int):
-        return "agnes_image"
+    if os.getenv("AGNES_API_KEY", "").strip():
+        if _download_agnes_image(prompt, out_path, width, height, seed=seed_int):
+            return "agnes_image"
+        raise RuntimeError(
+            f"Agnes Image failed for scene {scene_index + 1} while AGNES_API_KEY is set; "
+            "silent fallback to Pollinations/Cloudflare/procedural is disabled."
+        )
     if _download_cloudflare_ai(prompt, out_path, width, height):
         return "cloudflare_flux"
     if _download_pollinations_auth(prompt, out_path, width, height, seed=seed_int):

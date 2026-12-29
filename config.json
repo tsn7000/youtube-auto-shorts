@@ -91,6 +91,6 @@
     "busy_retry_attempts": 4,
     "busy_retry_delay_sec": 30,
     "fix_portrait_rotation": true,
-    "fallback_to_local_render": true
+    "fallback_to_local_render": false
   }
 }

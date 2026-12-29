@@ -168,11 +168,12 @@ jobs:
           agnes_cfg = dict(cfg.get("agnes", {}))
           agnes_cfg["max_shots"] = 2
           agnes_cfg["clip_duration_sec"] = 5
-          agnes_cfg["busy_retry_attempts"] = 1
-          agnes_cfg["busy_retry_delay_sec"] = 15
+          agnes_cfg["busy_retry_attempts"] = 0
           agnes_cfg["poll_timeout_sec"] = 360
           agnes = AgnesVideoClient(agnes_cfg)
           print(f"Agnes enabled={agnes.is_enabled} | model={agnes.model} | root={agnes.root_url} | mode={agnes.mode}", flush=True)
+          if not agnes.is_enabled:
+              raise RuntimeError("AGNES_API_KEY is missing or Agnes is disabled; refusing silent static fallback.")
 
           scene_clips = []
           backends = []
@@ -191,40 +192,27 @@ jobs:
               img_backend = generate_scene_image(kf_prompt, kf, scene_index=idx, width=width, height=height)
               print(f"Scene {idx + 1} keyframe ready ({img_backend}, chars={chars}) -> {kf.name}", flush=True)
 
-              got = None
-              if agnes.is_enabled:
-                  try:
-                      got = agnes.generate_shot(
-                          prompt=motion_prompt,
-                          out_path=raw_agnes,
-                          width=width,
-                          height=height,
-                          duration_sec=int(round(motion_len)),
-                          keyframe_path=kf,
-                          seed=5001 + idx,
-                      )
-                  except Exception as exc:
-                      msg = f"scene_{idx+1}: {exc}"
-                      agnes_errors.append(msg)
-                      print(f"[agnes] ERROR {msg}", flush=True)
+              got = agnes.generate_shot(
+                  prompt=motion_prompt,
+                  out_path=raw_agnes,
+                  width=width,
+                  height=height,
+                  duration_sec=int(round(motion_len)),
+                  keyframe_path=kf,
+                  seed=5001 + idx,
+              )
+              if got is None or not got.exists():
+                  raise RuntimeError(f"Agnes returned no video clip for scene {idx + 1}.")
 
-              if got is not None and got.exists():
-                  prepare_external_clip(got, dur, clip_out, width=width, height=height, fps=fps)
-                  backends.append("agnes_video")
-                  # Extract two frames to verify actual motion across the Agnes shot
-                  for frac, label in [(0.15, "start"), (0.80, "end")]:
-                      subprocess.run(
-                          ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{min(dur - 0.1, max(0.1, dur * frac)):.2f}",
-                           "-i", str(clip_out), "-frames:v", "1", "-q:v", "2", str(out_dir / f"demo_s{idx+1}_{label}.jpg")],
-                          check=False,
-                      )
-              else:
-                  render_scene_clip(
-                      kf, dur, clip_out, motion=sc.get("motion", "zoom_in_slow"),
-                      sfx=sc.get("sfx", "whoosh"), scene_index=idx, keywords=kw,
-                      width=width, height=height, fps=fps,
+              prepare_external_clip(got, dur, clip_out, width=width, height=height, fps=fps)
+              backends.append("agnes_video")
+              # Extract two frames to verify actual motion across the Agnes shot
+              for frac, label in [(0.15, "start"), (0.80, "end")]:
+                  subprocess.run(
+                      ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{min(dur - 0.1, max(0.1, dur * frac)):.2f}",
+                       "-i", str(clip_out), "-frames:v", "1", "-q:v", "2", str(out_dir / f"demo_s{idx+1}_{label}.jpg")],
+                      check=False,
                   )
-                  backends.append(f"fallback_{img_backend}")
               scene_clips.append(clip_out)
 
           print("=== [3/4] ASS SUBTITLES + 48kHz/24fps FFMPEG ASSEMBLY ===", flush=True)

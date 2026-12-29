@@ -173,7 +173,7 @@ class AgnesVideoClient:
         self.busy_retry_attempts = int(cfg.get("busy_retry_attempts", 4))
         self.busy_retry_delay_sec = float(cfg.get("busy_retry_delay_sec", 30.0))
         self.fix_portrait_rotation = bool(cfg.get("fix_portrait_rotation", True))
-        self.fallback_to_local_render = bool(cfg.get("fallback_to_local_render", True))
+        self.fallback_to_local_render = bool(cfg.get("fallback_to_local_render", False))
         self._last_submit_ts: float = 0.0
         self._shots_generated: int = 0
         self._enabled_setting = cfg.get("enabled", "auto")
@@ -304,30 +304,34 @@ class AgnesVideoClient:
         return payload
 
     def submit_video_shot(self, payload: dict[str, Any]) -> str:
-        """Submit one shot to POST /v1/videos with busy-track retry on 429/503 video_queue_full."""
+        """Submit one shot to POST /v1/videos with raw HTTP logging and busy-track retry on 429/503."""
         url = f"{self.root_url}/v1/videos"
         busy_retries = 0
         for attempt in range(max(1, self.busy_retry_attempts + 2)):
             self._wait_submit_slot()
             self._last_submit_ts = time.monotonic()
             resp = requests.post(url, headers=self._headers(), json=payload, timeout=(15, 60))
+            raw_body = (resp.text or "").strip()[:1000]
+            print(f"[agnes] POST {url} -> HTTP {resp.status_code} | body={raw_body}", flush=True)
             if resp.status_code == 200:
                 body = resp.json() or {}
                 video_id = body.get("video_id") or body.get("task_id") or body.get("id")
                 if video_id:
                     return str(video_id)
-                raise RuntimeError(f"Agnes submit returned HTTP 200 without video_id: {str(body)[:200]}")
+                raise RuntimeError(f"Agnes submit returned HTTP 200 without video_id: {raw_body}")
 
             code, msg = _extract_error(resp)
             if resp.status_code in {401, 403}:
-                raise RuntimeError(f"Agnes auth error (HTTP {resp.status_code}): {code} {msg}")
+                raise RuntimeError(f"Agnes auth error (HTTP {resp.status_code}): {raw_body}")
             if 400 <= resp.status_code < 500 and resp.status_code != 429:
-                raise RuntimeError(f"Agnes submit rejected (HTTP {resp.status_code}): {code} {msg}")
+                raise RuntimeError(f"Agnes submit rejected (HTTP {resp.status_code}): {raw_body}")
 
             if _is_busy_signal(resp.status_code, code):
                 busy_retries += 1
                 if busy_retries > self.busy_retry_attempts:
-                    raise RuntimeError(f"Agnes queue busy after {busy_retries} tries: HTTP {resp.status_code} {code} {msg}")
+                    raise RuntimeError(
+                        f"Agnes queue busy after {busy_retries} tries (HTTP {resp.status_code}): {raw_body}"
+                    )
                 wait_s = max(self.busy_retry_delay_sec, 10.0)
                 print(
                     f"[agnes] Queue busy (HTTP {resp.status_code} {code}), retry {busy_retries}/{self.busy_retry_attempts} in {wait_s:.0f}s...",
@@ -339,7 +343,7 @@ class AgnesVideoClient:
             if attempt < 2:
                 time.sleep(15.0 * (attempt + 1))
                 continue
-            raise RuntimeError(f"Agnes submit failed (HTTP {resp.status_code}): {code} {msg}")
+            raise RuntimeError(f"Agnes submit failed (HTTP {resp.status_code}): {raw_body}")
 
         raise RuntimeError("Agnes submit exhausted all retries.")
 
