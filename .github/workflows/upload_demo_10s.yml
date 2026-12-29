@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: pip install -q google-api-python-client google-auth-oauthlib google-auth-httplib2
+        run: pip install -q google-genai google-api-python-client google-auth-oauthlib google-auth-httplib2
 
       - name: Download demo_10s.mp4 artifact
         env:
