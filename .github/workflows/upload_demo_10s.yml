@@ -1,0 +1,72 @@
+name: Upload 10s Demo (Unlisted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Workflow run ID containing demo_10s.mp4 artifact"
+        required: true
+        type: string
+        default: "52535232657"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -q google-api-python-client google-auth-oauthlib google-auth-httplib2
+
+      - name: Download demo_10s.mp4 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p demo_dl
+          gh run download "${{ github.event.inputs.run_id }}" --repo "${{ github.repository }}" --dir demo_dl
+          find demo_dl -type f -exec ls -lh {} +
+
+      - name: Upload demo as Unlisted YouTube Short (no queue change)
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+        run: |
+          python -u - <<'EOF'
+          import json
+          from pathlib import Path
+          import sys
+
+          sys.path.insert(0, ".")
+          from src.upload import upload_short
+
+          videos = list(Path("demo_dl").rglob("demo_10s.mp4"))
+          assert videos, "demo_10s.mp4 not found in downloaded artifact"
+          vid_path = videos[0]
+
+          meta_path = Path("demo_upload_meta.json")
+          meta = {
+              "title": "10s Demo — One Unlucky Boy (Gemini 3.8 + Agnes Image) #shorts",
+              "description": "12-second preview demo testing multi-character Gemini 3.8 Hindi voices (Rohan=Fenrir, Vikram=Orus) and locked characters.json 3D Pixar keyframes via Agnes Image. #shorts #3danimation",
+              "tags": ["shorts", "3danimation", "hindistories", "demo"],
+              "category_id": "24",
+              "language": "hi",
+              "privacy_status": "unlisted",
+          }
+          meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+
+          video_id = upload_short(video_path=vid_path, metadata_path=meta_path, privacy_override="unlisted")
+          print(f"DEMO_YOUTUBE_URL=https://youtube.com/shorts/{video_id}", flush=True)
+          EOF
