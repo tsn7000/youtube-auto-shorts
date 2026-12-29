@@ -599,6 +599,18 @@ def submit_agnes_i2v(image_path: Path, motion_prompt: str, seconds: int, api_key
                 "seconds": secs_str,
                 "aspect_ratio": "3:4",
                 "size": "720P",
+                "n": 1,
+            }
+        elif AGNES_VIDEO_MODE == "img2video":
+            payload = {
+                "model": AGNES_VIDEO_MODEL,
+                "mode": "img2video",
+                "prompt": motion_prompt,
+                "first_frame": frame_ref,
+                "seconds": secs_str,
+                "aspect_ratio": "3:4",
+                "size": "720P",
+                "n": 1,
             }
         else:
             # Verified v2.5 keyframe protocol: 3:4 input frame dictates 3:4 output (omitting aspect_ratio prevents HTTP 400)
@@ -609,6 +621,7 @@ def submit_agnes_i2v(image_path: Path, motion_prompt: str, seconds: int, api_key
                 "first_frame": frame_ref,
                 "seconds": secs_str,
                 "size": "720P",
+                "n": 1,
             }
 
         _wait_key_window(api_key)
@@ -650,8 +663,9 @@ def submit_agnes_i2v(image_path: Path, motion_prompt: str, seconds: int, api_key
 
 
 def poll_and_download_agnes(video_id: str, api_key: str, out_mp4: Path, timeout_sec: int = 900) -> None:
-    """Dual-track poll: GET /agnesapi?video_id=... (and fallback GET /v1/videos/{id} on 404/task_not_exist)."""
-    legacy_url = f"{AGNES_BASE}/agnesapi?{urllib.parse.urlencode({'video_id': video_id, 'model': AGNES_VIDEO_MODEL})}"
+    """Official AgnesAI-Models & 1038lab poll: GET /agnesapi?video_id=... (with model_name and /v1/videos/{id} fallbacks)."""
+    legacy_url = f"{AGNES_BASE}/agnesapi?{urllib.parse.urlencode({'video_id': video_id})}"
+    legacy_model_url = f"{AGNES_BASE}/agnesapi?{urllib.parse.urlencode({'video_id': video_id, 'model_name': AGNES_VIDEO_MODEL})}"
     rest_url = f"{AGNES_BASE}/v1/videos/{video_id}"
     headers = {"Authorization": f"Bearer {api_key}"}
     start = time.monotonic()
@@ -660,7 +674,7 @@ def poll_and_download_agnes(video_id: str, api_key: str, out_mp4: Path, timeout_
     while time.monotonic() - start < timeout_sec:
         elapsed = int(time.monotonic() - start)
         resp: requests.Response | None = None
-        for p_url in (legacy_url, rest_url):
+        for p_url in (legacy_url, legacy_model_url, rest_url):
             r = requests.get(p_url, headers=headers, timeout=(15, 60))
             resp = r
             if r.status_code == 200:
@@ -681,11 +695,11 @@ def poll_and_download_agnes(video_id: str, api_key: str, out_mp4: Path, timeout_
         resp.raise_for_status()
 
         body = resp.json() or {}
-        state = str(body.get("status") or (body.get("data") or {}).get("status") or "").lower()
+        state = str(body.get("status") or body.get("state") or (body.get("data") or {}).get("status") or "").lower()
         print(f"[Agnes] poll #{poll_count + 1} video_id={video_id[:16]} elapsed={elapsed}s state={state}", flush=True)
 
         video_url = _extract_video_url(body)
-        if state == "completed" and video_url:
+        if state in {"completed", "succeeded", "success", "done"} and video_url:
             out_mp4.parent.mkdir(parents=True, exist_ok=True)
             tmp_mp4 = out_mp4.with_suffix(".dl.mp4")
             with requests.get(video_url, stream=True, timeout=(20, 180)) as dl:
