@@ -1016,6 +1016,130 @@ def _build_marathi_ass(shots: list[dict[str, Any]], durs: list[float], ep_num: i
     return out_ass
 
 
+def _make_horror_rain_layer(out_png: Path, w: int, h: int, count: int, seed: int, alpha: int, thick: int) -> Path:
+    import random
+    from PIL import ImageDraw
+
+    rng = random.Random(seed)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    for _ in range(count):
+        x = rng.randint(0, w - 1)
+        y = rng.randint(0, h - 1)
+        length = rng.randint(36, 115)
+        dx = -int(length * 0.22)
+        dy = length
+        col = (210, 225, 255, rng.randint(max(20, alpha // 2), alpha))
+        draw.line([(x, y), (x + dx, y + dy)], fill=col, width=thick)
+        # Wrap vertically & horizontally so vertical scroll tiles seamlessly
+        if y + dy > h:
+            draw.line([(x, y - h), (x + dx, y + dy - h)], fill=col, width=thick)
+    img.save(out_png, "PNG")
+    return out_png
+
+
+def _make_horror_fog_layer(out_png: Path, w: int, h: int, seed: int) -> Path:
+    import random
+    from PIL import ImageDraw, ImageFilter
+
+    rng = random.Random(seed)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    for _ in range(18):
+        rx = rng.randint(int(w * 0.16), int(w * 0.36))
+        ry = rng.randint(int(h * 0.05), int(h * 0.14))
+        cx = rng.randint(-rx // 2, w + rx // 2)
+        cy = rng.randint(int(h * 0.56), int(h * 0.96))
+        a = rng.randint(18, 42)
+        tint = (195, 210, 225, a) if rng.random() > 0.22 else (190, 45, 55, min(28, a))
+        draw.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=tint)
+        # Wrap horizontally for seamless drift
+        if cx + rx > w:
+            draw.ellipse((cx - w - rx, cy - ry, cx - w + rx, cy + ry), fill=tint)
+        if cx - rx < 0:
+            draw.ellipse((cx + w - rx, cy - ry, cx + w + rx, cy + ry), fill=tint)
+    img = img.filter(ImageFilter.GaussianBlur(radius=42))
+    img.save(out_png, "PNG")
+    return out_png
+
+
+def render_horror_2d_fx_clip(image_path: Path, dur: float, shot: dict[str, Any], shot_idx: int, out_mp4: Path) -> str:
+    """Free zero-API layered 2D horror animation: dolly/shake + dual falling rain + drifting mist + flicker/lightning."""
+    fx_dir = out_mp4.parent / "_fx_assets"
+    fx_dir.mkdir(parents=True, exist_ok=True)
+    rain_fg = _make_horror_rain_layer(fx_dir / f"rain_fg_{shot_idx}.png", OUT_W, OUT_H, 130, 100 + shot_idx, 120, 2)
+    rain_bg = _make_horror_rain_layer(fx_dir / f"rain_bg_{shot_idx}.png", OUT_W, OUT_H, 180, 200 + shot_idx, 68, 1)
+    fog_png = _make_horror_fog_layer(fx_dir / f"fog_{shot_idx}.png", OUT_W, OUT_H, 300 + shot_idx)
+
+    hay = f"{shot.get('id','')} {shot.get('scene_prompt','')} {shot.get('motion_prompt','')}".lower()
+    has_lightning = any(k in hay for k in ("lightning", "twist", "mirror", "cliffhanger", "whisper", "flash"))
+    dur_s = max(2.0, float(dur))
+    frames = max(48, int(round(dur_s * OUT_FPS)))
+
+    # Vary cinematic camera movement per shot (overscaled crop avoids black edges and zoompan jitter)
+    pw, ph = int(OUT_W * 1.14), int(OUT_H * 1.14)
+    mode = shot_idx % 3
+    if mode == 0:
+        x_expr = f"(iw-{OUT_W})/2 + sin(t*1.1)*18 + sin(t*17)*2.2"
+        y_expr = f"(ih-{OUT_H})*(0.28 + 0.42*t/{dur_s:.3f}) + cos(t*13)*2.0"
+    elif mode == 1:
+        x_expr = f"(iw-{OUT_W})*(0.15 + 0.70*t/{dur_s:.3f}) + sin(t*19)*2.4"
+        y_expr = f"(ih-{OUT_H})/2 + sin(t*0.9)*14"
+    else:
+        x_expr = f"(iw-{OUT_W})*(0.85 - 0.70*t/{dur_s:.3f}) + sin(t*21)*3.0"
+        y_expr = f"(ih-{OUT_H})*(0.65 - 0.35*t/{dur_s:.3f}) + cos(t*15)*2.5"
+
+    # Subtle bulb/headlight horror flicker + optional dramatic lightning pulse
+    if has_lightning:
+        t1 = max(0.8, dur_s * 0.36)
+        t2 = max(1.4, dur_s * 0.72)
+        eq_b = (
+            f"0.03*sin(t*11)*sin(t*3.7)"
+            f"+0.38*exp(-pow((t-{t1:.2f})/0.09,2))"
+            f"+0.32*exp(-pow((t-{t2:.2f})/0.07,2))"
+        )
+    else:
+        eq_b = "0.035*sin(t*9.5)*sin(t*2.9)"
+
+    fc = (
+        f"[0:v]scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},"
+        f"setsar=1,trim=duration={dur_s:.3f},setpts=PTS-STARTPTS,"
+        f"crop={OUT_W}:{OUT_H}:x='{x_expr}':y='{y_expr}',"
+        f"eq=brightness='{eq_b}':contrast=1.06:saturation=1.08:eval=frame,"
+        f"vignette=PI/4.6[bg];"
+        f"[1:v]format=rgba,scale={OUT_W}:{OUT_H},split=2[rfg1][rfg2];"
+        f"[2:v]format=rgba,scale={OUT_W}:{OUT_H},split=2[rbg1][rbg2];"
+        f"[3:v]format=rgba,scale={OUT_W}:{OUT_H},split=2[fog1][fog2];"
+        f"[bg][rbg1]overlay=x='0':y='mod(t*680,{OUT_H})':format=auto[v1];"
+        f"[v1][rbg2]overlay=x='0':y='mod(t*680,{OUT_H})-{OUT_H}':format=auto[v2];"
+        f"[v2][rfg1]overlay=x='0':y='mod(t*1320,{OUT_H})':format=auto[v3];"
+        f"[v3][rfg2]overlay=x='0':y='mod(t*1320,{OUT_H})-{OUT_H}':format=auto[v4];"
+        f"[v4][fog1]overlay=x='mod(t*55,{OUT_W})':y='0':format=auto[v5];"
+        f"[v5][fog2]overlay=x='mod(t*55,{OUT_W})-{OUT_W}':y='0':format=auto[v6];"
+        f"[v6]unsharp=5:5:0.4:3:3:0.0,format=yuv420p[vout]"
+    )
+
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur_s:.3f}", "-i", str(image_path),
+        "-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur_s:.3f}", "-i", str(rain_fg),
+        "-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur_s:.3f}", "-i", str(rain_bg),
+        "-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur_s:.3f}", "-i", str(fog_png),
+        "-filter_complex", fc,
+        "-map", "[vout]",
+        "-frames:v", str(frames),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-r", str(OUT_FPS),
+        str(out_mp4),
+    ]
+    subprocess.run(cmd, check=True)
+    if not out_mp4.exists() or out_mp4.stat().st_size < 10_000:
+        raise RuntimeError(f"2D horror FX clip looks empty: {out_mp4}")
+    print(f"[2D-FX] Rendered layered animated horror clip -> {out_mp4.name} ({dur_s:.2f}s, lightning={has_lightning})", flush=True)
+    return "horror_2d_fx_fallback"
+
+
 def extract_last_frame(mp4_path: Path, out_png: Path) -> Path:
     """Extract a clean near-final frame from an animated clip to chain the next I2V segment smoothly."""
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -1374,7 +1498,18 @@ def main() -> int:
 
                 if not got_moving:
                     if c_idx == 0:
-                        # STRICT NO STATIC FALLBACK for every shot's first clip
+                        allow_2d_fx = os.environ.get("HORROR_ALLOW_2D_FX", "0").strip().lower() in {"1", "true", "yes"}
+                        if allow_2d_fx:
+                            print(
+                                f"[2D-FX] All AI video providers unavailable for {shot['id']} "
+                                f"({' || '.join(provider_errs)}) -> switching to layered 2D horror animation.",
+                                flush=True,
+                            )
+                            fx_backend = render_horror_2d_fx_clip(img_path, aud_dur, shot, s_idx, chunk_mp4)
+                            video_backends.append(fx_backend)
+                            chained_clips.append(chunk_mp4)
+                            break
+                        # STRICT NO STATIC FALLBACK for every shot's first clip when HORROR_ALLOW_2D_FX is off
                         raise RuntimeError(
                             f"ALL moving-video providers failed for {shot['id']} "
                             f"(strict no-static-fallback enforced): {' || '.join(provider_errs)}"

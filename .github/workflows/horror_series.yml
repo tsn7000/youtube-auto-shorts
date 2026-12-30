@@ -24,6 +24,10 @@ on:
         required: false
         type: boolean
         default: false
+      cache_run_id:
+        description: "Optional previous workflow run ID to reuse already-rendered shot clips/images/audio"
+        required: false
+        default: ""
       privacy_status:
         description: "YouTube upload privacy"
         required: false
@@ -36,6 +40,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   render-horror-episode:
@@ -77,6 +82,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -q google-genai gradio_client requests pillow google-api-python-client google-auth-oauthlib google-auth-httplib2
 
+      - name: Restore cached episode shots from previous run
+        if: github.event.inputs.cache_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/prev_art series/last_st_bus/outputs
+          gh run download "${{ github.event.inputs.cache_run_id }}" -D /tmp/prev_art || echo "No artifact found; continuing fresh."
+          for d in /tmp/prev_art/*/ep*; do
+            [ -d "$d" ] && cp -rn "$d" series/last_st_bus/outputs/ || true
+          done
+          find series/last_st_bus/outputs -maxdepth 4 -type f | sort || true
+
       - name: Render animated episode and auto-upload to YouTube
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
@@ -91,6 +108,7 @@ jobs:
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           AGNES_VIDEO_MODEL: agnes-video-2.5-flash
           AGNES_IMAGE_MODEL: agnes-image-2.5-flash
+          HORROR_ALLOW_2D_FX: "1"
           PRIVACY_STATUS: ${{ github.event.inputs.privacy_status || vars.HORROR_PRIVACY_STATUS || 'unlisted' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: |
