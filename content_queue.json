@@ -468,7 +468,7 @@
     "mood": "emotional",
     "total_parts": 10,
     "part_number": 5,
-    "status": "pending",
+    "status": "uploaded",
     "scheduled_date": "2026-12-31",
     "title": "One Unlucky Boy (Part 5) — जब अपने दोस्त ने ही साथ छोड़ दिया! #Shorts",
     "description": "बुरे वक़्त में जब अपने भी अनजान बन जाएँ... तो दिल से ज़्यादा उम्मीद टूटती है।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #RealLife",
@@ -569,7 +569,10 @@
         "motion": "zoom_in_fast",
         "sfx": "pop"
       }
-    ]
+    ],
+    "video_id": "DWnPPvbL0mc",
+    "youtube_url": "https://youtube.com/shorts/DWnPPvbL0mc",
+    "uploaded_at": "2026-12-30T11:13:48.524296+00:00"
   },
   {
     "series_id": "series_unlucky_boy_001",
