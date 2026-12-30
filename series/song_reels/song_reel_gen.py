@@ -60,9 +60,11 @@ AGNES_MAX_RETRIES = int(os.environ.get("AGNES_MAX_RETRIES", "3"))
 AGNES_RETRY_WAIT = float(os.environ.get("AGNES_RETRY_WAIT_SEC", "15"))
 
 DEFAULT_MOTION_CLAUSE = (
-    "hair and dupatta gently swaying in monsoon wind, subtle blinking and shy glance/smile, "
-    "rain splashing off the umbrella surface, rippling puddles reflecting warm streetlamp light, "
-    "mist drifting between distant trees, soft camera dolly/tilt"
+    "CHARACTER ANIMATION FIRST: visible gentle blinking, subtle head turn toward each other, "
+    "shy smile forming, hair and dupatta blowing in the breeze, boy smoothly tilting the umbrella "
+    "over the girl, and natural breathing motion. "
+    "Rain splashing off the umbrella surface, rippling puddles reflecting warm streetlamp light, "
+    "mist drifting between distant trees, soft camera dolly/tilt."
 )
 
 
@@ -118,8 +120,63 @@ def _call_with_timeout(fn, timeout_sec: float):
 
 
 # ---------------------------------------------------------------------------
-# 1. Hand-Drawn 2D Anime Keyframe Generation (3:4 -> cropped 9:16)
+# 1. Pure Flat 2D Hand-Drawn Anime Keyframe Generation (3:4 -> cropped 9:16)
 # ---------------------------------------------------------------------------
+FLAT_2D_PREFIX = (
+    "flat 2D hand-drawn cel-shaded anime frame, crisp bold dark ink outlines, "
+    "2D vector-like flat color shading, Studio Ghibli and classic Japanese anime screencap aesthetic, "
+    "painted watercolor gouache background, zero 3D shading"
+)
+NEGATIVE_2D_PROMPT = (
+    "3d, 3d render, pixar, disney, cgi, blender, unreal engine, octane render, "
+    "glossy plastic skin, photorealistic, realistic photo, semi-realistic"
+)
+_BANNED_3D_RE = [
+    "photorealistic",
+    "semi-realistic",
+    "realistic",
+    "rim-lighting",
+    "rim-light",
+    "rim lighting",
+    "rim light",
+    "depth of field",
+    "volumetric",
+    "cinematic",
+    "bokeh",
+    "3d render",
+    "3d",
+    "pixar",
+    "disney",
+    "cgi",
+    "blender",
+    "unreal engine",
+    "octane render",
+]
+
+
+def _sanitize_2d_prompt(text: str) -> str:
+    import re
+    cleaned = text
+    for term in _BANNED_3D_RE:
+        cleaned = re.sub(rf"\b{re.escape(term)}\b", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*,\s*,+", ", ", cleaned)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned)
+    return cleaned.strip(" ,.")
+
+
+def build_flat_2d_prompt(shot_prompt: str, style_tag: str = "") -> str:
+    extra_raw = style_tag
+    for frag in (FLAT_2D_PREFIX, "no text, no captions, no watermark, no logo"):
+        extra_raw = extra_raw.replace(frag, "").strip(" ,.")
+    scene = _sanitize_2d_prompt(shot_prompt)
+    extra = _sanitize_2d_prompt(extra_raw)
+    parts = [FLAT_2D_PREFIX, scene]
+    if extra:
+        parts.append(extra)
+    parts.append("no text, no captions, no watermark, no logo")
+    return ". ".join(p.rstrip(". ") for p in parts if p)
+
+
 def _try_gemini_image(prompt: str, out_path: Path) -> bool:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -170,7 +227,7 @@ def _try_gemini_image(prompt: str, out_path: Path) -> bool:
     return False
 
 
-def _try_cloudflare_image(prompt: str, out_path: Path) -> bool:
+def _try_cloudflare_image(prompt: str, out_path: Path, negative_prompt: str = NEGATIVE_2D_PROMPT) -> bool:
     acct = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
     tok = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
     if not (acct and tok):
@@ -180,7 +237,7 @@ def _try_cloudflare_image(prompt: str, out_path: Path) -> bool:
         resp = requests.post(
             url,
             headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
-            json={"prompt": prompt, "steps": 6},
+            json={"prompt": prompt, "negative_prompt": negative_prompt, "steps": 6},
             timeout=(15, 60),
         )
         if resp.status_code == 200:
@@ -195,21 +252,27 @@ def _try_cloudflare_image(prompt: str, out_path: Path) -> bool:
     return False
 
 
-def _try_pollinations_image(prompt: str, out_path: Path, seed: int) -> bool:
+def _try_pollinations_image(prompt: str, out_path: Path, seed: int, negative_prompt: str = NEGATIVE_2D_PROMPT) -> bool:
     key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
     q = urllib.parse.quote(prompt[:900], safe="")
-    headers = {"User-Agent": "song-reels-bot/2.0"}
+    neg = urllib.parse.quote(negative_prompt, safe="")
+    headers = {"User-Agent": "song-reels-bot/2.1"}
     if key:
         headers["Authorization"] = f"Bearer {key}"
-    for url in (
-        f"https://gen.pollinations.ai/image/{q}?width={REF_W}&height={REF_H}&model=flux&seed={seed}&nologo=true",
-        f"https://image.pollinations.ai/prompt/{q}?width={REF_W}&height={REF_H}&seed={seed}&nologo=true",
-    ):
+    # Prefer flux-anime with strong guidance + negative prompt to enforce flat 2D ink style
+    candidates = [
+        f"https://gen.pollinations.ai/image/{q}?width={REF_W}&height={REF_H}&model=flux-anime&guidance=8.5&negative_prompt={neg}&seed={seed}&nologo=true",
+        f"https://image.pollinations.ai/prompt/{q}?width={REF_W}&height={REF_H}&model=flux-anime&guidance=8.5&negative_prompt={neg}&seed={seed}&nologo=true",
+        f"https://gen.pollinations.ai/image/{q}?width={REF_W}&height={REF_H}&model=flux&guidance=8.5&negative_prompt={neg}&seed={seed}&nologo=true",
+        f"https://image.pollinations.ai/prompt/{q}?width={REF_W}&height={REF_H}&model=flux&seed={seed}&nologo=true",
+    ]
+    for url in candidates:
         try:
             resp = requests.get(url, headers=headers, timeout=(15, 60))
             if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15_000:
                 _fit_cover(Image.open(io.BytesIO(resp.content)), REF_W, REF_H).save(out_path, "PNG")
-                print(f"[image] Generated via Pollinations -> {out_path.name}", flush=True)
+                model_tag = "flux-anime" if "model=flux-anime" in url else "flux"
+                print(f"[image] Generated via Pollinations ({model_tag}) -> {out_path.name}", flush=True)
                 return True
             print(f"[image] Pollinations HTTP {resp.status_code}: {resp.text[:160]}", flush=True)
         except Exception as exc:
@@ -217,14 +280,16 @@ def _try_pollinations_image(prompt: str, out_path: Path, seed: int) -> bool:
     return False
 
 
-def _try_agnes_image(prompt: str, out_path: Path, keys: list[str]) -> bool:
+def _try_agnes_image(prompt: str, out_path: Path, keys: list[str], negative_prompt: str = NEGATIVE_2D_PROMPT) -> bool:
     url = f"{AGNES_BASE}/v1/images/generations"
+    # Agnes OpenAI-compatible image endpoint takes prompt + size; embed concise avoid line in prompt too
+    agnes_prompt = f"{prompt}. Avoid: {negative_prompt}."
     for idx, key in enumerate(keys):
         try:
             resp = requests.post(
                 url,
                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                json={"model": AGNES_IMAGE_MODEL, "prompt": prompt, "size": f"{REF_W}x{REF_H}", "n": 1},
+                json={"model": AGNES_IMAGE_MODEL, "prompt": agnes_prompt, "size": f"{REF_W}x{REF_H}", "n": 1},
                 timeout=(20, 120),
             )
             if resp.status_code == 200:
@@ -248,16 +313,25 @@ def _try_agnes_image(prompt: str, out_path: Path, keys: list[str]) -> bool:
     return False
 
 
-def generate_shot_keyframe(shot_prompt: str, style_tag: str, out_path: Path, seed: int, agnes_keys: list[str]) -> Path:
-    prompt = f"{shot_prompt.rstrip('. ')}. {style_tag}"
+def generate_shot_keyframe(
+    shot_prompt: str,
+    style_tag: str,
+    out_path: Path,
+    seed: int,
+    agnes_keys: list[str],
+    negative_prompt: str = NEGATIVE_2D_PROMPT,
+) -> Path:
+    prompt = build_flat_2d_prompt(shot_prompt, style_tag)
+    print(f"[image] Flat-2D prompt: {prompt}", flush=True)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    if _try_agnes_image(prompt, out_path, agnes_keys):
+    # Try Pollinations flux-anime first for strict 2D ink style, then Cloudflare, then Agnes Image, then Gemini
+    if _try_pollinations_image(prompt, out_path, seed, negative_prompt):
+        return out_path
+    if _try_cloudflare_image(prompt, out_path, negative_prompt):
+        return out_path
+    if _try_agnes_image(prompt, out_path, agnes_keys, negative_prompt):
         return out_path
     if _try_gemini_image(prompt, out_path):
-        return out_path
-    if _try_cloudflare_image(prompt, out_path):
-        return out_path
-    if _try_pollinations_image(prompt, out_path, seed):
         return out_path
     raise RuntimeError(f"All image providers failed for {out_path.name}.")
 
@@ -681,6 +755,7 @@ def assemble_cinematic_reel(
 def main() -> int:
     parser = argparse.ArgumentParser(description="15s 2D hand-drawn anime movie love-story reel generator (Agnes I2V required)")
     parser.add_argument("--theme", type=str, default="", help="Optional theme ID override")
+    parser.add_argument("--only-shot-image", type=str, default="", help="Generate only this shot's flat 2D keyframe PNG and exit")
     parser.add_argument("--no-state", action="store_true", help="Do not update state_song_reels.json")
     args = parser.parse_args()
 
@@ -689,10 +764,11 @@ def main() -> int:
         raise FileNotFoundError(f"Missing or empty themes file: {THEMES_FILE}")
     themes: list[dict[str, Any]] = themes_cfg["themes"]
     style_tag = str(themes_cfg.get("style_tag") or "").strip()
+    negative_prompt = str(themes_cfg.get("negative_prompt") or NEGATIVE_2D_PROMPT).strip()
     motion_core = str(themes_cfg.get("motion_core") or DEFAULT_MOTION_CLAUSE).strip()
 
     agnes_keys = load_agnes_keys()
-    if not agnes_keys:
+    if not args.only_shot_image.strip() and not agnes_keys:
         raise RuntimeError("AGNES_API_KEY is required (strict real-animation mode; no static fallback).")
 
     state = load_json(STATE_FILE, {"next_index": 0, "total_runs": 0, "last_theme_id": "", "history": []})
@@ -716,6 +792,17 @@ def main() -> int:
     seed = 9000 + int(state.get("total_runs", 0)) * 37 + chosen_idx * 13
 
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
+    if args.only_shot_image.strip():
+        target = args.only_shot_image.strip()
+        match = [(i, s) for i, s in enumerate(shots) if s["id"] == target]
+        if not match:
+            raise ValueError(f"Shot ID '{target}' not found in theme '{theme['id']}'")
+        s_idx, shot = match[0]
+        kf_png = OUTPUTS_DIR / f"{theme['id']}_{date_tag}_{shot['id']}.png"
+        generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt)
+        print(f"[song-reel] FLAT 2D TEST SHOT READY -> {kf_png}", flush=True)
+        return 0
+
     work_dir = OUTPUTS_DIR / "_tmp" / f"{theme['id']}_{date_tag}"
     work_dir.mkdir(parents=True, exist_ok=True)
 
@@ -730,9 +817,10 @@ def main() -> int:
     key_idx = 0
     for s_idx, shot in enumerate(shots):
         kf_png = OUTPUTS_DIR / f"{theme['id']}_{date_tag}_{shot['id']}.png"
-        generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys)
+        generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt)
 
-        shot_motion = str(shot.get("motion_prompt") or full_motion).strip()
+        raw_shot_motion = str(shot.get("motion_prompt") or base_motion).strip()
+        shot_motion = raw_shot_motion if motion_core in raw_shot_motion else f"{motion_core} {raw_shot_motion}".strip()
         raw_mp4 = work_dir / f"{shot['id']}_agnes.mp4"
         clip_path, key_idx = generate_agnes_i2v_clip(
             kf_png, shot_motion, 5, agnes_keys, key_idx, raw_mp4

@@ -29,6 +29,10 @@ on:
         required: false
         type: boolean
         default: false
+      only_shot_image:
+        description: "Optional single shot ID to generate & save ONLY its flat 2D anime keyframe PNG for style verification"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -52,7 +56,7 @@ jobs:
           cache: "pip"
 
       - name: Ensure FFmpeg is installed
-        if: github.event.inputs.cache_run_id == ''
+        if: github.event.inputs.cache_run_id == '' && github.event.inputs.only_shot_image == ''
         timeout-minutes: 5
         env:
           DEBIAN_FRONTEND: noninteractive
@@ -91,6 +95,9 @@ jobs:
           ARGS=""
           if [ -n "${{ github.event.inputs.theme_id }}" ]; then
             ARGS="$ARGS --theme ${{ github.event.inputs.theme_id }}"
+          fi
+          if [ -n "${{ github.event.inputs.only_shot_image }}" ]; then
+            ARGS="$ARGS --only-shot-image ${{ github.event.inputs.only_shot_image }}"
           fi
           if [ "${{ github.event.inputs.no_state }}" = "true" ]; then
             ARGS="$ARGS --no-state"
