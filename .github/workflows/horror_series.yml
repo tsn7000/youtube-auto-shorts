@@ -55,10 +55,22 @@ jobs:
           cache: "pip"
 
       - name: Install FFmpeg and Devanagari fonts
+        timeout-minutes: 5
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core fontconfig
-          fc-cache -f
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! fc-list :lang=mr 2>/dev/null | grep -qi "Noto"; then
+            sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 update -qq
+            pkgs=""
+            command -v ffmpeg >/dev/null 2>&1 || pkgs="$pkgs ffmpeg"
+            command -v fc-cache >/dev/null 2>&1 || pkgs="$pkgs fontconfig"
+            fc-list :lang=mr 2>/dev/null | grep -qi "Noto" || pkgs="$pkgs fonts-noto-core"
+            if [ -n "$pkgs" ]; then
+              sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 install -y --no-install-recommends $pkgs
+            fi
+            fc-cache -f || true
+          fi
+          ffmpeg -version | head -n 1
 
       - name: Install Python dependencies
         run: |
