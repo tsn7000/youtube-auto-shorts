@@ -1,7 +1,7 @@
 {
-  "next_index": 1,
-  "total_runs": 1,
-  "last_theme_id": "haveli_jharokha",
+  "next_index": 2,
+  "total_runs": 2,
+  "last_theme_id": "sahayadri_chai_window",
   "history": [
     {
       "date_utc": "2026-12-30T06:13:18.767433+00:00",
@@ -9,6 +9,13 @@
       "title": "Rainy Vintage Haveli Jharokha",
       "backend": "painterly_3beat_2d",
       "file": "haveli_jharokha_20261230.mp4"
+    },
+    {
+      "date_utc": "2026-12-30T06:21:19.850157+00:00",
+      "theme_id": "sahayadri_chai_window",
+      "title": "Misty Sahyadri Hills & Steaming Chai",
+      "backend": "painterly_3beat_2d",
+      "file": "sahayadri_chai_window_20261230.mp4"
     }
   ]
 }
