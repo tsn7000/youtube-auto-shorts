@@ -261,7 +261,6 @@ def _try_pollinations_image(prompt: str, out_path: Path, seed: int, negative_pro
         headers["Authorization"] = f"Bearer {key}"
     # Prefer flux-anime with strong guidance + negative prompt to enforce flat 2D ink style
     candidates = [
-        f"https://gen.pollinations.ai/image/{q}?width={REF_W}&height={REF_H}&model=flux-anime&guidance=8.5&negative_prompt={neg}&seed={seed}&nologo=true",
         f"https://image.pollinations.ai/prompt/{q}?width={REF_W}&height={REF_H}&model=flux-anime&guidance=8.5&negative_prompt={neg}&seed={seed}&nologo=true",
         f"https://gen.pollinations.ai/image/{q}?width={REF_W}&height={REF_H}&model=flux&guidance=8.5&negative_prompt={neg}&seed={seed}&nologo=true",
         f"https://image.pollinations.ai/prompt/{q}?width={REF_W}&height={REF_H}&model=flux&seed={seed}&nologo=true",
@@ -324,14 +323,14 @@ def generate_shot_keyframe(
     prompt = build_flat_2d_prompt(shot_prompt, style_tag)
     print(f"[image] Flat-2D prompt: {prompt}", flush=True)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    # Try Pollinations flux-anime first for strict 2D ink style, then Cloudflare, then Agnes Image, then Gemini
-    if _try_pollinations_image(prompt, out_path, seed, negative_prompt):
+    # Prefer Agnes Image first: watermark-free, crisp bold ink outlines, preserves characters accurately
+    if _try_agnes_image(prompt, out_path, agnes_keys, negative_prompt):
         return out_path
     if _try_cloudflare_image(prompt, out_path, negative_prompt):
         return out_path
-    if _try_agnes_image(prompt, out_path, agnes_keys, negative_prompt):
-        return out_path
     if _try_gemini_image(prompt, out_path):
+        return out_path
+    if _try_pollinations_image(prompt, out_path, seed, negative_prompt):
         return out_path
     raise RuntimeError(f"All image providers failed for {out_path.name}.")
 
