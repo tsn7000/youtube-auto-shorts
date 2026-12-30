@@ -1,6 +1,14 @@
 {
-  "next_index": 0,
-  "total_runs": 0,
-  "last_theme_id": "",
-  "history": []
+  "next_index": 1,
+  "total_runs": 1,
+  "last_theme_id": "haveli_jharokha",
+  "history": [
+    {
+      "date_utc": "2026-12-30T06:13:18.767433+00:00",
+      "theme_id": "haveli_jharokha",
+      "title": "Rainy Vintage Haveli Jharokha",
+      "backend": "painterly_3beat_2d",
+      "file": "haveli_jharokha_20261230.mp4"
+    }
+  ]
 }
