@@ -1,0 +1,45 @@
+{
+  "style_tag": "vertical 9:16 2D Indian anime painterly illustration, lush hand-painted gouache and watercolor background textures inspired by Makoto Shinkai and Studio Ghibli, dramatic midnight indigo blue monsoon night contrasted against warm glowing amber lantern and window light, soft atmospheric bokeh, nostalgic poetic Indian cinema mood, rich cinematic lighting, delicate brush strokes, clean composition, no text, no captions, no letters, no watermark, no logo, no 3D render",
+  "themes": [
+    {
+      "id": "haveli_jharokha",
+      "title": "Rainy Vintage Haveli Jharokha",
+      "mood": "nostalgic monsoon romance",
+      "particles": "rain_fog",
+      "scene_prompt": "A serene vintage Rajasthani haveli carved sandstone jharokha balcony at midnight during soft monsoon rain. Inside the warmly lit arch, a poetic silhouette of an Indian woman in a flowing dupatta stands gently near a hanging brass amber lantern, gazing out into the deep midnight blue rainy courtyard below, wet stone reflections, delicate Mughal jaali shadows, glowing warm golden amber light spilling into indigo mist",
+      "motion_prompt": "Painterly 2D Indian anime animation, gentle monsoon rain falling past a vintage haveli jharokha arch, warm brass lantern swaying softly and flickering amber light, drifting mist, subtle dupatta movement in the night breeze, slow dreamy camera drift upward toward the glowing arch."
+    },
+    {
+      "id": "konkan_house",
+      "title": "Konkan Tiled-Roof House in Rain",
+      "mood": "warm ancestral monsoon calm",
+      "particles": "rain_fog",
+      "scene_prompt": "An old ancestral Konkan Mangalore-tiled roof house surrounded by lush dark coconut palms and wet foliage during a peaceful midnight monsoon rain. Warm amber oil-lantern light glows brightly from the wooden veranda and open window, reflecting softly across puddles in the wet red laterite stone courtyard, gentle mountain mist behind the sloped terracotta roof, deep midnight indigo sky",
+      "motion_prompt": "Painterly 2D Indian anime animation, steady monsoon rain streaming off terracotta roof tiles, warm veranda lantern gently flickering on wet courtyard puddles, coconut palm fronds swaying slowly in night wind, soft mist drifting across the background, slow upward cinematic camera tilt."
+    },
+    {
+      "id": "railway_platform",
+      "title": "Lonely Railway Platform at Night",
+      "mood": "quiet midnight longing",
+      "particles": "rain_fog",
+      "scene_prompt": "A lonely vintage Indian small-town railway station platform at midnight after monsoon rain. Classic arched iron tin shed, wet glistening railway tracks reflecting glowing golden halos from old yellow lamp posts, a lone quiet silhouette holding an umbrella standing at the platform edge looking toward the misty dark horizon, distant warm red-amber signal light piercing midnight blue fog",
+      "motion_prompt": "Painterly 2D Indian anime animation, fine rain falling through warm golden halos of vintage railway platform lamps, soft mist rolling over glistening steel tracks, gentle umbrella sway, distant signal light glowing subtly, slow dreamy vertical camera drift upward."
+    },
+    {
+      "id": "rainy_rooftop",
+      "title": "Rainy Rooftop Overlooking City Lights",
+      "mood": "soft urban nostalgia",
+      "particles": "rain_petals",
+      "scene_prompt": "A cozy nostalgic Indian rooftop terrace at midnight during gentle drizzle, overlooking a dreamy expanse of warm golden bokeh city lights fading into deep midnight blue rain clouds. On the wet weathered concrete parapet rests a steaming glass cup of cutting chai beside a small glowing earthen diya and scattered wet marigold petals, warm string fairy bulbs strung softly overhead, quiet romantic atmosphere",
+      "motion_prompt": "Painterly 2D Indian anime animation, soft diagonal rain falling past warm glowing rooftop fairy lights, delicate steam rising slowly from a hot chai cup, distant city bokeh shimmering gently in the rain, slow poetic camera drift toward the glowing skyline."
+    },
+    {
+      "id": "moonlit_balcony",
+      "title": "Moonlit Balcony with Fireflies",
+      "mood": "dreamy timeless serenity",
+      "particles": "fireflies_petals",
+      "scene_prompt": "An intimate moonlit vintage Indian courtyard balcony wrapped in blooming white mogra jasmine creepers under a luminous crescent moon in a deep midnight indigo sky. A warm glowing amber brass diya sits on the ornate wrought-iron railing casting soft golden light over a quiet silhouetted figure leaning peacefully on the balcony, dozens of tiny golden fireflies floating softly in the dark garden below",
+      "motion_prompt": "Painterly 2D Indian anime animation, tiny golden fireflies drifting gently upward past a moonlit Indian balcony covered in white jasmine creepers, warm brass diya flame dancing softly, crescent moon glowing serenely through wispy clouds, subtle drifting jasmine petals, slow upward tilt."
+    }
+  ]
+}
