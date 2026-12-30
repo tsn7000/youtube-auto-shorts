@@ -1,45 +1,45 @@
 {
-  "style_tag": "vertical 9:16 2D Indian anime painterly illustration, lush hand-painted gouache and watercolor background textures inspired by Makoto Shinkai and Studio Ghibli, dramatic midnight indigo blue monsoon night contrasted against warm glowing amber lantern and window light, soft atmospheric bokeh, nostalgic poetic Indian cinema mood, rich cinematic lighting, delicate brush strokes, clean composition, no text, no captions, no letters, no watermark, no logo, no 3D render",
+  "style_tag": "vertical 9:16 2D Indian anime painterly illustration, unique Konkan and rainy Maharashtra nostalgia aesthetic, lush hand-painted gouache and watercolor background textures inspired by Makoto Shinkai and Studio Ghibli, deep midnight monsoon indigo and wet slate-green Sahyadri shadows contrasted with warm glowing yellow brass lantern and tungsten bulb light, wet red laterite stone reflections, delicate brush strokes, poetic serene Marathi cinema mood, soft atmospheric bokeh, no text, no captions, no letters, no watermark, no logo, no horror elements, no 3D render",
   "themes": [
     {
-      "id": "haveli_jharokha",
-      "title": "Rainy Vintage Haveli Jharokha",
-      "mood": "nostalgic monsoon romance",
+      "id": "konkan_tiled_house",
+      "title": "Konkan Tiled-Roof House in Monsoon Rain",
+      "mood": "warm ancestral Konkan nostalgia",
       "particles": "rain_fog",
-      "scene_prompt": "A serene vintage Rajasthani haveli carved sandstone jharokha balcony at midnight during soft monsoon rain. Inside the warmly lit arch, a poetic silhouette of an Indian woman in a flowing dupatta stands gently near a hanging brass amber lantern, gazing out into the deep midnight blue rainy courtyard below, wet stone reflections, delicate Mughal jaali shadows, glowing warm golden amber light spilling into indigo mist",
-      "motion_prompt": "Painterly 2D Indian anime animation, gentle monsoon rain falling past a vintage haveli jharokha arch, warm brass lantern swaying softly and flickering amber light, drifting mist, subtle dupatta movement in the night breeze, slow dreamy camera drift upward toward the glowing arch."
+      "scene_prompt": "A peaceful ancestral Konkan Mangalore-tiled roof house (kavelar ghar) nestled among lush dark coconut palms and wet mango trees during midnight monsoon rain in Maharashtra. Warm golden yellow lantern light glows softly from the carved wooden veranda (padvi) and half-open teak window, casting shimmering amber reflections on wet red laterite stone puddles in the courtyard, misty Sahyadri hills rising quietly behind the sloped terracotta roof under a deep indigo sky",
+      "motion_prompt": "Painterly 2D Indian anime animation, gentle monsoon rain streaming off Konkan terracotta roof tiles, warm yellow veranda lantern gently flickering over wet red stone courtyard puddles, coconut palm fronds swaying softly, delicate Sahyadri mist drifting across the hills, slow dreamy camera tilt upward toward the glowing veranda window."
     },
     {
-      "id": "konkan_house",
-      "title": "Konkan Tiled-Roof House in Rain",
-      "mood": "warm ancestral monsoon calm",
+      "id": "sahayadri_chai_window",
+      "title": "Misty Sahyadri Hills & Steaming Chai",
+      "mood": "cozy rainy morning-twilight longing",
       "particles": "rain_fog",
-      "scene_prompt": "An old ancestral Konkan Mangalore-tiled roof house surrounded by lush dark coconut palms and wet foliage during a peaceful midnight monsoon rain. Warm amber oil-lantern light glows brightly from the wooden veranda and open window, reflecting softly across puddles in the wet red laterite stone courtyard, gentle mountain mist behind the sloped terracotta roof, deep midnight indigo sky",
-      "motion_prompt": "Painterly 2D Indian anime animation, steady monsoon rain streaming off terracotta roof tiles, warm veranda lantern gently flickering on wet courtyard puddles, coconut palm fronds swaying slowly in night wind, soft mist drifting across the background, slow upward cinematic camera tilt."
+      "scene_prompt": "A cozy nostalgic wooden window sill inside an old Maharashtra hillside home overlooking sweeping misty Sahyadri valleys and waterfalls in gentle rain. On the rain-speckled wooden ledge sits a steaming glass cutting chai cup beside a small glowing yellow brass diya and a wet white mogra flower, layered indigo-green mountain ridges dissolving into drifting monsoon clouds, warm interior amber glow contrasting cool rainy blue mountains",
+      "motion_prompt": "Painterly 2D Indian anime animation, soft diagonal rain streaking outside a wooden window, delicate steam curling gracefully upward from a hot glass cup of cutting chai, thick white Sahyadri valley mist drifting slowly between layered hills, warm brass diya flame shimmering gently, slow poetic camera drift toward the misty horizon."
     },
     {
-      "id": "railway_platform",
-      "title": "Lonely Railway Platform at Night",
-      "mood": "quiet midnight longing",
+      "id": "red_st_bus_window",
+      "title": "Red ST Bus Rainy Window Seat",
+      "mood": "nostalgic Maharashtra bus journey",
       "particles": "rain_fog",
-      "scene_prompt": "A lonely vintage Indian small-town railway station platform at midnight after monsoon rain. Classic arched iron tin shed, wet glistening railway tracks reflecting glowing golden halos from old yellow lamp posts, a lone quiet silhouette holding an umbrella standing at the platform edge looking toward the misty dark horizon, distant warm red-amber signal light piercing midnight blue fog",
-      "motion_prompt": "Painterly 2D Indian anime animation, fine rain falling through warm golden halos of vintage railway platform lamps, soft mist rolling over glistening steel tracks, gentle umbrella sway, distant signal light glowing subtly, slow dreamy vertical camera drift upward."
+      "scene_prompt": "Poetic nostalgic view from inside a vintage red Maharashtra ST bus window seat at dusk during monsoon rain. A quiet silhouetted young traveler leans peacefully against the rain-streaked glass frame watching misty Sahyadri ghat curves, distant glowing yellow roadside village tea-stall lanterns, and wet emerald trees blur past, warm amber ceiling light softly illuminating the worn seat railing and classic red metal window bar, heartfelt bittersweet longing",
+      "motion_prompt": "Painterly 2D Indian anime animation, raindrops sliding gently down a vintage red ST bus window beside a calm silhouetted traveler, warm amber interior glow flickering softly, blurred Sahyadri monsoon trees and distant village lantern lights passing slowly outside in the mist, gentle rhythmic bus sway and dreamy upward camera drift."
     },
     {
-      "id": "rainy_rooftop",
-      "title": "Rainy Rooftop Overlooking City Lights",
-      "mood": "soft urban nostalgia",
+      "id": "rainy_village_alley",
+      "title": "Rainy Maharashtra Village Alley at Night",
+      "mood": "serene old-town memory",
       "particles": "rain_petals",
-      "scene_prompt": "A cozy nostalgic Indian rooftop terrace at midnight during gentle drizzle, overlooking a dreamy expanse of warm golden bokeh city lights fading into deep midnight blue rain clouds. On the wet weathered concrete parapet rests a steaming glass cup of cutting chai beside a small glowing earthen diya and scattered wet marigold petals, warm string fairy bulbs strung softly overhead, quiet romantic atmosphere",
-      "motion_prompt": "Painterly 2D Indian anime animation, soft diagonal rain falling past warm glowing rooftop fairy lights, delicate steam rising slowly from a hot chai cup, distant city bokeh shimmering gently in the rain, slow poetic camera drift toward the glowing skyline."
+      "scene_prompt": "A quiet narrow rainy village alley (gavachi gali) in coastal Konkan Maharashtra at night. Rows of weathered Mangalore-tiled roofs, mossy laterite compound walls, and overhanging flowering trees frame a glistening cobblestone lane flooded with long warm golden reflections from old yellow streetlamps and glowing courtyard lanterns, a lone distant silhouette holding a folded umbrella strolling peacefully into the indigo drizzle",
+      "motion_prompt": "Painterly 2D Indian anime animation, steady monsoon drizzle rippling golden puddles down a quiet Konkan village lane, warm yellow wall lanterns swaying gently with soft halos, falling wet petals drifting past mossy tiled eaves, subtle mist floating down the alley, slow nostalgic vertical tilt toward the glowing lamp lights."
     },
     {
-      "id": "moonlit_balcony",
-      "title": "Moonlit Balcony with Fireflies",
-      "mood": "dreamy timeless serenity",
+      "id": "konkan_lantern_balcony",
+      "title": "Konkan Balcony Lantern & Fireflies",
+      "mood": "dreamy moonlit village serenity",
       "particles": "fireflies_petals",
-      "scene_prompt": "An intimate moonlit vintage Indian courtyard balcony wrapped in blooming white mogra jasmine creepers under a luminous crescent moon in a deep midnight indigo sky. A warm glowing amber brass diya sits on the ornate wrought-iron railing casting soft golden light over a quiet silhouetted figure leaning peacefully on the balcony, dozens of tiny golden fireflies floating softly in the dark garden below",
-      "motion_prompt": "Painterly 2D Indian anime animation, tiny golden fireflies drifting gently upward past a moonlit Indian balcony covered in white jasmine creepers, warm brass diya flame dancing softly, crescent moon glowing serenely through wispy clouds, subtle drifting jasmine petals, slow upward tilt."
+      "scene_prompt": "A charming old Konkan wooden upper balcony overlooking dark rainy betel-nut groves and misty Sahyadri foothills under a soft crescent moon in a deep midnight indigo sky. A warm yellow hanging kerosene lantern illuminates blooming white jasmine (mogra) creepers curled around carved timber pillars, a steaming brass cup of chai resting on the wet railing, and tiny golden fireflies drifting softly above glistening green foliage below",
+      "motion_prompt": "Painterly 2D Indian anime animation, tiny golden fireflies rising gently past a carved wooden Konkan balcony draped in white jasmine creepers, warm yellow hanging lantern glowing softly against misty Sahyadri hills, delicate steam rising from a chai cup, drifting white petals, serene slow upward camera drift toward the crescent moon."
     }
   ]
 }
