@@ -1,45 +1,141 @@
 {
-  "style_tag": "vertical 9:16 2D Indian anime painterly illustration, unique Konkan and rainy Maharashtra nostalgia aesthetic, lush hand-painted gouache and watercolor background textures inspired by Makoto Shinkai and Studio Ghibli, deep midnight monsoon indigo and wet slate-green Sahyadri shadows contrasted with warm glowing yellow brass lantern and tungsten bulb light, wet red laterite stone reflections, delicate brush strokes, poetic serene Marathi cinema mood, soft atmospheric bokeh, no text, no captions, no letters, no watermark, no logo, no horror elements, no 3D render",
+  "style_tag": "high-craft 2D hand-drawn anime illustration, crisp clean ink line art, expressive anime faces and eyes, vibrant cel-shaded painting with soft watercolor background, Makoto Shinkai cinematic Indian anime style, Konkan and rainy Maharashtra nostalgia, dramatic midnight-blue rain vs glowing amber lantern rim-lighting, wet road reflections, cinematic depth of field, NO photorealistic, NO 3D render, NO plastic skin, NO distorted hands/faces, NO empty scenery without characters, NO text, NO captions, NO watermark, NO logo",
+  "motion_core": "hair and dupatta gently swaying in monsoon wind, subtle blinking and shy glance/smile, rain splashing off the umbrella surface, rippling puddles reflecting warm streetlamp light, mist drifting between distant trees, soft camera dolly/tilt",
   "themes": [
     {
+      "id": "konkan_bus_stop_love",
+      "title": "Konkan Bus Stop Rainy Love Story",
+      "mood": "shy monsoon romance",
+      "particles": "rain_fog_fireflies",
+      "camera_move": "tilt_up",
+      "shots": [
+        {
+          "id": "s1_shy_beginning",
+          "scene_prompt": "Medium wide vertical 2D hand-drawn anime shot at a rainy night Konkan village bus stop under a glowing amber streetlamp. A young Indian boy (short messy black hair, dark navy jacket) and girl (long dark hair, flowing cream-and-rust dupatta) stand close together under one dark umbrella; the wet cobbled village road reflects warm golden streetlamp light against deep midnight-blue rain shadows and misty tropical trees",
+          "motion_prompt": "Hand-drawn 2D Makoto Shinkai style Indian anime animation, medium wide shot at a rainy night Konkan village bus stop under a glowing amber streetlamp, young Indian boy and girl standing close under one umbrella, gentle rain splashing off the umbrella surface, hair and dupatta gently swaying in monsoon wind, rippling puddles reflecting warm streetlamp light, mist drifting between distant trees, diagonal slow camera push-in."
+        },
+        {
+          "id": "s2_silent_love",
+          "scene_prompt": "Closer side-angle vertical 2D hand-drawn anime shot of the exact same young Indian boy and girl under the dark umbrella at the rainy Konkan village bus stop. The girl glances sideways at him with a shy, warm smile; the boy subtly tilts the umbrella more toward her side, letting his own dark jacket shoulder get wet in the monsoon rain. Expressive crisp anime eyes, warm golden amber rim-light, soft misty night air dotted with faint glowing golden fireflies",
+          "motion_prompt": "Hand-drawn 2D Makoto Shinkai style Indian anime animation, closer side-angle shot, the Indian girl glances sideways at the boy with a shy warm smile, the boy subtly tilts the umbrella more toward her side letting his own shoulder get wet in the rain, eyes blink naturally, hair and dupatta sway softly, warm golden fireflies drift upward in the misty air, rain splashing off the umbrella, smooth slow camera tilt-up and gentle lateral pan."
+        },
+        {
+          "id": "s3_quiet_magic",
+          "scene_prompt": "Emotional rear-three-quarter wide vertical 2D hand-drawn anime shot of the exact same young Indian couple standing close under the single umbrella at the rainy Konkan bus stop. Distant red Maharashtra ST bus headlights glow softly through the foggy rainy ghat road behind them; their romantic silhouettes stay close together with faces turned slightly toward each other, warm golden streetlamp and headlight bloom reflecting across glistening puddles",
+          "motion_prompt": "Hand-drawn 2D Makoto Shinkai style Indian anime animation, emotional rear-three-quarter wide shot, distant red ST bus headlights glow softly and approach slowly through foggy rainy night road behind the couple, their silhouettes stand close under the umbrella with lingering glances toward each other, rain splashing off the umbrella, rippling puddles reflecting warm amber and red light, mist drifting between distant trees, soft warm light bloom, smooth gentle camera pull-back."
+        }
+      ],
+      "motion_prompt": "Hand-drawn 2D Makoto Shinkai style Indian anime animation, young Indian boy and girl under one umbrella at a rainy Konkan bus stop under a glowing amber streetlamp."
+    },
+    {
       "id": "konkan_tiled_house",
-      "title": "Konkan Tiled-Roof House in Monsoon Rain",
-      "mood": "warm ancestral Konkan nostalgia",
-      "particles": "rain_fog",
-      "scene_prompt": "A peaceful ancestral Konkan Mangalore-tiled roof house (kavelar ghar) nestled among lush dark coconut palms and wet mango trees during midnight monsoon rain in Maharashtra. Warm golden yellow lantern light glows softly from the carved wooden veranda (padvi) and half-open teak window, casting shimmering amber reflections on wet red laterite stone puddles in the courtyard, misty Sahyadri hills rising quietly behind the sloped terracotta roof under a deep indigo sky",
-      "motion_prompt": "Painterly 2D Indian anime animation, gentle monsoon rain streaming off Konkan terracotta roof tiles, warm yellow veranda lantern gently flickering over wet red stone courtyard puddles, coconut palm fronds swaying softly, delicate Sahyadri mist drifting across the hills, slow dreamy camera tilt upward toward the glowing veranda window."
+      "title": "Konkan Tiled-Roof House Love Story",
+      "mood": "warm ancestral Konkan romance",
+      "particles": "rain_fog_fireflies",
+      "camera_move": "tilt_up",
+      "shots": [
+        {
+          "id": "s1_establishing",
+          "scene_prompt": "Wide establishing vertical 2D anime shot of a young Indian boy and girl standing together under one dark umbrella on a wet red laterite courtyard outside an ancestral Konkan Mangalore-tiled roof house (kavelar ghar) during midnight monsoon rain, warm amber veranda lanterns reflecting in glistening puddles, misty Sahyadri hills and coconut palms behind them"
+        },
+        {
+          "id": "s2_hero",
+          "scene_prompt": "Medium close-up vertical 2D anime shot of the exact same young Indian boy and girl under the rain-splashed umbrella, warm yellow brass lantern rim-lighting glowing across their expressive anime faces, the girl in a flowing traditional dupatta glancing shyly with a gentle smile while the boy watches warmly, misty lantern-lit Konkan tiled roof rising behind them"
+        },
+        {
+          "id": "s3_hold",
+          "scene_prompt": "Poetic over-the-shoulder vertical 2D anime shot of the exact same couple gazing together toward the warmly glowing wooden veranda window and amber oil lantern of the Konkan house under deep midnight-blue monsoon rain, swaying jasmine creepers, drifting golden bokeh orbs, soft romantic silhouette reflection on wet stone"
+        }
+      ],
+      "motion_prompt": "Hand-drawn 2D Makoto Shinkai style Indian anime animation, young couple under an umbrella outside a glowing Konkan tiled-roof house in monsoon rain, hair and dupatta gently swaying in monsoon wind, subtle blinking and shy glance/smile, rain splashing off the umbrella surface, rippling puddles reflecting warm streetlamp light, mist drifting between distant trees, soft camera dolly/tilt."
     },
     {
       "id": "sahayadri_chai_window",
-      "title": "Misty Sahyadri Hills & Steaming Chai",
-      "mood": "cozy rainy morning-twilight longing",
-      "particles": "rain_fog",
-      "scene_prompt": "A cozy nostalgic wooden window sill inside an old Maharashtra hillside home overlooking sweeping misty Sahyadri valleys and waterfalls in gentle rain. On the rain-speckled wooden ledge sits a steaming glass cutting chai cup beside a small glowing yellow brass diya and a wet white mogra flower, layered indigo-green mountain ridges dissolving into drifting monsoon clouds, warm interior amber glow contrasting cool rainy blue mountains",
-      "motion_prompt": "Painterly 2D Indian anime animation, soft diagonal rain streaking outside a wooden window, delicate steam curling gracefully upward from a hot glass cup of cutting chai, thick white Sahyadri valley mist drifting slowly between layered hills, warm brass diya flame shimmering gently, slow poetic camera drift toward the misty horizon."
+      "title": "Misty Sahyadri Hills & Chai Couple",
+      "mood": "cozy rainy twilight love",
+      "particles": "rain_fog_fireflies",
+      "camera_move": "pan_right",
+      "shots": [
+        {
+          "id": "s1_establishing",
+          "scene_prompt": "Vertical 2D anime shot of a young Indian boy and girl sitting side by side by a wide open wooden veranda window of an old Maharashtra hillside home overlooking sweeping misty Sahyadri valleys and waterfalls in midnight monsoon rain, two steaming glass cutting chai cups and a glowing yellow brass diya on the wet teak sill"
+        },
+        {
+          "id": "s2_hero",
+          "scene_prompt": "Close-up vertical 2D anime shot of the exact same girl tucking her wet hair behind her ear with a shy smile while holding a steaming glass cup of chai, the boy beside her smiling gently in warm amber diya rim-light, sheer curtains billowing softly as cool blue rain falls over misty green Sahyadri peaks"
+        },
+        {
+          "id": "s3_hold",
+          "scene_prompt": "Dreamy vertical 2D anime shot focusing on the couple's silhouettes beside the glowing amber brass diya and steaming chai cups, looking out together across shimmering midnight-blue Sahyadri mountains and drifting golden bokeh rain clouds"
+        }
+      ],
+      "motion_prompt": "Hand-drawn 2D Makoto Shinkai style Indian anime animation, couple by a cozy Sahyadri window with steaming chai and glowing brass diya, curtains swaying gently, hair and dupatta gently swaying in monsoon wind, subtle blinking and shy glance/smile, rain splashing off the wooden eaves, rippling puddles reflecting warm streetlamp light, mist drifting between distant trees, soft camera dolly/tilt."
     },
     {
       "id": "red_st_bus_window",
-      "title": "Red ST Bus Rainy Window Seat",
-      "mood": "nostalgic Maharashtra bus journey",
-      "particles": "rain_fog",
-      "scene_prompt": "Poetic nostalgic view from inside a vintage red Maharashtra ST bus window seat at dusk during monsoon rain. A quiet silhouetted young traveler leans peacefully against the rain-streaked glass frame watching misty Sahyadri ghat curves, distant glowing yellow roadside village tea-stall lanterns, and wet emerald trees blur past, warm amber ceiling light softly illuminating the worn seat railing and classic red metal window bar, heartfelt bittersweet longing",
-      "motion_prompt": "Painterly 2D Indian anime animation, raindrops sliding gently down a vintage red ST bus window beside a calm silhouetted traveler, warm amber interior glow flickering softly, blurred Sahyadri monsoon trees and distant village lantern lights passing slowly outside in the mist, gentle rhythmic bus sway and dreamy upward camera drift."
+      "title": "Red ST Bus Rainy Love Journey",
+      "mood": "nostalgic Maharashtra bus romance",
+      "particles": "rain_fog_fireflies",
+      "camera_move": "pan_left",
+      "shots": [
+        {
+          "id": "s1_establishing",
+          "scene_prompt": "Vertical 2D anime shot inside a vintage red Maharashtra ST bus at night during monsoon rain, a young Indian boy and girl sitting close together by the rain-streaked window seat under warm amber ceiling bulbs, misty Sahyadri ghat road and glowing yellow roadside village lights passing outside"
+        },
+        {
+          "id": "s2_hero",
+          "scene_prompt": "Expressive medium close-up vertical 2D anime shot of the exact same young Indian girl leaning slightly toward the window with her hair and dupatta shifting softly, catching the boy's warm shy glance reflected faintly in the raindrop-covered bus glass, amber streetlight glow tracing their anime eyes"
+        },
+        {
+          "id": "s3_hold",
+          "scene_prompt": "Poetic vertical 2D anime shot from behind the couple's window seat inside the red ST bus as glowing yellow streetlamps and village lanterns streak softly past the wet glass, deep midnight-blue rain outside vs warm amber interior harmony"
+        }
+      ],
+      "motion_prompt": "Hand-drawn 2D Makoto Shinkai style Indian anime animation, young couple sitting beside a rain-streaked red Maharashtra ST bus window at night, hair and dupatta gently swaying in monsoon wind, subtle blinking and shy glance/smile, raindrops racing down glass, warm village lamps passing outside, mist drifting between distant trees, soft camera dolly/tilt."
     },
     {
       "id": "rainy_village_alley",
-      "title": "Rainy Maharashtra Village Alley at Night",
-      "mood": "serene old-town memory",
-      "particles": "rain_petals",
-      "scene_prompt": "A quiet narrow rainy village alley (gavachi gali) in coastal Konkan Maharashtra at night. Rows of weathered Mangalore-tiled roofs, mossy laterite compound walls, and overhanging flowering trees frame a glistening cobblestone lane flooded with long warm golden reflections from old yellow streetlamps and glowing courtyard lanterns, a lone distant silhouette holding a folded umbrella strolling peacefully into the indigo drizzle",
-      "motion_prompt": "Painterly 2D Indian anime animation, steady monsoon drizzle rippling golden puddles down a quiet Konkan village lane, warm yellow wall lanterns swaying gently with soft halos, falling wet petals drifting past mossy tiled eaves, subtle mist floating down the alley, slow nostalgic vertical tilt toward the glowing lamp lights."
+      "title": "Rainy Village Alley Umbrella Walk",
+      "mood": "serene old-town romance",
+      "particles": "rain_petals_fireflies",
+      "camera_move": "tilt_up",
+      "shots": [
+        {
+          "id": "s1_establishing",
+          "scene_prompt": "Wide vertical 2D anime shot of a young Indian boy and girl walking close together sharing one umbrella down a quiet cobbled Konkan Maharashtra village alley (gavachi gali) at night, mossy Mangalore-tiled roofs and glowing yellow wall lanterns casting long shimmering golden reflections across wet puddles"
+        },
+        {
+          "id": "s2_hero",
+          "scene_prompt": "Medium close-up vertical 2D anime shot of the exact same boy carefully tilting the umbrella over the girl in rainy night lantern glow, her dupatta catching the breeze as she looks up smiling shyly, expressive crisp hand-drawn anime eyes and wet hair strands"
+        },
+        {
+          "id": "s3_hold",
+          "scene_prompt": "Emotional vertical 2D anime shot looking down the quiet glowing Konkan lane behind the couple's gentle silhouettes walking hand-in-hand beneath warm swaying lanterns, falling white petals and rippling golden puddles melting into midnight-blue rain mist"
+        }
+      ],
+      "motion_prompt": "Hand-drawn 2D Makoto Shinkai style Indian anime animation, couple sharing an umbrella in a glowing rainy Konkan village alley, hair and dupatta gently swaying in monsoon wind, subtle blinking and shy glance/smile, rain splashing off the umbrella surface, rippling puddles reflecting warm streetlamp light, mist drifting between distant trees, soft camera dolly/tilt."
     },
     {
       "id": "konkan_lantern_balcony",
       "title": "Konkan Balcony Lantern & Fireflies",
-      "mood": "dreamy moonlit village serenity",
-      "particles": "fireflies_petals",
-      "scene_prompt": "A charming old Konkan wooden upper balcony overlooking dark rainy betel-nut groves and misty Sahyadri foothills under a soft crescent moon in a deep midnight indigo sky. A warm yellow hanging kerosene lantern illuminates blooming white jasmine (mogra) creepers curled around carved timber pillars, a steaming brass cup of chai resting on the wet railing, and tiny golden fireflies drifting softly above glistening green foliage below",
-      "motion_prompt": "Painterly 2D Indian anime animation, tiny golden fireflies rising gently past a carved wooden Konkan balcony draped in white jasmine creepers, warm yellow hanging lantern glowing softly against misty Sahyadri hills, delicate steam rising from a chai cup, drifting white petals, serene slow upward camera drift toward the crescent moon."
+      "mood": "moonlit romantic serenity",
+      "particles": "rain_fireflies_petals",
+      "camera_move": "tilt_up",
+      "shots": [
+        {
+          "id": "s1_establishing",
+          "scene_prompt": "Vertical 2D anime shot of a young Indian boy and girl standing peacefully beside carved wooden pillars on an old Konkan balcony draped in white mogra jasmine creepers under a crescent moon and soft drizzle, warm yellow hanging kerosene lantern casting amber rim-light over Misty Sahyadri hills and glowing fireflies"
+        },
+        {
+          "id": "s2_hero",
+          "scene_prompt": "Medium close-up vertical 2D anime shot of the exact same boy and girl leaning gently on the wet balcony railing, warm lantern light glowing on their expressive anime faces as fireflies drift between them, the girl smiling softly with her dupatta fluttering in the night breeze"
+        },
+        {
+          "id": "s3_hold",
+          "scene_prompt": "Dreamy vertical 2D anime shot tilting from the couple's serene silhouettes and brass lantern up past swaying white jasmine garlands toward the glowing crescent moon and drifting golden fireflies over midnight-blue rainy hills"
+        }
+      ],
+      "motion_prompt": "Hand-drawn 2D Makoto Shinkai style Indian anime animation, couple on a moonlit Konkan balcony with glowing yellow kerosene lantern and fireflies, hair and dupatta gently swaying in monsoon wind, subtle blinking and shy glance/smile, soft rain mist, rippling puddles reflecting warm streetlamp light, mist drifting between distant trees, soft camera dolly/tilt."
     }
   ]
 }

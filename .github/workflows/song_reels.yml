@@ -83,6 +83,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_API_KEY_2: ${{ secrets.AGNES_API_KEY_2 }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
@@ -90,9 +91,6 @@ jobs:
           ARGS=""
           if [ -n "${{ github.event.inputs.theme_id }}" ]; then
             ARGS="$ARGS --theme ${{ github.event.inputs.theme_id }}"
-          fi
-          if [ "${{ github.event.inputs.skip_agnes }}" = "true" ]; then
-            ARGS="$ARGS --no-agnes"
           fi
           if [ "${{ github.event.inputs.no_state }}" = "true" ]; then
             ARGS="$ARGS --no-state"
