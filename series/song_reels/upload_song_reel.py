@@ -50,23 +50,39 @@ def main() -> int:
 
     youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
 
+    stem_lower = video_path.stem.lower()
     stem = video_path.stem.replace("_", " ").title()
-    title = (args.title.strip() or f"{stem} | Konkan Rainy Aesthetics #Shorts #Video #Konkan")[:100]
-    description = args.description.strip() or (
-        "15-second 2D Indian anime painterly loop — Konkan & Rainy Maharashtra nostalgia.\n"
-        "Soft ambient rain only (no copyrighted music). Attach your favorite Hindi/Marathi song "
-        "like Lag Ja Gale directly inside YouTube Shorts / Instagram Reels!\n\n"
-        f"{DEFAULT_HASHTAGS}"
-    )
+    if "chaleya" in stem_lower:
+        title = (args.title.strip() or "Chaleya | 30s 2D Anime Coastal Love Story #Shorts #Chaleya #Jawan")[:100]
+        description = args.description.strip() or (
+            "30-second flat 2D hand-drawn anime coastal love story inspired by the breezy Chaleya vibe.\n"
+            "Soft coastal breeze audio only (no copyrighted music baked in). Attach the official "
+            "'Chaleya (From Jawan)' song directly inside YouTube Shorts / Instagram Reels!\n\n"
+            "#Shorts #Video #Chaleya #Jawan #2DAnime #BollywoodLove #CoastalVibes "
+            "#AnimeRomance #StudioGhibliStyle #AestheticReels #HindiSongs #LoveStory"
+        )
+        tags = [
+            "Shorts", "Video", "Chaleya", "Jawan", "2DAnime", "BollywoodLove", "CoastalVibes",
+            "AnimeRomance", "StudioGhibliStyle", "AestheticReels", "HindiSongs", "LoveStory",
+        ]
+    else:
+        title = (args.title.strip() or f"{stem} | Konkan Rainy Aesthetics #Shorts #Video #Konkan")[:100]
+        description = args.description.strip() or (
+            "15-second 2D Indian anime painterly loop — Konkan & Rainy Maharashtra nostalgia.\n"
+            "Soft ambient rain only (no copyrighted music). Attach your favorite Hindi/Marathi song "
+            "like Lag Ja Gale directly inside YouTube Shorts / Instagram Reels!\n\n"
+            f"{DEFAULT_HASHTAGS}"
+        )
+        tags = [
+            "Shorts", "Video", "Konkan", "Maharashtra", "Sahyadri", "MonsoonVibes",
+            "ChaiLovers", "RainyDay", "MarathiAesthetic", "HindiSongs", "Nostalgia", "AestheticReels",
+        ]
 
     body = {
         "snippet": {
             "title": title,
             "description": description,
-            "tags": [
-                "Shorts", "Video", "Konkan", "Maharashtra", "Sahyadri", "MonsoonVibes",
-                "ChaiLovers", "RainyDay", "MarathiAesthetic", "HindiSongs", "Nostalgia", "AestheticReels",
-            ],
+            "tags": tags,
             "categoryId": "22",
         },
         "status": {

@@ -634,12 +634,15 @@ def generate_hf_i2v_clip(image_path: Path, motion_prompt: str, seconds: int, out
 
 
 def render_3beat_shot_2d_fx(image_path: Path, shot_idx: int, dur_s: float, out_mp4: Path) -> str:
-    """Explicit opt-in cinematic 2D camera move (diagonal push-in / tilt-up+pan / pull-back) for 1 shot."""
+    """Explicit opt-in cinematic 2D camera move (varied across 6 distinct angles) for 1 shot."""
     frames = max(48, int(round(dur_s * OUT_FPS)))
     up_w, up_h = OUT_W * 2, OUT_H * 2
     pw, ph = int(OUT_W * 1.22), int(OUT_H * 1.22)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
-    if shot_idx == 0:
+    mode = shot_idx % 6
+    use_loop = mode in (1, 3, 4)
+    if mode == 0:
+        # Smooth diagonal slow push-in
         vf = (
             f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
             f"zoompan=z='1.0+0.14*(0.5-0.5*cos(PI*on/{frames}))':"
@@ -647,15 +650,44 @@ def render_3beat_shot_2d_fx(image_path: Path, shot_idx: int, dur_s: float, out_m
             f"y='(ih*0.56)-(ih/zoom*0.56)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},"
             "setsar=1,format=yuv420p"
         )
-    elif shot_idx == 1:
+    elif mode == 1:
+        # Smooth slow tilt-up & lateral pan right
         vf = (
             f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
             f"crop={OUT_W}:{OUT_H}:"
-            f"x='(iw-{OUT_W})*(0.22 + 0.56*(0.5-0.5*cos(PI*t/{dur_s:.3f})))':"
-            f"y='(ih-{OUT_H})*(0.78 - 0.56*(0.5-0.5*cos(PI*t/{dur_s:.3f})))',"
+            f"x='(iw-{OUT_W})*(0.20 + 0.60*(0.5-0.5*cos(PI*t/{dur_s:.3f})))':"
+            f"y='(ih-{OUT_H})*(0.76 - 0.52*(0.5-0.5*cos(PI*t/{dur_s:.3f})))',"
+            "format=yuv420p"
+        )
+    elif mode == 2:
+        # Gentle sweeping zoom-in from lower-right to center
+        vf = (
+            f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
+            f"zoompan=z='1.03+0.12*(0.5-0.5*cos(PI*on/{frames}))':"
+            f"x='(iw*0.56)-(iw/zoom*0.56)-on*0.25':"
+            f"y='(ih*0.52)-(ih/zoom*0.52)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},"
+            "setsar=1,format=yuv420p"
+        )
+    elif mode == 3:
+        # Smooth tracking lateral pan left (ideal for scooter / walk)
+        vf = (
+            f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
+            f"crop={OUT_W}:{OUT_H}:"
+            f"x='(iw-{OUT_W})*(0.82 - 0.64*(0.5-0.5*cos(PI*t/{dur_s:.3f})))':"
+            f"y='(ih-{OUT_H})*(0.48 + 0.08*sin(t*1.2))',"
+            "format=yuv420p"
+        )
+    elif mode == 4:
+        # Smooth gentle pan right + slight upward float
+        vf = (
+            f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
+            f"crop={OUT_W}:{OUT_H}:"
+            f"x='(iw-{OUT_W})*(0.18 + 0.64*(0.5-0.5*cos(PI*t/{dur_s:.3f})))':"
+            f"y='(ih-{OUT_H})*(0.62 - 0.36*(0.5-0.5*cos(PI*t/{dur_s:.3f})))',"
             "format=yuv420p"
         )
     else:
+        # Emotional slow pull-back with warm glow bloom
         vf = (
             f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
             f"zoompan=z='1.13-0.11*(0.5-0.5*cos(PI*on/{frames}))':"
@@ -663,7 +695,7 @@ def render_3beat_shot_2d_fx(image_path: Path, shot_idx: int, dur_s: float, out_m
             "setsar=1,eq=brightness='0.03+0.02*sin(t*1.2)':contrast=1.05:saturation=1.08:eval=frame,format=yuv420p"
         )
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
-    if shot_idx == 1:
+    if use_loop:
         cmd.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur_s:.3f}", "-i", str(image_path)])
     else:
         cmd.extend(["-i", str(image_path)])
@@ -674,7 +706,7 @@ def render_3beat_shot_2d_fx(image_path: Path, shot_idx: int, dur_s: float, out_m
         str(out_mp4),
     ])
     subprocess.run(cmd, check=True)
-    print(f"[2D-FX] Rendered beat {shot_idx + 1} camera motion -> {out_mp4.name} ({dur_s:.2f}s)", flush=True)
+    print(f"[2D-FX] Rendered beat {shot_idx + 1} camera motion (mode={mode}) -> {out_mp4.name} ({dur_s:.2f}s)", flush=True)
     return "cinematic_2d_fx"
 
 
@@ -764,18 +796,29 @@ def _probe_duration(path: Path) -> float:
     return float(out)
 
 
-def _render_ambient_rain_wav(out_wav: Path, dur: float = TOTAL_DUR) -> Path:
-    """Soft ambient rain audio bed (48kHz stereo, 1.0s fade-in, 1.2s fade-out, NO copyrighted music)."""
+def _render_ambient_rain_wav(out_wav: Path, dur: float = TOTAL_DUR, audio_mood: str = "rain") -> Path:
+    """Soft ambient bed (48kHz stereo, 1.0s fade-in, 1.2s fade-out, NO copyrighted music)."""
     fade_out_st = max(0.0, dur - 1.2)
-    fc = (
-        f"anoisesrc=color=pink:amplitude=0.09:duration={dur:.3f}:sample_rate=48000,"
-        "highpass=f=240,lowpass=f=2900,volume=0.38[p1];"
-        f"anoisesrc=color=brown:amplitude=0.07:duration={dur:.3f}:sample_rate=48000,"
-        "lowpass=f=480,volume=0.22[p2];"
-        "[p1][p2]amix=inputs=2:duration=first:normalize=0,"
-        "pan=stereo|c0=c0|c1=0.96*c0,"
-        f"afade=t=in:st=0:d=1.0,afade=t=out:st={fade_out_st:.3f}:d=1.2[aout]"
-    )
+    if audio_mood == "breeze":
+        fc = (
+            f"anoisesrc=color=pink:amplitude=0.045:duration={dur:.3f}:sample_rate=48000,"
+            "highpass=f=180,lowpass=f=900,volume=0.22[p1];"
+            f"anoisesrc=color=brown:amplitude=0.04:duration={dur:.3f}:sample_rate=48000,"
+            "lowpass=f=280,volume=0.18[p2];"
+            "[p1][p2]amix=inputs=2:duration=first:normalize=0,"
+            "pan=stereo|c0=c0|c1=0.95*c0,"
+            f"afade=t=in:st=0:d=1.0,afade=t=out:st={fade_out_st:.3f}:d=1.2[aout]"
+        )
+    else:
+        fc = (
+            f"anoisesrc=color=pink:amplitude=0.09:duration={dur:.3f}:sample_rate=48000,"
+            "highpass=f=240,lowpass=f=2900,volume=0.38[p1];"
+            f"anoisesrc=color=brown:amplitude=0.07:duration={dur:.3f}:sample_rate=48000,"
+            "lowpass=f=480,volume=0.22[p2];"
+            "[p1][p2]amix=inputs=2:duration=first:normalize=0,"
+            "pan=stereo|c0=c0|c1=0.96*c0,"
+            f"afade=t=in:st=0:d=1.0,afade=t=out:st={fade_out_st:.3f}:d=1.2[aout]"
+        )
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "error",
@@ -848,12 +891,14 @@ def assemble_cinematic_reel(
     particles_mode: str,
     seed: int,
     final_mp4: Path,
+    total_dur: float = TOTAL_DUR,
+    grade_mode: str = "rain_night",
 ) -> Path:
     work = final_mp4.parent / "_tmp_assemble"
     work.mkdir(parents=True, exist_ok=True)
     n = len(raw_clips)
-    # 3 shots * 5.333s - 2 * 0.50s xfade = 15.000s exact
-    shot_dur = (TOTAL_DUR + XFADE_DUR * (n - 1)) / n
+    # e.g. 3 shots * 5.333s - 2 * 0.50s xfade = 15.000s, or 6 shots * 5.417s - 5 * 0.50s = 30.000s
+    shot_dur = (total_dur + XFADE_DUR * (n - 1)) / n
 
     norm_clips: list[Path] = []
     for idx, rc in enumerate(raw_clips):
@@ -877,50 +922,51 @@ def assemble_cinematic_reel(
             xf_parts.append(f"{cur}[{i}:v]xfade=transition=fade:duration={XFADE_DUR:.3f}:offset={offset:.3f}{out_lbl}")
             cur = out_lbl
         xf_parts[-1] = xf_parts[-1].rsplit("[", 1)[0] + "[xflast]"
-        xf_parts.append(f"[xflast]trim=0:{TOTAL_DUR:.3f},setpts=PTS-STARTPTS,format=yuv420p[vbase]")
+        xf_parts.append(f"[xflast]trim=0:{total_dur:.3f},setpts=PTS-STARTPTS,format=yuv420p[vbase]")
         subprocess.run(
             [
                 "ffmpeg", "-y", "-loglevel", "error",
                 *inputs_b,
                 "-filter_complex", ";".join(xf_parts),
                 "-map", "[vbase]",
-                "-frames:v", str(int(round(TOTAL_DUR * OUT_FPS))),
+                "-frames:v", str(int(round(total_dur * OUT_FPS))),
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
                 str(base_mp4),
             ],
             check=True,
         )
 
-    # Multi-layer parallax atmosphere: 2-layer rain (soft thin bg + faster blurred fg) + golden fireflies/bokeh + mist
+    # Multi-layer parallax atmosphere strictly honoring particles_mode (no rain on sunny Chaleya reels!)
     fx_dir = work / "_fx"
     fx_dir.mkdir(parents=True, exist_ok=True)
-    rbg = _make_rain_layer(fx_dir / "rain_bg.png", 150, seed + 1, 52, 1, blur_radius=0.0)
-    rfg = _make_rain_layer(fx_dir / "rain_fg.png", 88, seed + 2, 108, 3, blur_radius=1.4)
-    fog = _make_fog_layer(fx_dir / "fog.png", seed + 3)
-    ff1 = _make_fireflies_bokeh_layer(fx_dir / "ff1.png", 15, seed + 4, 10)
-    ff2 = _make_fireflies_bokeh_layer(fx_dir / "ff2.png", 10, seed + 5, 6)
-
-    layers: list[tuple[Path, str]] = [
-        (rbg, "rain_bg"),
-        (rfg, "rain_fg"),
-        (fog, "fog"),
-        (ff1, "ff1"),
-        (ff2, "ff2"),
-    ]
+    layers: list[tuple[Path, str]] = []
+    if "rain" in particles_mode:
+        layers.append((_make_rain_layer(fx_dir / "rain_bg.png", 150, seed + 1, 52, 1, blur_radius=0.0), "rain_bg"))
+        layers.append((_make_rain_layer(fx_dir / "rain_fg.png", 88, seed + 2, 108, 3, blur_radius=1.4), "rain_fg"))
+    if "fog" in particles_mode:
+        layers.append((_make_fog_layer(fx_dir / "fog.png", seed + 3), "fog"))
+    if "fireflies" in particles_mode:
+        layers.append((_make_fireflies_bokeh_layer(fx_dir / "ff1.png", 15, seed + 4, 10), "ff1"))
+        layers.append((_make_fireflies_bokeh_layer(fx_dir / "ff2.png", 10, seed + 5, 6), "ff2"))
     if "petals" in particles_mode:
-        layers.append((_make_petals_layer(fx_dir / "petals.png", 18, seed + 6), "petals"))
+        layers.append((_make_petals_layer(fx_dir / "petals.png", 26, seed + 6), "petals"))
 
     inputs: list[str] = ["-i", str(base_mp4)]
-    # Rich cool-blue shadows vs warm-amber highlights + delicate lamp flicker
-    fc_parts: list[str] = [
-        "[0:v]eq=brightness='0.015*sin(t*7.2)*sin(t*2.3)+0.012*sin(t*1.1)':"
-        "contrast=1.06:saturation=1.10:eval=frame,"
-        "colorbalance=rs=-0.04:gs=-0.01:bs=0.06:rh=0.06:gh=0.025:bh=-0.05[graded]"
-    ]
+    if grade_mode == "golden":
+        fc_parts: list[str] = [
+            "[0:v]eq=brightness='0.025+0.015*sin(t*1.1)':contrast=1.05:saturation=1.14:eval=frame,"
+            "colorbalance=rs=0.03:gs=0.01:bs=-0.02:rh=0.06:gh=0.03:bh=-0.04[graded]"
+        ]
+    else:
+        fc_parts = [
+            "[0:v]eq=brightness='0.015*sin(t*7.2)*sin(t*2.3)+0.012*sin(t*1.1)':"
+            "contrast=1.06:saturation=1.10:eval=frame,"
+            "colorbalance=rs=-0.04:gs=-0.01:bs=0.06:rh=0.06:gh=0.025:bh=-0.05[graded]"
+        ]
     cur = "[graded]"
     step = 0
     for idx, (lpath, kind) in enumerate(layers, start=1):
-        inputs.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{TOTAL_DUR:.3f}", "-i", str(lpath)])
+        inputs.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{total_dur:.3f}", "-i", str(lpath)])
         fc_parts.append(f"[{idx}:v]format=rgba,split=2[a{idx}][b{idx}]")
         if kind == "rain_bg":
             fc_parts.append(f"{cur}[a{idx}]overlay=x='0':y='mod(t*560,{OUT_H})':format=auto[t{step}]")
@@ -949,9 +995,10 @@ def assemble_cinematic_reel(
         cur = f"[t{step}]"
         step += 1
 
-    # Subtle cinematic vignette + smooth 1.2s fade-out at end
-    fade_st = TOTAL_DUR - 1.2
-    fc_parts.append(f"{cur}vignette=PI/4.8,fade=t=out:st={fade_st:.3f}:d=1.2,format=yuv420p[vfinal]")
+    # Subtle vignette + smooth 1.2s fade-out at end
+    fade_st = total_dur - 1.2
+    vig = "vignette=PI/6.0" if grade_mode == "golden" else "vignette=PI/4.8"
+    fc_parts.append(f"{cur}{vig},fade=t=out:st={fade_st:.3f}:d=1.2,format=yuv420p[vfinal]")
 
     audio_idx = len(layers) + 1
     inputs.extend(["-i", str(rain_wav)])
@@ -962,7 +1009,7 @@ def assemble_cinematic_reel(
             *inputs,
             "-filter_complex", ";".join(fc_parts),
             "-map", "[vfinal]", "-map", f"{audio_idx}:a:0",
-            "-t", f"{TOTAL_DUR:.3f}",
+            "-t", f"{total_dur:.3f}",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
             "-movflags", "+faststart", "-shortest",
@@ -1022,13 +1069,20 @@ def main() -> int:
         chosen_idx = int(state.get("next_index", 0)) % len(themes)
 
     theme = themes[chosen_idx]
+    theme_dur = float(theme.get("duration_sec", TOTAL_DUR))
+    theme_style = str(theme.get("style_tag") or style_tag).strip()
+    theme_couple = str(theme.get("locked_couple") or locked_couple).strip()
+    theme_motion_core = str(theme.get("motion_core") or motion_core).strip()
+    audio_mood = str(theme.get("audio_mood") or "rain").strip()
+    grade_mode = str(theme.get("grade") or "rain_night").strip()
     shots: list[dict[str, Any]] = theme.get("shots") or [
         {"id": "s1", "scene_prompt": theme.get("scene_prompt", "")},
         {"id": "s2", "scene_prompt": theme.get("scene_prompt", "")},
         {"id": "s3", "scene_prompt": theme.get("scene_prompt", "")},
     ]
     base_motion = str(theme.get("motion_prompt") or "").strip()
-    full_motion = base_motion if motion_core in base_motion else f"{base_motion} {motion_core}".strip()
+    full_motion = base_motion if theme_motion_core in base_motion else f"{base_motion} {theme_motion_core}".strip()
+    fx_shot_dur = (theme_dur + XFADE_DUR * max(0, len(shots) - 1)) / max(1, len(shots))
 
     date_tag = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
     seed = 9000 + int(state.get("total_runs", 0)) * 37 + chosen_idx * 13
@@ -1045,7 +1099,7 @@ def main() -> int:
             raise ValueError(f"Shot ID(s) '{raw_target}' not found in theme '{theme['id']}'")
         for s_idx, shot in targets:
             kf_png = OUTPUTS_DIR / f"{theme['id']}_{date_tag}_{shot['id']}.png"
-            generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt, locked_couple)
+            generate_shot_keyframe(shot["scene_prompt"], theme_style, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt, theme_couple)
             print(f"[song-reel] FLAT 2D TEST SHOT READY -> {kf_png}", flush=True)
         return 0
 
@@ -1055,7 +1109,7 @@ def main() -> int:
     final_mp4 = OUTPUTS_DIR / f"{theme['id']}_{date_tag}.mp4"
     print(
         f"[song-reel] Theme {chosen_idx + 1}/{len(themes)}: {theme['title']} "
-        f"(shots={len(shots)}, agnes_keys={len(agnes_keys)}, STRICT_AGNES_I2V=ON)",
+        f"(dur={theme_dur:.1f}s, shots={len(shots)}, audio={audio_mood}, grade={grade_mode}, agnes_keys={len(agnes_keys)}, STRICT_AGNES_I2V=ON)",
         flush=True,
     )
 
@@ -1076,10 +1130,10 @@ def main() -> int:
         if kf_png.exists() and kf_png.stat().st_size > 15_000:
             print(f"[image] Reusing cached flat-2D keyframe -> {kf_png.name}", flush=True)
         else:
-            generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt, locked_couple)
+            generate_shot_keyframe(shot["scene_prompt"], theme_style, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt, theme_couple)
 
         raw_shot_motion = str(shot.get("motion_prompt") or base_motion).strip()
-        shot_motion = raw_shot_motion if motion_core in raw_shot_motion else f"{motion_core} {raw_shot_motion}".strip()
+        shot_motion = raw_shot_motion if theme_motion_core in raw_shot_motion else f"{theme_motion_core} {raw_shot_motion}".strip()
         raw_mp4 = work_dir / f"{shot['id']}_raw.mp4"
         errs: list[str] = []
         got_video = False
@@ -1111,11 +1165,11 @@ def main() -> int:
                 errs.append(f"HF: {exc}")
                 print(f"[HF] Failed for {shot['id']}: {exc}", flush=True)
 
-        # Provider 3 (explicit opt-in only): cinematic 3-beat camera motion + parallax rain/fireflies
+        # Provider 3 (explicit opt-in only): varied camera motion + parallax atmosphere
         if not got_video:
             if allow_2d_fx:
-                print(f"[2D-FX] Real AI video unavailable for {shot['id']} ({' || '.join(errs)}) -> using 3-beat 2D camera FX.", flush=True)
-                bname = render_3beat_shot_2d_fx(kf_png, s_idx, 5.4, raw_mp4)
+                print(f"[2D-FX] Real AI video unavailable for {shot['id']} ({' || '.join(errs)}) -> using 2D camera FX.", flush=True)
+                bname = render_3beat_shot_2d_fx(kf_png, s_idx, fx_shot_dur, raw_mp4)
                 raw_clips.append(raw_mp4)
                 used_backends.append(bname)
             else:
@@ -1124,10 +1178,18 @@ def main() -> int:
                     f"(strict no-static-fallback enforced): {' || '.join(errs)}"
                 )
 
-    rain_wav = work_dir / "ambient_rain.wav"
-    _render_ambient_rain_wav(rain_wav, TOTAL_DUR)
+    rain_wav = work_dir / f"ambient_{audio_mood}.wav"
+    _render_ambient_rain_wav(rain_wav, theme_dur, audio_mood)
 
-    assemble_cinematic_reel(raw_clips, rain_wav, theme.get("particles", "rain_fog_fireflies"), seed, final_mp4)
+    assemble_cinematic_reel(
+        raw_clips,
+        rain_wav,
+        theme.get("particles", "rain_fog_fireflies"),
+        seed,
+        final_mp4,
+        total_dur=theme_dur,
+        grade_mode=grade_mode,
+    )
     print(f"[song-reel] DONE! backends={used_backends} -> {final_mp4}", flush=True)
 
     shutil.rmtree(OUTPUTS_DIR / "_tmp", ignore_errors=True)

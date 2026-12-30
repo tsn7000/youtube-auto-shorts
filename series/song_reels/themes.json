@@ -5,6 +5,52 @@
   "locked_couple": "LOCKED CHARACTER OUTFITS (MUST BE IDENTICAL IN EVERY SHOT): Boy is a 22-year-old Indian young man with short messy black hair, wearing a dark navy blue zip jacket over a plain white collared shirt, dark olive-grey trousers, and black shoes. Girl is a 21-year-old Indian young woman with long straight dark hair left open (no ponytail, no bow), wearing a cream-and-rust bordered cotton saree with a rust-red blouse and flowing cream-and-rust pallu draped over her shoulder, brown flat sandals.",
   "themes": [
     {
+      "id": "chaleya_30s_romance",
+      "title": "Chaleya 30s Coastal Breeze Romance",
+      "mood": "joyful upbeat breezy Bollywood romance",
+      "duration_sec": 30.0,
+      "audio_mood": "breeze",
+      "grade": "golden",
+      "particles": "petals_fireflies",
+      "camera_move": "pan_right",
+      "style_tag": "flat 2D hand-drawn cel-shaded anime frame, crisp bold dark ink outlines, 2D vector-like flat color shading, Studio Ghibli and classic Japanese anime screencap aesthetic, painted watercolor gouache background, zero 3D shading, sunlit coastal India and golden-hour Konkan beach palette, turquoise sea, pink bougainvillea, bright airy warm tones, no text, no captions, no watermark, no logo",
+      "motion_core": "CHARACTER ANIMATION FIRST: joyful smiles, gentle natural eye blinking, subtle head turns toward each other, hair and coral-peach chiffon saree pallu flowing in warm coastal sea breeze, natural breathing, smooth expressive hand and body movement.",
+      "locked_couple": "LOCKED CHARACTER OUTFITS (MUST BE IDENTICAL IN ALL 6 SHOTS): Boy is a 25-year-old charming Indian young man with short tousled black hair, wearing a crisp sky-blue linen open-collar shirt with rolled-up sleeves, white cotton trousers, and brown leather loafers. Girl is a 23-year-old graceful Indian young woman with long wavy dark hair left open (no ponytail), wearing a soft coral-peach chiffon saree with delicate thin gold border, matching coral-peach blouse, tiny gold jhumkas, and brown flat sandals.",
+      "shots": [
+        {
+          "id": "s1_breeze_intro",
+          "scene_prompt": "Wide vertical flat 2D anime shot on a sunlit coastal stone promenade overlooking turquoise Arabian sea and whitewashed arches covered in bright pink bougainvillea flowers. The Indian boy in sky-blue linen shirt and white trousers walks joyfully toward the Indian girl in coral-peach gold-bordered chiffon saree as warm sea breeze sweeps her saree pallu and hair sideways. Bright soft watercolor sky, golden afternoon sunlight",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: boy and girl walking cheerfully toward each other with warm smiles, gentle eye blinking, hair and coral-peach saree pallu flowing vibrantly in sea breeze, natural breathing and relaxed hand sway. Bougainvillea blossoms swaying, turquoise waves sparkling below, smooth diagonal camera push-in."
+        },
+        {
+          "id": "s2_eye_contact",
+          "scene_prompt": "Medium close-up vertical flat 2D anime shot beneath a whitewashed coastal archway draped in vivid magenta bougainvillea. The Indian girl in coral-peach chiffon saree glances back playfully over her shoulder with a bright shy smile as dark wavy hair strands blow gently across her cheek; the Indian boy in sky-blue linen shirt grins warmly watching her. Crisp dark ink outlines, flat cel shading, sunlit pastel backdrop",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: girl blinks naturally and turns her head over her shoulder flashing a radiant shy smile, boy grins softly with subtle nod and natural blinking, wavy hair and chiffon pallu fluttering in warm wind, pink petals drifting past the archway, smooth slow tilt-up and gentle lateral pan."
+        },
+        {
+          "id": "s3_twirl_dance",
+          "scene_prompt": "Joyful medium-wide vertical flat 2D anime shot inside a sunny Indian coastal courtyard with warm terracotta floor tiles and potted palms. The Indian boy in sky-blue linen shirt and white trousers gently holds the girl's hand raised high while the Indian girl in coral-peach gold-bordered chiffon saree twirls happily, her flowing saree spinning in a graceful wide arc surrounded by floating pink petals",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: joyful smooth dance twirl, boy holding her hand guiding her spin with big genuine smile, girl spinning gracefully laughing brightly as her coral-peach saree and open wavy hair swirl outward, pink bougainvillea petals swirling through sunlit air, gentle sweeping camera orbit drift."
+        },
+        {
+          "id": "s4_scooter_drive",
+          "scene_prompt": "Breezy late-afternoon vertical flat 2D anime shot along a palm-lined Konkan coastal cliff road overlooking shimmering golden sea. The happy Indian boy in sky-blue linen shirt drives a classic pastel-cream vintage scooter while the Indian girl in coral-peach chiffon saree sits smiling behind him holding his shoulder gently, her long hair and saree pallu fluttering happily behind them in the warm ocean wind",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: couple riding joyfully on a vintage cream scooter along the sunny coastal road, girl laughing softly with eyes blinking and hair plus peach saree pallu blowing vividly behind her, boy smiling confidently steering smoothly, palm fronds swaying and golden ocean waves shimmering past, smooth tracking lateral pan."
+        },
+        {
+          "id": "s5_sunset_walk",
+          "scene_prompt": "Golden-hour vertical flat 2D anime wide shot on a calm Indian beach shoreline at sunset. The Indian boy in sky-blue linen shirt and rolled-up white trousers walks barefoot hand-in-hand along glistening shallow waves with the Indian girl in coral-peach gold-bordered chiffon saree, warm orange-gold sunset clouds painted softly across a watercolor sky reflecting brightly in wet sand",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: couple walking happily hand-in-hand along the shoreline turning softly to smile at each other, gentle eye blinking, saree pallu and hair catching warm sunset breeze, soft shallow foam waves rolling gently across their ankles, glowing golden reflections shimmering on wet sand, slow gentle pull-back."
+        },
+        {
+          "id": "s6_lantern_finale",
+          "scene_prompt": "Warm twilight blue-hour vertical flat 2D anime shot on a peaceful seaside stone balcony strung with glowing amber fairy lights above the calm indigo sea. The Indian boy in sky-blue linen shirt and Indian girl in coral-peach chiffon saree stand close together leaning gently on the parapet, smiling warmly into each other's eyes as tiny golden fireflies drift upward past blooming jasmine",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: couple standing close smiling warmly into each other's eyes, subtle natural blinking, gentle breathing, girl resting hand lightly on his arm, hair and chiffon pallu swaying softly in twilight breeze, warm amber fairy lights glowing softly and golden fireflies drifting upward over calm waves, slow serene camera pull-back."
+        }
+      ],
+      "motion_prompt": "Flat 2D hand-drawn cel-shaded Studio Ghibli anime romance, upbeat breezy sunlit coastal love story, boy in sky-blue linen shirt and white trousers with girl in coral-peach gold-bordered chiffon saree."
+    },
+    {
       "id": "konkan_bus_stop_love",
       "title": "Konkan Bus Stop Rainy Love Story",
       "mood": "shy monsoon romance",
