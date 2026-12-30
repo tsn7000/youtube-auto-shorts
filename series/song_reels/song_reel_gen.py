@@ -438,6 +438,242 @@ def _poll_and_download_agnes(video_id: str, api_key: str, out_mp4: Path) -> Path
 
 
 # ---------------------------------------------------------------------------
+# 2b. HuggingFace ZeroGPU I2V Chain (REAL character + nature AI motion!)
+# ---------------------------------------------------------------------------
+def load_hf_tokens() -> list[str]:
+    tokens: list[str] = []
+    for name in ("HF_TOKEN", "HF_TOKEN_2", "HF_TOKEN_3"):
+        val = os.environ.get(name, "").strip()
+        if val and val not in tokens:
+            tokens.append(val)
+    return tokens
+
+
+_EXHAUSTED_HF_TOKENS: set[int] = set()
+
+
+def _is_zerogpu_quota_error(msg: str) -> bool:
+    low = msg.lower()
+    return any(k in low for k in ("exceeded your free zerogpu", "exceeded your zerogpu", "runs limit", "quota"))
+
+
+def _extract_gradio_video_path(result: Any) -> str | None:
+    if isinstance(result, str) and (result.endswith(".mp4") or result.startswith(("http://", "https://"))):
+        return result
+    if isinstance(result, dict):
+        for k in ("video", "path", "url"):
+            v = result.get(k)
+            if isinstance(v, str) and v:
+                return v
+            if isinstance(v, dict) and v.get("path"):
+                return str(v["path"])
+    if isinstance(result, (list, tuple)):
+        for item in result:
+            found = _extract_gradio_video_path(item)
+            if found:
+                return found
+    return None
+
+
+def _save_gradio_video(src_path_or_url: str, out_mp4: Path) -> Path:
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    if src_path_or_url.startswith(("http://", "https://")):
+        r = requests.get(src_path_or_url, timeout=(20, 120))
+        r.raise_for_status()
+        out_mp4.write_bytes(r.content)
+    else:
+        shutil.copy2(src_path_or_url, out_mp4)
+    if not out_mp4.exists() or out_mp4.stat().st_size < 10_000:
+        raise RuntimeError(f"HF generated video looks empty/corrupt: {out_mp4}")
+    return out_mp4
+
+
+def generate_hf_i2v_clip(image_path: Path, motion_prompt: str, seconds: int, out_mp4: Path) -> str:
+    """Generate a real moving Image-to-Video clip on HuggingFace ZeroGPU, rotating HF_TOKEN / HF_TOKEN_2 / HF_TOKEN_3."""
+    tokens = load_hf_tokens()
+    if not tokens:
+        raise RuntimeError("HF_TOKEN is not set.")
+
+    import traceback
+    from gradio_client import Client, handle_file
+
+    neg_prompt = (
+        "static picture, still image, 3d render, pixar, cgi, blurry, distorted face, "
+        "extra limbs, text, watermark, subtitles, overexposed, low quality"
+    )
+    dur = float(max(3.0, min(5.0, float(seconds or 4))))
+    errors: list[str] = []
+
+    active_indices = [i for i in range(len(tokens)) if i not in _EXHAUSTED_HF_TOKENS]
+    if not active_indices:
+        raise RuntimeError("All configured HF_TOKEN accounts exhausted their free ZeroGPU quota.")
+
+    for t_idx in active_indices:
+        hf_token = tokens[t_idx]
+        tag = f"HF#{t_idx + 1}"
+        quota_hit = False
+
+        # Engine 1: Lightricks/ltx-video-distilled (/image_to_video)
+        try:
+            print(f"[{tag}] Trying Lightricks/ltx-video-distilled /image_to_video ({dur:.1f}s, 512x704 3:4)...", flush=True)
+            client = Client("Lightricks/ltx-video-distilled", token=hf_token)
+            result = _call_with_timeout(
+                lambda: client.predict(
+                    prompt=motion_prompt,
+                    negative_prompt=neg_prompt,
+                    input_image_filepath=handle_file(str(image_path)),
+                    input_video_filepath=None,
+                    height_ui=704,
+                    width_ui=512,
+                    mode="image-to-video",
+                    duration_ui=min(4.0, dur),
+                    ui_frames_to_use=9,
+                    seed_ui=42,
+                    randomize_seed=True,
+                    ui_guidance_scale=1.0,
+                    improve_texture_flag=True,
+                    api_name="/image_to_video",
+                ),
+                timeout_sec=300.0,
+            )
+            vid_path = _extract_gradio_video_path(result)
+            if not vid_path:
+                raise RuntimeError(f"No video returned by ltx-video-distilled: {str(result)[:240]}")
+            _save_gradio_video(vid_path, out_mp4)
+            print(f"[{tag}] ltx-video-distilled SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
+            return "hf_ltx_video_distilled"
+        except Exception as exc:
+            msg = f"{tag} ltx-video-distilled: {type(exc).__name__}: {exc}"
+            errors.append(msg)
+            print(f"[{tag}] {msg}", flush=True)
+            if _is_zerogpu_quota_error(str(exc)):
+                _EXHAUSTED_HF_TOKENS.add(t_idx)
+                quota_hit = True
+
+        if quota_hit:
+            continue
+
+        # Engine 2: DeepRat/LTX-Video-ZeroGPU-Optimized (/image_to_video)
+        try:
+            print(f"[{tag}] Trying DeepRat/LTX-Video-ZeroGPU-Optimized /image_to_video ({dur:.1f}s, 512x704 3:4)...", flush=True)
+            client = Client("DeepRat/LTX-Video-ZeroGPU-Optimized", token=hf_token)
+            result = _call_with_timeout(
+                lambda: client.predict(
+                    prompt=motion_prompt,
+                    negative_prompt=neg_prompt,
+                    input_image_filepath=handle_file(str(image_path)),
+                    input_video_filepath=None,
+                    height_ui=704,
+                    width_ui=512,
+                    mode="image-to-video",
+                    duration_ui=min(4.0, dur),
+                    ui_frames_to_use=9,
+                    seed_ui=42,
+                    randomize_seed=True,
+                    ui_guidance_scale=1.0,
+                    improve_texture_flag=True,
+                    slow_motion_flag=False,
+                    api_name="/image_to_video",
+                ),
+                timeout_sec=300.0,
+            )
+            vid_path = _extract_gradio_video_path(result)
+            if not vid_path:
+                raise RuntimeError(f"No video returned by DeepRat LTX: {str(result)[:240]}")
+            _save_gradio_video(vid_path, out_mp4)
+            print(f"[{tag}] DeepRat LTX SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
+            return "hf_deeprat_ltx"
+        except Exception as exc:
+            msg = f"{tag} DeepRat-LTX: {type(exc).__name__}: {exc}"
+            errors.append(msg)
+            print(f"[{tag}] {msg}", flush=True)
+            if _is_zerogpu_quota_error(str(exc)):
+                _EXHAUSTED_HF_TOKENS.add(t_idx)
+                continue
+
+        # Engine 3: multimodalart/wan2-1-fast (/generate_video)
+        try:
+            print(f"[{tag}] Trying multimodalart/wan2-1-fast /generate_video ({dur:.1f}s, 480x640 3:4)...", flush=True)
+            client = Client("multimodalart/wan2-1-fast", token=hf_token)
+            result = _call_with_timeout(
+                lambda: client.predict(
+                    input_image=handle_file(str(image_path)),
+                    prompt=motion_prompt,
+                    height=640,
+                    width=480,
+                    negative_prompt=neg_prompt,
+                    duration_seconds=min(4.0, dur),
+                    guidance_scale=1.0,
+                    steps=4,
+                    seed=42,
+                    randomize_seed=True,
+                    api_name="/generate_video",
+                ),
+                timeout_sec=300.0,
+            )
+            vid_path = _extract_gradio_video_path(result)
+            if not vid_path:
+                raise RuntimeError(f"No video returned by wan2-1-fast: {str(result)[:240]}")
+            _save_gradio_video(vid_path, out_mp4)
+            print(f"[{tag}] wan2-1-fast SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
+            return "hf_wan2_1_fast"
+        except Exception as exc:
+            tb_last = traceback.format_exc().strip().splitlines()[-1]
+            msg = f"{tag} wan2-1-fast: {type(exc).__name__}: {exc!r} ({tb_last})"
+            errors.append(msg)
+            print(f"[{tag}] {msg}", flush=True)
+            if _is_zerogpu_quota_error(str(exc)):
+                _EXHAUSTED_HF_TOKENS.add(t_idx)
+
+    raise RuntimeError("All HuggingFace I2V Spaces failed: " + " | ".join(errors))
+
+
+def render_3beat_shot_2d_fx(image_path: Path, shot_idx: int, dur_s: float, out_mp4: Path) -> str:
+    """Explicit opt-in cinematic 2D camera move (diagonal push-in / tilt-up+pan / pull-back) for 1 shot."""
+    frames = max(48, int(round(dur_s * OUT_FPS)))
+    up_w, up_h = OUT_W * 2, OUT_H * 2
+    pw, ph = int(OUT_W * 1.22), int(OUT_H * 1.22)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    if shot_idx == 0:
+        vf = (
+            f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
+            f"zoompan=z='1.0+0.14*(0.5-0.5*cos(PI*on/{frames}))':"
+            f"x='(iw*0.46)-(iw/zoom*0.46)+on*0.28':"
+            f"y='(ih*0.56)-(ih/zoom*0.56)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},"
+            "setsar=1,format=yuv420p"
+        )
+    elif shot_idx == 1:
+        vf = (
+            f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
+            f"crop={OUT_W}:{OUT_H}:"
+            f"x='(iw-{OUT_W})*(0.22 + 0.56*(0.5-0.5*cos(PI*t/{dur_s:.3f})))':"
+            f"y='(ih-{OUT_H})*(0.78 - 0.56*(0.5-0.5*cos(PI*t/{dur_s:.3f})))',"
+            "format=yuv420p"
+        )
+    else:
+        vf = (
+            f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
+            f"zoompan=z='1.13-0.11*(0.5-0.5*cos(PI*on/{frames}))':"
+            f"x='iw/2-(iw/zoom/2)':y='(ih*0.50)-(ih/zoom*0.50)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},"
+            "setsar=1,eq=brightness='0.03+0.02*sin(t*1.2)':contrast=1.05:saturation=1.08:eval=frame,format=yuv420p"
+        )
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    if shot_idx == 1:
+        cmd.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur_s:.3f}", "-i", str(image_path)])
+    else:
+        cmd.extend(["-i", str(image_path)])
+    cmd.extend([
+        "-vf", vf,
+        "-frames:v", str(frames),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
+        str(out_mp4),
+    ])
+    subprocess.run(cmd, check=True)
+    print(f"[2D-FX] Rendered beat {shot_idx + 1} camera motion -> {out_mp4.name} ({dur_s:.2f}s)", flush=True)
+    return "cinematic_2d_fx"
+
+
+# ---------------------------------------------------------------------------
 # 3. Multi-Layer Parallax Atmosphere (2-Layer Rain, Fireflies/Bokeh, Mist)
 # ---------------------------------------------------------------------------
 def _make_rain_layer(out_png: Path, count: int, seed: int, alpha: int, thick: int, blur_radius: float = 0.0) -> Path:
