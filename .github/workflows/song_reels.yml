@@ -62,15 +62,21 @@ jobs:
 
       - name: Ensure FFmpeg is installed
         if: github.event.inputs.only_shot_image == ''
-        timeout-minutes: 5
+        timeout-minutes: 4
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 update -qq
-            sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 install -y --no-install-recommends ffmpeg
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+            if ! timeout 75 bash -c "sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y --no-install-recommends ffmpeg"; then
+              echo "apt-get slow/unavailable; downloading static ffmpeg+ffprobe build..."
+              curl -fsSL --retry 2 "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz" -o /tmp/ffmpeg.tar.xz
+              tar -xJf /tmp/ffmpeg.tar.xz -C /tmp
+              sudo cp /tmp/ffmpeg-*/bin/ffmpeg /tmp/ffmpeg-*/bin/ffprobe /usr/local/bin/
+              sudo chmod +x /usr/local/bin/ffmpeg /usr/local/bin/ffprobe
+            fi
           fi
           ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
 
       - name: Install Python dependencies
         run: |
