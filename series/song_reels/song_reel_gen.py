@@ -56,7 +56,8 @@ if AGNES_BASE.endswith("/v1"):
     AGNES_BASE = AGNES_BASE[:-3]
 AGNES_IMAGE_MODEL = os.environ.get("AGNES_IMAGE_MODEL", "agnes-image-2.5-flash").strip()
 AGNES_VIDEO_MODEL = os.environ.get("AGNES_VIDEO_MODEL", "agnes-video-2.5-flash").strip()
-AGNES_MAX_RETRIES = int(os.environ.get("AGNES_MAX_RETRIES", "3"))
+_HAS_HF = bool(os.environ.get("HF_TOKEN", "").strip() or os.environ.get("HF_TOKEN_2", "").strip())
+AGNES_MAX_RETRIES = int(os.environ.get("AGNES_MAX_RETRIES", "2" if _HAS_HF else "3"))
 AGNES_RETRY_WAIT = float(os.environ.get("AGNES_RETRY_WAIT_SEC", "15"))
 
 DEFAULT_MOTION_CLAUSE = (
@@ -813,24 +814,75 @@ def main() -> int:
     )
 
     raw_clips: list[Path] = []
+    used_backends: list[str] = []
     key_idx = 0
+    agnes_queue_full = False
+    allow_2d_fx = os.environ.get("SONG_REEL_ALLOW_2D_FX", "0").strip().lower() in {"1", "true", "yes"}
+    hf_tokens = load_hf_tokens()
+    print(
+        f"[song-reel] Agnes keys={len(agnes_keys)} | HF tokens={len(hf_tokens)} | "
+        f"allow_2d_fx={allow_2d_fx}",
+        flush=True,
+    )
+
     for s_idx, shot in enumerate(shots):
         kf_png = OUTPUTS_DIR / f"{theme['id']}_{date_tag}_{shot['id']}.png"
-        generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt)
+        if kf_png.exists() and kf_png.stat().st_size > 15_000:
+            print(f"[image] Reusing cached flat-2D keyframe -> {kf_png.name}", flush=True)
+        else:
+            generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt)
 
         raw_shot_motion = str(shot.get("motion_prompt") or base_motion).strip()
         shot_motion = raw_shot_motion if motion_core in raw_shot_motion else f"{motion_core} {raw_shot_motion}".strip()
-        raw_mp4 = work_dir / f"{shot['id']}_agnes.mp4"
-        clip_path, key_idx = generate_agnes_i2v_clip(
-            kf_png, shot_motion, 5, agnes_keys, key_idx, raw_mp4
-        )
-        raw_clips.append(clip_path)
+        raw_mp4 = work_dir / f"{shot['id']}_raw.mp4"
+        errs: list[str] = []
+        got_video = False
+
+        # Provider 1: Agnes AI I2V (key rotation, fast-skip once server queue is full)
+        if agnes_keys and not agnes_queue_full:
+            try:
+                clip_path, key_idx = generate_agnes_i2v_clip(
+                    kf_png, shot_motion, 5, agnes_keys, key_idx, raw_mp4
+                )
+                raw_clips.append(clip_path)
+                used_backends.append("agnes_video_2_5_flash")
+                got_video = True
+            except Exception as exc:
+                err_s = str(exc)
+                errs.append(f"Agnes: {err_s}")
+                print(f"[agnes-i2v] {err_s}", flush=True)
+                if "video_queue_full" in err_s.lower() or "503" in err_s:
+                    agnes_queue_full = True
+
+        # Provider 2: HuggingFace ZeroGPU I2V (LTX-Video Distilled -> DeepRat LTX -> Wan 2.1 Fast)
+        if not got_video and hf_tokens:
+            try:
+                backend = generate_hf_i2v_clip(kf_png, shot_motion, 4, raw_mp4)
+                raw_clips.append(raw_mp4)
+                used_backends.append(backend)
+                got_video = True
+            except Exception as exc:
+                errs.append(f"HF: {exc}")
+                print(f"[HF] Failed for {shot['id']}: {exc}", flush=True)
+
+        # Provider 3 (explicit opt-in only): cinematic 3-beat camera motion + parallax rain/fireflies
+        if not got_video:
+            if allow_2d_fx:
+                print(f"[2D-FX] Real AI video unavailable for {shot['id']} ({' || '.join(errs)}) -> using 3-beat 2D camera FX.", flush=True)
+                bname = render_3beat_shot_2d_fx(kf_png, s_idx, 5.4, raw_mp4)
+                raw_clips.append(raw_mp4)
+                used_backends.append(bname)
+            else:
+                raise RuntimeError(
+                    f"ALL real AI video providers failed for {shot['id']} "
+                    f"(strict no-static-fallback enforced): {' || '.join(errs)}"
+                )
 
     rain_wav = work_dir / "ambient_rain.wav"
     _render_ambient_rain_wav(rain_wav, TOTAL_DUR)
 
     assemble_cinematic_reel(raw_clips, rain_wav, theme.get("particles", "rain_fog_fireflies"), seed, final_mp4)
-    print(f"[song-reel] DONE! backend=agnes_i2v_multishot_2d -> {final_mp4}", flush=True)
+    print(f"[song-reel] DONE! backends={used_backends} -> {final_mp4}", flush=True)
 
     shutil.rmtree(OUTPUTS_DIR / "_tmp", ignore_errors=True)
 
@@ -841,7 +893,7 @@ def main() -> int:
             "date_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
             "theme_id": theme["id"],
             "title": theme["title"],
-            "backend": "agnes_i2v_multishot_2d",
+            "backend": ",".join(sorted(set(used_backends))),
             "file": final_mp4.name,
         })
         state["next_index"] = next_idx
