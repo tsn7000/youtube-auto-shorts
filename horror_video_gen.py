@@ -29,6 +29,7 @@ import base64
 import datetime as dt
 import io
 import json
+import math
 import mimetypes
 import os
 import re
@@ -163,9 +164,12 @@ def _build_locked_image_prompt(shot: dict[str, Any], characters_cfg: dict[str, A
     parts: list[str] = []
     if locked_descs:
         parts.append("LOCKED CHARACTERS: " + "; ".join(locked_descs))
+        active_style = style_tag
+    else:
+        active_style = str(characters_cfg.get("env_style_tag") or style_tag).strip()
     parts.append(scene_p)
-    if style_tag:
-        parts.append(style_tag)
+    if active_style:
+        parts.append(active_style)
     return ". ".join(p.rstrip(". ") for p in parts if p)
 
 
@@ -974,23 +978,123 @@ def _build_marathi_ass(shots: list[dict[str, Any]], durs: list[float], ep_num: i
     return out_ass
 
 
+def extract_last_frame(mp4_path: Path, out_png: Path) -> Path:
+    """Extract a clean near-final frame from an animated clip to chain the next I2V segment smoothly."""
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-sseof", "-0.12",
+            "-i", str(mp4_path),
+            "-frames:v", "1",
+            "-q:v", "2",
+            str(out_png),
+        ],
+        check=True,
+    )
+    if not out_png.exists() or out_png.stat().st_size < 2000:
+        raise RuntimeError(f"Failed to extract last frame from {mp4_path}")
+    return out_png
+
+
+def concat_chained_clips(clips: list[Path], out_mp4: Path) -> Path:
+    """Concatenate chained moving AI clips into one seamless muted 1080x1920@24fps raw sequence."""
+    if len(clips) == 1:
+        return clips[0]
+    norm_paths: list[Path] = []
+    for idx, c in enumerate(clips):
+        norm = out_mp4.with_name(f"{out_mp4.stem}_n{idx}.mp4")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-i", str(c),
+                "-an",
+                "-vf", (
+                    f"scale={OUT_W}:{OUT_H}:force_original_aspect_ratio=increase,"
+                    f"crop={OUT_W}:{OUT_H},fps={OUT_FPS},unsharp=5:5:0.4:3:3:0.0"
+                ),
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                str(norm),
+            ],
+            check=True,
+        )
+        norm_paths.append(norm)
+    clist = out_mp4.with_name(f"{out_mp4.stem}_chain.txt")
+    clist.write_text("\n".join(f"file '{p.resolve()}'" for p in norm_paths), encoding="utf-8")
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(clist), "-c", "copy", str(out_mp4)],
+        check=True,
+    )
+    return out_mp4
+
+
 def build_shot_segment(raw_mp4: Path, audio_wav: Path, seg_mp4: Path) -> float:
-    """Loop/trim animated Agnes clip (muted -an) to Marathi audio duration and crop/scale 3:4 -> 1080x1920."""
+    """Fit animated clip (muted -an) to Marathi audio duration smoothly (no abrupt jump-cut loop) and scale 3:4 -> 1080x1920."""
     dur = audio_duration(audio_wav)
-    cmd = [
-        "ffmpeg", "-y", "-loglevel", "error",
-        "-stream_loop", "-1",
-        "-i", str(raw_mp4),
-        "-i", str(audio_wav),
-        "-map", "0:v:0", "-map", "1:a:0",
-        "-t", f"{dur:.3f}",
-        "-vf", f"scale={OUT_W}:{OUT_H}:force_original_aspect_ratio=increase,crop={OUT_W}:{OUT_H},fps={OUT_FPS}",
-        "-af", f"aresample={AUDIO_SR},aformat=sample_rates={AUDIO_SR}:channel_layouts=stereo",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "192k",
-        "-shortest",
-        str(seg_mp4),
-    ]
+    raw_dur = max(0.5, audio_duration(raw_mp4))
+    base_vf = (
+        f"scale={OUT_W}:{OUT_H}:force_original_aspect_ratio=increase,"
+        f"crop={OUT_W}:{OUT_H},fps={OUT_FPS},unsharp=5:5:0.4:3:3:0.0"
+    )
+    if raw_dur >= dur:
+        cmd = [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-i", str(raw_mp4),
+            "-i", str(audio_wav),
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-t", f"{dur:.3f}",
+            "-vf", base_vf,
+            "-af", f"aresample={AUDIO_SR},aformat=sample_rates={AUDIO_SR}:channel_layouts=stereo",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k",
+            "-shortest",
+            str(seg_mp4),
+        ]
+    elif raw_dur * 1.25 >= dur:
+        # Gentle slow-motion fit (<=1.25x) keeps 100% forward non-looping motion
+        stretch = dur / raw_dur
+        cmd = [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-i", str(raw_mp4),
+            "-i", str(audio_wav),
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-t", f"{dur:.3f}",
+            "-vf", f"setpts={stretch:.4f}*PTS,{base_vf}",
+            "-af", f"aresample={AUDIO_SR},aformat=sample_rates={AUDIO_SR}:channel_layouts=stereo",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k",
+            "-shortest",
+            str(seg_mp4),
+        ]
+    else:
+        # Smooth ping-pong (forward + reverse) loop so motion flows continuously with zero jump cut
+        pp_mp4 = seg_mp4.with_name(f"{seg_mp4.stem}_pp.mp4")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-i", str(raw_mp4),
+                "-an",
+                "-filter_complex",
+                f"[0:v]{base_vf},split=2[f][r];[r]reverse[rev];[f][rev]concat=n=2:v=1:a=0[vout]",
+                "-map", "[vout]",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                str(pp_mp4),
+            ],
+            check=True,
+        )
+        cmd = [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-stream_loop", "-1",
+            "-i", str(pp_mp4),
+            "-i", str(audio_wav),
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-t", f"{dur:.3f}",
+            "-af", f"aresample={AUDIO_SR},aformat=sample_rates={AUDIO_SR}:channel_layouts=stereo",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k",
+            "-shortest",
+            str(seg_mp4),
+        ]
     subprocess.run(cmd, check=True)
     return dur
 
@@ -1170,9 +1274,12 @@ def main() -> int:
     agnes_queue_full = False
     video_backends: list[str] = []
 
+    max_chunks = int(os.environ.get("HORROR_MAX_CHUNKS_PER_SHOT", "3"))
+
     for s_idx, shot in enumerate(shots):
         img_path = ensure_shot_image(shot, ep_num, s_idx, characters_cfg, api_keys, ep_img_dir)
         aud_path = ensure_shot_audio(shot, ep_num, characters_cfg, ep_audio_dir)
+        aud_dur = audio_duration(aud_path)
 
         raw_mp4 = raw_dir / f"{shot['id']}_raw.mp4"
         seg_mp4 = seg_dir / f"{shot['id']}_seg.mp4"
@@ -1181,43 +1288,80 @@ def main() -> int:
             print(f"[Cache] Using cached animated clip: {raw_mp4}", flush=True)
             video_backends.append("cached_animated_clip")
         else:
-            provider_errs: list[str] = []
-            got_moving = False
+            needed_chunks = max(1, min(max_chunks, math.ceil(aud_dur / 4.2)))
+            print(
+                f"[horror] Shot {s_idx + 1}/{len(shots)} {shot['id']}: audio={aud_dur:.2f}s -> "
+                f"chaining up to {needed_chunks} continuous moving AI clip(s)",
+                flush=True,
+            )
+            chained_clips: list[Path] = []
+            cur_img = img_path
+            for c_idx in range(needed_chunks):
+                chunk_mp4 = raw_dir / f"{shot['id']}_c{c_idx}.mp4"
+                chunk_prompt = shot["motion_prompt"] if c_idx == 0 else (
+                    f"Continue the exact same scene smoothly in real-time motion from the starting frame, "
+                    f"keeping character appearance and art style strictly identical. {shot['motion_prompt']}"
+                )
+                provider_errs: list[str] = []
+                got_moving = False
 
-            # Provider 1: Agnes AI (agnes-video-2.5-flash, key rotation)
-            if api_keys and not agnes_queue_full:
-                try:
-                    vid, used_idx = submit_agnes_i2v(
-                        img_path, shot["motion_prompt"], int(shot.get("seconds", 8)), api_keys, key_idx
+                # Provider 1: Agnes AI (agnes-video-2.5-flash, key rotation)
+                if api_keys and not agnes_queue_full:
+                    try:
+                        vid, used_idx = submit_agnes_i2v(
+                            cur_img, chunk_prompt, int(shot.get("seconds", 4)), api_keys, key_idx
+                        )
+                        poll_and_download_agnes(vid, api_keys[used_idx % len(api_keys)], chunk_mp4)
+                        key_idx = used_idx + 1
+                        video_backends.append("agnes_video_2_5_flash")
+                        got_moving = True
+                    except Exception as exc:
+                        err_s = str(exc)
+                        provider_errs.append(f"Agnes: {err_s}")
+                        print(f"[Agnes] Failed for {shot['id']} chunk {c_idx}: {err_s}", flush=True)
+                        if "video_queue_full" in err_s.lower() or "503" in err_s:
+                            agnes_queue_full = True
+
+                # Provider 2-4: HuggingFace ZeroGPU (LTX-Video Distilled -> DeepRat LTX -> Wan 2.1 Fast)
+                if not got_moving and has_hf:
+                    try:
+                        backend = generate_hf_i2v_clip(cur_img, chunk_prompt, 4, chunk_mp4)
+                        video_backends.append(backend)
+                        got_moving = True
+                    except Exception as exc:
+                        provider_errs.append(f"HF: {exc}")
+                        print(f"[HF] Failed for {shot['id']} chunk {c_idx}: {exc}", flush=True)
+
+                if not got_moving:
+                    if c_idx == 0:
+                        # STRICT NO STATIC FALLBACK for every shot's first clip
+                        raise RuntimeError(
+                            f"ALL moving-video providers failed for {shot['id']} "
+                            f"(strict no-static-fallback enforced): {' || '.join(provider_errs)}"
+                        )
+                    print(
+                        f"[horror] Continuation chunk {c_idx} unavailable for {shot['id']}; "
+                        f"continuing smoothly with {len(chained_clips)} real moving clip(s).",
+                        flush=True,
                     )
-                    poll_and_download_agnes(vid, api_keys[used_idx % len(api_keys)], raw_mp4)
-                    key_idx = used_idx + 1
-                    video_backends.append("agnes_video_2_5_flash")
-                    got_moving = True
-                except Exception as exc:
-                    err_s = str(exc)
-                    provider_errs.append(f"Agnes: {err_s}")
-                    print(f"[Agnes] Failed for {shot['id']}: {err_s}", flush=True)
-                    if "video_queue_full" in err_s.lower() or "503" in err_s:
-                        agnes_queue_full = True
+                    break
 
-            # Provider 2 & 3: HuggingFace ZeroGPU (Wan 2.1 Fast -> LTX-Video Distilled)
-            if not got_moving and has_hf:
-                try:
-                    backend = generate_hf_i2v_clip(
-                        img_path, shot["motion_prompt"], int(shot.get("seconds", 4)), raw_mp4
-                    )
-                    video_backends.append(backend)
-                    got_moving = True
-                except Exception as exc:
-                    provider_errs.append(f"HF: {exc}")
-                    print(f"[HF] Failed for {shot['id']}: {exc}", flush=True)
+                chained_clips.append(chunk_mp4)
+                if c_idx + 1 < needed_chunks:
+                    cur_dur = sum(audio_duration(p) for p in chained_clips)
+                    if cur_dur >= aud_dur * 0.92:
+                        break
+                    last_png = raw_dir / f"{shot['id']}_c{c_idx}_last.png"
+                    cur_img = extract_last_frame(chunk_mp4, last_png)
 
-            # STRICT NO STATIC FALLBACK
-            if not got_moving:
-                raise RuntimeError(
-                    f"ALL moving-video providers failed for {shot['id']} "
-                    f"(strict no-static-fallback enforced): {' || '.join(provider_errs)}"
+            if len(chained_clips) == 1:
+                raw_mp4 = chained_clips[0]
+            else:
+                raw_mp4 = concat_chained_clips(chained_clips, raw_mp4)
+                print(
+                    f"[horror] Chained {len(chained_clips)} continuous AI clips for {shot['id']} -> "
+                    f"{audio_duration(raw_mp4):.2f}s real motion",
+                    flush=True,
                 )
 
         seg_dur = build_shot_segment(raw_mp4, aud_path, seg_mp4)
