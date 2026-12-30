@@ -63,7 +63,8 @@ AGNES_VIDEO_MODEL = os.environ.get("AGNES_VIDEO_MODEL", "agnes-video-2.5-flash")
 AGNES_IMAGE_MODEL = os.environ.get("AGNES_IMAGE_MODEL", "agnes-image-2.5-flash").strip()
 AGNES_VIDEO_MODE = os.environ.get("AGNES_VIDEO_MODE", "keyframe").strip().lower()
 AGNES_MIN_SUBMIT_INTERVAL = float(os.environ.get("AGNES_MIN_SUBMIT_INTERVAL_SEC", "62"))
-AGNES_MAX_RETRIES = int(os.environ.get("AGNES_MAX_RETRIES", "12"))
+_HAS_HF_TOKEN = bool(os.environ.get("HF_TOKEN", "").strip())
+AGNES_MAX_RETRIES = int(os.environ.get("AGNES_MAX_RETRIES", "2" if _HAS_HF_TOKEN else "12"))
 
 OUT_W, OUT_H, OUT_FPS = 1080, 1920, 24
 REF_W, REF_H = 768, 1024  # Exact 3:4 (multiples of 32) to avoid upstream 9:16 rotation defect
@@ -71,10 +72,10 @@ AUDIO_SR = 48000
 TTS_SR = 24000
 
 TTS_MODELS = [
-    os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts").strip() or "gemini-3.8-flash-tts",
-    "gemini-3.8-flash-lite-tts",
-    "gemini-3.1-flash-tts-preview",
+    os.environ.get("GEMINI_TTS_MODEL", "gemini-3.1-flash-tts-preview").strip() or "gemini-3.1-flash-tts-preview",
     "gemini-2.5-flash-preview-tts",
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts",
 ]
 
 YT_SCOPES = [
@@ -780,18 +781,88 @@ def generate_hf_i2v_clip(image_path: Path, motion_prompt: str, seconds: int, out
     if not hf_token:
         raise RuntimeError("HF_TOKEN is not set.")
 
+    import traceback
     from gradio_client import Client, handle_file
 
     neg_prompt = (
         "static picture, still image, blurry, distorted face, extra limbs, text, watermark, "
         "subtitles, overexposed, low quality, flickering artifacts"
     )
-    dur = float(max(2.0, min(5.0, float(seconds or 4))))
+    dur = float(max(2.0, min(4.0, float(seconds or 4))))
     errors: list[str] = []
 
-    # Engine 1: multimodalart/wan2-1-fast (ZeroGPU A10G, crisp anime/cinematic motion)
+    # Engine 1: Lightricks/ltx-video-distilled (/image_to_video accepts handle_file dict!)
     try:
-        print(f"[HF] Trying multimodalart/wan2-1-fast ({dur:.1f}s, 480x640 3:4) for {out_mp4.name}...", flush=True)
+        print(f"[HF] Trying Lightricks/ltx-video-distilled /image_to_video ({dur:.1f}s, 512x704 3:4)...", flush=True)
+        client = Client("Lightricks/ltx-video-distilled", token=hf_token)
+        result = _call_with_timeout(
+            lambda: client.predict(
+                prompt=motion_prompt,
+                negative_prompt=neg_prompt,
+                input_image_filepath=handle_file(str(image_path)),
+                input_video_filepath=None,
+                height_ui=704,
+                width_ui=512,
+                mode="image-to-video",
+                duration_ui=dur,
+                ui_frames_to_use=9,
+                seed_ui=42,
+                randomize_seed=True,
+                ui_guidance_scale=1.0,
+                improve_texture_flag=True,
+                api_name="/image_to_video",
+            ),
+            timeout_sec=300.0,
+        )
+        vid_path = _extract_gradio_video_path(result)
+        if not vid_path:
+            raise RuntimeError(f"No video returned by ltx-video-distilled: {str(result)[:240]}")
+        _save_gradio_video(vid_path, out_mp4)
+        print(f"[HF] ltx-video-distilled SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
+        return "hf_ltx_video_distilled"
+    except Exception as exc:
+        msg = f"ltx-video-distilled: {type(exc).__name__}: {exc}"
+        errors.append(msg)
+        print(f"[HF] {msg}", flush=True)
+
+    # Engine 2: DeepRat/LTX-Video-ZeroGPU-Optimized (/image_to_video accepts handle_file dict!)
+    try:
+        print(f"[HF] Trying DeepRat/LTX-Video-ZeroGPU-Optimized /image_to_video ({dur:.1f}s, 512x704 3:4)...", flush=True)
+        client = Client("DeepRat/LTX-Video-ZeroGPU-Optimized", token=hf_token)
+        result = _call_with_timeout(
+            lambda: client.predict(
+                prompt=motion_prompt,
+                negative_prompt=neg_prompt,
+                input_image_filepath=handle_file(str(image_path)),
+                input_video_filepath=None,
+                height_ui=704,
+                width_ui=512,
+                mode="image-to-video",
+                duration_ui=dur,
+                ui_frames_to_use=9,
+                seed_ui=42,
+                randomize_seed=True,
+                ui_guidance_scale=1.0,
+                improve_texture_flag=True,
+                slow_motion_flag=False,
+                api_name="/image_to_video",
+            ),
+            timeout_sec=300.0,
+        )
+        vid_path = _extract_gradio_video_path(result)
+        if not vid_path:
+            raise RuntimeError(f"No video returned by DeepRat LTX: {str(result)[:240]}")
+        _save_gradio_video(vid_path, out_mp4)
+        print(f"[HF] DeepRat LTX SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
+        return "hf_deeprat_ltx"
+    except Exception as exc:
+        msg = f"DeepRat-LTX: {type(exc).__name__}: {exc}"
+        errors.append(msg)
+        print(f"[HF] {msg}", flush=True)
+
+    # Engine 3: multimodalart/wan2-1-fast (/generate_video)
+    try:
+        print(f"[HF] Trying multimodalart/wan2-1-fast /generate_video ({dur:.1f}s, 480x640 3:4)...", flush=True)
         client = Client("multimodalart/wan2-1-fast", token=hf_token)
         result = _call_with_timeout(
             lambda: client.predict(
@@ -800,7 +871,7 @@ def generate_hf_i2v_clip(image_path: Path, motion_prompt: str, seconds: int, out
                 height=640,
                 width=480,
                 negative_prompt=neg_prompt,
-                duration_seconds=min(4.0, dur),
+                duration_seconds=dur,
                 guidance_scale=1.0,
                 steps=4,
                 seed=42,
@@ -816,41 +887,8 @@ def generate_hf_i2v_clip(image_path: Path, motion_prompt: str, seconds: int, out
         print(f"[HF] wan2-1-fast SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
         return "hf_wan2_1_fast"
     except Exception as exc:
-        msg = f"wan2-1-fast: {exc}"
-        errors.append(msg)
-        print(f"[HF] {msg}", flush=True)
-
-    # Engine 2: Lightricks/ltx-video-distilled (ZeroGPU A10G, image-to-video)
-    try:
-        print(f"[HF] Trying Lightricks/ltx-video-distilled ({dur:.1f}s, 512x704 3:4) for {out_mp4.name}...", flush=True)
-        client = Client("Lightricks/ltx-video-distilled", token=hf_token)
-        result = _call_with_timeout(
-            lambda: client.predict(
-                prompt=motion_prompt,
-                negative_prompt=neg_prompt,
-                input_image_filepath=handle_file(str(image_path)),
-                input_video_filepath=None,
-                height_ui=704,
-                width_ui=512,
-                mode="image-to-video",
-                duration_ui=min(4.0, dur),
-                ui_frames_to_use=9,
-                seed_ui=42,
-                randomize_seed=True,
-                ui_guidance_scale=1.0,
-                improve_texture_flag=True,
-                api_name="/text_to_video",
-            ),
-            timeout_sec=300.0,
-        )
-        vid_path = _extract_gradio_video_path(result)
-        if not vid_path:
-            raise RuntimeError(f"No video returned by ltx-video-distilled: {str(result)[:240]}")
-        _save_gradio_video(vid_path, out_mp4)
-        print(f"[HF] ltx-video-distilled SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
-        return "hf_ltx_video_distilled"
-    except Exception as exc:
-        msg = f"ltx-video-distilled: {exc}"
+        tb_last = traceback.format_exc().strip().splitlines()[-1]
+        msg = f"wan2-1-fast: {type(exc).__name__}: {exc!r} ({tb_last})"
         errors.append(msg)
         print(f"[HF] {msg}", flush=True)
 
