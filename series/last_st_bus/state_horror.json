@@ -2,7 +2,15 @@
   "series_id": "last_st_bus",
   "series_title_mr": "रात्री ११:५५ ची शेवटची ST",
   "total_episodes": 10,
-  "last_completed_episode": 0,
-  "next_episode": 1,
-  "uploaded_videos": {}
+  "last_completed_episode": 1,
+  "next_episode": 2,
+  "uploaded_videos": {
+    "ep01": {
+      "video_id": "H52TV_S_a8k",
+      "url": "https://youtube.com/shorts/H52TV_S_a8k",
+      "title": "रात्री ११:५५ ची शेवटची ST | EP 1/10 — तो बंद घाट रस्ता #Shorts #Video #MarathiHorror",
+      "privacy": "unlisted",
+      "uploaded_at_utc": "2026-12-30T05:46:49.558814+00:00"
+    }
+  }
 }
