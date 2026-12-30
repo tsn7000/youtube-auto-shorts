@@ -165,13 +165,17 @@ def _sanitize_2d_prompt(text: str) -> str:
     return cleaned.strip(" ,.")
 
 
-def build_flat_2d_prompt(shot_prompt: str, style_tag: str = "") -> str:
+def build_flat_2d_prompt(shot_prompt: str, style_tag: str = "", locked_couple: str = "") -> str:
     extra_raw = style_tag
     for frag in (FLAT_2D_PREFIX, "no text, no captions, no watermark, no logo"):
         extra_raw = extra_raw.replace(frag, "").strip(" ,.")
     scene = _sanitize_2d_prompt(shot_prompt)
+    couple = _sanitize_2d_prompt(locked_couple)
     extra = _sanitize_2d_prompt(extra_raw)
-    parts = [FLAT_2D_PREFIX, scene]
+    parts = [FLAT_2D_PREFIX]
+    if couple:
+        parts.append(couple)
+    parts.append(scene)
     if extra:
         parts.append(extra)
     parts.append("no text, no captions, no watermark, no logo")
@@ -320,8 +324,9 @@ def generate_shot_keyframe(
     seed: int,
     agnes_keys: list[str],
     negative_prompt: str = NEGATIVE_2D_PROMPT,
+    locked_couple: str = "",
 ) -> Path:
-    prompt = build_flat_2d_prompt(shot_prompt, style_tag)
+    prompt = build_flat_2d_prompt(shot_prompt, style_tag, locked_couple)
     print(f"[image] Flat-2D prompt: {prompt}", flush=True)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     # Prefer Agnes Image first: watermark-free, crisp bold ink outlines, preserves characters accurately
@@ -1000,6 +1005,7 @@ def main() -> int:
         raise FileNotFoundError(f"Missing or empty themes file: {THEMES_FILE}")
     themes: list[dict[str, Any]] = themes_cfg["themes"]
     style_tag = str(themes_cfg.get("style_tag") or "").strip()
+    locked_couple = str(themes_cfg.get("locked_couple") or "").strip()
     negative_prompt = str(themes_cfg.get("negative_prompt") or NEGATIVE_2D_PROMPT).strip()
     motion_core = str(themes_cfg.get("motion_core") or DEFAULT_MOTION_CLAUSE).strip()
 
@@ -1029,14 +1035,18 @@ def main() -> int:
 
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
     if args.only_shot_image.strip():
-        target = args.only_shot_image.strip()
-        match = [(i, s) for i, s in enumerate(shots) if s["id"] == target]
-        if not match:
-            raise ValueError(f"Shot ID '{target}' not found in theme '{theme['id']}'")
-        s_idx, shot = match[0]
-        kf_png = OUTPUTS_DIR / f"{theme['id']}_{date_tag}_{shot['id']}.png"
-        generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt)
-        print(f"[song-reel] FLAT 2D TEST SHOT READY -> {kf_png}", flush=True)
+        raw_target = args.only_shot_image.strip()
+        if raw_target.lower() == "all":
+            targets = [(i, s) for i, s in enumerate(shots)]
+        else:
+            wanted = {x.strip() for x in raw_target.split(",") if x.strip()}
+            targets = [(i, s) for i, s in enumerate(shots) if s["id"] in wanted]
+        if not targets:
+            raise ValueError(f"Shot ID(s) '{raw_target}' not found in theme '{theme['id']}'")
+        for s_idx, shot in targets:
+            kf_png = OUTPUTS_DIR / f"{theme['id']}_{date_tag}_{shot['id']}.png"
+            generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt, locked_couple)
+            print(f"[song-reel] FLAT 2D TEST SHOT READY -> {kf_png}", flush=True)
         return 0
 
     work_dir = OUTPUTS_DIR / "_tmp" / f"{theme['id']}_{date_tag}"
@@ -1066,7 +1076,7 @@ def main() -> int:
         if kf_png.exists() and kf_png.stat().st_size > 15_000:
             print(f"[image] Reusing cached flat-2D keyframe -> {kf_png.name}", flush=True)
         else:
-            generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt)
+            generate_shot_keyframe(shot["scene_prompt"], style_tag, kf_png, seed + s_idx * 7, agnes_keys, negative_prompt, locked_couple)
 
         raw_shot_motion = str(shot.get("motion_prompt") or base_motion).strip()
         shot_motion = raw_shot_motion if motion_core in raw_shot_motion else f"{motion_core} {raw_shot_motion}".strip()
