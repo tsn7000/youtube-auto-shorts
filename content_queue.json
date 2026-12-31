@@ -583,7 +583,7 @@
     "mood": "emotional",
     "total_parts": 10,
     "part_number": 6,
-    "status": "pending",
+    "status": "uploaded",
     "scheduled_date": "2027-01-01",
     "title": "One Unlucky Boy (Part 6) — खाली कमरा और सबसे उदास जन्मदिन! #Shorts",
     "description": "जब पूरे दिन किसी ने 'हैप्पी बर्थडे' तक न कहा हो... एक छोटी सी चीज़ ने दिल छू लिया।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #BirthdayStory",
@@ -684,7 +684,10 @@
         "motion": "zoom_in_fast",
         "sfx": "pop"
       }
-    ]
+    ],
+    "video_id": "5KDJK4Rszyk",
+    "youtube_url": "https://youtube.com/shorts/5KDJK4Rszyk",
+    "uploaded_at": "2026-12-31T11:34:06.348007+00:00"
   },
   {
     "series_id": "series_unlucky_boy_001",
