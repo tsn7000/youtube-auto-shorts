@@ -2,8 +2,8 @@
   "series_id": "last_st_bus",
   "series_title_mr": "रात्री ११:५५ ची शेवटची ST",
   "total_episodes": 10,
-  "last_completed_episode": 1,
-  "next_episode": 2,
+  "last_completed_episode": 2,
+  "next_episode": 3,
   "uploaded_videos": {
     "ep01": {
       "video_id": "H52TV_S_a8k",
@@ -11,6 +11,13 @@
       "title": "रात्री ११:५५ ची शेवटची ST | EP 1/10 — तो बंद घाट रस्ता #Shorts #Video #MarathiHorror",
       "privacy": "unlisted",
       "uploaded_at_utc": "2026-12-30T05:46:49.558814+00:00"
+    },
+    "ep02": {
+      "video_id": "H-1q0PUhw10",
+      "url": "https://youtube.com/shorts/H-1q0PUhw10",
+      "title": "रिकामी बस पण एक जादा तिकीट! | EP 2/10 — रात्री ११:५५ ची शेवटची ST #Shorts #Video #MarathiHorror",
+      "privacy": "unlisted",
+      "uploaded_at_utc": "2026-12-31T05:33:12.697743+00:00"
     }
   }
 }
