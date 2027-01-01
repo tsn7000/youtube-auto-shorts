@@ -1519,7 +1519,11 @@ def upload_to_youtube(video_path: Path, ep: dict[str, Any], privacy: str) -> str
         creds.refresh(Request())
     youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
 
-    title = str(ep.get("youtube_title") or f"आख़िरी बेंच से ख़ामोशी तक | EP {ep['episode']}/10 #Shorts #HindiLoveStory #2DAnimation")[:100]
+    raw_title = str(ep.get("youtube_title") or f"आख़िरी बेंच से ख़ामोशी तक | EP {ep['episode']}/10 #Shorts #HindiLoveStory").strip()
+    if len(raw_title) > 100:
+        title = raw_title[:100].rsplit(" ", 1)[0].strip()
+    else:
+        title = raw_title
     desc = str(ep.get("youtube_description") or "")
     body = {
         "snippet": {
@@ -1708,6 +1712,7 @@ def main() -> int:
             body = (
                 f"CAMERA ANGLE: {angle}.{sp_focus} "
                 f"COLOR PALETTE: {palette_hint}. "
+                f"STRICT COUNT: Draw EXACTLY {len(char_ids)} named character(s) once each ({', '.join(char_ids)}) — NEVER draw duplicates or twins of any character. "
                 f"LOCKED CHARACTERS (MATCH FACES/HAIRSTYLES/OUTFITS FROM {[p.name for p in ref_files]}): {locked_desc}. "
                 f"SCENE: {shot['scene_prompt']}"
             )
