@@ -509,7 +509,7 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
 
     last_err: Exception | None = None
     for model_name in TTS_MODELS:
-        attempts = [30.0, 45.0] if "3.8" in model_name else ([45.0] if "3.1" in model_name else [45.0, 45.0])
+        attempts = [35.0, 45.0, 50.0, 55.0] if "3.8" in model_name else ([45.0] if "3.1" in model_name else [45.0, 45.0])
         for a_idx, t_sec in enumerate(attempts):
             try:
                 if "3.8" in model_name:
