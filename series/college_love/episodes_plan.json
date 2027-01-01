@@ -1,0 +1,576 @@
+{
+  "series_title_hi": "पहली नज़र",
+  "series_title_en": "Pehli Nazar",
+  "episodes": [
+    {
+      "episode": 1,
+      "title_hi": "पहली नज़र",
+      "title_en": "Pehli Nazar",
+      "youtube_title": "पहली नज़र | EP 1/10 | College Love Story ❤️😂 #Shorts #HindiAnime #PehliNazar",
+      "youtube_description": "कॉलेज का पहला दिन... एक ही सुबह, दो अलग पहली नज़रें! क्या तेजस राधा से बोल पाएगा? और श्रुति की नज़र किस पर ठहर गई?\n\n#Shorts #Video #PehliNazar #CollegeLoveStory #HindiAnime #2DAnime #LoveAtFirstSight #HindiShorts #ComedyRomance #IndianCollege",
+      "hook_hi": "कॉलेज के पहले दिन सिर्फ़ दो सेकंड लगते हैं… ज़िंदगी बदलने में!",
+      "cliffhanger_hi": "पर जिस पर श्रुति का दिल गया… क्या वो कभी उसका हो पाएगा?",
+      "setting": "Sunlit Indian college main gate in morning",
+      "shots": [
+        {
+          "id": "ep1_01_hook",
+          "speaker": "narrator",
+          "characters": ["tejas", "dinesh", "pruthvi"],
+          "dialogue_hi": "कॉलेज के पहले दिन <short pause> सिर्फ़ दो सेकंड लगते हैं… ज़िंदगी बदलने में!",
+          "emotion_style": "punchy relatable Hindi web-series hook with playful warmth",
+          "scene_prompt": "Wide morning vertical anime shot at a sunlit Indian college iron gate surrounded by bougainvillea and leafy banyan trees. Tejas walks in beside Dinesh and Pruthvi with backpacks, bright golden-morning watercolor sky, warm cheerful campus atmosphere",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Tejas, Dinesh, and Pruthvi walking happily through the college gate talking and gesturing, natural blinking, hair swaying slightly in morning breeze, bougainvillea petals drifting slowly, gentle camera push-in."
+        },
+        {
+          "id": "ep1_02_tejas_freeze",
+          "speaker": "tejas",
+          "characters": ["tejas", "radha"],
+          "dialogue_hi": "<gasp> अरे यार… हवा चल रही है क्या? <short pause> मुझे तो बस वो दिख रही है!",
+          "emotion_style": "starstruck breathless shy romantic awe, slightly funny",
+          "scene_prompt": "Dreamy bright morning vertical anime split-focus shot: Radha walks gracefully past blooming pink campus trees with a gentle warm smile and flowing peach dupatta, while Tejas freezes wide-eyed with a rosy anime blush in the foreground, subtle sparkles around Radha",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Radha walking gracefully in slow breeze as her ponytail and peach dupatta sway, giving a soft blink and gentle smile; Tejas frozen blinking fast with widening eyes and deepening blush, tiny pink petals floating across frame."
+        },
+        {
+          "id": "ep1_03_dinesh_tease",
+          "speaker": "dinesh",
+          "characters": ["dinesh", "pruthvi", "tejas"],
+          "dialogue_hi": "<laugh> ओए मजनूं! मुँह तो बंद कर ले, मक्खी घुस जाएगी! पृथ्वी, भाई गया काम से!",
+          "emotion_style": "hilarious loud teasing college wingman tone",
+          "scene_prompt": "Funny lively vertical anime medium shot right beside the college gate: Dinesh waves a hand right in front of stunned blushing Tejas's face laughing hysterically, while Pruthvi smirks coolly beside them with a tiny comic sweat-drop on Tejas's temple",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Dinesh laughing hard and waving his hand in front of Tejas's frozen face, Pruthvi raising an eyebrow with a dry smirk, Tejas blinking nervously trying to hide his red blush, subtle comedic camera bounce."
+        },
+        {
+          "id": "ep1_04_shruti_jay",
+          "speaker": "shruti",
+          "characters": ["shruti", "jay", "sona"],
+          "dialogue_hi": "<short pause> वो… कितना शांत सा है ना, सोना? जैसे कोई फ़िल्म चल रही हो…",
+          "emotion_style": "soft dreamy mesmerized shy young girl tone",
+          "scene_prompt": "Sunlit vertical anime shot on the college courtyard path: Jay walks calmly past holding a notebook with a relaxed friendly smile as morning sunlight filters through neem leaves, while Shruti pauses mid-step gazing at him with bright admiring eyes as Sona notices beside her",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Jay strolling calmly past smiling gently with hair lightly rustling, Shruti blinking softly and smiling shyly watching him walk by, her open brown hair swaying, Sona glancing between Shruti and Jay with a knowing playful smirk."
+        },
+        {
+          "id": "ep1_05_cliff",
+          "speaker": "narrator",
+          "characters": ["shruti", "rohan", "jay"],
+          "dialogue_hi": "पर जिस पर श्रुति का दिल गया… <short pause> क्या वो कभी उसका हो पाएगा? और पीछे खड़ा रोहन…?",
+          "emotion_style": "emotional suspenseful warm Hindi cliffhanger",
+          "scene_prompt": "Emotional vertical anime wide shot from the college steps: Jay walks ahead in warm morning light, Shruti watches him with a soft smile, and a few steps behind in soft blue shadow stands Rohan quietly watching Shruti with gentle longing eyes",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti smiling softly toward Jay in the distance, Rohan blinking slowly with a bittersweet quiet sigh as his shoulders drop gently, soft morning wind ruffling hair and trees, slow emotional camera pull-back."
+        }
+      ]
+    },
+    {
+      "episode": 2,
+      "title_hi": "रोहन की ख़ामोश नज़र",
+      "title_en": "Rohan Ki Khamosh Nazar",
+      "youtube_title": "रोहन की ख़ामोश नज़र | EP 2/10 | College Love Story 💔 #Shorts #HindiAnime #PehliNazar",
+      "youtube_description": "कैंटीन में दोस्ती, मज़ाक और एक ख़ामोश दर्द! श्रुति जय को देखती रही… पर सोना ने रोहन की आँखों में सब पढ़ लिया!\n\n#Shorts #Video #PehliNazar #OneSidedLove #CollegeLoveStory #HindiAnime #2DAnime #Friendship #HindiShorts",
+      "hook_hi": "सबसे बड़ा दर्द वो नहीं जो दिखता है… वो है जो मुस्कुराकर छुपाया जाता है!",
+      "cliffhanger_hi": "सोना ने सच पकड़ लिया है… पर क्या रोहन कभी बोल पाएगा?",
+      "setting": "Bustling Indian college canteen with steel tables and warm morning light",
+      "shots": [
+        {
+          "id": "ep2_01_hook",
+          "speaker": "narrator",
+          "characters": ["rohan", "shruti"],
+          "dialogue_hi": "सबसे बड़ा दर्द वो नहीं जो दिखता है… <short pause> वो है जो मुस्कुराकर छुपाया जाता है!",
+          "emotion_style": "heartfelt intimate Hindi storytelling hook",
+          "scene_prompt": "Warm morning vertical anime shot inside an Indian college canteen: wooden and steel tables, glass chai cups, bustling soft watercolor background. Rohan sits quietly holding a steaming tea cup watching Shruti laugh softly across the table",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti laughing softly brushing hair behind her ear, Rohan smiling gently watching her with soulful eyes and slow blink, thin curls of tea steam rising warmly, gentle slow dolly-in."
+        },
+        {
+          "id": "ep2_02_shruti_jay",
+          "speaker": "shruti",
+          "characters": ["shruti", "jay", "radha"],
+          "dialogue_hi": "जय, <chuckle> एक्स्ट्रा समोसा तो मेरे लिए ही बचा रखा था ना?",
+          "emotion_style": "cheerful bubbly flirting college girl Hindi tone",
+          "scene_prompt": "Bright lively vertical anime medium shot at the canteen table: Shruti leans forward cheerfully smiling at Jay while Radha grins next to her; Jay calmly slides a small plate of hot samosas toward them with a polite friendly grin",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti smiling brightly raising her eyebrows playfully while speaking, Jay nodding politely and smiling calmly as he slides the plate over, Radha giggling softly, warm sunlight streaming through canteen window."
+        },
+        {
+          "id": "ep2_03_rohan_hurt",
+          "speaker": "rohan",
+          "characters": ["rohan", "shruti", "jay"],
+          "dialogue_hi": "<sigh> हाँ… हाँ, वो तो बस ऐसे ही… खुश रहे तो काफ़ी है।",
+          "emotion_style": "quiet tender aching whisper hiding heartbreak",
+          "scene_prompt": "Emotional vertical anime close-up of Rohan sitting at the edge of the canteen table: his dark eyes look down slightly at his tea cup as he forces a gentle small smile while blurred Shruti and Jay laugh softly behind him",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Rohan softly exhaling with a faint bittersweet smile, eyes lowering slowly to his cup, natural blinking, fingers gently tightening around the glass tea cup, subtle soft camera push-in."
+        },
+        {
+          "id": "ep2_04_sona_spots",
+          "speaker": "sona",
+          "characters": ["sona", "rohan"],
+          "dialogue_hi": "<chuckle> ओए रोहन… ये चाय ठंडी हो रही है या नज़रें कहीं और अटकी हैं?",
+          "emotion_style": "sharp teasing perceptive best-friend Hindi tone",
+          "scene_prompt": "Medium vertical anime shot: Sona sits slightly across from Rohan, resting her chin playfully on one hand with sharp observant eyes and a knowing teasing grin as Rohan looks startled with a slight blush",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sona tilting her head sharply with a playful knowing smirk and blinking mischievously, Rohan jumping slightly caught off guard blinking fast and awkwardly glancing away with a faint blush."
+        },
+        {
+          "id": "ep2_05_cliff",
+          "speaker": "narrator",
+          "characters": ["sona", "rohan", "shruti"],
+          "dialogue_hi": "सोना ने सच पकड़ लिया है… <short pause> पर क्या रोहन कभी बोल पाएगा?",
+          "emotion_style": "emotional poignant Hindi cliffhanger",
+          "scene_prompt": "Vertical anime shot of the canteen table as afternoon sun slants through open windows: Sona watches Rohan thoughtfully, Rohan forces a quiet smile hiding his feelings, and Shruti looks happily toward Jay",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Rohan looking down quietly smiling politely, Sona narrowing her eyes thoughtfully in gentle realization, Shruti turning to laugh cheerfully, soft sunlight dust motes floating in air."
+        }
+      ]
+    },
+    {
+      "episode": 3,
+      "title_hi": "तेजस की फ़जीहत",
+      "title_en": "Tejas Ki Fajihat",
+      "youtube_title": "तेजस की फ़जीहत | EP 3/10 | Funny College Crush 😂❤️ #Shorts #HindiAnime #PehliNazar",
+      "youtube_description": "दिनेश और पृथ्वी का मास्टरप्लान = तेजस की पूरी फ़जीहत! राधा के सामने तेजस की ज़ुबान ही फिसल गई!\n\n#Shorts #Video #PehliNazar #FunnyLoveStory #CollegeComedy #HindiAnime #2DAnime #TejasRadha #HindiShorts",
+      "hook_hi": "जब दोस्त लव-गुरु बन जाएं… तो इज़्ज़त का सत्यानाश पक्का है!",
+      "cliffhanger_hi": "तेजस का पहला राउंड तो फ़नी निकल गया… पर अगली बारी श्रुति का दिल टूटने की है!",
+      "setting": "Sunlit Indian college lawn courtyard under big gulmohar tree",
+      "shots": [
+        {
+          "id": "ep3_01_hook",
+          "speaker": "dinesh",
+          "characters": ["dinesh", "pruthvi", "tejas"],
+          "dialogue_hi": "जब दोस्त लव-गुरु बन जाएं… <laugh> तो तेजस भाई की फ़जीहत पक्की है!",
+          "emotion_style": "hyper comedic dramatic Bollywood-friend Hindi tone",
+          "scene_prompt": "Comedy vertical anime shot behind a campus pillar: Dinesh grins wildly rubbing his hands together, Pruthvi points coolly toward Radha reading on a lawn bench, and sweating nervous Tejas tries to back away",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Dinesh excitedly pushing Tejas forward with big mischievous grin, Pruthvi gesturing smoothly with a sarcastic smirk, Tejas shaking his head frantically sweating and blinking nervously."
+        },
+        {
+          "id": "ep3_02_push",
+          "speaker": "pruthvi",
+          "characters": ["pruthvi", "dinesh", "tejas"],
+          "dialogue_hi": "जा भाई… बस ‘हाय’ बोलना है, शादी का कार्ड नहीं माँगना! <chuckle>",
+          "emotion_style": "dry cool sarcastic deadpan witty Hindi tone",
+          "scene_prompt": "Medium vertical anime comedy shot: Pruthvi gives Tejas a light cool pat on the shoulder smiling dryly while Dinesh dramatically wipes an imaginary tear of pride; Tejas clutches his chest panicked",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Pruthvi smirking calmly patting Tejas's back, Dinesh laughing dramatically giving two thumbs up, Tejas gulping nervously adjusting his brown wrist watch with shaky hand."
+        },
+        {
+          "id": "ep3_03_stammer",
+          "speaker": "tejas",
+          "characters": ["tejas", "radha"],
+          "dialogue_hi": "हा-हाय राधा जी! मैं… आपका नाम मौसम है? <gasp> अरे नहीं… मौसम अच्छा… मैं तेजस!",
+          "emotion_style": "hilarious adorably nervous fast stammering Hindi voice",
+          "scene_prompt": "Cute comedic vertical anime shot on the college lawn: bright red-faced Tejas stands rigidly stiff like a salute awkwardly waving at seated Radha, tiny comic sweat-drops flying, while Radha looks up surprised and amused",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Tejas blinking rapidly with huge rosy blush awkwardly gesturing wrong hands while stammering, Radha blinking in cute surprise before a bright amused smile forms on her face, sunlit tree leaves rustling."
+        },
+        {
+          "id": "ep3_04_radha_laugh",
+          "speaker": "radha",
+          "characters": ["radha", "tejas"],
+          "dialogue_hi": "<laugh> हाय तेजस! मौसम वाक़ई बहुत अच्छा है… और तुम काफ़ी फ़नी हो!",
+          "emotion_style": "sweet melodic genuine amused laughter Hindi tone",
+          "scene_prompt": "Warm glowing sunlit vertical anime close-up of Radha laughing warmly covering her mouth slightly with soft peach dupatta fluttering, eyes sparkling kindly toward relieved smiling Tejas",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Radha laughing sweetly tilting her head warmly as loose strands from her ponytail dance in the breeze, Tejas's panic melting into a shy happy relieved grin, pink petals drifting softly."
+        },
+        {
+          "id": "ep3_05_cliff",
+          "speaker": "narrator",
+          "characters": ["dinesh", "pruthvi", "tejas", "radha"],
+          "dialogue_hi": "यहाँ तो दोस्ती शुरू हो गई… <short pause> पर दूसरी तरफ़, श्रुति के लिए एक कॉल सब बदलने वाला था!",
+          "emotion_style": "playful shift into intriguing emotional Hindi cliffhanger",
+          "scene_prompt": "Wide cheerful campus vertical anime shot: Tejas and Radha smile shyly talking by the lawn bench while Dinesh and Pruthvi high-five dramatically behind a bush; golden sunlight transitions softly toward the quiet corridor ahead",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Dinesh and Pruthvi cheering and high-fiving playfully behind the bush, Tejas nervously smiling rubbing the back of his neck while Radha laughs kindly, slow gentle camera pull-back."
+        }
+      ]
+    },
+    {
+      "episode": 4,
+      "title_hi": "नोट्स और एक कॉल",
+      "title_en": "Notes Aur Ek Call",
+      "youtube_title": "नोट्स और एक कॉल | EP 4/10 | Twist Alert! 😳💔 #Shorts #HindiAnime #PehliNazar",
+      "youtube_description": "श्रुति ने बस नोट्स माँगे थे… तभी जय का फ़ोन बजा और स्क्रीन पर लिखा था: 'प्रिया ❤️'! क्या हुआ आगे?\n\n#Shorts #Video #PehliNazar #HeartbreakTwist #CollegeLoveStory #HindiAnime #2DAnime #HindiShorts",
+      "hook_hi": "कभी-कभी एक छोटी सी रिंगटोन… सारे ख़्वाब तोड़ देती है!",
+      "cliffhanger_hi": "कौन थी वो प्रिया? और जब श्रुति उसे सच में देखेगी… तब क्या होगा?",
+      "setting": "Quiet sunlit college library hallway with tall arched windows",
+      "shots": [
+        {
+          "id": "ep4_01_hook",
+          "speaker": "narrator",
+          "characters": ["shruti", "jay"],
+          "dialogue_hi": "कभी-कभी एक छोटी सी रिंगटोन… <short pause> सारे ख़्वाब तोड़ देती है!",
+          "emotion_style": "tense bittersweet emotional Hindi hook",
+          "scene_prompt": "Soft sunlit vertical anime shot in a quiet Indian college library hallway with arched windows and wooden bookshelves: Shruti happily hands her open notebook beside Jay holding a crisp stack of handwritten notes",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti smiling warmly brushing her open hair back, Jay smiling politely opening his notes, bright afternoon dust particles floating softly through tall arches, slow camera push-in."
+        },
+        {
+          "id": "ep4_02_borrow",
+          "speaker": "shruti",
+          "characters": ["shruti", "jay"],
+          "dialogue_hi": "थैंक यू सो मच, जय! <chuckle> कल कॉफ़ी मेरी तरफ़ से, पक्का?",
+          "emotion_style": "hopeful sweet shy warm young girl Hindi tone",
+          "scene_prompt": "Medium vertical anime shot: Shruti hugs the notebook close with hopeful sparkling eyes and a faint rosy blush, smiling earnestly at Jay; Jay pauses kindly looking friendly and relaxed",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti blinking happily clutching the notes to her chest with a hopeful shy grin, Jay smiling politely slightly tilting his head about to reply."
+        },
+        {
+          "id": "ep4_03_phone_rings",
+          "speaker": "jay",
+          "characters": ["jay", "shruti"],
+          "dialogue_hi": "ओह, एक सेकंड श्रुति… <chuckle> मेरी गर्लफ्रेंड प्रिया का कॉल है!",
+          "emotion_style": "genuinely happy warm innocent Hindi tone unaware of her feelings",
+          "scene_prompt": "Sharp emotional vertical anime medium shot: Jay pulls out his ringing phone lighting up with a soft warm glow and smiles genuinely affectionately while answering; Shruti's smile suddenly freezes in shock with wide stunned anime eyes",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Jay's face lighting up with a warm affectionate grin as he raises the phone to his ear and steps gently aside; Shruti's happy smile drops abruptly into quiet stunned stillness, sharp slow blink."
+        },
+        {
+          "id": "ep4_04_priya_split",
+          "speaker": "priya",
+          "characters": ["priya", "jay"],
+          "dialogue_hi": "<laugh> हेलो जय! गेट के पास आ रही हूँ… मेरी फेवरिट चाय लाए हो ना?",
+          "emotion_style": "sweet cheerful affectionate girlfriend voice over phone",
+          "scene_prompt": "Warm split vertical anime moment: pastel mint-green kurta Priya walks cheerfully smiling with her phone at her ear along a sunlit avenue, opposite Jay smiling fondly stepping toward the corridor archway",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Priya laughing happily waving lightly while walking, her neat black hair swaying softly; Jay smiling warmly nodding into his phone."
+        },
+        {
+          "id": "ep4_05_cliff",
+          "speaker": "narrator",
+          "characters": ["shruti", "jay"],
+          "dialogue_hi": "‘गर्लफ्रेंड’… बस एक लफ़्ज़। <short pause> और जब श्रुति प्रिया को सामने देखेगी… तब क्या होगा?",
+          "emotion_style": "deep quiet heartbreaking Hindi cliffhanger",
+          "scene_prompt": "Poignant vertical anime wide shot down the arched hallway: Jay stands warmly speaking on the phone in golden light ahead, while Shruti stands motionless clutching the notebook against her chest in cool blue shadow",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti looking down softly blinking back emotion as her grip tightens subtly on the notebook, quiet breeze moving a strand of her dark brown hair, slow bittersweet camera pull-back."
+        }
+      ]
+    },
+    {
+      "episode": 5,
+      "title_hi": "सच और टूटा दिल",
+      "title_en": "Sach Aur Toota Dil",
+      "youtube_title": "सच और टूटा दिल | EP 5/10 | Emotional Heartbreak 🌧️💔 #Shorts #HindiAnime #PehliNazar",
+      "youtube_description": "पहली बारिश के साथ ही श्रुति का पहला दिल टूट गया… जब उसने जय और प्रिया को साथ हँसते देखा!\n\n#Shorts #Video #PehliNazar #BrokenHeart #MonsoonFeels #HindiAnime #2DAnime #CollegeLoveStory #EmotionalShorts",
+      "hook_hi": "जब जिसे चाहा हो वो किसी और के साथ मुस्कुरा रहा हो… तो शब्द ख़त्म हो जाते हैं!",
+      "cliffhanger_hi": "आसमान भी रो पड़ा… पर उस बारिश में अकेली खड़ी श्रुति के पास कौन आएगा?",
+      "setting": "Cloudy overcast college corridor overlooking wet campus lawn as monsoon rain begins",
+      "shots": [
+        {
+          "id": "ep5_01_hook",
+          "speaker": "narrator",
+          "characters": ["shruti"],
+          "dialogue_hi": "जब जिसे चाहा हो वो किसी और के साथ मुस्कुरा रहा हो… <short pause> तो शब्द ख़त्म हो जाते हैं!",
+          "emotion_style": "deeply moving melancholic Hindi narration hook",
+          "scene_prompt": "Moody cool-blue vertical anime shot of Shruti standing silently beside an arched college corridor pillar, looking out over the overcast campus courtyard as first monsoon rain clouds darken the watercolor sky",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti blinking slowly with quiet sadness, monsoon breeze blowing strands of her dark brown hair across her cheek, dark clouds drifting gently behind campus trees, slow push-in."
+        },
+        {
+          "id": "ep5_02_jay_priya",
+          "speaker": "priya",
+          "characters": ["jay", "priya"],
+          "dialogue_hi": "<laugh> अरे जय, तुम हमेशा इतना अच्छा सरप्राइज़ कैसे देते हो!",
+          "emotion_style": "sweet joyful loving genuine girlfriend Hindi tone",
+          "scene_prompt": "Warm contrasting vertical anime shot across the courtyard: Jay smiling affectionately hands Priya a steaming cup of chai under the veranda awning as gentle raindrops start falling around them; pastel mint kurta and sky-blue overshirt matching harmoniously",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Priya laughing warmly holding the chai cup with both hands, Jay smiling fondly brushing rain off her sleeve, soft monsoon raindrops starting to streak gently past the veranda."
+        },
+        {
+          "id": "ep5_03_shruti_tears",
+          "speaker": "shruti",
+          "characters": ["shruti"],
+          "dialogue_hi": "<sigh> पागल थी मैं… <short pause> उसने तो कभी कुछ कहा ही नहीं था।",
+          "emotion_style": "soft fragile heartbroken trembling whisper Hindi voice",
+          "scene_prompt": "Emotional vertical anime close-up of Shruti in cool grey-blue corridor light: glossy anime eyes brimming with unshed tears, small faint sorrowful smile trying to stay brave, brown sling bag resting gently on her shoulder",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti blinking gently as a single tiny tear gleams in her eye, soft shaky exhale, her chin tilting down quietly, faint falling raindrops outside reflecting soft blue light on her face."
+        },
+        {
+          "id": "ep5_04_rain_starts",
+          "speaker": "radha",
+          "characters": ["radha", "sona", "shruti"],
+          "dialogue_hi": "श्रुति… चल ना, बारिश तेज़ हो गई है। <short pause> हम साथ हैं तेरे।",
+          "emotion_style": "tender comforting best-friend warmth Hindi tone",
+          "scene_prompt": "Compassionate vertical anime medium shot: Radha and Sona stand softly behind Shruti in the shadowed rainy corridor, Radha reaching gently toward Shruti's shoulder with warm caring eyes while rain pours outside",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Radha placing a comforting gentle hand on Shruti's shoulder, Sona softening her expression into quiet empathy, rain pouring heavier outside with splashing puddles on the courtyard."
+        },
+        {
+          "id": "ep5_05_cliff",
+          "speaker": "narrator",
+          "characters": ["shruti", "rohan"],
+          "dialogue_hi": "आसमान भी रो पड़ा… <short pause> पर उस बारिश में अकेली खड़ी श्रुति के पास… अब कौन आएगा?",
+          "emotion_style": "soft emotional hopeful-sad Hindi cliffhanger",
+          "scene_prompt": "Wide rainy twilight vertical anime shot: Shruti stands quietly at the edge of the wet campus steps looking into falling rain, and far behind inside the doorway stands Rohan holding a dark umbrella ready to step out",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti staring gently into falling rain with hair swaying slightly in cool wind, Rohan gripping the umbrella handle taking one quiet determined step forward, rain streaks falling steadily."
+        }
+      ]
+    },
+    {
+      "episode": 6,
+      "title_hi": "बारिश वाली छतरी (रोहन का साथ)",
+      "title_en": "Baarish Wali Chhatri",
+      "youtube_title": "बारिश वाली छतरी ❤️🌧️ | EP 6/10 | Rohan's Silent Love #Shorts #HindiAnime #PehliNazar",
+      "youtube_description": "भीगते हुए भी वो ख़ामोशी से श्रुति के ऊपर छतरी पकड़े रहा… असली प्यार आवाज़ नहीं करता!\n\n#Shorts #Video #PehliNazar #RohanShruti #UmbrellaScene #HindiAnime #2DAnime #CollegeLoveStory #PureLove",
+      "hook_hi": "असली मोहब्बत शोर नहीं करती… बस ख़ामोशी से आपका कंधा सूखा रखती है!",
+      "cliffhanger_hi": "श्रुति ने अभी भी नहीं देखा… पर रोहन का भीगा हुआ कंधा बहुत कुछ कह गया!",
+      "setting": "Heavy monsoon rain on wet college road under glowing warm yellow streetlamp",
+      "shots": [
+        {
+          "id": "ep6_01_hook",
+          "speaker": "narrator",
+          "characters": ["shruti", "rohan"],
+          "dialogue_hi": "असली मोहब्बत शोर नहीं करती… <short pause> बस ख़ामोशी से आपको बारिश से बचाती है!",
+          "emotion_style": "poetic deeply romantic warm Hindi hook",
+          "scene_prompt": "Iconic vertical anime rainy night-dusk shot under a warm amber campus streetlamp: Shruti stands quietly in her cream-mustard kurti looking slightly down; Rohan in his maroon hoodie steps quietly beside her opening a dark umbrella over her head",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Rohan softly stepping beside Shruti and holding the umbrella smoothly over her, Shruti blinking surprised looking gently upward, rain splashing off the umbrella surface, rippling amber puddles below."
+        },
+        {
+          "id": "ep6_02_silent_care",
+          "speaker": "shruti",
+          "characters": ["shruti", "rohan"],
+          "dialogue_hi": "रोहन… तुम खुद भीग रहे हो! छतरी बीच में रखो ना…",
+          "emotion_style": "soft touched surprised gentle caring Hindi tone",
+          "scene_prompt": "Closer side-angle vertical anime shot under the single dark umbrella: Rohan subtly tilts the umbrella almost completely over Shruti, letting his own maroon hoodie shoulder get visibly wet in heavy monsoon rain as warm lamp glow traces their faces",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti glancing sideways noticing his wet shoulder with touched worried eyes, Rohan blinking calmly offering a soft reassuring gentle smile as raindrops drip down his wet hair and maroon shoulder."
+        },
+        {
+          "id": "ep6_03_rohan_line",
+          "speaker": "rohan",
+          "characters": ["rohan", "shruti"],
+          "dialogue_hi": "<chuckle> मुझे बारिश से फ़र्क़ नहीं पड़ता, श्रुति… बस तुम आज और मत भीगो।",
+          "emotion_style": "tender deeply heartfelt soft warm Hindi voice",
+          "scene_prompt": "Emotional glowing vertical anime close-up of Rohan looking kindly at Shruti with soulful gentle eyes and quiet warmth, tiny amber lamp reflection gleaming in his eyes as cool monsoon rain falls right behind him",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Rohan giving a tiny warm tender smile blinking softly, hair slightly damp moving lightly in cool breeze, Shruti looking straight into his eyes feeling unexpected warmth for the first time."
+        },
+        {
+          "id": "ep6_04_quiet_walk",
+          "speaker": "shruti",
+          "characters": ["shruti", "rohan"],
+          "dialogue_hi": "<short pause> थैंक यू, रोहन… तुम हमेशा इतने अच्छे क्यों होते हो?",
+          "emotion_style": "soft vulnerable grateful gently awakening Hindi tone",
+          "scene_prompt": "Warm intimate vertical anime rear-three-quarter wide shot: Shruti and Rohan walk slowly side-by-side under the umbrella along the wet tree-lined campus lane reflecting warm yellow lanterns and deep midnight-blue rain",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti glancing up softly smiling a faint grateful smile walking close beside Rohan, Rohan glancing ahead keeping the umbrella firmly tilted over her, puddles rippling as their footsteps move slowly."
+        },
+        {
+          "id": "ep6_05_cliff",
+          "speaker": "narrator",
+          "characters": ["rohan", "shruti"],
+          "dialogue_hi": "वो एक भीगा कंधा… <short pause> क्या श्रुति के दिल की पहली दस्तक बन पाएगा?",
+          "emotion_style": "magical romantic hopeful Hindi cliffhanger",
+          "scene_prompt": "Poetic vertical anime close-up focusing gently on Rohan's rain-darkened maroon hoodie shoulder next to Shruti's completely dry cream-mustard kurti sleeve as soft golden fireflies appear faintly in misty evening air",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: subtle natural breathing motion as both stand closely under the umbrella, gentle raindrops falling steadily around the amber streetlamp halo, slow serene camera pull-back."
+        }
+      ]
+    },
+    {
+      "episode": 7,
+      "title_hi": "तेजस–राधा और गरम चाय",
+      "title_en": "Tejas-Radha Aur Garam Chai",
+      "youtube_title": "तेजस–राधा और गरम चाय ☕❤️ | EP 7/10 | Cute Rainy Canteen #Shorts #HindiAnime #PehliNazar",
+      "youtube_description": "बारिश ने सबको कैंटीन में रोक दिया… और तेजस की एक कप चाय ने राधा का दिल जीत लिया!\n\n#Shorts #Video #PehliNazar #TejasRadha #ChaiLove #HindiAnime #2DAnime #CollegeComedy #CuteRomance",
+      "hook_hi": "बारिश, गरम चाय, और क्रश सामने हो… तो शायरी नहीं, सीधा दिल फिसलता है!",
+      "cliffhanger_hi": "तेजस–राधा की कहानी तो प्यारी हो चली… पर अब सोना श्रुति को सबसे बड़ा सच दिखाने वाली है!",
+      "setting": "Cozy rain-framed college canteen veranda with warm yellow hanging bulbs",
+      "shots": [
+        {
+          "id": "ep7_01_hook",
+          "speaker": "narrator",
+          "characters": ["tejas", "radha"],
+          "dialogue_hi": "बारिश, गरम चाय, और क्रश सामने हो… <chuckle> तो सीधा दिल फिसलता है!",
+          "emotion_style": "cozy playful romantic Hindi storytelling hook",
+          "scene_prompt": "Warm cozy vertical anime shot inside the rainy college canteen veranda: glowing amber hanging bulbs contrast cool blue monsoon rain outside. Tejas shyly carries two steaming glass cutting-chai cups toward Radha seated by the railing",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Tejas walking carefully smiling nervously holding two warm glass chai cups, steam curling upward, Radha glancing over blinking happily with a warm welcoming smile, rain falling softly outside."
+        },
+        {
+          "id": "ep7_02_chai_offer",
+          "speaker": "tejas",
+          "characters": ["tejas", "radha"],
+          "dialogue_hi": "राधा… अदरक वाली चाय, बिना ज़्यादा चीनी… <short pause> पर फ़ीलिंग्स काफ़ी मीठी हैं!",
+          "emotion_style": "sweet shy brave charming romantic Hindi tone",
+          "scene_prompt": "Cute warm vertical anime medium shot: Tejas nervously hands one steaming glass cup to Radha flashing an earnest rosy-cheeked smile; Radha catches the sweet line with sparkling delighted eyes and faint pink blush",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Tejas gently placing the cup near her scratching the back of his head shyly grinning, Radha blinking brightly bursting into a soft shy smile with rosy blush."
+        },
+        {
+          "id": "ep7_03_squad_tease",
+          "speaker": "dinesh",
+          "characters": ["dinesh", "pruthvi", "sona"],
+          "dialogue_hi": "<laugh> ओए होए! कवि तेजस जी को नोबेल प्राइज़ दो कोई!",
+          "emotion_style": "hilarious loud teasing group comedy Hindi tone",
+          "scene_prompt": "Funny vertical anime shot at the neighboring canteen table: Dinesh pretends to wipe dramatic tears clapping wildly, Pruthvi holds up a cardboard menu like a trophy smirking, and Sona laughs covering her mouth",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Dinesh applauding dramatically laughing out loud, Pruthvi nodding coolly with sarcastic smirk lifting the menu card, Sona giggling playfully leaning toward the table."
+        },
+        {
+          "id": "ep7_04_radha_sweet",
+          "speaker": "radha",
+          "characters": ["radha", "tejas"],
+          "dialogue_hi": "<chuckle> इन्हें बोलने दो, तेजस… तुम्हारी चाय वाक़ई बहुत अच्छी है।",
+          "emotion_style": "gentle warm affectionate sweet Hindi voice",
+          "scene_prompt": "Sweet glowing vertical anime close-up of Radha sipping warm chai gently looking across at Tejas with soft trusting eyes and genuine warm smile, golden bulb reflection illuminating her peach kurti",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Radha lowering the glass cup softly flashing a warm genuine smile with gentle eye blink, Tejas smiling happily glowing softly, drifting steam and rain streaks outside."
+        },
+        {
+          "id": "ep7_05_cliff",
+          "speaker": "narrator",
+          "characters": ["sona", "shruti", "rohan"],
+          "dialogue_hi": "इधर प्यार खिल उठा… <short pause> पर अगले पल, सोना श्रुति को वो सच दिखाने वाली थी जो उसने कभी नहीं देखा!",
+          "emotion_style": "warm intrigue building into emotional cliffhanger",
+          "scene_prompt": "Vertical anime shot at the corner of the canteen: Rohan quietly puts his spare dry handkerchief beside Shruti's bag without interrupting; Sona watches intently ready to speak to Shruti",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Rohan gently placing the folded handkerchief and stepping back smiling politely, Sona narrowing her eyes determinedly turning toward Shruti, soft rainy amber evening light."
+        }
+      ]
+    },
+    {
+      "episode": 8,
+      "title_hi": "सोना का आइना",
+      "title_en": "Sona Ka Aaina",
+      "youtube_title": "सोना का आइना | EP 8/10 | Sach Jo Dil Chhu Jaye 💔✨ #Shorts #HindiAnime #PehliNazar",
+      "youtube_description": "'जिसके पीछे भाग रही थी वो तेरा था ही नहीं… पर जो ख़ामोशी से तेरे पीछे खड़ा था, उसे तूने देखा ही नहीं!'\n\n#Shorts #Video #PehliNazar #DeepLines #HindiQuote #CollegeLoveStory #HindiAnime #2DAnime #Friendship",
+      "hook_hi": "कभी-कभी सबसे सच्ची बात… सबसे प्यारा दोस्त कड़वे ढंग से कह जाता है!",
+      "cliffhanger_hi": "श्रुति की आँखें खुल गईं… पर क्या वो सच जानने के लिए तैयार थी?",
+      "setting": "Quiet golden-post-rain college terrace overlooking wet green campus trees",
+      "shots": [
+        {
+          "id": "ep8_01_hook",
+          "speaker": "narrator",
+          "characters": ["shruti", "sona", "radha"],
+          "dialogue_hi": "कभी-कभी सबसे सच्ची बात… <short pause> सबसे क़रीबी दोस्त कह जाता है!",
+          "emotion_style": "calm intense heartfelt Hindi hook",
+          "scene_prompt": "Post-rain golden-blue twilight vertical anime shot on a quiet Indian college terrace: Shruti leans quietly on the wet stone parapet looking thoughtful while Sona and Radha stand right beside her against a watercolor clearing sky",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti breathing softly looking thoughtfully at distant trees, Sona stepping slightly closer with sincere gentle eyes, breeze swaying hair and Radha's dupatta gently."
+        },
+        {
+          "id": "ep8_02_sona_truth",
+          "speaker": "sona",
+          "characters": ["sona", "shruti"],
+          "dialogue_hi": "श्रुति… जिसके पीछे भाग रही थी वो तेरा था ही नहीं… <short pause> पर जो ख़ामोशी से तेरे पीछे खड़ा था, उसे तूने देखा ही नहीं!",
+          "emotion_style": "powerful deeply emotional honest gentle-firm Hindi delivery",
+          "scene_prompt": "Expressive dramatic vertical anime close-up of Sona looking straight into Shruti's eyes with heartfelt earnest sincerity—no teasing now, pure protective friendship—warm golden clearing-sky light outlining her face",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sona speaking earnestly leaning slightly forward with compassionate steady eyes and gentle blink, Shruti's eyes widening softly in quiet stunned realization."
+        },
+        {
+          "id": "ep8_03_radha_gentle",
+          "speaker": "radha",
+          "characters": ["radha", "shruti"],
+          "dialogue_hi": "रोहन को याद कर… <short pause> बारिश में किसका कंधा भीगा था? किसने तुझे हर बार बिना कुछ माँगे संभाला?",
+          "emotion_style": "soft comforting tender wise best-friend Hindi voice",
+          "scene_prompt": "Gentle vertical anime medium shot: Radha holds Shruti's hand warmly smiling kindly as twilight golden clouds reflect faintly in wet terrace puddles",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Radha squeezing Shruti's hand warmly with gentle encouraging nod and soft eye blink, Shruti lowering her gaze remembering softly."
+        },
+        {
+          "id": "ep8_04_shruti_realize",
+          "speaker": "shruti",
+          "characters": ["shruti"],
+          "dialogue_hi": "<gasp> रोहन… <short pause> क्या सच में…?",
+          "emotion_style": "breathless stunned tender emotional awakening Hindi voice",
+          "scene_prompt": "Emotional glowing vertical anime close-up of Shruti looking upward toward the clearing golden-peach horizon, wide shining dark brown anime eyes filled with sudden heartfelt realization and gentle warmth",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti gasping softly blinking rapidly as warm gentle emotion fills her eyes, subtle pink glow rising on her cheeks, open dark brown hair fluttering softly in golden wind."
+        },
+        {
+          "id": "ep8_05_cliff",
+          "speaker": "narrator",
+          "characters": ["dinesh", "pruthvi", "shruti"],
+          "dialogue_hi": "सवाल तो दिल में आ गया… <short pause> पर असली राज़ अब दिनेश और पृथ्वी के मुँह से फिसलने वाला था!",
+          "emotion_style": "warm emotional intrigue cliffhanger Hindi narration",
+          "scene_prompt": "Dynamic vertical anime shot looking down from the terrace stairs: Shruti gazes thoughtfully while below near the courtyard arch Dinesh and Pruthvi are whispering dramatically waving their hands",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Dinesh accidentally gesturing loudly while Pruthvi tries to hush him comically, Shruti turning toward the stairs with curious wide eyes, golden twilight breeze blowing."
+        }
+      ]
+    },
+    {
+      "episode": 9,
+      "title_hi": "रोहन का राज़",
+      "title_en": "Rohan Ka Raaz",
+      "youtube_title": "रोहन का राज़ | EP 9/10 | Sach Bahar Aa Gaya! 😭❤️ #Shorts #HindiAnime #PehliNazar",
+      "youtube_description": "दिनेश और पृथ्वी की एक ग़लती से रोहन का सबसे बड़ा राज़ खुल गया… वो कितने समय से श्रुति से प्यार करता था!\n\n#Shorts #Video #PehliNazar #TrueLove #RohanShruti #CollegeLoveStory #HindiAnime #2DAnime #EmotionalShorts",
+      "hook_hi": "कुछ राज़ इसलिए ख़ूबसूरत होते हैं… क्योंकि कोई उन्हें अपनी ख़ुशी से ऊपर रखता है!",
+      "cliffhanger_hi": "अब श्रुति सब जानती है… पर क्या कल के फेस्ट में वो रोहन से कह पाएगी अपने दिल की बात?",
+      "setting": "Warm afternoon college corridor lined with marigold fest decorations",
+      "shots": [
+        {
+          "id": "ep9_01_hook",
+          "speaker": "narrator",
+          "characters": ["rohan", "shruti"],
+          "dialogue_hi": "कुछ राज़ इसलिए अनमोल होते हैं… <short pause> क्योंकि कोई अपनी ख़ुशी से ज़्यादा तुम्हारी परवाह करता है!",
+          "emotion_style": "deeply moving tender Hindi hook",
+          "scene_prompt": "Warm late-afternoon vertical anime shot in a college courtyard strung with golden marigold fest garlands: Shruti walks holding her books pausing behind a pillar as she overhears Dinesh and Pruthvi speaking warmly",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti stopping quietly behind the pillar blinking curiously leaning subtly forward, marigold garlands swaying gently in warm fest breeze, soft golden light."
+        },
+        {
+          "id": "ep9_02_dinesh_slip",
+          "speaker": "dinesh",
+          "characters": ["dinesh", "pruthvi"],
+          "dialogue_hi": "अरे पृथ्वी, <sigh> रोहन पागल है क्या? पहले सेमेस्टर से श्रुति के लिए वो सारे नोट्स, वो छतरी… पर कभी कुछ नहीं बोला!",
+          "emotion_style": "emotional exasperated funny loyal friend Hindi tone",
+          "scene_prompt": "Funny-yet-heartfelt vertical anime medium shot: Dinesh throws his hands up helplessly looking sincerely sad for his best friend Rohan; Pruthvi adjusts his collar looking genuinely soft and serious for once",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Dinesh gesturing passionately blinking seriously behind his glasses, Pruthvi sighing softly shaking his head with genuine loyal warmth, marigold petals floating gently."
+        },
+        {
+          "id": "ep9_03_pruthvi_truth",
+          "speaker": "pruthvi",
+          "characters": ["pruthvi", "dinesh"],
+          "dialogue_hi": "बोला क्यों नहीं? क्योंकि वो कहता था… <short pause> ‘अगर जय को देखकर वो खुश है, तो मेरा दर्द मायने नहीं रखता।’",
+          "emotion_style": "deeply sincere soft emotional restrained male Hindi tone",
+          "scene_prompt": "Moving vertical anime close-up of Pruthvi dropping his sarcastic smirk completely, eyes soft and deeply respectful of Rohan's selfless friendship as golden sunlight warms the corridor",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Pruthvi speaking softly lowering his eyes slightly with genuine emotional warmth and slow blink, Dinesh nodding quietly beside him."
+        },
+        {
+          "id": "ep9_04_shruti_overhears",
+          "speaker": "shruti",
+          "characters": ["shruti"],
+          "dialogue_hi": "<gasp> रोहन… तुमने इतना सब… <sigh> मेरे लिए, बिना एक शब्द कहे…?",
+          "emotion_style": "overwhelmed tearful deeply touched loving Hindi voice",
+          "scene_prompt": "Heart-touching vertical anime close-up of Shruti leaning gently against the painted corridor pillar, hand lightly over her heart, glossy shining eyes overflowing with tender tears and soft warm smile of love",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti gently placing her hand on her heart blinking as warm happy tears glisten in her eyes, soft exhale, open brown hair drifting in golden fest breeze."
+        },
+        {
+          "id": "ep9_05_cliff",
+          "speaker": "narrator",
+          "characters": ["shruti", "rohan"],
+          "dialogue_hi": "अब श्रुति सब जानती है… <short pause> कल शाम कॉलेज फेस्ट की छत पर… दिल की आख़िरी बात होगी!",
+          "emotion_style": "soaring warm romantic finale-setup cliffhanger Hindi tone",
+          "scene_prompt": "Cinematic-free pure flat-2D sunset vertical anime shot: Shruti stands looking toward the rooftop stairs glowing with hanging golden fest fairy lights while distant Rohan helps tie bright orange marigold streamers alone",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti stepping forward decisively with a soft hopeful tearful smile, Rohan pausing gently lifting his gaze toward the glowing sky, golden dusk petals drifting."
+        }
+      ]
+    },
+    {
+      "episode": 10,
+      "title_hi": "दिल की बात (Finale)",
+      "title_en": "Dil Ki Baat (Finale)",
+      "youtube_title": "दिल की बात (FINALE) | EP 10/10 | पहली नज़र आख़िरी नज़र ❤️✨ #Shorts #HindiAnime #PehliNazar",
+      "youtube_description": "गोल्डन आवर कॉलेज फेस्ट की छत… तेजस–राधा की प्यारी मुस्कान, जय–प्रिया की ख़ुशी, और श्रुति का रोहन के नाम सबसे ख़ूबसूरत इक़रार!\n'पहली नज़र शायद ग़लत थी… पर मेरी आख़िरी नज़र तुम ही हो!'\n\n#Shorts #Video #PehliNazar #Finale #CollegeLoveStory #HindiAnime #2DAnime #HappyEnding #LoveConfession",
+      "hook_hi": "कभी-कभी ग़लत रास्ते… आपको सबसे सही इंसान तक ले जाते हैं!",
+      "cliffhanger_hi": "पहली नज़र शायद ग़लत थी… पर मेरी आख़िरी नज़र तुम ही हो! (The End ❤️)",
+      "setting": "Golden-hour college fest rooftop glowing with fairy lights and marigold garlands",
+      "shots": [
+        {
+          "id": "ep10_01_hook",
+          "speaker": "narrator",
+          "characters": ["tejas", "radha", "jay", "priya"],
+          "dialogue_hi": "कभी-कभी ग़लत रास्ते… <short pause> आपको सबसे सही इंसान तक ले जाते हैं!",
+          "emotion_style": "warm joyful uplifting romantic finale Hindi hook",
+          "scene_prompt": "Magical golden-hour flat 2D anime wide shot on a glowing Indian college fest rooftop draped in warm amber fairy lights and marigold garlands against an orange-rose watercolor sunset sky; joyful silhouettes and soft festive lanterns below",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: golden fairy lights softly twinkling, marigold garlands swaying in warm evening breeze, glowing tiny golden fireflies floating gently upward over happy college fest rooftop."
+        },
+        {
+          "id": "ep10_02_happy_pairs",
+          "speaker": "tejas",
+          "characters": ["tejas", "radha", "jay", "priya"],
+          "dialogue_hi": "<laugh> राधा… देख, आज मौसम सच में अच्छा है! और मैं ज़्यादा नहीं अटका!",
+          "emotion_style": "sweet joyful proud adorable romantic Hindi voice",
+          "scene_prompt": "Heartwarming vertical anime medium shot on the fairy-lit rooftop: Tejas grins happily beside blushing smiling Radha while slightly further back Jay smiles peacefully holding Priya's hand under warm sunset lights",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Tejas grinning proudly blinking joyfully, Radha laughing sweetly resting her hand softly beside his; in the background Jay and Priya smiling happily nodding at each other."
+        },
+        {
+          "id": "ep10_03_squad_cheer",
+          "speaker": "sona",
+          "characters": ["sona", "dinesh", "pruthvi"],
+          "dialogue_hi": "<chuckle> फाइनली! चलो भाई… अब शो शुरू होने वाला है!",
+          "emotion_style": "playful triumphant warm best-friend Hindi tone",
+          "scene_prompt": "Cheerful vertical anime shot by the rooftop parapet: Sona gives a triumphant wink, Dinesh dramatically pumps his fist smiling wildly, and Pruthvi lifts his chai cup in a cool smiling toast",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sona winking playfully grinning warmly, Dinesh raising both arms cheering happily, Pruthvi smirking proudly lifting his cup gently in a toast."
+        },
+        {
+          "id": "ep10_04_confession",
+          "speaker": "shruti",
+          "characters": ["shruti", "rohan"],
+          "dialogue_hi": "रोहन… <short pause> पहली नज़र शायद ग़लत थी… पर मेरी आख़िरी नज़र… <chuckle> तुम ही हो!",
+          "emotion_style": "deeply emotional joyful trembling tender love confession Hindi voice",
+          "scene_prompt": "Unforgettable golden-hour vertical anime medium close-up: Shruti steps right up to surprised soulful Rohan on the fairy-lit rooftop, gently taking his hand in both of hers with glowing happy tear-filled eyes and a radiant loving smile",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Shruti softly holding Rohan's hand blinking tenderly with radiant loving smile and subtle rosy blush, Rohan's stunned quiet eyes melting into deeply moved joyful disbelief, hair and clothes swaying in warm sunset breeze."
+        },
+        {
+          "id": "ep10_05_rohan_finale",
+          "speaker": "rohan",
+          "characters": ["rohan", "shruti"],
+          "dialogue_hi": "<sigh> मैंने बस तुम्हारी ख़ुशी माँगी थी, श्रुति… <chuckle> और आज तुम मेरी बन गईं।",
+          "emotion_style": "soft ecstatic deeply moved quiet happy Hindi love voice",
+          "scene_prompt": "Iconic romantic finale vertical anime wide shot on the glowing rooftop at twilight-gold: Rohan holds Shruti's hand gently close under a glowing canopy of amber fairy lights and marigold strings, both smiling warmly into each other's eyes while pink petals and golden fireflies rise into the warm painted sky",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Rohan gently interlocking his fingers with Shruti's flashing his happiest warmest smile, Shruti leaning softly smiling brightly back, golden fireflies and petals drifting upward, slow serene pull-back with warm fade-out."
+        }
+      ]
+    }
+  ]
+}

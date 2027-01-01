@@ -1,0 +1,883 @@
+#!/usr/bin/env python3
+"""
+Standalone 10-episode Hindi flat-2D anime College Love Story generator ("पहली नज़र" / Pehli Nazar).
+
+STRICT ISOLATION:
+- Zero imports from src/, horror_video_gen.py, or series/song_reels/.
+- Reads/writes ONLY series/college_love/.
+
+Modes:
+- --generate-refs [--only-chars a,b] [--force-refs]
+    Generates permanent 3:4 flat-2D anime reference portraits in series/college_love/assets/references/.
+- Episode mode (default, reads next_episode from state_college_love.json; or --episode N):
+    1. Synthesizes expressive Hindi dialogue WAVs via gemini-3.8-flash-tts (24 kHz mono).
+    2. Generates flat-2D anime keyframes per shot using locked character descriptions from characters.json.
+    3. Animates EVERY shot via Agnes AI I2V (agnes-video-2.5-flash, 3:4 -> 1080x1920 9:16 24fps).
+       NO silent fallback to flat zoomed static images!
+    4. Clean FFmpeg assembly (mute clip audio, 0.25s pauses, 48kHz stereo loudnorm, optional BGM,
+       burned Devanagari Hindi subtitles, H.264 yuv420p, AAC 192k, +faststart).
+    5. Uploads to YouTube via YT_TOKEN_JSON (unless --skip-upload) and advances state_college_love.json.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import datetime as dt
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import urllib.parse
+import wave
+from pathlib import Path
+from typing import Any
+
+import requests
+from PIL import Image, ImageDraw, ImageFont
+
+SERIES_DIR = Path(__file__).resolve().parent
+CHARS_FILE = SERIES_DIR / "characters.json"
+EPISODES_FILE = SERIES_DIR / "episodes_plan.json"
+STATE_FILE = SERIES_DIR / "state_college_love.json"
+ASSETS_DIR = SERIES_DIR / "assets"
+REFS_DIR = ASSETS_DIR / "references"
+BGM_DIR = ASSETS_DIR / "bgm"
+OUTPUTS_DIR = SERIES_DIR / "outputs"
+
+OUT_W, OUT_H, OUT_FPS = 1080, 1920, 24
+REF_W, REF_H = 768, 1024  # Exact 3:4 avoids upstream Agnes 9:16 rotation defect
+PAUSE_SEC = 0.25
+
+AGNES_BASE = os.environ.get("AGNES_API_BASE", "https://apihub.agnes-ai.com").rstrip("/")
+if AGNES_BASE.endswith("/v1"):
+    AGNES_BASE = AGNES_BASE[:-3]
+AGNES_IMAGE_MODEL = os.environ.get("AGNES_IMAGE_MODEL", "agnes-image-2.5-flash").strip()
+AGNES_VIDEO_MODEL = os.environ.get("AGNES_VIDEO_MODEL", "agnes-video-2.5-flash").strip()
+AGNES_MAX_RETRIES = int(os.environ.get("AGNES_MAX_RETRIES", "4"))
+AGNES_RETRY_WAIT = float(os.environ.get("AGNES_RETRY_WAIT_SEC", "18"))
+
+TTS_MODELS = [
+    os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts").strip() or "gemini-3.8-flash-tts",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-2.5-flash-preview-tts",
+]
+
+YT_SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.readonly",
+]
+
+_BANNED_3D_RE = [
+    "photorealistic", "semi-realistic", "realistic photo", "realistic",
+    "rim-lighting", "rim-light", "rim lighting", "rim light",
+    "depth of field", "volumetric", "cinematic-free", "cinematic", "bokeh",
+    "3d render", "3d", "pixar", "disney", "cgi", "blender",
+    "unreal engine", "octane render", "glossy plastic skin",
+]
+
+_CUE_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def load_json(path: Path, default: Any = None) -> Any:
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_agnes_keys() -> list[str]:
+    keys: list[str] = []
+    for name in ("AGNES_API_KEY", "AGNES_API_KEY_2", "AGNES_API_KEY_3"):
+        val = os.environ.get(name, "").strip()
+        if val and val not in keys:
+            keys.append(val)
+    return keys
+
+
+def _fit_cover(img: Image.Image, target_w: int, target_h: int) -> Image.Image:
+    src = img.convert("RGB")
+    sw, sh = src.size
+    scale = max(target_w / sw, target_h / sh)
+    nw, nh = max(1, int(round(sw * scale))), max(1, int(round(sh * scale)))
+    resized = src.resize((nw, nh), Image.Resampling.LANCZOS)
+    left = max(0, (nw - target_w) // 2)
+    top = max(0, (nh - target_h) // 2)
+    return resized.crop((left, top, left + target_w, top + target_h))
+
+
+def _call_with_timeout(fn, timeout_sec: float):
+    result: dict[str, Any] = {}
+    error: dict[str, BaseException] = {}
+
+    def _runner():
+        try:
+            result["value"] = fn()
+        except BaseException as exc:
+            error["exc"] = exc
+
+    th = threading.Thread(target=_runner, daemon=True)
+    th.start()
+    th.join(timeout=timeout_sec)
+    if th.is_alive():
+        raise TimeoutError(f"Operation timed out after {timeout_sec:.0f}s")
+    if "exc" in error:
+        raise error["exc"]
+    return result["value"]
+
+
+def _sanitize_2d(text: str) -> str:
+    cleaned = text
+    for term in _BANNED_3D_RE:
+        cleaned = re.sub(rf"\b{re.escape(term)}\b", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*,\s*,+", ", ", cleaned)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned)
+    return cleaned.strip(" ,.")
+
+
+def build_flat_2d_prompt(style_prefix: str, body: str) -> str:
+    cleaned_body = _sanitize_2d(body.replace(style_prefix, ""))
+    return f"{style_prefix}. {cleaned_body}. No text, no captions, no watermark, no logo."
+
+
+# ---------------------------------------------------------------------------
+# 1. Flat 2D Anime Image Generation (References + Episode Keyframes)
+# ---------------------------------------------------------------------------
+def _try_agnes_image(prompt: str, out_path: Path, keys: list[str], negative_prompt: str) -> bool:
+    if not keys:
+        return False
+    url = f"{AGNES_BASE}/v1/images/generations"
+    full_prompt = f"{prompt} Avoid: {negative_prompt}."
+    for idx, key in enumerate(keys):
+        for retry in range(2):
+            try:
+                resp = requests.post(
+                    url,
+                    headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                    json={"model": AGNES_IMAGE_MODEL, "prompt": full_prompt, "size": f"{REF_W}x{REF_H}", "n": 1},
+                    timeout=(20, 120),
+                )
+                if resp.status_code == 200:
+                    items = resp.json().get("data") or []
+                    if items:
+                        img_url = str(items[0].get("url") or "").strip()
+                        b64 = str(items[0].get("b64_json") or "").strip()
+                        if img_url.startswith(("http://", "https://")):
+                            dl = requests.get(img_url, timeout=(20, 90))
+                            if dl.status_code == 200 and len(dl.content) > 12_000:
+                                _fit_cover(Image.open(io.BytesIO(dl.content)), REF_W, REF_H).save(out_path, "PNG")
+                                print(f"[image] Agnes Image ({AGNES_IMAGE_MODEL}, key#{idx+1}) -> {out_path.name}", flush=True)
+                                return True
+                        elif b64:
+                            _fit_cover(Image.open(io.BytesIO(base64.b64decode(b64))), REF_W, REF_H).save(out_path, "PNG")
+                            print(f"[image] Agnes Image b64 (key#{idx+1}) -> {out_path.name}", flush=True)
+                            return True
+                print(f"[image] Agnes Image key#{idx+1} try#{retry+1} HTTP {resp.status_code}: {resp.text[:220]}", flush=True)
+                if resp.status_code in (429, 503) and retry == 0:
+                    time.sleep(6)
+                    continue
+                break
+            except Exception as exc:
+                print(f"[image] Agnes Image key#{idx+1} error: {str(exc)[:180]}", flush=True)
+                break
+    return False
+
+
+def _try_cloudflare_image(prompt: str, out_path: Path, negative_prompt: str) -> bool:
+    acct = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    tok = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    if not (acct and tok):
+        return False
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    try:
+        resp = requests.post(
+            url,
+            headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+            json={"prompt": prompt, "negative_prompt": negative_prompt, "steps": 6},
+            timeout=(15, 60),
+        )
+        if resp.status_code == 200:
+            b64 = (resp.json().get("result") or {}).get("image")
+            if b64:
+                _fit_cover(Image.open(io.BytesIO(base64.b64decode(b64))), REF_W, REF_H).save(out_path, "PNG")
+                print(f"[image] Cloudflare Flux -> {out_path.name}", flush=True)
+                return True
+        print(f"[image] Cloudflare HTTP {resp.status_code}: {resp.text[:160]}", flush=True)
+    except Exception as exc:
+        print(f"[image] Cloudflare error: {str(exc)[:140]}", flush=True)
+    return False
+
+
+def _try_gemini_image(prompt: str, out_path: Path) -> bool:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return False
+    try:
+        from google import genai
+        client = genai.Client(api_key=api_key, http_options={"timeout": 60_000})
+    except Exception as exc:
+        print(f"[image] Gemini client unavailable: {str(exc)[:140]}", flush=True)
+        return False
+
+    try:
+        resp = _call_with_timeout(
+            lambda: client.models.generate_content(
+                model="gemini-2.5-flash-image",
+                contents=prompt,
+                config={"response_modalities": ["IMAGE"]},
+            ),
+            timeout_sec=60.0,
+        )
+        for cand in getattr(resp, "candidates", None) or []:
+            for part in getattr(getattr(cand, "content", None), "parts", None) or []:
+                inline = getattr(part, "inline_data", None)
+                if inline and getattr(inline, "data", None):
+                    raw = base64.b64decode(inline.data) if isinstance(inline.data, str) else bytes(inline.data)
+                    _fit_cover(Image.open(io.BytesIO(raw)), REF_W, REF_H).save(out_path, "PNG")
+                    print(f"[image] Gemini 2.5 Flash Image -> {out_path.name}", flush=True)
+                    return True
+    except Exception as exc:
+        print(f"[image] Gemini 2.5 Flash Image skipped: {str(exc)[:160]}", flush=True)
+    return False
+
+
+def _try_pollinations_image(prompt: str, out_path: Path, seed: int, negative_prompt: str) -> bool:
+    key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
+    q = urllib.parse.quote(prompt[:900], safe="")
+    neg = urllib.parse.quote(negative_prompt, safe="")
+    headers = {"User-Agent": "college-love-bot/1.0"}
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
+    candidates = [
+        f"https://image.pollinations.ai/prompt/{q}?width={REF_W}&height={REF_H}&model=flux-anime&guidance=8.5&negative_prompt={neg}&seed={seed}&nologo=true",
+        f"https://image.pollinations.ai/prompt/{q}?width={REF_W}&height={REF_H}&model=flux&seed={seed}&nologo=true",
+    ]
+    for url in candidates:
+        try:
+            resp = requests.get(url, headers=headers, timeout=(15, 60))
+            if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15_000:
+                _fit_cover(Image.open(io.BytesIO(resp.content)), REF_W, REF_H).save(out_path, "PNG")
+                print(f"[image] Pollinations -> {out_path.name}", flush=True)
+                return True
+            print(f"[image] Pollinations HTTP {resp.status_code}: {resp.text[:160]}", flush=True)
+        except Exception as exc:
+            print(f"[image] Pollinations error: {str(exc)[:140]}", flush=True)
+    return False
+
+
+def generate_flat_2d_image(
+    body_prompt: str,
+    chars_cfg: dict[str, Any],
+    out_path: Path,
+    seed: int,
+    agnes_keys: list[str],
+) -> Path:
+    style_prefix = str(chars_cfg["style_prefix"]).strip()
+    negative_prompt = str(chars_cfg["negative_prompt"]).strip()
+    prompt = build_flat_2d_prompt(style_prefix, body_prompt)
+    print(f"[image] Prompt -> {out_path.name}: {prompt[:320]}...", flush=True)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    # Prefer Agnes Image first: watermark-free, crisp dark ink outlines, exact locked outfit fidelity
+    if _try_agnes_image(prompt, out_path, agnes_keys, negative_prompt):
+        return out_path
+    if _try_cloudflare_image(prompt, out_path, negative_prompt):
+        return out_path
+    if _try_gemini_image(prompt, out_path):
+        return out_path
+    if _try_pollinations_image(prompt, out_path, seed, negative_prompt):
+        return out_path
+    raise RuntimeError(f"All image providers failed for {out_path.name}")
+
+
+def generate_all_references(chars_cfg: dict[str, Any], only_chars: list[str], force: bool = False) -> list[Path]:
+    REFS_DIR.mkdir(parents=True, exist_ok=True)
+    agnes_keys = load_agnes_keys()
+    cast_order: list[str] = chars_cfg.get("cast_order") or list(chars_cfg["characters"].keys())
+    targets = [c for c in cast_order if (not only_chars or c in only_chars)]
+    if not targets:
+        raise ValueError(f"No matching character IDs in {only_chars}")
+
+    saved: list[Path] = []
+    for idx, cid in enumerate(targets):
+        char = chars_cfg["characters"][cid]
+        out_png = REFS_DIR / f"{cid}.png"
+        if out_png.exists() and out_png.stat().st_size > 15_000 and not force:
+            print(f"[refs] Reusing locked reference -> {out_png.name}", flush=True)
+            saved.append(out_png)
+            continue
+        body = (
+            f"Character design reference portrait sheet of {char['visual_lock']}. "
+            f"{char['ref_pose']}. "
+            "Consistent proportions, clean uncluttered background, crisp clean ink line art."
+        )
+        seed = 4200 + idx * 17
+        generate_flat_2d_image(body, chars_cfg, out_png, seed, agnes_keys)
+        saved.append(out_png)
+        time.sleep(1.5)
+    print(f"[refs] DONE! Saved {len(saved)} locked character reference PNGs in {REFS_DIR}", flush=True)
+    return saved
+
+
+# ---------------------------------------------------------------------------
+# 2. Expressive Hindi TTS (gemini-3.8-flash-tts primary, 24 kHz mono WAV)
+# ---------------------------------------------------------------------------
+def _ensure_wav_24k_mono(raw: bytes) -> bytes:
+    if raw[:4] == b"RIFF":
+        return raw
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(24000)
+        wf.writeframes(raw)
+    return buf.getvalue()
+
+
+def _extract_audio_bytes_from_interaction(resp: Any) -> bytes:
+    outputs = getattr(resp, "outputs", None) or []
+    for out in outputs:
+        data = getattr(out, "data", None)
+        otype = str(getattr(out, "type", "")).lower()
+        if data and ("audio" in otype or len(str(data)) > 1000):
+            return base64.b64decode(data) if isinstance(data, str) else bytes(data)
+    return b""
+
+
+def _probe_duration(path: Path) -> float:
+    out = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        text=True,
+    ).strip()
+    return float(out)
+
+
+def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wav: Path) -> Path:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is required for expressive Hindi TTS (gemini-3.8-flash-tts).")
+
+    speaker = str(shot.get("speaker") or "narrator").strip()
+    if speaker == "narrator":
+        sp_cfg = chars_cfg.get("narrator") or {"voice": "Puck", "default_style": "warm Hindi narrator"}
+    else:
+        sp_cfg = chars_cfg["characters"].get(speaker) or chars_cfg["narrator"]
+
+    voice = str(sp_cfg.get("voice") or "Puck").strip()
+    style = str(shot.get("emotion_style") or sp_cfg.get("default_style") or "warm expressive Hindi").strip()
+    text = str(shot.get("dialogue_hi") or "").strip()
+    if not text:
+        raise ValueError(f"Shot {shot['id']} has empty dialogue_hi")
+
+    from google import genai
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 90_000})
+
+    last_err: Exception | None = None
+    for model_name in TTS_MODELS:
+        try:
+            if "3.8" in model_name:
+                resp = _call_with_timeout(
+                    lambda m=model_name: client.interactions.create(
+                        model=m,
+                        input=[
+                            {
+                                "type": "text",
+                                "text": text,
+                                "speech_metadata": {"style": style},
+                            }
+                        ],
+                        response_modalities=["audio"],
+                        generation_config={"speech_config": [{"voice": voice}]},
+                    ),
+                    timeout_sec=75.0,
+                )
+                raw = _extract_audio_bytes_from_interaction(resp)
+                if raw:
+                    out_wav.parent.mkdir(parents=True, exist_ok=True)
+                    out_wav.write_bytes(_ensure_wav_24k_mono(raw))
+                    print(f"[tts] {shot['id']} ({model_name}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
+                    return out_wav
+            else:
+                prompt = f"Speak ONLY the following natural conversational Hindi line with this emotion ({style}):\n\n{text}"
+                resp = _call_with_timeout(
+                    lambda m=model_name: client.models.generate_content(
+                        model=m,
+                        contents=prompt,
+                        config={
+                            "response_modalities": ["AUDIO"],
+                            "speech_config": {"voice_config": {"prebuilt_voice_config": {"voice_name": voice}}},
+                        },
+                    ),
+                    timeout_sec=75.0,
+                )
+                for cand in getattr(resp, "candidates", None) or []:
+                    for part in getattr(getattr(cand, "content", None), "parts", None) or []:
+                        inline = getattr(part, "inline_data", None)
+                        if inline and getattr(inline, "data", None):
+                            raw = base64.b64decode(inline.data) if isinstance(inline.data, str) else bytes(inline.data)
+                            out_wav.parent.mkdir(parents=True, exist_ok=True)
+                            out_wav.write_bytes(_ensure_wav_24k_mono(raw))
+                            print(f"[tts] {shot['id']} ({model_name}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
+                            return out_wav
+            raise RuntimeError(f"Empty audio returned by {model_name}")
+        except Exception as exc:
+            last_err = exc
+            print(f"[tts] {model_name} skipped for {shot['id']}: {str(exc)[:180]}", flush=True)
+            time.sleep(2.0)
+
+    raise RuntimeError(f"All Gemini TTS models failed for {shot['id']}. Last error: {last_err}")
+
+
+# ---------------------------------------------------------------------------
+# 3. Agnes AI Image-to-Video (STRICT: NO silent static-image fallback!)
+# ---------------------------------------------------------------------------
+def _poll_and_download_agnes(video_id: str, api_key: str, out_mp4: Path) -> Path:
+    headers = {"Authorization": f"Bearer {api_key}"}
+    deadline = time.time() + 420.0
+    last_status_txt = ""
+    while time.time() < deadline:
+        time.sleep(8)
+        for poll_url in (
+            f"{AGNES_BASE}/agnesapi?video_id={urllib.parse.quote(video_id)}",
+            f"{AGNES_BASE}/agnesapi?video_id={urllib.parse.quote(video_id)}&model_name={urllib.parse.quote(AGNES_VIDEO_MODEL)}",
+            f"{AGNES_BASE}/v1/videos/{urllib.parse.quote(video_id)}",
+        ):
+            pr = requests.get(poll_url, headers=headers, timeout=(15, 45))
+            if pr.status_code != 200:
+                last_status_txt = f"HTTP {pr.status_code}: {pr.text[:240]}"
+                continue
+            pdata = pr.json()
+            status = str(pdata.get("status") or (pdata.get("data") or {}).get("status") or "").lower()
+            last_status_txt = f"status={status} body={str(pdata)[:240]}"
+            print(f"[agnes-i2v] Poll {video_id} -> {status}", flush=True)
+            if status in ("completed", "succeeded", "success", "done"):
+                d = pdata.get("data") or pdata
+                video_url = str(d.get("video_url") or d.get("url") or pdata.get("video_url") or "").strip()
+                if not video_url.startswith(("http://", "https://")):
+                    raise RuntimeError(f"Agnes completed without downloadable video_url: {str(pdata)[:400]}")
+                vdl = requests.get(video_url, timeout=(20, 120))
+                if vdl.status_code != 200 or len(vdl.content) < 25_000:
+                    raise RuntimeError(f"Agnes video download failed: HTTP {vdl.status_code}, bytes={len(vdl.content)}")
+                out_mp4.write_bytes(vdl.content)
+                print(f"[agnes-i2v] DOWNLOADED {out_mp4.name} ({len(vdl.content)/1024:.0f} KB)", flush=True)
+                return out_mp4
+            if status in ("failed", "error", "cancelled", "canceled"):
+                raise RuntimeError(f"Agnes video job failed: {str(pdata)[:400]}")
+            break
+    raise TimeoutError(f"Agnes video job {video_id} timed out ({last_status_txt})")
+
+
+def generate_agnes_i2v_clip(
+    image_path: Path,
+    motion_prompt: str,
+    seconds: int,
+    agnes_keys: list[str],
+    start_key_idx: int,
+    out_mp4: Path,
+) -> tuple[Path, int]:
+    if not agnes_keys:
+        raise RuntimeError("AGNES_API_KEY is missing; strict Agnes AI I2V requires at least one key.")
+
+    locked_prefix = (
+        "Keep all characters' exact faces, hairstyles, and clothing strictly identical to the starting image. "
+        "Do not morph or change any character. "
+    )
+    prompt = f"{locked_prefix}{motion_prompt}".strip()
+    b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
+    payload = {
+        "model": AGNES_VIDEO_MODEL,
+        "mode": "keyframe",
+        "prompt": prompt,
+        "first_frame": f"data:image/png;base64,{b64}",
+        "seconds": int(max(4, min(5, seconds))),
+        "n": 1,
+    }
+    url = f"{AGNES_BASE}/v1/videos"
+    last_status = 0
+    last_body = ""
+    for attempt in range(1, AGNES_MAX_RETRIES + 1):
+        k_idx = (start_key_idx + attempt - 1) % len(agnes_keys)
+        key = agnes_keys[k_idx]
+        resp = requests.post(url, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, json=payload, timeout=(20, 90))
+        last_status = resp.status_code
+        last_body = resp.text[:600]
+        print(
+            f"[agnes-i2v] POST {url} shot={out_mp4.stem} attempt={attempt}/{AGNES_MAX_RETRIES} "
+            f"key=#{k_idx+1} -> HTTP {last_status} | body={last_body}",
+            flush=True,
+        )
+        if last_status in (200, 201, 202):
+            body = resp.json()
+            vid = str(body.get("id") or body.get("video_id") or (body.get("data") or {}).get("id") or "").strip()
+            if not vid:
+                raise RuntimeError(f"Agnes POST HTTP {last_status} missing video_id: {last_body}")
+            _poll_and_download_agnes(vid, key, out_mp4)
+            return out_mp4, k_idx + 1
+        if last_status in (429, 503) and attempt < AGNES_MAX_RETRIES:
+            print(f"[agnes-i2v] HTTP {last_status}; rotating key & retrying in {AGNES_RETRY_WAIT:.0f}s...", flush=True)
+            time.sleep(AGNES_RETRY_WAIT)
+            continue
+        break
+
+    raise RuntimeError(
+        f"Agnes AI I2V FAILED for {out_mp4.stem} (STRICT NO STATIC FALLBACK): "
+        f"HTTP {last_status} | body={last_body}"
+    )
+
+
+# ---------------------------------------------------------------------------
+# 4. Clean FFmpeg Assembly (Mute clips, 48kHz loudnorm, BGM, Hindi Subtitles)
+# ---------------------------------------------------------------------------
+def _find_hindi_font() -> str:
+    candidates = [
+        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
+        "/usr/share/fonts/opentype/noto/NotoSansDevanagari-Bold.ttf",
+        "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
+    ]
+    for p in candidates:
+        if Path(p).exists():
+            return p
+    return ""
+
+
+def _render_subtitle_overlay(text: str, speaker_hi: str, out_png: Path) -> Path:
+    img = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    clean_text = re.sub(r"\s+", " ", _CUE_TAG_RE.sub("", text)).strip()
+    font_path = _find_hindi_font()
+    if font_path:
+        font = ImageFont.truetype(font_path, 48)
+        name_font = ImageFont.truetype(font_path, 36)
+    else:
+        font = ImageFont.load_default()
+        name_font = font
+
+    # Simple word wrap targeting ~26 Devanagari chars per line
+    words = clean_text.split(" ")
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        if len(cand) > 28 and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = cand
+    if cur:
+        lines.append(cur)
+
+    box_h = 62 * len(lines) + (56 if speaker_hi else 24)
+    y0 = OUT_H - 360 - box_h // 2
+    draw.rounded_rectangle((64, y0 - 18, OUT_W - 64, y0 + box_h + 18), radius=24, fill=(10, 14, 24, 178))
+    ty = y0
+    if speaker_hi:
+        nb = draw.textbbox((0, 0), speaker_hi, font=name_font)
+        nw = nb[2] - nb[0]
+        draw.text(((OUT_W - nw) // 2, ty), speaker_hi, font=name_font, fill=(255, 214, 102, 255))
+        ty += 48
+    for ln in lines:
+        lb = draw.textbbox((0, 0), ln, font=font)
+        lw = lb[2] - lb[0]
+        draw.text(((OUT_W - lw) // 2 + 2, ty + 2), ln, font=font, fill=(0, 0, 0, 220))
+        draw.text(((OUT_W - lw) // 2, ty), ln, font=font, fill=(255, 255, 255, 255))
+        ty += 58
+    img.save(out_png, "PNG")
+    return out_png
+
+
+def assemble_episode(
+    shot_clips: list[Path],
+    shot_wavs: list[Path],
+    shots: list[dict[str, Any]],
+    chars_cfg: dict[str, Any],
+    final_mp4: Path,
+) -> Path:
+    work = final_mp4.parent / "_tmp_assemble"
+    work.mkdir(parents=True, exist_ok=True)
+    seg_files: list[Path] = []
+    wav_padded: list[Path] = []
+
+    for idx, (clip, wav, shot) in enumerate(zip(shot_clips, shot_wavs, shots)):
+        aud_dur = max(1.0, _probe_duration(wav))
+        seg_dur = aud_dur + (PAUSE_SEC if idx < len(shots) - 1 else 0.35)
+
+        # Pad dialogue WAV with natural pause
+        pad_wav = work / f"wav_{idx}.wav"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
+                "-af", f"apad=pad_dur={seg_dur - aud_dur:.3f}",
+                "-t", f"{seg_dur:.3f}",
+                "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le",
+                str(pad_wav),
+            ],
+            check=True,
+        )
+        wav_padded.append(pad_wav)
+
+        # Subtitle PNG overlay
+        speaker = str(shot.get("speaker") or "narrator")
+        sp_hi = "" if speaker == "narrator" else str(chars_cfg["characters"].get(speaker, {}).get("name_hi", ""))
+        sub_png = work / f"sub_{idx}.png"
+        _render_subtitle_overlay(str(shot.get("dialogue_hi") or ""), sp_hi, sub_png)
+
+        # Fit muted 3:4 animated clip cleanly to 1080x1920@24fps & match exact seg_dur
+        raw_d = max(0.5, _probe_duration(clip))
+        stretch = seg_dur / raw_d
+        seg_mp4 = work / f"seg_{idx}.mp4"
+        if stretch <= 1.45:
+            fc = (
+                f"[0:v]setpts={stretch:.4f}*PTS,"
+                f"scale={OUT_W}:{OUT_H}:force_original_aspect_ratio=increase,crop={OUT_W}:{OUT_H},"
+                f"fps={OUT_FPS},format=yuv420p[vb];"
+                f"[vb][1:v]overlay=0:0:format=auto,format=yuv420p[vout]"
+            )
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-loglevel", "error",
+                    "-i", str(clip), "-i", str(sub_png), "-an",
+                    "-filter_complex", fc, "-map", "[vout]",
+                    "-t", f"{seg_dur:.3f}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
+                    str(seg_mp4),
+                ],
+                check=True,
+            )
+        else:
+            pp = work / f"pp_{idx}.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-loglevel", "error", "-i", str(clip), "-an",
+                    "-filter_complex",
+                    f"[0:v]scale={OUT_W}:{OUT_H}:force_original_aspect_ratio=increase,crop={OUT_W}:{OUT_H},"
+                    f"fps={OUT_FPS},split=2[f][r];[r]reverse[rev];[f][rev]concat=n=2:v=1:a=0[vo]",
+                    "-map", "[vo]",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+                    str(pp),
+                ],
+                check=True,
+            )
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-loglevel", "error",
+                    "-stream_loop", "-1", "-i", str(pp), "-i", str(sub_png),
+                    "-filter_complex", "[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[vout]",
+                    "-map", "[vout]",
+                    "-t", f"{seg_dur:.3f}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
+                    str(seg_mp4),
+                ],
+                check=True,
+            )
+        seg_files.append(seg_mp4)
+
+    # Concat video + concat audio
+    v_list = work / "v_list.txt"
+    a_list = work / "a_list.txt"
+    v_list.write_text("\n".join(f"file '{p.resolve()}'" for p in seg_files) + "\n", encoding="utf-8")
+    a_list.write_text("\n".join(f"file '{p.resolve()}'" for p in wav_padded) + "\n", encoding="utf-8")
+
+    cat_v = work / "cat_v.mp4"
+    cat_a = work / "cat_a.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(v_list), "-c", "copy", str(cat_v)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(a_list), "-c", "copy", str(cat_a)], check=True)
+
+    total_d = _probe_duration(cat_a)
+    bgm_files = sorted([p for p in BGM_DIR.glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a")]) if BGM_DIR.exists() else []
+    final_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    if bgm_files:
+        bgm = bgm_files[0]
+        fc_a = (
+            f"[1:a]aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11[voice];"
+            f"[2:a]aresample=48000,volume=0.14,afade=t=in:st=0:d=1.0,afade=t=out:st={max(0.0, total_d-1.5):.3f}:d=1.5[bgm];"
+            "[voice][bgm]amix=inputs=2:duration=first:normalize=0[aout]"
+        )
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-i", str(cat_v), "-i", str(cat_a), "-stream_loop", "-1", "-i", str(bgm),
+                "-filter_complex", fc_a,
+                "-map", "0:v:0", "-map", "[aout]",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                "-movflags", "+faststart", "-shortest",
+                str(final_mp4),
+            ],
+            check=True,
+        )
+    else:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-i", str(cat_v), "-i", str(cat_a),
+                "-af", "aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11",
+                "-map", "0:v:0", "-map", "1:a:0",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                "-movflags", "+faststart", "-shortest",
+                str(final_mp4),
+            ],
+            check=True,
+        )
+
+    shutil.rmtree(work, ignore_errors=True)
+    print(f"[assemble] READY -> {final_mp4.name} ({_probe_duration(final_mp4):.2f}s, {final_mp4.stat().st_size/(1024*1024):.2f} MB)", flush=True)
+    return final_mp4
+
+
+# ---------------------------------------------------------------------------
+# 5. YouTube Auto-Upload
+# ---------------------------------------------------------------------------
+def upload_to_youtube(video_path: Path, ep: dict[str, Any], privacy: str) -> str:
+    token_raw = os.environ.get("YT_TOKEN_JSON", "").strip()
+    if not token_raw:
+        raise RuntimeError("YT_TOKEN_JSON secret is missing.")
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    creds = Credentials.from_authorized_user_info(json.loads(token_raw), YT_SCOPES)
+    if creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+    youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+    title = str(ep.get("youtube_title") or f"पहली नज़र | EP {ep['episode']}/10 #Shorts")[:100]
+    desc = str(ep.get("youtube_description") or "")
+    body = {
+        "snippet": {
+            "title": title,
+            "description": desc,
+            "tags": ["Shorts", "Video", "PehliNazar", "CollegeLoveStory", "HindiAnime", "2DAnime", "HindiShorts", "Romance"],
+            "categoryId": "24",
+        },
+        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
+    }
+    media = MediaFileUpload(str(video_path), chunksize=4 * 1024 * 1024, resumable=True, mimetype="video/mp4")
+    print(f"[youtube] Uploading EP {ep['episode']}: '{title}' ({privacy})...", flush=True)
+    req = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    response = None
+    while response is None:
+        status, response = req.next_chunk()
+        if status:
+            print(f"[youtube] Progress: {int(status.progress() * 100)}%", flush=True)
+    url = f"https://youtube.com/shorts/{response['id']}"
+    print(f"[youtube] Uploaded -> {url}", flush=True)
+    print(f"COLLEGE_LOVE_YOUTUBE_URL={url}", flush=True)
+    return url
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Pehli Nazar — 10-ep Hindi flat-2D anime College Love Story")
+    parser.add_argument("--generate-refs", action="store_true", help="Generate all 9 locked reference PNGs and exit")
+    parser.add_argument("--only-chars", type=str, default="", help="Comma-separated character IDs for --generate-refs")
+    parser.add_argument("--force-refs", action="store_true", help="Overwrite existing reference PNGs")
+    parser.add_argument("--episode", type=int, default=0, help="Explicit episode override (1-10)")
+    parser.add_argument("--privacy", choices=["unlisted", "public", "private"], default="public")
+    parser.add_argument("--skip-upload", action="store_true", help="Render episode without uploading to YouTube")
+    parser.add_argument("--no-state", action="store_true", help="Do not update state_college_love.json")
+    args = parser.parse_args()
+
+    chars_cfg = load_json(CHARS_FILE)
+    if not chars_cfg:
+        raise FileNotFoundError(f"Missing {CHARS_FILE}")
+
+    if args.generate_refs:
+        only = [x.strip().lower() for x in args.only_chars.split(",") if x.strip()]
+        generate_all_references(chars_cfg, only, force=args.force_refs)
+        return 0
+
+    state = load_json(STATE_FILE, {"series_title": "पहली नज़र", "total_episodes": 10, "last_completed_episode": 0, "next_episode": 1, "completed": []})
+    total_eps = int(state.get("total_episodes", 10))
+    if not args.episode and int(state.get("last_completed_episode", 0)) >= total_eps:
+        print("All 10 episodes completed", flush=True)
+        return 0
+
+    ep_num = int(args.episode or state.get("next_episode", 1))
+    eps_cfg = load_json(EPISODES_FILE)
+    ep = next((e for e in (eps_cfg or {}).get("episodes", []) if int(e["episode"]) == ep_num), None)
+    if not ep:
+        raise ValueError(f"Episode {ep_num} not found in {EPISODES_FILE}")
+
+    agnes_keys = load_agnes_keys()
+    if not agnes_keys:
+        raise RuntimeError("AGNES_API_KEY is required (strict real-animation mode; no static fallback).")
+
+    ep_dir = OUTPUTS_DIR / f"ep{ep_num:02d}"
+    ep_dir.mkdir(parents=True, exist_ok=True)
+    print(f"[college-love] Starting EP {ep_num}/{total_eps}: {ep['title_hi']} ({len(ep['shots'])} shots)", flush=True)
+
+    shot_clips: list[Path] = []
+    shot_wavs: list[Path] = []
+    key_idx = 0
+
+    for s_idx, shot in enumerate(ep["shots"]):
+        # 1. Hindi expressive TTS
+        wav_path = ep_dir / f"{shot['id']}.wav"
+        if wav_path.exists() and wav_path.stat().st_size > 1000:
+            print(f"[tts] Reusing cached {wav_path.name}", flush=True)
+        else:
+            synthesize_hindi_wav(shot, chars_cfg, wav_path)
+        shot_wavs.append(wav_path)
+
+        # 2. Locked flat-2D anime keyframe
+        kf_path = ep_dir / f"{shot['id']}.png"
+        if kf_path.exists() and kf_path.stat().st_size > 15_000:
+            print(f"[image] Reusing cached {kf_path.name}", flush=True)
+        else:
+            char_ids = shot.get("characters") or []
+            locked_desc = " | ".join(
+                chars_cfg["characters"][cid]["visual_lock"]
+                for cid in char_ids
+                if cid in chars_cfg["characters"]
+            )
+            body = (
+                f"LOCKED CHARACTER OUTFITS (MUST MATCH REFERENCES EXACTLY): {locked_desc}. "
+                f"SCENE: {shot['scene_prompt']}"
+            )
+            generate_flat_2d_image(body, chars_cfg, kf_path, 7000 + ep_num * 100 + s_idx * 13, agnes_keys)
+
+        # 3. Agnes AI real moving animation (NO silent static fallback!)
+        clip_path = ep_dir / f"{shot['id']}.mp4"
+        if clip_path.exists() and clip_path.stat().st_size > 25_000:
+            print(f"[agnes-i2v] Reusing cached {clip_path.name}", flush=True)
+        else:
+            dur_s = min(5, max(4, int(round(_probe_duration(wav_path)))))
+            _, key_idx = generate_agnes_i2v_clip(kf_path, str(shot.get("motion_prompt") or ""), dur_s, agnes_keys, key_idx, clip_path)
+        shot_clips.append(clip_path)
+
+    final_mp4 = OUTPUTS_DIR / f"pehli_nazar_ep{ep_num:02d}.mp4"
+    assemble_episode(shot_clips, shot_wavs, ep["shots"], chars_cfg, final_mp4)
+
+    yt_url = ""
+    if not args.skip_upload:
+        yt_url = upload_to_youtube(final_mp4, ep, args.privacy)
+
+    if not args.no_state and not args.skip_upload:
+        state["last_completed_episode"] = ep_num
+        state["next_episode"] = ep_num + 1 if ep_num < total_eps else total_eps + 1
+        completed = list(state.get("completed") or [])
+        completed.append({
+            "episode": ep_num,
+            "title_hi": ep["title_hi"],
+            "youtube_url": yt_url,
+            "completed_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        })
+        state["completed"] = completed
+        save_json(STATE_FILE, state)
+        print(f"[state] Updated -> last_completed_episode={state['last_completed_episode']}, next_episode={state['next_episode']}", flush=True)
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

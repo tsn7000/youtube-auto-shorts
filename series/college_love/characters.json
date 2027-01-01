@@ -1,0 +1,126 @@
+{
+  "series_id": "college_love",
+  "series_title_hi": "पहली नज़र",
+  "series_title_en": "Pehli Nazar",
+  "language": "hi",
+  "style_prefix": "flat 2D hand-drawn cel-shaded Indian college anime frame, crisp bold dark ink outlines, Studio Ghibli and classic anime screencap aesthetic, soft watercolor campus background, flat color blocks, expressive anime eyes, zero 3D shading",
+  "negative_prompt": "3d, 3d render, pixar, disney, cgi, blender, unreal engine, octane render, glossy plastic skin, photorealistic, realistic photo, semi-realistic, changed outfits, mismatched faces, extra fingers, text, watermark",
+  "voice_model_primary": "gemini-3.8-flash-tts",
+  "cast_order": [
+    "shruti",
+    "jay",
+    "rohan",
+    "tejas",
+    "dinesh",
+    "pruthvi",
+    "radha",
+    "sona",
+    "priya"
+  ],
+  "narrator": {
+    "name_hi": "सूत्रधार",
+    "voice": "Puck",
+    "default_style": "warm relatable Hindi web-series narrator, light emotional charm"
+  },
+  "characters": {
+    "shruti": {
+      "id": "shruti",
+      "name_hi": "श्रुति",
+      "name_en": "Shruti",
+      "role": "Heroine",
+      "voice": "Aoede",
+      "default_style": "warm, expressive, emotional young Indian college girl speaking natural Hindi",
+      "personality": "Warm-hearted, expressive, dreamy at first over Jay, later deeply realizes Rohan's silent selfless love.",
+      "visual_lock": "20-year-old Indian college girl Shruti, warm cream cotton kurti with delicate pastel mustard border, light blue denim jeans, tiny black bindi on forehead, long straight-to-softly-wavy open dark brown hair (no ponytail), brown leather crossbody sling bag, flat tan sandals, expressive warm dark brown anime eyes, gentle kind smile",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with a gentle warm smile, holding the strap of her brown sling bag, soft sunlit pastel Indian college courtyard watercolor background with distant green trees and brick archways, NO other people, NO text"
+    },
+    "jay": {
+      "id": "jay",
+      "name_hi": "जय",
+      "name_en": "Jay",
+      "role": "Hero",
+      "voice": "Fenrir",
+      "default_style": "calm, friendly, charming young Indian college guy speaking relaxed Hindi",
+      "personality": "Calm, polite, effortlessly charming, already happily committed to Priya.",
+      "visual_lock": "21-year-old Indian college boy Jay, crisp sky-blue open cotton overshirt with rolled sleeves worn over a plain white crew-neck t-shirt, dark charcoal slim chinos, clean white sneakers, neat wavy black hair, calm friendly dark anime eyes, warm relaxed half-smile",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with a calm friendly smile, one hand lightly in his chino pocket, holding a college notebook in the other hand, soft sunlit pastel Indian college campus walkway watercolor background, NO other people, NO text"
+    },
+    "rohan": {
+      "id": "rohan",
+      "name_hi": "रोहन",
+      "name_en": "Rohan",
+      "role": "Secret Hero / Wingman",
+      "voice": "Charon",
+      "default_style": "soft, gentle, quietly emotional Hindi voice hiding unspoken love",
+      "personality": "Quietly devoted, supportive, hides his own feelings for Shruti while protecting her happiness.",
+      "visual_lock": "21-year-old Indian college boy Rohan, deep maroon varsity hoodie with minimal cream trim lines (no letters or logos), black joggers, clean dark sneakers, slightly messy soft black hair, gentle soulful dark anime eyes, quiet caring soft smile",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with gentle soulful eyes and a soft quiet smile, hands loosely in his maroon hoodie front pocket, soft golden-blue pastel Indian college veranda watercolor background, NO other people, NO text"
+    },
+    "tejas": {
+      "id": "tejas",
+      "name_hi": "तेजस",
+      "name_en": "Tejas",
+      "role": "Shy Romantic Lead",
+      "voice": "Puck",
+      "default_style": "sweet, slightly nervous, innocent young Indian guy speaking conversational Hindi",
+      "personality": "Sweet, easily flustered around Radha, fell in love at first sight at the college gate.",
+      "visual_lock": "20-year-old Indian college boy Tejas, olive-green casual button-up shirt with rolled-up sleeves, classic medium blue jeans, dark brown leather wrist watch on left wrist, dark casual sneakers, soft tousled dark brown-black hair, earnest bright anime eyes, sweet slightly shy smile with faint warm blush",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with a sweet shy smile and faint anime blush, adjusting his brown wrist watch nervously, soft sunlit pastel Indian college gate watercolor background with bougainvillea, NO other people, NO text"
+    },
+    "dinesh": {
+      "id": "dinesh",
+      "name_hi": "दिनेश",
+      "name_en": "Dinesh",
+      "role": "Comic Wingman",
+      "voice": "Orus",
+      "default_style": "funny, energetic, chaotic playful college friend speaking lively Hinglish-Hindi",
+      "personality": "Loud, hilarious, overconfident love guru whose plans always hilariously backfire.",
+      "visual_lock": "20-year-old Indian college boy Dinesh, bright mustard-yellow crew-neck cotton t-shirt (plain, no text), dark indigo jeans, black-framed rectangular glasses, sporty dark sneakers, slightly spiky playful short black hair, lively mischievous anime grin",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing forward with a big mischievous comedic grin, adjusting his black-framed glasses with one hand and flashing a confident thumbs-up with the other, soft pastel Indian college canteen courtyard watercolor background, NO other people, NO text"
+    },
+    "pruthvi": {
+      "id": "pruthvi",
+      "name_hi": "पृथ्वी",
+      "name_en": "Pruthvi",
+      "role": "Sarcastic Buddy / Comic Planner",
+      "voice": "Zephyr",
+      "default_style": "cool, dry, witty sarcastic young Indian college guy speaking sharp Hindi",
+      "personality": "Calm troublemaker, witty one-liners, secretly teams up with Dinesh to tease Tejas.",
+      "visual_lock": "21-year-old Indian college boy Pruthvi, classic dark navy blue polo t-shirt (plain, no logo), neat medium grey trousers, clean grey-white sneakers, neatly styled side-swept black hair, cool amused anime eyes, slight sarcastic smirk",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with arms loosely crossed and a cool sarcastic smirk, soft pastel Indian college corridor arches watercolor background, NO other people, NO text"
+    },
+    "radha": {
+      "id": "radha",
+      "name_hi": "राधा",
+      "name_en": "Radha",
+      "role": "Shruti's Best Friend & Tejas's Crush",
+      "voice": "Kore",
+      "default_style": "gentle, sweet, warm smiling Hindi voice with lighthearted charm",
+      "personality": "Kind, observant, effortlessly graceful; Shruti's best friend and Tejas's love at first sight.",
+      "visual_lock": "20-year-old Indian college girl Radha, soft peach-coral cotton salwar kurti with delicate thin cream dupatta draped gently, light cream salwar, brown flat sandals, dark brown hair tied in a loose soft ponytail with a few face-framing strands, tiny subtle bindi, gentle warm anime eyes, sweet genuine smile",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with a gentle warm smile, holding two college books softly against her chest, soft sunlit pastel Indian college garden watercolor background with falling pink petals, NO other people, NO text"
+    },
+    "sona": {
+      "id": "sona",
+      "name_hi": "सोना",
+      "name_en": "Sona",
+      "role": "Sharp Teasing Best Friend",
+      "voice": "Leda",
+      "default_style": "playful, witty, teasing sharp young Indian girl speaking lively Hindi",
+      "personality": "Smartest in the group, hilarious teaser, notices Rohan's silent love for Shruti first.",
+      "visual_lock": "20-year-old Indian college girl Sona, soft lavender short-sleeved cotton top, dark blue slim jeans, white casual sneakers, dark brown hair in a cute half-bun hairstyle with loose hair below, tiny silver stud earrings, sharp sparkling anime eyes, playful teasing grin",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with one hand on her hip and a playful teasing grin, soft pastel Indian college stairs and green trees watercolor background, NO other people, NO text"
+    },
+    "priya": {
+      "id": "priya",
+      "name_hi": "प्रिया",
+      "name_en": "Priya",
+      "role": "Jay's Girlfriend",
+      "voice": "Callirrhoe",
+      "default_style": "sweet, cheerful, affectionate young Indian girl speaking warm Hindi",
+      "personality": "Genuine, kind, happily dating Jay; appears briefly in EP 4, 5, and 10.",
+      "visual_lock": "20-year-old Indian college girl Priya, pastel mint green straight cotton kurta with subtle white trim, dark charcoal leggings, flat tan sandals, neat shoulder-length straight dark black hair parted cleanly, tiny bindi, bright cheerful anime eyes, sweet affectionate smile",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with a sweet cheerful smile, holding a small tote bag strap gracefully, soft sunlit pastel Indian college campus pathway watercolor background, NO other people, NO text"
+    }
+  }
+}
