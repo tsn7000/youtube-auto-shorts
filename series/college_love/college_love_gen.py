@@ -342,8 +342,11 @@ def _ensure_wav_24k_mono(raw: bytes) -> bytes:
 
 
 def _extract_audio_bytes_from_interaction(resp: Any) -> bytes:
-    outputs = getattr(resp, "outputs", None) or []
-    for out in outputs:
+    oa = getattr(resp, "output_audio", None)
+    if oa is not None and getattr(oa, "data", None):
+        d = oa.data
+        return base64.b64decode(d) if isinstance(d, str) else bytes(d)
+    for out in getattr(resp, "outputs", None) or []:
         data = getattr(out, "data", None)
         otype = str(getattr(out, "type", "")).lower()
         if data and ("audio" in otype or len(str(data)) > 1000):
@@ -366,11 +369,11 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
 
     speaker = str(shot.get("speaker") or "narrator").strip()
     if speaker == "narrator":
-        sp_cfg = chars_cfg.get("narrator") or {"voice": "Puck", "default_style": "warm Hindi narrator"}
+        sp_cfg = chars_cfg.get("narrator") or {"voice": "Charon", "default_style": "warm Hindi narrator"}
     else:
         sp_cfg = chars_cfg["characters"].get(speaker) or chars_cfg["narrator"]
 
-    voice = str(sp_cfg.get("voice") or "Puck").strip()
+    voice = str(sp_cfg.get("voice") or "Charon").strip()
     style = str(shot.get("emotion_style") or sp_cfg.get("default_style") or "warm expressive Hindi").strip()
     text = str(shot.get("dialogue_hi") or "").strip()
     if not text:
@@ -388,12 +391,22 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
                         model=m,
                         input=[
                             {
-                                "type": "text",
-                                "text": text,
-                                "speech_metadata": {"style": style},
+                                "type": "user_input",
+                                "content": [
+                                    {
+                                        "type": "text",
+                                        "text": text,
+                                        "annotations": [
+                                            {
+                                                "type": "speech_metadata",
+                                                "style": style,
+                                            }
+                                        ],
+                                    }
+                                ],
                             }
                         ],
-                        response_modalities=["audio"],
+                        response_format={"type": "audio"},
                         generation_config={"speech_config": [{"voice": voice}]},
                     ),
                     timeout_sec=75.0,
@@ -530,6 +543,185 @@ def generate_agnes_i2v_clip(
         f"Agnes AI I2V FAILED for {out_mp4.stem} (STRICT NO STATIC FALLBACK): "
         f"HTTP {last_status} | body={last_body}"
     )
+
+
+_EXHAUSTED_HF_TOKENS: set[int] = set()
+
+
+def load_hf_tokens() -> list[str]:
+    tokens: list[str] = []
+    for name in ("HF_TOKEN", "HF_TOKEN_2", "HF_TOKEN_3"):
+        val = os.environ.get(name, "").strip()
+        if val and val not in tokens:
+            tokens.append(val)
+    return tokens
+
+
+def _is_zerogpu_quota_error(msg: str) -> bool:
+    low = msg.lower()
+    return "zerogpu quota" in low or "exceeded your free" in low or "quota" in low
+
+
+def _extract_gradio_video_path(result: Any) -> str:
+    if isinstance(result, str) and result.strip():
+        return result.strip()
+    if isinstance(result, dict):
+        return str(result.get("video") or result.get("path") or result.get("url") or "").strip()
+    if isinstance(result, (list, tuple)) and result:
+        return _extract_gradio_video_path(result[0])
+    return ""
+
+
+def _save_gradio_video(src: str, out_mp4: Path) -> Path:
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    if src.startswith(("http://", "https://")):
+        r = requests.get(src, timeout=(20, 120))
+        r.raise_for_status()
+        out_mp4.write_bytes(r.content)
+    else:
+        shutil.copy2(src, out_mp4)
+    if not out_mp4.exists() or out_mp4.stat().st_size < 25_000:
+        raise RuntimeError(f"Saved HF video is missing or too small: {out_mp4}")
+    return out_mp4
+
+
+def generate_hf_i2v_clip(image_path: Path, motion_prompt: str, seconds: int, out_mp4: Path) -> str:
+    tokens = load_hf_tokens()
+    if not tokens:
+        raise RuntimeError("HF_TOKEN is not set.")
+    from gradio_client import Client, handle_file
+
+    locked_prefix = (
+        "Keep all characters' exact faces, hairstyles, and clothing strictly identical to the starting image. "
+        "Do not morph or change any character. "
+    )
+    prompt = f"{locked_prefix}{motion_prompt}".strip()
+    neg_prompt = (
+        "static picture, still image, 3d render, pixar, cgi, blurry, distorted face, "
+        "extra limbs, text, watermark, subtitles, changed outfits, low quality"
+    )
+    dur = float(max(3.0, min(4.0, float(seconds or 4))))
+    errors: list[str] = []
+    active = [i for i in range(len(tokens)) if i not in _EXHAUSTED_HF_TOKENS]
+    if not active:
+        raise RuntimeError("All configured HF_TOKEN accounts exhausted their free ZeroGPU quota.")
+
+    for t_idx in active:
+        hf_token = tokens[t_idx]
+        tag = f"HF#{t_idx + 1}"
+        quota_hit = False
+
+        # Engine 1: Lightricks/ltx-video-distilled
+        try:
+            print(f"[{tag}] Trying Lightricks/ltx-video-distilled ({dur:.1f}s, 512x704 3:4)...", flush=True)
+            client = Client("Lightricks/ltx-video-distilled", token=hf_token)
+            result = _call_with_timeout(
+                lambda: client.predict(
+                    prompt=prompt,
+                    negative_prompt=neg_prompt,
+                    input_image_filepath=handle_file(str(image_path)),
+                    input_video_filepath=None,
+                    height_ui=704,
+                    width_ui=512,
+                    mode="image-to-video",
+                    duration_ui=dur,
+                    ui_frames_to_use=9,
+                    seed_ui=42,
+                    randomize_seed=True,
+                    ui_guidance_scale=1.0,
+                    improve_texture_flag=True,
+                    api_name="/image_to_video",
+                ),
+                timeout_sec=300.0,
+            )
+            vid_path = _extract_gradio_video_path(result)
+            if not vid_path:
+                raise RuntimeError(f"No video returned: {str(result)[:200]}")
+            _save_gradio_video(vid_path, out_mp4)
+            print(f"[{tag}] ltx-video-distilled SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
+            return "hf_ltx_video_distilled"
+        except Exception as exc:
+            msg = f"{tag} ltx-video-distilled: {type(exc).__name__}: {exc}"
+            errors.append(msg)
+            print(f"[{tag}] {msg}", flush=True)
+            if _is_zerogpu_quota_error(str(exc)):
+                _EXHAUSTED_HF_TOKENS.add(t_idx)
+                quota_hit = True
+        if quota_hit:
+            continue
+
+        # Engine 2: DeepRat/LTX-Video-ZeroGPU-Optimized
+        try:
+            print(f"[{tag}] Trying DeepRat/LTX-Video-ZeroGPU-Optimized ({dur:.1f}s, 512x704 3:4)...", flush=True)
+            client = Client("DeepRat/LTX-Video-ZeroGPU-Optimized", token=hf_token)
+            result = _call_with_timeout(
+                lambda: client.predict(
+                    prompt=prompt,
+                    negative_prompt=neg_prompt,
+                    input_image_filepath=handle_file(str(image_path)),
+                    input_video_filepath=None,
+                    height_ui=704,
+                    width_ui=512,
+                    mode="image-to-video",
+                    duration_ui=dur,
+                    ui_frames_to_use=9,
+                    seed_ui=42,
+                    randomize_seed=True,
+                    ui_guidance_scale=1.0,
+                    improve_texture_flag=True,
+                    slow_motion_flag=False,
+                    api_name="/image_to_video",
+                ),
+                timeout_sec=300.0,
+            )
+            vid_path = _extract_gradio_video_path(result)
+            if not vid_path:
+                raise RuntimeError(f"No video returned: {str(result)[:200]}")
+            _save_gradio_video(vid_path, out_mp4)
+            print(f"[{tag}] DeepRat LTX SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
+            return "hf_deeprat_ltx"
+        except Exception as exc:
+            msg = f"{tag} DeepRat-LTX: {type(exc).__name__}: {exc}"
+            errors.append(msg)
+            print(f"[{tag}] {msg}", flush=True)
+            if _is_zerogpu_quota_error(str(exc)):
+                _EXHAUSTED_HF_TOKENS.add(t_idx)
+                continue
+
+        # Engine 3: multimodalart/wan2-1-fast
+        try:
+            print(f"[{tag}] Trying multimodalart/wan2-1-fast ({dur:.1f}s, 480x640 3:4)...", flush=True)
+            client = Client("multimodalart/wan2-1-fast", token=hf_token)
+            result = _call_with_timeout(
+                lambda: client.predict(
+                    input_image=handle_file(str(image_path)),
+                    prompt=prompt,
+                    height=640,
+                    width=480,
+                    negative_prompt=neg_prompt,
+                    duration_seconds=dur,
+                    guidance_scale=1.0,
+                    steps=4,
+                    seed=42,
+                    randomize_seed=True,
+                    api_name="/generate_video",
+                ),
+                timeout_sec=300.0,
+            )
+            vid_path = _extract_gradio_video_path(result)
+            if not vid_path:
+                raise RuntimeError(f"No video returned: {str(result)[:200]}")
+            _save_gradio_video(vid_path, out_mp4)
+            print(f"[{tag}] wan2-1-fast SUCCESS -> {out_mp4.name} ({out_mp4.stat().st_size / 1024:.0f} KB)", flush=True)
+            return "hf_wan2_1_fast"
+        except Exception as exc:
+            msg = f"{tag} wan2-1-fast: {type(exc).__name__}: {exc}"
+            errors.append(msg)
+            print(f"[{tag}] {msg}", flush=True)
+            if _is_zerogpu_quota_error(str(exc)):
+                _EXHAUSTED_HF_TOKENS.add(t_idx)
+
+    raise RuntimeError("All HuggingFace ZeroGPU I2V Spaces failed: " + " | ".join(errors))
 
 
 # ---------------------------------------------------------------------------
@@ -822,10 +1014,14 @@ def main() -> int:
 
     shot_clips: list[Path] = []
     shot_wavs: list[Path] = []
+    used_backends: list[str] = []
     key_idx = 0
+    agnes_queue_full = False
+    hf_tokens = load_hf_tokens()
+    print(f"[college-love] Video providers: agnes_keys={len(agnes_keys)} | hf_tokens={len(hf_tokens)} | STRICT_NO_STATIC_FALLBACK=ON", flush=True)
 
     for s_idx, shot in enumerate(shots):
-        # 1. Hindi expressive TTS (gemini-3.8-flash-tts primary)
+        # 1. Hindi expressive TTS (gemini-3.8-flash-tts primary with annotations speech_metadata)
         wav_path = ep_dir / f"{shot['id']}.wav"
         if wav_path.exists() and wav_path.stat().st_size > 1000:
             print(f"[tts] Reusing cached {wav_path.name}", flush=True)
@@ -858,16 +1054,43 @@ def main() -> int:
             )
             generate_flat_2d_image(body, chars_cfg, kf_path, 7000 + ep_num * 100 + s_idx * 13, agnes_keys)
 
-        # 3. Agnes AI real moving animation (NO silent static fallback!)
+        # 3. Real AI moving animation ONLY (Agnes I2V -> HF ZeroGPU I2V; NO silent static fallback!)
         clip_path = ep_dir / f"{shot['id']}.mp4"
         if clip_path.exists() and clip_path.stat().st_size > 25_000:
-            print(f"[agnes-i2v] Reusing cached {clip_path.name}", flush=True)
+            print(f"[i2v] Reusing cached {clip_path.name}", flush=True)
+            used_backends.append("cached")
         else:
             dur_s = min(5, max(4, int(round(beat_dur))))
-            _, key_idx = generate_agnes_i2v_clip(kf_path, str(shot.get("motion_prompt") or ""), dur_s, agnes_keys, key_idx, clip_path)
+            errs: list[str] = []
+            got_vid = False
+            if agnes_keys and not agnes_queue_full:
+                try:
+                    _, key_idx = generate_agnes_i2v_clip(kf_path, str(shot.get("motion_prompt") or ""), dur_s, agnes_keys, key_idx, clip_path)
+                    used_backends.append("agnes_video_2_5_flash")
+                    got_vid = True
+                except Exception as exc:
+                    err_s = str(exc)
+                    errs.append(f"Agnes: {err_s}")
+                    print(f"[agnes-i2v] {err_s}", flush=True)
+                    if "video_queue_full" in err_s.lower() or "503" in err_s:
+                        agnes_queue_full = True
+            if not got_vid and hf_tokens:
+                try:
+                    bname = generate_hf_i2v_clip(kf_path, str(shot.get("motion_prompt") or ""), dur_s, clip_path)
+                    used_backends.append(bname)
+                    got_vid = True
+                except Exception as exc:
+                    errs.append(f"HF: {exc}")
+                    print(f"[HF] Failed for {shot['id']}: {exc}", flush=True)
+            if not got_vid:
+                raise RuntimeError(
+                    f"ALL real AI video providers failed for {shot['id']} "
+                    f"(STRICT NO STATIC FALLBACK): {' || '.join(errs)}"
+                )
         shot_clips.append(clip_path)
 
     final_mp4 = OUTPUTS_DIR / f"pehli_nazar_ep{ep_num:02d}.mp4"
+    print(f"[college-love] Backends used for EP {ep_num}: {used_backends}", flush=True)
     assemble_episode(shot_clips, shot_wavs, shots, chars_cfg, final_mp4)
 
     yt_url = ""
