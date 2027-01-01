@@ -168,6 +168,21 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+      - name: Publish direct 1-tap MP4 download (GitHub Release)
+        if: success() && github.event.inputs.generate_refs != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MP4=$(ls -t series/college_love/outputs/pehli_nazar_ep*.mp4 2>/dev/null | head -n 1)
+          if [ -n "$MP4" ] && [ -f "$MP4" ]; then
+            BASE=$(basename "$MP4" .mp4)
+            TAG="${BASE//_/-}-r${{ github.run_number }}"
+            gh release create "$TAG" "$MP4" --title "Pehli Nazar - $BASE (Direct MP4 Download)" --notes "Direct 1-tap MP4 download for Instagram Reels / mobile viewing (run #${{ github.run_id }})." || true
+            URL=$(gh release view "$TAG" --json assets --jq '.assets[0].url // empty' || true)
+            [ -n "$URL" ] && echo "DIRECT_MP4_DOWNLOAD_URL=$URL"
+          fi
+
       - name: Commit generated references back to repo
         if: success() && github.event.inputs.generate_refs == 'true'
         run: |
