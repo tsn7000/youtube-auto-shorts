@@ -1,9 +1,9 @@
 name: Daily 3D AI YouTube Short
 
 on:
-  schedule:
-    # Runs every day at 09:00 AM IST (03:30 UTC)
-    - cron: "30 3 * * *"
+  # DISABLED by user on 2027-01-01 ("rohan chi story band kara")
+  # schedule:
+  #   - cron: "30 3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
