@@ -1,9 +1,9 @@
 name: Horror Series - Last ST Bus (Animated)
 
 on:
-  schedule:
-    # Starts daily at 00:00 UTC (05:30 AM IST) so rendering finishes and uploads around 06:00 AM IST
-    - cron: '0 0 * * *'
+  # PAUSED temporarily by user on 2027-01-01 (next episode ready: EP 4/10)
+  # schedule:
+  #   - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
       episode:
