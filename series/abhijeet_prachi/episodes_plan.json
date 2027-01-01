@@ -1,0 +1,1736 @@
+{
+  "series_title_hi": "आख़िरी बेंच से ख़ामोशी तक",
+  "series_title_en": "Aakhiri Bench Se Khamoshi Tak",
+  "shots_per_episode_target": "12-16",
+  "shot_duration_target_sec": "2-3.5",
+  "episodes": [
+    {
+      "episode": 1,
+      "title_hi": "आख़िरी बेंच का वो पेपर",
+      "palette": "warm_golden",
+      "transition": "dissolve",
+      "youtube_title": "आख़िरी बेंच का वो पेपर | EP 1/10 | आख़िरी बेंच से ख़ामोशी तक ❤️😂 #Shorts #HindiLoveStory #2DAnimation",
+      "youtube_description": "11वीं–12वीं का बोर्ड एग्ज़ाम… आख़िरी बेंच से शुरू हुई एक सच्ची मोहब्बत! पर किसे पता था इसका अंत ख़ामोशी में होगा?\n\n#Shorts #HindiLoveStory #2DAnimation #AbhijeetPrachi #ExamLove #HindiAnime #SchoolLove",
+      "hook_hi": "एक गिरे हुए पेन ने… उसकी पूरी ज़िंदगी लिख दी!",
+      "cliffhanger_hi": "उस दिन नंबर मिला था… पर किसे पता था, यही नंबर एक दिन तूफ़ान लाएगा?",
+      "shots": [
+        {
+          "id": "ep1_01_birdseye",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi",
+            "sameer"
+          ],
+          "camera_angle": "high-angle bird's-eye establishing wide",
+          "fx_hint": "warm_dust",
+          "dialogue_hi": "एक गिरे हुए पेन ने… <short pause> उसकी ज़िंदगी लिख दी!",
+          "emotion_style": "gripping warm nostalgic Hindi opening hook",
+          "scene_prompt": "High-angle bird's-eye vertical anime shot of a sunlit Indian school exam hall packed with rows of wooden desks, ceiling fans spinning lazily, bright golden window beams illuminating Abhijeet seated on the back bench directly behind Prachi",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: ceiling fan blades rotating smoothly, golden dust motes drifting across sunlit wooden desks, students writing quietly, slow smooth descending push-in."
+        },
+        {
+          "id": "ep1_02_ots_bench",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "over-the-shoulder (OTS)",
+          "fx_hint": "warm_dust",
+          "dialogue_hi": "<sigh> पेपर तो गया… पर आगे बैठी प्राची… कितनी शांत है।",
+          "emotion_style": "soft shy mesmerized innocent boy Hindi whisper",
+          "scene_prompt": "Over-the-shoulder vertical anime shot past Abhijeet's black-and-white checked shirt shoulder looking toward Prachi writing calmly with her long straight dark hair and pastel pink kurti ahead",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi brushing a loose hair strand neatly behind her ear continuing to write, Abhijeet blinking dreamily in slight admiration."
+        },
+        {
+          "id": "ep1_03_sameer_whisper",
+          "speaker": "sameer",
+          "characters": [
+            "sameer",
+            "abhijeet"
+          ],
+          "camera_angle": "snappy whip-cut medium comedy",
+          "fx_hint": "comedy",
+          "dialogue_hi": "<chuckle> ओए अभिजीत! एक्स्ट्रा पेन माँग, पेपर छोड़!",
+          "emotion_style": "funny hushed mischievous wingman Hindi comedy whisper",
+          "scene_prompt": "Snappy comic vertical anime shot across the desk aisle: Sameer in mustard-yellow hoodie leans crazily sideways behind his glasses gesturing frantically with two fingers toward Prachi",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer waving his hand excitedly whispering comically behind glasses, Abhijeet blushing blinking panicked shaking his head."
+        },
+        {
+          "id": "ep1_04_pen_ecu",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "warm_dust",
+          "dialogue_hi": "<gasp> और तभी… पेन नीचे लुढ़क गया!",
+          "emotion_style": "playful suspenseful beat narration",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of a blue ballpoint pen rolling slowly across warm sunlit dusty wooden floorboards straight toward pastel pink salwar hem and tan sandals",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: blue pen rolling gently across floor stopping beside tan sandal, soft sunlit dust gleaming."
+        },
+        {
+          "id": "ep1_05_sameer_panic",
+          "speaker": "sameer",
+          "characters": [
+            "sameer"
+          ],
+          "camera_angle": "dutch angle funny reaction",
+          "fx_hint": "comedy",
+          "dialogue_hi": "<gasp> अब गया भाई! इनविजिलेटर देख रहा है!",
+          "emotion_style": "hilarious hushed panicked comic alarm",
+          "scene_prompt": "Tilted Dutch-angle vertical anime reaction shot of Sameer slapping both hands over his mouth in comic terror behind crooked glasses, tiny sweat-drops flying",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer jumping slightly eyes widening huge behind glasses frantically waving Abhijeet down."
+        },
+        {
+          "id": "ep1_06_prachi_turns",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "close-up warm portrait",
+          "fx_hint": "romance",
+          "dialogue_hi": "<chuckle> लो… शायद तुम्हारा पेन गिर गया था।",
+          "emotion_style": "sweet gentle innocent warm smiling Hindi girl voice",
+          "scene_prompt": "Warm golden vertical anime close-up of Prachi turning smoothly over her shoulder holding out the blue pen with a soft shy genuine smile, pastel pink kurti and white dupatta glowing in sunbeams",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi turning gracefully blinking warmly with soft shy smile extending the pen, straight dark hair swaying slightly."
+        },
+        {
+          "id": "ep1_07_abhijeet_freeze",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "close-up blush eyes",
+          "fx_hint": "romance",
+          "dialogue_hi": "<gasp> थ-थैंक यू, प्राची…!",
+          "emotion_style": "breathless starstruck sweet honest boy stammer",
+          "scene_prompt": "Close-up vertical anime shot of Abhijeet's honest expressive dark eyes widening softly with warm pink blush rising across his cheeks as he hesitantly takes the pen",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet blinking rapidly blushing warmly accepting the pen gently with shaky careful smile."
+        },
+        {
+          "id": "ep1_08_bell_hall",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi",
+            "sameer"
+          ],
+          "camera_angle": "wide corridor after exam",
+          "fx_hint": "warm_dust",
+          "dialogue_hi": "घंटी बजी… <short pause> और कहानी शुरू हो गई।",
+          "emotion_style": "warm uplifting nostalgic Hindi storytelling",
+          "scene_prompt": "Wide sunlit vertical anime shot of Indian school brick veranda outside the exam hall as relieved students stream out laughing into bright afternoon golden sunlight",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: students walking happily out past brick pillars, golden afternoon trees swaying softly."
+        },
+        {
+          "id": "ep1_09_ots_number",
+          "speaker": "prachi",
+          "characters": [
+            "prachi",
+            "abhijeet"
+          ],
+          "camera_angle": "over-the-shoulder (OTS)",
+          "fx_hint": "romance",
+          "dialogue_hi": "<chuckle> नोट्स के लिए… मेरा नंबर लिख लो, अभिजीत।",
+          "emotion_style": "sweet shy warm friendly girl Hindi tone",
+          "scene_prompt": "Over-the-shoulder vertical anime shot past Abhijeet's checked-shirt shoulder toward smiling Prachi handing over a neatly folded small paper slip near the golden corridor railing",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi gently offering the folded slip with warm shy blink and faint smile, dupatta drifting softly."
+        },
+        {
+          "id": "ep1_10_slip_ecu",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "romance",
+          "dialogue_hi": "<sigh> नोट्स… या मेरी पूरी दुनिया?",
+          "emotion_style": "tender stunned blissful quiet whisper",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of Abhijeet's hand holding the tiny folded slip softly as warm golden sunlight illuminates his amazed trembling fingers",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: fingers holding slip gently trembling slightly with soft golden sparkle particles rising."
+        },
+        {
+          "id": "ep1_11_sameer_cheer",
+          "speaker": "sameer",
+          "characters": [
+            "sameer",
+            "abhijeet"
+          ],
+          "camera_angle": "snappy whip-cut comedy",
+          "fx_hint": "comedy",
+          "dialogue_hi": "<laugh> भाई! बोर्ड पास ना हो, तू प्यार में टॉपर है!",
+          "emotion_style": "roaring hilarious triumphant best-friend comedy",
+          "scene_prompt": "Funny vertical anime shot of Sameer throwing his yellow-hooded arms dramatically around embarrassed smiling Abhijeet cheering like a cricket stadium fan",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer laughing wildly punching air beside smiling blushing Abhijeet."
+        },
+        {
+          "id": "ep1_12_cliff_shadow",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "foreground silhouette cliffhanger",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "उस दिन नंबर मिला था… <short pause> पर किसे पता था, यही नंबर एक दिन तूफ़ान लाएगा?",
+          "emotion_style": "chilling quiet foreshadowing dramatic cliffhanger",
+          "scene_prompt": "Dramatic vertical anime silhouette frame from shadowed corridor archway looking out at smiling golden-lit Abhijeet and Prachi walking apart toward home, ominous cool shadow edging foreground",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: golden silhouettes walking softly ahead, subtle shadow creeping along foreground edge, slow haunting pull-back."
+        }
+      ]
+    },
+    {
+      "episode": 2,
+      "title_hi": "व्हाट्सऐप, इंस्टा और पहली बात",
+      "palette": "warm_golden",
+      "transition": "dissolve",
+      "youtube_title": "व्हाट्सऐप, इंस्टा और पहली बात | EP 2/10 | आख़िरी बेंच से ख़ामोशी तक 📱❤️ #Shorts #HindiLoveStory #2DAnimation",
+      "youtube_description": "इंस्टाग्राम फॉलो, रात 2 बजे WhatsApp typing... और समीर की घटिया सलाह! दोस्ती अब प्यार बन रही थी।\n\n#Shorts #HindiLoveStory #2DAnimation #AbhijeetPrachi #WhatsAppLove #HindiAnime",
+      "hook_hi": "रात के दो बजे तीन डॉट्स… दिल की धड़कन रोक देते हैं!",
+      "cliffhanger_hi": "कल गार्डन में पहली मुलाक़ात तय हुई… पर क्या ख़ुशी ज़्यादा दिन टिकेगी?",
+      "shots": [
+        {
+          "id": "ep2_01_wide_night",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "high-angle bird's-eye night bedroom",
+          "fx_hint": "warm_dust",
+          "dialogue_hi": "रात के दो बजे तीन डॉट्स… <short pause> धड़कन रोक देते हैं!",
+          "emotion_style": "relatable playful warm late-night Hindi hook",
+          "scene_prompt": "High-angle vertical anime shot of Abhijeet lying awake on his bedroom bed under a soft desk lamp, warm blue-gold screen glow illuminating his smiling face while books lie open around him",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet kicking feet lightly holding glowing phone smiling eagerly, soft curtain swaying in night breeze."
+        },
+        {
+          "id": "ep2_02_phone_ecu",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "romance",
+          "dialogue_hi": "<chuckle> इंस्टा रिक्वेस्ट एक्सेप्ट हो गई!",
+          "emotion_style": "excited joyous crisp Hindi beat",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of glowing smartphone screen showing simple icon-only follow-back notification sparkle (zero garbled text) reflecting in Abhijeet's bright fingers",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: gentle screen glow pulsing warmly, thumb tapping eagerly."
+        },
+        {
+          "id": "ep2_03_sameer_call",
+          "speaker": "sameer",
+          "characters": [
+            "sameer"
+          ],
+          "camera_angle": "snappy whip-cut funny close-up",
+          "fx_hint": "comedy",
+          "dialogue_hi": "<laugh> अरे भाई, तुरंत ‘हाय’ मत भेज! तीन घंटे इंतज़ार कर!",
+          "emotion_style": "hilarious overconfident awful love-guru comedy tone",
+          "scene_prompt": "Funny vertical anime shot of Sameer lying upside-down on a couch adjusting glasses holding a phone dramatically acting like a movie director",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer gesturing dramatically laughing loudly waving one finger lecturing comically."
+        },
+        {
+          "id": "ep2_04_abhijeet_roll",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "medium bedroom shot",
+          "fx_hint": "comedy",
+          "dialogue_hi": "<chuckle> तुझसे सलाह लूँगा तो ब्लॉक ही हो जाऊँगा, समीर!",
+          "emotion_style": "playful amused loyal friend Hindi banter",
+          "scene_prompt": "Medium vertical anime shot of Abhijeet rolling his eyes laughing sitting up on his bed in checked shirt tapping fast anyway while ignoring Sameer's silly advice",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet grinning shaking head laughing gently while typing smoothly on phone."
+        },
+        {
+          "id": "ep2_05_prachi_window",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "foreground window framing",
+          "fx_hint": "romance",
+          "dialogue_hi": "<chuckle> जाग रहे हो अभी तक? नोट्स पढ़े भी या नहीं?",
+          "emotion_style": "warm teasing sweet late-night girl Hindi whisper",
+          "scene_prompt": "Soft vertical anime shot framed through wooden bedroom window bars: Prachi sits hugging a pillow smiling warmly into soft phone glow against moonlit pale-blue night sky",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi giggling softly typing carefully with gentle warm blush, hair drifting softly by window."
+        },
+        {
+          "id": "ep2_06_typing_ecu",
+          "speaker": "narrator",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "romance",
+          "dialogue_hi": "<short pause> …टाइपिंग… और फिर एक प्यारी स्माइली।",
+          "emotion_style": "tender magical breathless romantic beat",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of animated three glowing typing dots pulsing softly on dark chat screen in warm golden reflection (abstract dots only, no readable words)",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: subtle pulsing glow across screen surface as fingers hover gently."
+        },
+        {
+          "id": "ep2_07_laugh_split",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "close-up bright eyes",
+          "fx_hint": "romance",
+          "dialogue_hi": "<laugh> बस तुम्हारी याद आ रही थी… नोट्स तो बहाना था!",
+          "emotion_style": "honest sweet brave smiling young love Hindi tone",
+          "scene_prompt": "Warm close-up vertical anime shot of Abhijeet beaming warmly blushing softly clutching pillow under cozy amber lamp glow",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet smiling widely blinking happily with genuine warmth."
+        },
+        {
+          "id": "ep2_08_prachi_blush",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "close-up blush eyes",
+          "fx_hint": "romance",
+          "dialogue_hi": "<gasp> ओह… <chuckle> पागल हो तुम!",
+          "emotion_style": "adorably flustered blushing smiling sweet whisper",
+          "scene_prompt": "Glowing vertical anime close-up of Prachi hiding half her smiling rosy-cheeked face playfully behind her white dupatta eyes sparkling happily",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi blinking shyly laughing softly peeking sweetly over her white dupatta."
+        },
+        {
+          "id": "ep2_09_sameer_shock",
+          "speaker": "sameer",
+          "characters": [
+            "sameer"
+          ],
+          "camera_angle": "dutch angle funny reaction",
+          "fx_hint": "comedy",
+          "dialogue_hi": "<gasp> अरे! बिना मेरी टिप के ही सेटिंग हो गई?!",
+          "emotion_style": "hilarious betrayed comic disbelief shout",
+          "scene_prompt": "Tilted Dutch-angle vertical anime reaction shot of Sameer dropping his pillow jaw wide open behind crooked glasses in hilarious shock",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer gasping wide-eyed waving hands comically in disbelief."
+        },
+        {
+          "id": "ep2_10_sunrise_wide",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "establishing wide morning balcony",
+          "fx_hint": "warm_dust",
+          "dialogue_hi": "दोस्ती… <short pause> अब पहली मोहब्बत बन चुकी थी।",
+          "emotion_style": "warm tender poetic Hindi narration",
+          "scene_prompt": "Wide sunrise vertical anime shot of pastel orange morning sky over sleepy Indian town rooftops as morning birds fly gently past Abhijeet's sunlit balcony",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: birds gliding peacefully, warm sunrise light brightening softly across rooftops."
+        },
+        {
+          "id": "ep2_11_ots_invite",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "medium sunlit call beat",
+          "fx_hint": "romance",
+          "dialogue_hi": "प्राची… <short pause> कल शाम गार्डन में मिलोगी?",
+          "emotion_style": "nervous sweet hopeful genuine Hindi question",
+          "scene_prompt": "Warm vertical anime medium shot of Abhijeet standing on his bright morning balcony smiling hopefully into his phone with tousled hair",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet breathing warmly blinking eagerly smiling hopefully into morning breeze."
+        },
+        {
+          "id": "ep2_12_cliff_smile",
+          "speaker": "narrator",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "foreground silhouette cliffhanger",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "कल गार्डन में पहली मुलाक़ात तय हुई… <short pause> पर क्या ये ख़ुशी टिक पाएगी?",
+          "emotion_style": "poignant haunting warm-to-tense cliffhanger",
+          "scene_prompt": "Silhouette vertical anime shot framed by Prachi's bedroom doorway: Prachi smiles holding phone softly while deep hallway shadows stretch silently behind her toward her father's stern closed door",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi smiling warmly turning gently, shadows lingering ominously at closed door edge."
+        }
+      ]
+    },
+    {
+      "episode": 3,
+      "title_hi": "गार्डन की पहली मुलाक़ात",
+      "palette": "warm_golden",
+      "transition": "dissolve",
+      "youtube_title": "गार्डन की पहली मुलाक़ात | EP 3/10 | आख़िरी बेंच से ख़ामोशी तक 🌅❤️ #Shorts #HindiLoveStory #2DAnimation",
+      "youtube_description": "गोल्डन आवर गार्डन, सच्चा प्यार और अभिजीत का प्राची को घर ले जाकर मिलाना… सब कुछ किसी सपने जैसा था!\n\n#Shorts #HindiLoveStory #2DAnimation #AbhijeetPrachi #GoldenHour #Romance",
+      "hook_hi": "इज़्ज़त से घर ले जाने वाला प्यार… आजकल बहुत कम मिलता है!",
+      "cliffhanger_hi": "सब ख़ुश थे… पर कल एक धुँधली तस्वीर सब तबाह करने वाली थी!",
+      "shots": [
+        {
+          "id": "ep3_01_garden_wide",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "high-angle wide golden-hour establishing",
+          "fx_hint": "warm_dust",
+          "dialogue_hi": "इज़्ज़त से घर ले जाने वाला प्यार… <short pause> बहुत कम मिलता है!",
+          "emotion_style": "heartwarming grand poetic Hindi opening hook",
+          "scene_prompt": "High-angle wide golden-hour vertical anime shot of a lush sunlit Indian garden park lined with blooming gulmohar trees, shimmering lake, and Abhijeet walking happily beside Prachi along a petal-strewn path",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: couple walking happily together in golden breeze, orange petals drifting gently across water."
+        },
+        {
+          "id": "ep3_02_ots_walk",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "over-the-shoulder (OTS)",
+          "fx_hint": "romance",
+          "dialogue_hi": "<chuckle> तुम इतनी अच्छी हो प्राची… मुझे यक़ीन ही नहीं होता।",
+          "emotion_style": "warm sincere deeply loving humble boy Hindi voice",
+          "scene_prompt": "Over-the-shoulder vertical anime shot past Prachi's pastel pink shoulder toward Abhijeet walking beside her smiling warmly with honest adoring eyes bathed in sunset glow",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet smiling deeply blinking warmly glancing affectionately at her."
+        },
+        {
+          "id": "ep3_03_prachi_eyes",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "close-up sparkling eyes",
+          "fx_hint": "romance",
+          "dialogue_hi": "<sigh> तुम हमेशा मेरा ऐसे ही साथ दोगे ना, अभिजीत?",
+          "emotion_style": "vulnerable tender sweet trusting girl Hindi whisper",
+          "scene_prompt": "Close-up vertical anime shot of Prachi's innocent warm dark eyes glowing in amber sunset, faint shy smile tinged with fragile hope",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi blinking softly exhaling gently looking tenderly straight ahead, hair flowing lightly."
+        },
+        {
+          "id": "ep3_04_hands_ecu",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "romance",
+          "dialogue_hi": "हमेशा। <short pause> जब तक साँस है, तब तक।",
+          "emotion_style": "deep firm quiet heartfelt promise Hindi tone",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of Abhijeet's hand warmly interlocking gently with Prachi's soft fingers against glowing golden sunset bokeh-free flat sky",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: fingers tightening warmly together softly in golden light, tiny petals floating past."
+        },
+        {
+          "id": "ep3_05_sameer_bush",
+          "speaker": "sameer",
+          "characters": [
+            "sameer"
+          ],
+          "camera_angle": "snappy whip-cut funny bush shot",
+          "fx_hint": "comedy",
+          "dialogue_hi": "<laugh> वाह भाई वाह! क्या सीन है, मेरा काम ख़त्म!",
+          "emotion_style": "hilarious proud sneaky photographer friend comedy",
+          "scene_prompt": "Comic vertical anime shot of Sameer peeking comically through green garden bushes adjusting glasses giving a giant proud thumbs-up grinning ear to ear",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer laughing quietly peeking out behind bouncing leaves giving goofy thumbs-up."
+        },
+        {
+          "id": "ep3_06_bench_wide",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "medium sunlit silhouette bench",
+          "fx_hint": "romance",
+          "dialogue_hi": "उस शाम वक़्त ठहर गया था… <short pause> और प्यार पक्का हो गया।",
+          "emotion_style": "tender soaring romantic Hindi narration",
+          "scene_prompt": "Warm golden vertical anime shot of Abhijeet and Prachi sitting peacefully side-by-side on a stone garden bench facing the glowing orange sunset pond",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: soft wind moving Prachi's white dupatta, glowing golden ripples shimmering across pond."
+        },
+        {
+          "id": "ep3_07_home_wide",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "establishing wide Indian home courtyard",
+          "fx_hint": "warm_dust",
+          "dialogue_hi": "अभिजीत ने बिना छुपाए… <short pause> प्राची को अपने घर मिलवाया।",
+          "emotion_style": "warm proud heartfelt respectful Hindi narration",
+          "scene_prompt": "Wide warm sunlit vertical anime shot of a welcoming modest Indian family courtyard decorated with marigold pots and warm doorway light as Abhijeet happily introduces smiling Prachi",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet smiling proudly gesturing warmly beside shy happy Prachi near doorway."
+        },
+        {
+          "id": "ep3_08_prachi_happy",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "close-up radiant joyful smile",
+          "fx_hint": "romance",
+          "dialogue_hi": "<laugh> तुम्हारे घर में कितना प्यार है, अभिजीत!",
+          "emotion_style": "radiant joyful relieved heartfelt young girl laugh",
+          "scene_prompt": "Bright sunlit vertical anime close-up of Prachi glowing warmly with pure joy clasping her hands lightly near her heart in pastel pink kurti",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi laughing sweetly eyes crinkling happily with soft blush."
+        },
+        {
+          "id": "ep3_09_abhijeet_proud",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "medium warm portrait",
+          "fx_hint": "romance",
+          "dialogue_hi": "<chuckle> अब बस थोड़े साल और… फिर सबके सामने अपना बनाऊँगा।",
+          "emotion_style": "warm honest confident loving young man Hindi tone",
+          "scene_prompt": "Warm golden vertical anime medium shot of Abhijeet smiling brightly with honest proud eyes resting one hand comfortably near the porch pillar",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet nodding warmly smiling sincerely, gentle breeze moving neat black hair."
+        },
+        {
+          "id": "ep3_10_sky_turn",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "wide dusk transition shot",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "दोनों को लगा था… <short pause> अब कोई उन्हें अलग नहीं कर सकता।",
+          "emotion_style": "bittersweet ominous tonal-shift Hindi narration",
+          "scene_prompt": "Vertical anime wide shot showing warm golden evening sky abruptly edged by distant dark teal monsoon clouds gathering above the rooftops",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: distant dark clouds rolling slowly across warm orange sunset sky."
+        },
+        {
+          "id": "ep3_11_phone_buzz",
+          "speaker": "narrator",
+          "characters": [
+            "sameer"
+          ],
+          "camera_angle": "dutch angle tense shot",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<gasp> तभी… समीर के फ़ोन पर एक फ़ोटो आई!",
+          "emotion_style": "sharp sudden suspense hook Hindi narration",
+          "scene_prompt": "Tilted Dutch-angle vertical anime shot of Sameer standing frozen under a flickering blue streetlight staring terrified down at his glowing phone screen behind his glasses",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer freezing wide-eyed mouth falling open in shock, cold teal streetlight flickering."
+        },
+        {
+          "id": "ep3_12_cliff_photo",
+          "speaker": "narrator",
+          "characters": [
+            "prachi",
+            "aryan"
+          ],
+          "camera_angle": "extreme close-up (ECU) blurry twist frame",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "एक धुँधली तस्वीर… <short pause> जो सब कुछ जलाकर राख करने वाली थी!",
+          "emotion_style": "chilling explosive suspense Hindi cliffhanger",
+          "scene_prompt": "High-contrast cool teal vertical anime close-up of a slightly blurred café-window photograph showing Prachi sitting across from smirking stylish Aryan in dark denim jacket",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: cold teal light flickering across blurred photograph surface, slow tense zoom-in."
+        }
+      ]
+    },
+    {
+      "episode": 4,
+      "title_hi": "वो धुँधली तस्वीर",
+      "palette": "stormy_teal",
+      "transition": "cut",
+      "youtube_title": "वो धुँधली तस्वीर | EP 4/10 | Suspense Twist! 😳💔 #Shorts #HindiLoveStory #2DAnimation",
+      "youtube_description": "अभिजीत पूरी तरह वफ़ादार था… पर तभी समीर के पास एक धुँधली कैफ़े फ़ोटो आई! प्राची किसके साथ बैठी थी?!\n\n#Shorts #HindiLoveStory #2DAnimation #AbhijeetPrachi #PlotTwist #Suspense #Thriller",
+      "hook_hi": "भरोसा काँच जैसा होता है… एक धुँधली तस्वीर काफ़ी है तोड़ने को!",
+      "cliffhanger_hi": "कल जब अभिजीत प्राची के सामने वो फ़ोटो रखेगा… क्या सच बाहर आएगा?",
+      "shots": [
+        {
+          "id": "ep4_01_teal_wide",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "establishing wide stormy street",
+          "fx_hint": "rain",
+          "dialogue_hi": "भरोसा काँच जैसा होता है… <short pause> एक तस्वीर काफ़ी है तोड़ने को!",
+          "emotion_style": "chilling gripping suspenseful Hindi hook",
+          "scene_prompt": "Wide stormy teal-blue vertical anime shot of an overcast evening Indian street beneath flickering lamps as Abhijeet stands calmly checking his phone outside a small shop",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: cold wind blowing leaves past puddles, dark clouds rolling overhead, Abhijeet blinking casually."
+        },
+        {
+          "id": "ep4_02_sameer_runs",
+          "speaker": "sameer",
+          "characters": [
+            "sameer",
+            "abhijeet"
+          ],
+          "camera_angle": "handheld tracking action shot",
+          "fx_hint": "rain",
+          "dialogue_hi": "<gasp> अभिजीत! रुक… भाई एक सेकंड देख ले!",
+          "emotion_style": "breathless panicked terrified loyal best-friend shout",
+          "scene_prompt": "Dynamic tracking vertical anime shot of panting wide-eyed Sameer sprinting hastily toward surprised Abhijeet clutching his glowing phone tightly in trembling hands",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer rushing forward panting heavily glasses slightly slipped, Abhijeet turning startled."
+        },
+        {
+          "id": "ep4_03_abhijeet_asks",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet",
+            "sameer"
+          ],
+          "camera_angle": "medium tense shot",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "क्या हुआ समीर? <short pause> हाँफ़ क्यों रहा है इतना?",
+          "emotion_style": "confused worried uneasy young man Hindi tone",
+          "scene_prompt": "Medium cool-teal vertical anime shot: Abhijeet furrows brows looking seriously at panicked Sameer, noticing Sameer's trembling hands immediately",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet blinking seriously brows tightening in sudden unease."
+        },
+        {
+          "id": "ep4_04_phone_hand",
+          "speaker": "sameer",
+          "characters": [
+            "sameer",
+            "abhijeet"
+          ],
+          "camera_angle": "over-the-shoulder (OTS)",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<sigh> तू खुद देख ले भाई… मुझे भी यक़ीन नहीं हुआ।",
+          "emotion_style": "heavy dread reluctant broken-hearted friend whisper",
+          "scene_prompt": "Over-the-shoulder vertical anime shot past Abhijeet's checked shoulder watching reluctant Sameer slowly extend the glowing phone screen in trembling teal shadows",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer exhaling heavily extending phone slowly with sad fearful eyes."
+        },
+        {
+          "id": "ep4_05_photo_ecu",
+          "speaker": "narrator",
+          "characters": [
+            "prachi",
+            "aryan"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<gasp> कैफ़े की खिड़की… प्राची… और एक अनजान लड़का!",
+          "emotion_style": "sharp shocking thriller discovery narration",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of the blurry glass-reflection café photo: Prachi in pastel pink kurti seated opposite stylish smirking Aryan in dark denim jacket",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: sharp subtle camera push tightening on the blurry pair behind café glass."
+        },
+        {
+          "id": "ep4_06_aryan_smirk",
+          "speaker": "aryan",
+          "characters": [
+            "aryan",
+            "prachi"
+          ],
+          "camera_angle": "dutch angle flashback shot",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<chuckle> रिलैक्स प्राची… कोई नहीं जानता हम यहाँ हैं।",
+          "emotion_style": "slick arrogant smug confident guy Hindi tone",
+          "scene_prompt": "Tilted Dutch-angle dimly lit café vertical anime shot: Aryan in dark denim jacket leans smoothly smiling smugly across the coffee table toward visibly nervous uncertain Prachi",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Aryan tapping coffee cup smiling smugly, Prachi glancing nervously toward café glass window."
+        },
+        {
+          "id": "ep4_07_abhijeet_eyes",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) shock eyes",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "<gasp> …प्राची?",
+          "emotion_style": "hollow stunned cracking heartbroken whisper",
+          "scene_prompt": "Devastating extreme close-up vertical anime shot of Abhijeet's honest eyes shrinking slightly in cold shock as blue-white phone glare cuts across his stunned face",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet blinking once slowly frozen in cold disbelief, pupils trembling subtly."
+        },
+        {
+          "id": "ep4_08_dutch_world",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "dutch angle tilted world",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "<sigh> मैं तो… हर पल सिर्फ़ उसका था।",
+          "emotion_style": "crushed hollow betrayed trembling quiet whisper",
+          "scene_prompt": "Tilted Dutch-angle vertical anime shot of Abhijeet stepping backward pale against a cold teal brick wall, world seemingly tilting sideways around him",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet lowering phone shakily exhaling hollow shock, dark shadows swallowing street corner."
+        },
+        {
+          "id": "ep4_09_sameer_tries",
+          "speaker": "sameer",
+          "characters": [
+            "sameer",
+            "abhijeet"
+          ],
+          "camera_angle": "medium somber friendship shot",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "<sigh> भाई… एक बार उससे पूछ ले। शायद कोई ग़लतफ़हमी हो!",
+          "emotion_style": "urgent compassionate worried best-friend plea",
+          "scene_prompt": "Somber cool-blue vertical anime shot of Sameer gripping Abhijeet's shoulder firmly looking deeply worried behind glasses as Abhijeet stares blankly downward",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer speaking earnestly shaking his shoulder lightly, Abhijeet slowly lifting cold determined eyes."
+        },
+        {
+          "id": "ep4_10_cup_crack",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "वो एक चुप नज़र… <short pause> किसी तूफ़ान से पहले की ख़ामोशी थी।",
+          "emotion_style": "dark gripping cinematic thriller narration",
+          "scene_prompt": "Macro vertical anime insert of Abhijeet's trembling fist clenching tightly beside the bright screen reflecting cool dark clouds overhead",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: fingers tightening slowly trembling with suppressed hurt."
+        },
+        {
+          "id": "ep4_11_walk_away",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "foreground rain-streaked glass",
+          "fx_hint": "rain",
+          "dialogue_hi": "कल सच… <short pause> सामने आएगा।",
+          "emotion_style": "icy low broken resolute Hindi line",
+          "scene_prompt": "Dramatic vertical anime silhouette framed past starting rain streaks on glass: Abhijeet walks straight into dimming stormy street alone",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: first cold rain streaks tracing glass as Abhijeet walks steadily into shadows."
+        },
+        {
+          "id": "ep4_12_cliff_prachi",
+          "speaker": "narrator",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "silhouette cliffhanger frame",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "क्या प्राची धोखा दे रही थी… <short pause> या सच इससे भी ख़तरनाक था?",
+          "emotion_style": "explosive high-tension thriller cliffhanger",
+          "scene_prompt": "Ominous stormy-blue vertical anime frame of Prachi standing anxiously inside a dimly lit room clutching her phone nervously while a stern tall shadow passes outside her curtain",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi gasping glancing nervously toward the curtain as tall dark shadow glides across it."
+        }
+      ]
+    },
+    {
+      "episode": 5,
+      "title_hi": "पकड़ा गया सच!",
+      "palette": "stormy_teal",
+      "transition": "cut",
+      "youtube_title": "पकड़ा गया सच! | EP 5/10 | Thriller Confrontation 😳🔥 #Shorts #HindiLoveStory #2DAnimation",
+      "youtube_description": "अभिजीत ने काँपती आवाज़ में सच पूछा… प्राची डर से काँप गई क्योंकि उसके सख़्त पिता को कुछ पता नहीं था! तभी बाहर क़दमों की आवाज़ आई!\n\n#Shorts #HindiLoveStory #2DAnimation #AbhijeetPrachi #Thriller #Drama",
+      "hook_hi": "झूठ की दीवार एक सवाल पर गिर जाती है… पर डर अभी बाक़ी था!",
+      "cliffhanger_hi": "बाहर से क़दमों की आवाज़… क्या पिता ने दोनों को देख लिया?!",
+      "shots": [
+        {
+          "id": "ep5_01_cafe_wide",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "wide stormy café-corner establishing",
+          "fx_hint": "rain",
+          "dialogue_hi": "झूठ की दीवार… <short pause> एक सवाल पर गिर जाती है!",
+          "emotion_style": "tense crackling thriller opening hook",
+          "scene_prompt": "Wide stormy teal vertical anime shot of a quiet dimly lit Indian roadside café terrace outside glass panes as rain threatens overhead, Abhijeet standing sharply opposite nervous Prachi",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: cold wind swirling dead leaves past doorway, tense stillness between Abhijeet and Prachi."
+        },
+        {
+          "id": "ep5_02_ots_photo",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "over-the-shoulder (OTS)",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "प्राची… <short pause> बस सच बोल। ये आर्यन कौन है?",
+          "emotion_style": "cracking trembling furious-yet-heartbroken male Hindi voice",
+          "scene_prompt": "Tense over-the-shoulder vertical anime shot past Prachi's pastel pink shoulder watching shattered Abhijeet hold up the glowing blurry photo screen with shaking hand",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet holding phone up firmly eyes gleaming raw hurt blinking hard."
+        },
+        {
+          "id": "ep5_03_prachi_gasp",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "extreme close-up (ECU) terror eyes",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "<gasp> अभिजीत… तुम… ये फ़ोटो कहाँ से?!",
+          "emotion_style": "panicked breathless trembling guilty-and-terrified gasp",
+          "scene_prompt": "Shocked extreme close-up vertical anime shot of Prachi's pale terrified wide eyes staring at the phone screen, faint sweat beading beside her dark hair",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi gasping sharply stepping back half an inch blinking rapidly in sheer panic."
+        },
+        {
+          "id": "ep5_04_dutch_flash",
+          "speaker": "aryan",
+          "characters": [
+            "aryan"
+          ],
+          "camera_angle": "dutch angle brief confrontation cut",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<chuckle> ओह! तो तुम्हारा हीरो यहाँ आ गया?",
+          "emotion_style": "cocky dismissive arrogant smirk Hindi line",
+          "scene_prompt": "Tilted Dutch-angle shadowed alley vertical anime flash cut of Aryan standing coolly in dark denim jacket smirking arrogantly before stepping smoothly back into shadows",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Aryan chuckling lightly tucking hands in pockets turning casually away."
+        },
+        {
+          "id": "ep5_05_abhijeet_breaks",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "close-up cracking heartbreak",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "<sigh> मैंने तुम्हें घर मिलवाया, प्राची! और तुम… आर्यन से?!",
+          "emotion_style": "devastated loudly cracking emotional betrayed Hindi shout",
+          "scene_prompt": "Emotional close-up vertical anime shot of Abhijeet's reddened glossy eyes overflowing with betrayal, dark hair messy in sudden wind, raw pain written across his face",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet exhaling sharply brow furrowing deeply in aching heartbreak blinking back tears."
+        },
+        {
+          "id": "ep5_06_prachi_pleads",
+          "speaker": "prachi",
+          "characters": [
+            "prachi",
+            "abhijeet"
+          ],
+          "camera_angle": "medium frantic pleading shot",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "रोको अभिजीत! ग़लती हो गई… <gasp> पर मेरे पिता को कुछ पता चला तो मुझे मार डालेंगे!",
+          "emotion_style": "terrified sobbing frantic desperate plea Hindi voice",
+          "scene_prompt": "Dramatic medium vertical anime shot: panicked tearful Prachi grabs Abhijeet's sleeve pleading desperately with pure sheer terror in her eyes under cold teal awning",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi trembling grasping his sleeve crying softly pleading urgently looking nervously over her shoulder."
+        },
+        {
+          "id": "ep5_07_rain_glass",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "foreground rain-streaked glass",
+          "fx_hint": "rain",
+          "dialogue_hi": "तभी… <short pause> पहली बिजली चमकी।",
+          "emotion_style": "ominous chilling thriller beat narration",
+          "scene_prompt": "Atmospheric vertical anime shot seen through wet rain-streaked café glass window as sudden cool white lightning flashes briefly across the stormy street",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: lightning flicker across wet windowpane, rain droplets racing rapidly downward."
+        },
+        {
+          "id": "ep5_08_footsteps_ecu",
+          "speaker": "narrator",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<gasp> और बाहर… भारी क़दमों की आवाज़!",
+          "emotion_style": "chilling edge-of-seat thriller narration",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of heavy polished dark shoes stepping decisively into a wet rain puddle splashing cold water on the dark street outside",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: heavy foot splashing down into puddle rippling sharply in cool blue streetlight."
+        },
+        {
+          "id": "ep5_09_prachi_pale",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "dutch angle panic close-up",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<gasp> नहीं… कहीं पिता जी तो नहीं?!",
+          "emotion_style": "bone-chilling terrified choked whisper",
+          "scene_prompt": "Tilted Dutch-angle close-up vertical anime shot of Prachi freezing utterly colorless eyes darting in sheer horror toward the bright alley entrance",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi freezing breathless gripping her white dupatta tightly against chest."
+        },
+        {
+          "id": "ep5_10_flash_shadow",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "high-contrast silhouette corridor",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "अँधेरी गली में… <short pause> एक टॉर्च की रोशनी चमकी!",
+          "emotion_style": "razor-sharp suspenseful Hindi narration",
+          "scene_prompt": "Vertical anime silhouette shot of Abhijeet and Prachi frozen beside the shadowed café wall as a stark white headlight beam cuts straight down the wet alley toward them",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: stark white beam sweeping slowly closer illuminating falling rain streaks."
+        },
+        {
+          "id": "ep5_11_sameer_hide",
+          "speaker": "sameer",
+          "characters": [
+            "sameer"
+          ],
+          "camera_angle": "medium panicked comic-thriller cut",
+          "fx_hint": "rain",
+          "dialogue_hi": "<gasp> भाई भाग! ये माहौल ठीक नहीं लग रहा!",
+          "emotion_style": "panicked urgent whispered friend alarm",
+          "scene_prompt": "Stormy vertical anime shot of Sameer waving frantically from behind a damp corner scooter eyes huge behind wet glasses",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer gesturing furiously looking anxiously down the wet street."
+        },
+        {
+          "id": "ep5_12_cliff_father",
+          "speaker": "narrator",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "low-angle ominous silhouette cliffhanger",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "बाहर से क़दमों की आवाज़… <short pause> क्या पिता ने दोनों को देख लिया?!",
+          "emotion_style": "electrifying chilling Hindi cliffhanger",
+          "scene_prompt": "Dramatic low-angle vertical anime silhouette of stern broad-shouldered Father standing framed against bright rainy alley light, crisp white shirt and thick moustache partially shadowed",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Father turning head sharply toward camera in terrifying stillness as rain pours violently behind him."
+        }
+      ]
+    },
+    {
+      "episode": 6,
+      "title_hi": "आख़िरी मुलाक़ात",
+      "palette": "stormy_teal",
+      "transition": "dissolve",
+      "youtube_title": "आख़िरी मुलाक़ात | EP 6/10 | Emotional Rainy Farewell 🌧️😭 #Shorts #HindiLoveStory #2DAnimation",
+      "youtube_description": "तेज़ बारिश में आँसू और डर के बीच आख़िरी मुलाक़ात… पर दूर एक सख़्त साया सब देख रहा था!\n\n#Shorts #HindiLoveStory #2DAnimation #AbhijeetPrachi #RainScene #Heartbreak #Emotional",
+      "hook_hi": "कुछ मुलाक़ातों पर लिखा होता है… अब शायद दोबारा नहीं मिलेंगे!",
+      "cliffhanger_hi": "दोनों को पता नहीं था… पर दूर खड़ा साया घर लौटकर तूफ़ान लाने वाला था!",
+      "shots": [
+        {
+          "id": "ep6_01_rain_wide",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "high-angle wide stormy street",
+          "fx_hint": "rain",
+          "dialogue_hi": "कुछ मुलाक़ातों पर लिखा होता है… <short pause> अब शायद कभी नहीं!",
+          "emotion_style": "deeply tragic poetic rainy Hindi hook",
+          "scene_prompt": "High-angle wide vertical anime shot of a drenched stormy teal Indian street under glowing yellow streetlamp halos, Abhijeet and Prachi standing tiny facing each other across shimmering puddles in pouring rain",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: heavy monsoon rain falling steadily across puddles, couple standing completely soaked facing each other."
+        },
+        {
+          "id": "ep6_02_ots_farewell",
+          "speaker": "prachi",
+          "characters": [
+            "prachi",
+            "abhijeet"
+          ],
+          "camera_angle": "over-the-shoulder (OTS)",
+          "fx_hint": "rain",
+          "dialogue_hi": "<sigh> मुझे माफ़ कर दो अभिजीत… मैं बहुत डर गई थी।",
+          "emotion_style": "broken sobbing terrified remorseful girl Hindi voice",
+          "scene_prompt": "Emotional over-the-shoulder vertical anime shot past Abhijeet's soaked checked shoulder toward weeping terrified Prachi wiping cold raindrops and tears off her pale face",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi shivering softly weeping speaking gently wiping tears as wet hair clings to cheek."
+        },
+        {
+          "id": "ep6_03_prachi_eyes",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "extreme close-up (ECU) tearful eyes",
+          "fx_hint": "rain",
+          "dialogue_hi": "<gasp> अगर आज घर बात पहुँची… तो सब ख़त्म हो जाएगा!",
+          "emotion_style": "cracking trembling terrified sobbing whisper",
+          "scene_prompt": "Extreme close-up vertical anime shot of Prachi's rain-wet red eyes overflowing with genuine terror and guilt as yellow lamp light shimmers across falling tears",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: teardrops slipping down wet cheek blending into falling rain streaks."
+        },
+        {
+          "id": "ep6_04_abhijeet_soft",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "close-up wet aching eyes",
+          "fx_hint": "rain",
+          "dialogue_hi": "<sigh> मैंने तुम्हें सच में चाहा था, प्राची… <short pause> फिर भी मुझे तोड़ दिया।",
+          "emotion_style": "quiet devastated noble heartbroken male Hindi voice",
+          "scene_prompt": "Devastating close-up vertical anime shot of soaked Abhijeet standing still in pouring rain, dark hair plastered softly across forehead, honest eyes aching deeply yet refusing to shout",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: rain dripping steadily off Abhijeet's chin and shirt collar as he blinks painfully slow."
+        },
+        {
+          "id": "ep6_05_hands_part",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "rain",
+          "dialogue_hi": "वो हाथ… <short pause> जो कभी छूटने नहीं वाले थे, छूट गए।",
+          "emotion_style": "haunting sorrowful poetic Hindi narration",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of two rain-soaked hands slowly slipping apart above dark rippling rainwater reflecting flickering amber streetlamp",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: fingertips gently separating slowly drifting back into pouring cold rain."
+        },
+        {
+          "id": "ep6_06_abhijeet_warns",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "medium wet protective shot",
+          "fx_hint": "rain",
+          "dialogue_hi": "जाओ अभी… <short pause> भीग रही हो तुम। अपना ख़याल रखना।",
+          "emotion_style": "tender selfless breaking noble Hindi farewell",
+          "scene_prompt": "Poignant medium vertical anime shot of drenched Abhijeet stepping gently back letting Prachi keep dry under the narrow awning edge while he stands straight in heavy blue rain",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet stepping slowly backward with bittersweet nod, Prachi covering her trembling mouth weeping."
+        },
+        {
+          "id": "ep6_07_prachi_runs",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "handheld tracking rain run",
+          "fx_hint": "rain",
+          "dialogue_hi": "<gasp> अभिजीत…!",
+          "emotion_style": "choked breathless heartbreaking cry turning back",
+          "scene_prompt": "Dynamic rain-drenched vertical anime tracking shot of Prachi turning hesitantly mid-step looking tearfully back through sheets of monsoon rain, pastel pink kurti drenched heavy",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi glancing back heartbroken blinking through rain before running nervously toward home lane."
+        },
+        {
+          "id": "ep6_08_puddle_ecu",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "rain",
+          "dialogue_hi": "और बारिश ने… <short pause> उसके हर आँसू को छुपा लिया।",
+          "emotion_style": "quiet aching tragic Hindi narration",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of muddy wet street puddle violently rippled by relentless raindrops mirroring distorted neon-blue shadows",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: concentric puddle ripples multiplying rapidly under cold downpour."
+        },
+        {
+          "id": "ep6_09_sameer_umbrella",
+          "speaker": "sameer",
+          "characters": [
+            "sameer",
+            "abhijeet"
+          ],
+          "camera_angle": "medium somber wet shot",
+          "fx_hint": "rain",
+          "dialogue_hi": "<sigh> चल भाई घर चल… वो भी मजबूर लगती है यार।",
+          "emotion_style": "quiet gentle deeply loyal saddened friend voice",
+          "scene_prompt": "Somber rainy vertical anime shot of Sameer silently holding an umbrella over soaking motionless Abhijeet looking gently worried behind misted glasses",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer placing careful hand on Abhijeet's shoulder holding umbrella steady."
+        },
+        {
+          "id": "ep6_10_far_watch",
+          "speaker": "narrator",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "foreground silhouette rain-glass",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "पर उन्हें खबर नहीं थी… <short pause> कि कोई दूर से सब देख रहा था!",
+          "emotion_style": "chilling dark thriller suspense narration",
+          "scene_prompt": "High-contrast vertical anime shot seen from far down the dark wet lane: stern Father in crisp white shirt stands beneath a shadowed portico watching motionlessly",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: stern silhouette staying utterly still as heavy rain slashes diagonally past foreground."
+        },
+        {
+          "id": "ep6_11_father_glare",
+          "speaker": "father",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "low-angle power shot",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<short pause> बस… बहुत हो गया!",
+          "emotion_style": "icy low terrifying authoritative voice",
+          "scene_prompt": "Chilling low-angle vertical anime power shot of stern grey-streaked Father narrowing furious eyes beneath thick dark moustache, lightning flashing faintly behind crisp white shirt",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Father's jaw clenching hard brows dropping into terrifying glare."
+        },
+        {
+          "id": "ep6_12_cliff_door",
+          "speaker": "narrator",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "dramatic cliffhanger frame",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "दूर खड़ा साया घर लौट चुका था… <short pause> और कल सबसे बड़ा तूफ़ान आने वाला था!",
+          "emotion_style": "explosive haunting thriller cliffhanger",
+          "scene_prompt": "Dramatic vertical anime silhouette of heavy wooden house doors creaking open into dark stormy light as Father steps ominously inside",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: dark shadow lengthening violently inside doorway as thunder clouds roll overhead."
+        }
+      ]
+    },
+    {
+      "episode": 7,
+      "title_hi": "तूफ़ान!",
+      "palette": "stormy_teal",
+      "transition": "cut",
+      "youtube_title": "तूफ़ान! | EP 7/10 | Explosive Action Confrontation ⚡🔥 #Shorts #HindiLoveStory #2DAnimation",
+      "youtube_description": "प्राची के सख़्त पिता को सच पता चल गया! टूटा फ़ोन, बारिश में पीछा और बंद हुआ दरवाज़ा!\n\n#Shorts #HindiLoveStory #2DAnimation #AbhijeetPrachi #ActionDrama #IndianFamily #Thriller",
+      "hook_hi": "जब घर के अंदर तूफ़ान उठता है… तो सिर्फ़ काँच नहीं, ज़िंदगियाँ टूटती हैं!",
+      "cliffhanger_hi": "दरवाज़ा बंद हो गया… और अगली सुबह प्राची के लिए एक अनजान नाम तय था: तेजस!",
+      "shots": [
+        {
+          "id": "ep7_01_father_low",
+          "speaker": "father",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "low-angle power shot",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<gasp> किसकी हिम्मत हुई मेरे घर की इज़्ज़त से खेलने की?!",
+          "emotion_style": "thunderous roaring explosive furious authoritative father voice",
+          "scene_prompt": "Terrifying low-angle vertical anime power shot of stern Father storming down the hallway pointing furiously downward, crisp white shirt, veins pulsing slightly on tense brow, dramatic deep shadows",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Father slamming step forward shouting furiously pointing decisively downward."
+        },
+        {
+          "id": "ep7_02_phone_smash",
+          "speaker": "narrator",
+          "characters": [
+            "father",
+            "prachi"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<gasp> एक झटके में… फ़ोन फ़र्श पर टूट गया!",
+          "emotion_style": "sharp explosive fast action Hindi narration",
+          "scene_prompt": "Dramatic vertical anime macro insert of a glowing smartphone shattering violently across cold dark stone floor into bright spiderweb cracks amidst flying sparks of glare",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: shattered screen pieces skidding sharply outward across floor tiles."
+        },
+        {
+          "id": "ep7_03_prachi_sobs",
+          "speaker": "prachi",
+          "characters": [
+            "prachi",
+            "father"
+          ],
+          "camera_angle": "dutch angle emotional confrontation",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "<gasp> पिता जी… मेरी बात तो सुनिए प्लीज़!",
+          "emotion_style": "desperate screaming sobbing terrified plea",
+          "scene_prompt": "Tilted Dutch-angle vertical anime shot of weeping panicked Prachi falling to her knees reaching shakily toward towering stern Father in shadowed Indian living room",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi crying fiercely clasping hands pleading desperately as Father turns angrily away."
+        },
+        {
+          "id": "ep7_04_door_burst",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "handheld tracking action shot",
+          "fx_hint": "rain",
+          "dialogue_hi": "<gasp> प्राची! मैं आ रहा हूँ, मत डरना!",
+          "emotion_style": "desperate breathless shouting running hero voice",
+          "scene_prompt": "Dynamic handheld-style vertical anime tracking shot of soaked determined Abhijeet sprinting wildly through pouring monsoon rain down dark narrow street toward glowing house door",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet sprinting hard hair wet flying back, puddles exploding beneath running sneakers."
+        },
+        {
+          "id": "ep7_05_sameer_chase",
+          "speaker": "sameer",
+          "characters": [
+            "sameer"
+          ],
+          "camera_angle": "handheld tracking shot",
+          "fx_hint": "rain",
+          "dialogue_hi": "<gasp> अभिजीत रुक! उधर बहुत बवाल हो जाएगा!",
+          "emotion_style": "frantic breathless terrified loyal best-friend shout",
+          "scene_prompt": "Fast vertical anime tracking shot of Sameer running desperately behind Abhijeet clutching slipping glasses in torrential rain",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer panting wildly holding glasses tight leaning forward running hard through rain."
+        },
+        {
+          "id": "ep7_06_gate_clash",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet",
+            "father"
+          ],
+          "camera_angle": "medium explosive confrontation",
+          "fx_hint": "rain",
+          "dialogue_hi": "अंकल! <gasp> मैं प्राची से सच्चा प्यार करता हूँ… उसे मत डराइए!",
+          "emotion_style": "brave passionate desperate trembling pleading hero shout",
+          "scene_prompt": "Dramatic stormy vertical anime shot at the open house doorway: drenched Abhijeet faces towering furious Father head-on amidst pouring monsoon wind and blinding hall light",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet shouting earnestly breathing hard soaking wet, Father glaring icily towering unmoved."
+        },
+        {
+          "id": "ep7_07_shove_action",
+          "speaker": "father",
+          "characters": [
+            "father",
+            "abhijeet"
+          ],
+          "camera_angle": "handheld dynamic action shove",
+          "fx_hint": "rain",
+          "dialogue_hi": "निकल यहाँ से! <gasp> दोबारा इस गली में पैर मत रखना!",
+          "emotion_style": "brutal icy booming furious command",
+          "scene_prompt": "Dynamic high-contrast vertical anime action frame: silhouetted stern Father and house elders forcefully pushing drenched Abhijeet backward out into the dark wet street",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet stumbling sharply backward into splashing rain puddles catching his balance."
+        },
+        {
+          "id": "ep7_08_prachi_bars",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "foreground window bars silhouette",
+          "fx_hint": "rain",
+          "dialogue_hi": "<gasp> अभिजीत…! जाओ मत…!",
+          "emotion_style": "shattered screaming muffled tragic cry",
+          "scene_prompt": "Heartbreaking vertical anime shot looking up past dark iron window bars at weeping pale Prachi pressing both palms against rain-streaked glass staring down at Abhijeet",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Prachi crying pressing hands urgently on wet window glass as tears stream down."
+        },
+        {
+          "id": "ep7_09_abhijeet_down",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "low-angle rain defeat shot",
+          "fx_hint": "rain",
+          "dialogue_hi": "<sigh> प्राची… मैं… मैं यहीं हूँ!",
+          "emotion_style": "cracked exhausted helpless heartbroken whisper-shout",
+          "scene_prompt": "Tragic low-angle vertical anime shot of soaking Abhijeet kneeling in wet gravel street staring desperately upward into pouring midnight-blue rain",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: heavy rain pouring down Abhijeet's upturned face as shoulders heave breathlessly."
+        },
+        {
+          "id": "ep7_10_door_slam",
+          "speaker": "narrator",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "dramatic smash-cut doorway",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "और फिर… <short pause> वो भारी दरवाज़ा हमेशा के लिए बंद हो गया!",
+          "emotion_style": "thunderous cold tragic Hindi narration",
+          "scene_prompt": "Stark vertical anime frame of heavy carved wooden doorway slamming completely shut into cold pitch-dark shadow cutting off the last sliver of amber interior light",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: door closing sharply cutting amber light beam cleanly into dark slate silence."
+        },
+        {
+          "id": "ep7_11_broken_lock",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "rain",
+          "dialogue_hi": "<sigh> बाहर सिर्फ़ बारिश थी… और एक हारा हुआ दिल।",
+          "emotion_style": "numb quiet sorrowful narration",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of iron latch slamming locked while cold rainwater runs straight down dark wet wood",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: raindrops streaming down locked iron bolt."
+        },
+        {
+          "id": "ep7_12_cliff_tejas",
+          "speaker": "narrator",
+          "characters": [
+            "tejas"
+          ],
+          "camera_angle": "silhouette ominous cliffhanger",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "और अगली ही सुबह… <short pause> एक अनजान नाम तय कर दिया गया: तेजस!",
+          "emotion_style": "chilling shocking dramatic cliffhanger",
+          "scene_prompt": "High-contrast shadowy vertical anime shot of calm serious Tejas in formal cream kurta standing silently beside glowing marigold wedding lamps",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Tejas gazing calmly ahead as flickering marigold shadow shifts slowly."
+        }
+      ]
+    },
+    {
+      "episode": 8,
+      "title_hi": "एक अनजान शादी: तेजस",
+      "palette": "stormy_teal",
+      "transition": "dissolve",
+      "youtube_title": "एक अनजान शादी: तेजस | EP 8/10 | Shock & Heartbreak 💔🌧️ #Shorts #HindiLoveStory #2DAnimation",
+      "youtube_description": "रातों-रात एक अनजान लड़के तेजस से प्राची की शादी… और बाहर भारी बारिश में टूटता खड़ा अभिजीत!\n\n#Shorts #HindiLoveStory #2DAnimation #AbhijeetPrachi #ForcedMarriage #Heartbreak #HindiAnime",
+      "hook_hi": "सबसे भारी आवाज़ चीख़ नहीं होती… किसी अपने की शादी की शहनाई होती है!",
+      "cliffhanger_hi": "शादी हो चुकी थी… और यहीं से शुरू हुआ अभिजीत के दो महीनों का अंधेरा!",
+      "shots": [
+        {
+          "id": "ep8_01_wedding_far",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "high-angle bird's-eye distant lights",
+          "fx_hint": "rain",
+          "dialogue_hi": "सबसे भारी आवाज़… <short pause> किसी अपने की शादी की शहनाई होती है!",
+          "emotion_style": "devastating poetic tragic Hindi opening hook",
+          "scene_prompt": "High-angle wide vertical anime shot: distant Indian wedding hall glows warmly with golden fairy lights and marigold tents across stormy rainy night, while drenched Abhijeet stands tiny in cold dark blue foreground street",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: distant wedding lights shimmering through heavy pouring rain, Abhijeet standing utterly motionless."
+        },
+        {
+          "id": "ep8_02_tejas_calm",
+          "speaker": "tejas",
+          "characters": [
+            "tejas"
+          ],
+          "camera_angle": "medium serious formal portrait",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "जो परिवार ने तय किया… <short pause> मैं उसे पूरी ज़िम्मेदारी से निभाऊँगा।",
+          "emotion_style": "calm serious firm dignified neutral groom voice",
+          "scene_prompt": "Vertical anime shot inside warm wedding mandap lights: Tejas in formal cream kurta with charcoal trousers stands composed and serious holding marigold garland calmly",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Tejas blinking calmly nodding with dignified neutral composure."
+        },
+        {
+          "id": "ep8_03_prachi_bride",
+          "speaker": "prachi",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "close-up hollow numb eyes",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "<sigh> …अब कुछ नहीं बचा, अभिजीत।",
+          "emotion_style": "hollow broken numb lifeless whisper",
+          "scene_prompt": "Tragic vertical anime close-up of pale Prachi dressed solemnly in pastel pink bridal veil accents with blank tear-drained eyes staring silently straight down at the floor",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: single slow tear rolling quietly down pale motionless cheek as garland lights shimmer."
+        },
+        {
+          "id": "ep8_04_father_cold",
+          "speaker": "father",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "low-angle power shot",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "आज से सब ठीक है। <short pause> पुराना सब ख़त्म!",
+          "emotion_style": "cold victorious stern authoritative voice",
+          "scene_prompt": "Cold low-angle vertical anime shot of stern Father standing calmly beside glowing wedding pillars, slight satisfied chill in his sharp glare",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Father nodding once sternly stepping calmly into warm shadowed hall."
+        },
+        {
+          "id": "ep8_05_rain_abhijeet",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "medium wet shadow silhouette",
+          "fx_hint": "rain",
+          "dialogue_hi": "<gasp> तेजस… एक अनजान नाम… और मेरी पूरी ज़िंदगी चली गई।",
+          "emotion_style": "broken breathless shattered unbelieving whisper",
+          "scene_prompt": "Tragic cool-blue vertical anime shot of drenched Abhijeet standing just outside the rainy street railing staring numbly up at distant golden wedding lights reflecting sharply in his wet eyes",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: heavy rain running smoothly over Abhijeet's face and checked shirt as shoulders droop lifelessly."
+        },
+        {
+          "id": "ep8_06_ots_lights",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "over-the-shoulder (OTS) distant",
+          "fx_hint": "rain",
+          "dialogue_hi": "उधर मंत्र चल रहे थे… <short pause> और इधर साँसें रुक रही थीं।",
+          "emotion_style": "deeply haunting tragic contrast Hindi narration",
+          "scene_prompt": "Over-the-shoulder vertical anime shot past Abhijeet's rain-darkened checked shoulder gazing across storm-drenched courtyard toward blurred silhouettes of Prachi and Tejas under glowing wedding lights",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: distant warm wedding tent glowing through sheets of falling diagonal rain."
+        },
+        {
+          "id": "ep8_07_eye_macro",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro eyes",
+          "fx_hint": "rain",
+          "dialogue_hi": "<sigh> मैंने… तुम्हें कभी धोखा नहीं दिया था।",
+          "emotion_style": "fragile shattered final aching whisper",
+          "scene_prompt": "Extreme close-up vertical anime macro shot of Abhijeet's dark aching eye reflecting tiny golden wedding bulbs through a cold sheen of rain and tears",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: single warm tear slipping silently past raindrop across cheek."
+        },
+        {
+          "id": "ep8_08_sameer_plea",
+          "speaker": "sameer",
+          "characters": [
+            "sameer",
+            "abhijeet"
+          ],
+          "camera_angle": "medium rainy rescue shot",
+          "fx_hint": "rain",
+          "dialogue_hi": "<gasp> अभिजीत! चल भाई… तू टूट जाएगा यहाँ खड़े-खड़े!",
+          "emotion_style": "crying desperate heartbroken loyal best-friend plea",
+          "scene_prompt": "Rain-soaked vertical anime shot of Sameer gripping Abhijeet's arm desperately eyes wet behind foggy glasses trying to pull his frozen friend away from the glowing wedding hall",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer pleading anxiously pulling lightly as Abhijeet stares blankly unmoving."
+        },
+        {
+          "id": "ep8_09_garland_ecu",
+          "speaker": "narrator",
+          "characters": [
+            "prachi"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "एक फूल गिरा… <short pause> और उम्मीद हमेशा के लिए ख़त्म हुई।",
+          "emotion_style": "poetic mournful tragic Hindi narration",
+          "scene_prompt": "Macro vertical anime insert of a single crushed pastel pink rose petal falling into a dark muddy rain puddle reflecting fading yellow fairy lights",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: petal drifting down landing softly on rippling dark puddle."
+        },
+        {
+          "id": "ep8_10_walk_dark",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "sameer"
+          ],
+          "camera_angle": "wide dark street retreat",
+          "fx_hint": "rain",
+          "dialogue_hi": "उस रात… <short pause> अभिजीत घर तो गया, पर उसका मन वहीं रह गया।",
+          "emotion_style": "heavy devastating tragic Hindi narration",
+          "scene_prompt": "Wide vertical anime shot looking down a dark cold blue street as Abhijeet slowly drags himself away supported gently by Sameer away from distant golden wedding glow",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: two wet silhouettes moving slowly deeper into dark blue monsoon night."
+        },
+        {
+          "id": "ep8_11_room_door",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "foreground dark doorway",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "<sigh> अब कोई उम्मीद नहीं… सिर्फ़ अंधेरा।",
+          "emotion_style": "empty exhausted completely hollow voice",
+          "scene_prompt": "Cold dark slate vertical anime shot of Abhijeet shutting his dim bedroom door behind him silently leaning back against the wood in darkness",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet sliding gently downward head tilted silently in shadow."
+        },
+        {
+          "id": "ep8_12_cliff_months",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "dramatic silhouette cliffhanger",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "शादी हो चुकी थी… <short pause> और यहीं से शुरू हुए दो महीने का गहरा अंधेरा!",
+          "emotion_style": "chilling haunting tragic cliffhanger",
+          "scene_prompt": "Dark slate vertical anime silhouette of Abhijeet curled silently in the pitch-shadowed corner of his room lit solely by faint cold blue window moonlight",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: moonlit window shadow shifting slightly across motionless lonely corner."
+        }
+      ]
+    },
+    {
+      "episode": 9,
+      "title_hi": "दो महीने का अंधेरा",
+      "palette": "dark_slate",
+      "transition": "dissolve",
+      "youtube_title": "दो महीने का अंधेरा | EP 9/10 | Depression & Silence 🖤😢 #Shorts #HindiLoveStory #2DAnimation",
+      "youtube_description": "दो महीने अकेला कमरे में… ना ठीक से खाना, ना सोना। तभी रात को दरवाज़े पर तीन धीमी दस्तक हुई!\n\n#Shorts #HindiLoveStory #2DAnimation #AbhijeetPrachi #Depression #EmotionalStory #Cliffhanger",
+      "hook_hi": "ज़िंदा रहकर भी ख़त्म हो जाना… इसे ही ख़ामोश डिप्रेशन कहते हैं!",
+      "cliffhanger_hi": "दो महीने बाद… उस बंद दरवाज़े पर तीन धीमी दस्तक हुई!",
+      "shots": [
+        {
+          "id": "ep9_01_dark_wide",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "high-angle dark corner wide",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "ज़िंदा रहकर भी ख़त्म हो जाना… <short pause> इसे ख़ामोश अंधेरा कहते हैं!",
+          "emotion_style": "heavy quiet haunting empathetic Hindi hook",
+          "scene_prompt": "Dark slate high-angle vertical anime shot of a small unlit Indian bedroom: thin pale moonlight slices through window bars over slimmer exhausted Abhijeet in dark charcoal hoodie curled silently in the corner",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: faint dust drifting silently through cold blue moonlight beam, Abhijeet breathing slowly barely moving."
+        },
+        {
+          "id": "ep9_02_plate_ecu",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "दो महीने… <short pause> ना ठीक से खाना, ना कोई हँसी।",
+          "emotion_style": "soft devastating sorrowful narration",
+          "scene_prompt": "Macro vertical anime insert of an untouched cold steel dinner plate resting silently on the dark bedroom floor beside an empty glass",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: faint moonlight creeping slowly across untouched plate edge."
+        },
+        {
+          "id": "ep9_03_slim_face",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "dutch angle close-up tired face",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "<sigh> चार-पाँच किलो वजन गिर गया… पर दिल का बोझ कम नहीं हुआ।",
+          "emotion_style": "hollow broken barely audible exhausted whisper",
+          "scene_prompt": "Tilted Dutch-angle close-up vertical anime shot of slimmer exhausted Abhijeet with messy unkempt hair and faint dark circles under hollow sad eyes staring blankly ahead in dark hoodie",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet blinking painfully slowly exhaling hollow breath in cold slate shadows."
+        },
+        {
+          "id": "ep9_04_chats_ecu",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "रात भर… <short pause> बस पुरानी चैट्स देखते रहना।",
+          "emotion_style": "aching quiet melancholic narration",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of tired pale fingers scrolling slowly through soft glowing blue-tinted abstract old chat bubbles on phone screen in total darkness",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: dim blue screen reflection flickering gently across tired fingers."
+        },
+        {
+          "id": "ep9_05_sameer_door",
+          "speaker": "sameer",
+          "characters": [
+            "sameer"
+          ],
+          "camera_angle": "foreground doorway silhouette",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "<sigh> भाई… प्लीज़ दरवाज़ा खोल दे। थोड़ा खा ले यार…",
+          "emotion_style": "choked worried begging loyal friend whisper",
+          "scene_prompt": "Dim cool-blue vertical anime shot outside closed bedroom door: Sameer stands anxiously leaning gently holding a warm wrapped tiffin looking heartbroken behind glasses",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Sameer tapping door gently waiting sadly eyes brimming with quiet worry."
+        },
+        {
+          "id": "ep9_06_abhijeet_numb",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "silhouette dark corner shot",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "जाने दे समीर… <short pause> अब किसी से बात नहीं करनी।",
+          "emotion_style": "flat numb exhausted empty broken whisper",
+          "scene_prompt": "Dark slate vertical anime silhouette of Abhijeet resting his forehead weakly against bent knees in deep corner shadow refusing to turn around",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: minimal slow breathing motion, faint window shadow stretching across floor."
+        },
+        {
+          "id": "ep9_07_memory_flash",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "soft desaturated flashback wide",
+          "fx_hint": "warm_dust",
+          "dialogue_hi": "<short pause> उसे बार-बार वही आख़िरी बेंच याद आती रही।",
+          "emotion_style": "fragile aching haunting nostalgic narration",
+          "scene_prompt": "Faded desaturated pastel-gold vertical anime memory flash of Prachi smiling shyly turning back offering the blue pen in the sunlit exam hall",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: faint fading shimmer across golden memory smiling softly before dissolving back to dark slate."
+        },
+        {
+          "id": "ep9_08_window_bars",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "foreground window bars silhouette",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "फिर एक अजीब शांत शाम आई… <short pause> हवा भी रुक गई थी।",
+          "emotion_style": "eerie creeping silent suspense narration",
+          "scene_prompt": "High-contrast vertical anime shot looking past dark iron window bars into motionless slate twilight street as a dry leaf drops silently",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: single dry leaf drifting down slowly through eerie dead-still air."
+        },
+        {
+          "id": "ep9_09_flame_ecu",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "कमरे का दिया… <short pause> धीमे-धीमे काँप रहा था।",
+          "emotion_style": "quiet chilling eerie Hindi narration",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of a small warm clay diya flame flickering nervously against stark pitch-slate darkness on a wooden stool",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: tiny warm orange flame wavering nervously side to side in sudden draft."
+        },
+        {
+          "id": "ep9_10_knock_pause",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "close-up startled hollow eyes",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<gasp> …कौन है?",
+          "emotion_style": "quiet startled dry trembling whisper",
+          "scene_prompt": "Close-up vertical anime shot of exhausted messy-haired Abhijeet lifting his hollow tired dark eyes sharply toward the dark closed door in sudden stillness",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet blinking abruptly lifting head listening intently in dead silence."
+        },
+        {
+          "id": "ep9_11_shadow_feet",
+          "speaker": "narrator",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "extreme close-up (ECU) under door",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "ठक… ठक… ठक। <short pause> दरवाज़े के नीचे भारी परछाईं।",
+          "emotion_style": "spine-chilling dread-filled quiet whisper",
+          "scene_prompt": "Extreme close-up vertical anime macro insert looking at the dark crack beneath the wooden bedroom door as two long chilling dark shadow silhouettes block the dim hallway light outside",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: heavy shadows gliding quietly across narrow sliver of hallway light then stopping cold."
+        },
+        {
+          "id": "ep9_12_cliff_knock",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "dramatic cliffhanger frame",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "दो महीने बाद… <short pause> उस बंद दरवाज़े पर तीन धीमी दस्तक हुई!",
+          "emotion_style": "electrifying chilling haunting finale-setup cliffhanger",
+          "scene_prompt": "Stark vertical anime silhouette framing dark corner Abhijeet slowly rising pale toward the locked wooden door as ominous heavy shadows wait motionless right beyond",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet rising slowly stepping cautiously toward trembling door latch, eerie stillness holding."
+        }
+      ]
+    },
+    {
+      "episode": 10,
+      "title_hi": "सैराट ख़ामोशी",
+      "palette": "silence_shadow",
+      "transition": "cut",
+      "youtube_title": "सैराट ख़ामोशी | EP 10/10 (FINALE) | आख़िरी बेंच से ख़ामोशी तक 🖤 #Shorts #HindiLoveStory #2DAnimation",
+      "youtube_description": "कुछ रिश्ते ख़त्म होकर भी शांत नहीं होते… और कुछ कहानियों का अंत सिर्फ़ ख़ामोशी में होता है। (YouTube-safe symbolic tragedy — NO violence, NO gore.)\n\n#Shorts #HindiLoveStory #2DAnimation #AbhijeetPrachi #SairatVibe #Finale #TragicLove",
+      "hook_hi": "कुछ कहानियों का अंत चीख़ में नहीं… सिर्फ़ ख़ामोशी में होता है!",
+      "cliffhanger_hi": "कुछ रिश्ते ख़त्म होकर भी शांत नहीं होते... और कुछ कहानियों का अंत सिर्फ़ ख़ामोशी में होता है।",
+      "is_finale_silence": true,
+      "shots": [
+        {
+          "id": "ep10_01_eerie_wide",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "wide high-contrast eerie dusk",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "कुछ कहानियों का अंत… <short pause> सिर्फ़ ख़ामोशी में होता है!",
+          "emotion_style": "chilling hollow solemn poetic Hindi finale hook",
+          "scene_prompt": "Stark high-contrast vertical anime wide shot of silent deserted Indian lane at deep slate dusk, windless stillness, single flickering doorway bulb casting long dramatic shadows",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: eerie total stillness, single bulb flickering dimly once against deep charcoal twilight."
+        },
+        {
+          "id": "ep10_02_lock_turn",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro insert",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<sigh> …समीर? तुम आए हो क्या?",
+          "emotion_style": "dry exhausted faint hopeful hollow whisper",
+          "scene_prompt": "Extreme close-up vertical anime macro insert of Abhijeet's pale slim trembling hand slowly sliding back the heavy iron door latch in deep slate shadows",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: trembling fingers pulling metal latch back slowly."
+        },
+        {
+          "id": "ep10_03_door_creak",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "father"
+          ],
+          "camera_angle": "foreground doorway ominous shadows",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "दरवाज़ा खुला… <short pause> और सारा संगीत… थम गया।",
+          "emotion_style": "quiet bone-chilling dread-filled silence narration",
+          "scene_prompt": "Haunting vertical anime shot framed inside dark doorway: as the door swings slightly open, long terrifying dark shadows fall straight across pale frozen Abhijeet's hoodie and floor",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: heavy dark doorway shadows stretching sharply across room floor stopping dead."
+        },
+        {
+          "id": "ep10_04_father_cold_low",
+          "speaker": "father",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "low-angle cold power silhouette",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<short pause> …",
+          "emotion_style": "silent heavy intimidating breath pause before chilling stillness",
+          "scene_prompt": "Stark low-angle vertical anime silhouette of towering stern Father standing completely motionless outside the open door, eyes lost entirely in cold deep shadow above crisp white collar",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: absolute eerie stillness, cold wind moving faintly behind his white shirt collar."
+        },
+        {
+          "id": "ep10_05_abhijeet_gasp",
+          "speaker": "abhijeet",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) shock eyes",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<gasp> …तुम…?",
+          "emotion_style": "breathless frozen chilling single-word gasp",
+          "scene_prompt": "Extreme close-up vertical anime shot of Abhijeet's wide hollowed dark eyes freezing in absolute stunned realization as cold shadow falls sharply across half his pale face",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: Abhijeet blinking once paralyzed, breath catching sharply in total silence."
+        },
+        {
+          "id": "ep10_06_footsteps_hall",
+          "speaker": "narrator",
+          "characters": [
+            "father"
+          ],
+          "camera_angle": "foreground shadow silhouette",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<short pause> भारी क़दम… और गहरी ख़ामोशी।",
+          "emotion_style": "whispered chilling minimal Hindi narration",
+          "scene_prompt": "Stark monochrome-slate vertical anime frame showing only long dark shadows advancing slowly across the worn cement floor past the wooden stool",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: ominous shadow moving slowly inward across floor tiles toward the flickering clay diya."
+        },
+        {
+          "id": "ep10_07_teacup_fall",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro symbolic",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<gasp> …!",
+          "emotion_style": "sharp sudden breath gasp — symbolic shock with zero gore",
+          "scene_prompt": "YouTube-safe symbolic vertical anime macro insert: a simple white porcelain teacup slipping and shattering cleanly into pale shards across the cold dark slate floor (ZERO blood, ZERO violence)",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: teacup shards bouncing slightly apart settling into still silence on dark floor."
+        },
+        {
+          "id": "ep10_08_photo_torn",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro symbolic",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<short pause> …",
+          "emotion_style": "soft devastating quiet breath pause",
+          "scene_prompt": "YouTube-safe poetic vertical anime macro insert: a torn old school photograph of smiling Abhijeet and Prachi resting gently on cold shadowed cement floor beside scattered cup shards (ZERO blood, ZERO gore)",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: torn corner fluttering once gently in cold evening draft then going still."
+        },
+        {
+          "id": "ep10_09_flame_out",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet"
+          ],
+          "camera_angle": "extreme close-up (ECU) macro wind",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "<sigh> …",
+          "emotion_style": "haunting soft fading exhale",
+          "scene_prompt": "Stark vertical anime macro shot of the small clay diya flame stretching sharply sideways and blowing completely out into a thin curl of pale white smoke rising through deep darkness",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: flame snapping cleanly out into delicate curling grey smoke vanishing into black."
+        },
+        {
+          "id": "ep10_10_empty_bench",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "wide empty silent exam hall",
+          "fx_hint": "heartbreak",
+          "dialogue_hi": "आख़िरी बेंच… <short pause> आज भी खाली है।",
+          "emotion_style": "hollow unforgettable heartbreaking stillness whisper",
+          "scene_prompt": "Poetic silent twilight vertical anime wide shot of the empty deserted school exam hall: dusty last wooden bench sitting completely abandoned under pale blue fading evening shaft",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: faint dust drifting silently over empty back bench, slow quiet pull-back."
+        },
+        {
+          "id": "ep10_11_black_haunt",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "dramatic silhouette fade-to-black",
+          "fx_hint": "cliffhanger",
+          "dialogue_hi": "कुछ रिश्ते ख़त्म होकर भी शांत नहीं होते… <short pause> और कुछ कहानियों का अंत… सिर्फ़ ख़ामोशी में होता है।",
+          "emotion_style": "unforgettable chilling tragic haunting final Hindi whisper",
+          "scene_prompt": "Minimalist stark pitch-black vertical anime ending frame with one tiny fading cool blue window slit slowly closing into pure black silence",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: narrow cold window light dimming steadily into pure black stillness."
+        },
+        {
+          "id": "ep10_12_silence_end",
+          "speaker": "narrator",
+          "characters": [
+            "abhijeet",
+            "prachi"
+          ],
+          "camera_angle": "pure black smash-cut finale",
+          "fx_hint": "silence_black",
+          "dialogue_hi": "<short pause> …",
+          "emotion_style": "silent quiet fading breath",
+          "scene_prompt": "Pure minimalist deep black vertical anime end card frame with zero bright shapes, total solemn silence (no text, no blood, no gore)",
+          "motion_prompt": "CHARACTER ANIMATION FIRST: pure solemn darkness holding completely still."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "series_id": "abhijeet_prachi",
+  "series_title_hi": "आख़िरी बेंच से ख़ामोशी तक",
+  "series_title_en": "Aakhiri Bench Se Khamoshi Tak",
+  "language": "hi",
+  "style_prefix": "flat 2D hand-drawn cel-shaded Indian anime screencap, crisp bold dark ink outlines, expressive anime eyes, flat color blocks, dramatic painted lighting contrast, zero 3D shading",
+  "negative_prompt": "3d, 3d render, pixar, disney, cgi, blender, unreal engine, octane render, glossy plastic skin, photorealistic, realistic photo, semi-realistic, mismatched faces, changed outfits, extra fingers, text, watermark",
+  "voice_model_primary": "gemini-3.8-flash-tts",
+  "cast_order": [
+    "abhijeet",
+    "prachi",
+    "tejas",
+    "father",
+    "sameer",
+    "aryan"
+  ],
+  "narrator": {
+    "name_hi": "सूत्रधार",
+    "voice": "Charon",
+    "default_style": "deep gripping emotional Hindi thriller-romance narrator"
+  },
+  "characters": {
+    "abhijeet": {
+      "id": "abhijeet",
+      "name_hi": "अभिजीत",
+      "name_en": "Abhijeet",
+      "role": "Loyal Hero",
+      "voice": "Fenrir",
+      "default_style": "honest, warm, deeply emotional young Indian man speaking natural Hindi",
+      "visual_lock": "20-year-old loyal Indian young man Abhijeet, crisp black-and-white checked button-up shirt worn open over a plain white crew-neck t-shirt, dark blue jeans, dark sneakers, neat short black hair, honest warm expressive dark anime eyes",
+      "visual_lock_depressed": "20-year-old exhausted heartbroken Indian young man Abhijeet, slimmer tired face with faint dark circles under hollow sad eyes, messy unkempt black hair falling across forehead, wearing a plain dark charcoal hoodie over black joggers in deep shadow",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with honest warm eyes and gentle sincere smile, crisp black-and-white checked shirt over white tee clearly visible, soft sunlit Indian college campus background, NO other people, NO text"
+    },
+    "prachi": {
+      "id": "prachi",
+      "name_hi": "प्राची",
+      "name_en": "Prachi",
+      "role": "Heroine",
+      "voice": "Aoede",
+      "default_style": "soft innocent emotional young Indian woman speaking natural Hindi",
+      "visual_lock": "19-year-old Indian young woman Prachi, soft pastel pink cotton salwar kurti with delicate flowing white dupatta draped over shoulder, white salwar, flat tan sandals, long straight open dark black hair (no ponytail), tiny bindi, innocent expressive dark anime eyes",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with innocent gentle eyes and soft warm smile, holding a notebook gently, soft sunlit pastel Indian college courtyard background, NO other people, NO text"
+    },
+    "tejas": {
+      "id": "tejas",
+      "name_hi": "तेजस",
+      "name_en": "Tejas",
+      "role": "Arranged Marriage Groom",
+      "voice": "Algieba",
+      "default_style": "calm, serious, dignified young Indian man speaking composed Hindi",
+      "visual_lock": "24-year-old Indian man Tejas, formal cream cotton kurta with minimal mandarin collar worn with charcoal tailored trousers (no flashy embroidery), neatly combed dark black hair, calm serious composed dark anime eyes, firm neutral expression",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with calm serious dignified posture and composed expression, warm traditional Indian courtyard background with subtle wedding marigold hints, NO other people, NO text"
+    },
+    "father": {
+      "id": "father",
+      "name_hi": "पिता",
+      "name_en": "Father",
+      "role": "Strict Antagonist",
+      "voice": "Orus",
+      "default_style": "stern, commanding, intimidating strict Indian father voice in heavy Hindi",
+      "visual_lock": "52-year-old stern authoritative Indian father, grey-streaked short combed-back hair, thick neat dark-and-grey moustache, crisp plain white button-up shirt tucked into dark grey trousers, stern intimidating glare, sharp tense brows",
+      "ref_pose": "Solo low-angle three-quarter standing portrait looking sternly down toward the viewer with crossed arms and intimidating glare, shadowed traditional Indian house doorway background, NO other people, NO text"
+    },
+    "sameer": {
+      "id": "sameer",
+      "name_hi": "समीर",
+      "name_en": "Sameer",
+      "role": "Comedy Wingman",
+      "voice": "Zubenelgenubi",
+      "default_style": "funny, energetic, panicked loyal best friend speaking lively Hindi",
+      "visual_lock": "20-year-old Indian young man Sameer, bright mustard-yellow plain pullover hoodie (no text or logo), dark jeans, black-framed rectangular glasses, sneakers, slightly messy short black hair, funny expressive wide anime eyes",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing forward with funny panicked-excited wide grin adjusting his black-framed glasses, soft sunlit Indian college canteen background, NO other people, NO text"
+    },
+    "aryan": {
+      "id": "aryan",
+      "name_hi": "आर्यन",
+      "name_en": "Aryan",
+      "role": "Double-Dating Twist",
+      "voice": "Puck",
+      "default_style": "slick, confident, slightly smug young Indian guy speaking casual Hindi",
+      "visual_lock": "21-year-old stylish Indian young man Aryan, dark indigo denim jacket worn over a plain black t-shirt, slim black jeans, silver chain wrist watch, styled wavy black hair, confident smirk, sharp eyes",
+      "ref_pose": "Solo three-quarter full-body standing portrait leaning casually with hands in jacket pockets and a confident smirk, warm dimly lit café interior background, NO other people, NO text"
+    }
+  }
+}
