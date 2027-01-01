@@ -1,7 +1,29 @@
 {
   "series_title": "आख़िरी बेंच से ख़ामोशी तक",
   "total_episodes": 10,
-  "last_completed_episode": 0,
-  "next_episode": 1,
-  "completed": []
+  "last_completed_episode": 1,
+  "next_episode": 2,
+  "completed": [
+    {
+      "episode": 1,
+      "title_hi": "आख़िरी बेंच का वो पेपर",
+      "youtube_url": "https://youtube.com/shorts/h1GW7wCKiT4",
+      "mode": "lipsync_2d",
+      "backends": [
+        "scene_2d_warm_dust",
+        "kuchipaku_2d_warm_dust",
+        "kuchipaku_2d_comedy",
+        "scene_2d_warm_dust",
+        "kuchipaku_2d_comedy",
+        "kuchipaku_2d_romance",
+        "kuchipaku_2d_romance",
+        "scene_2d_warm_dust",
+        "kuchipaku_2d_romance",
+        "kuchipaku_2d_romance",
+        "kuchipaku_2d_comedy",
+        "scene_2d_cliffhanger"
+      ],
+      "completed_at_utc": "2027-01-01T14:41:16.909361+00:00"
+    }
+  ]
 }
