@@ -698,7 +698,7 @@
     "mood": "suspense",
     "total_parts": 10,
     "part_number": 7,
-    "status": "pending",
+    "status": "uploaded",
     "scheduled_date": "2027-01-02",
     "title": "One Unlucky Boy (Part 7) — उस रात अस्पताल के बाहर अकेला रोया! #Shorts",
     "description": "जब माँ अंदर हों और बाहर आपके पास एक भी सहारा न हो... वह ख़ामोशी सबसे भारी होती है।\nअगले Part के लिए Subscribe करो — One Unlucky Boy (10-Part Real Emotional Series)!\n\n#Shorts #OneUnluckyBoy #EmotionalStory #HindiStories #3DAnimation #RealLife #EmotionalStory",
@@ -799,7 +799,10 @@
         "motion": "zoom_in_fast",
         "sfx": "pop"
       }
-    ]
+    ],
+    "video_id": "kB-wpIdjmEQ",
+    "youtube_url": "https://youtube.com/shorts/kB-wpIdjmEQ",
+    "uploaded_at": "2027-01-01T11:47:20.717192+00:00"
   },
   {
     "series_id": "series_unlucky_boy_001",
