@@ -151,43 +151,137 @@ def build_flat_2d_prompt(style_prefix: str, body: str) -> str:
 # ---------------------------------------------------------------------------
 # 1. Flat 2D Anime Image Generation (References + Episode Keyframes)
 # ---------------------------------------------------------------------------
-def _try_agnes_image(prompt: str, out_path: Path, keys: list[str], negative_prompt: str) -> bool:
+def _png_to_data_uri(path: Path, max_side: int = 1024) -> str:
+    img = Image.open(path).convert("RGB")
+    if max(img.size) > max_side:
+        img.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def _try_agnes_image(
+    prompt: str,
+    out_path: Path,
+    keys: list[str],
+    negative_prompt: str,
+    ref_images: list[Path] | None = None,
+    use_size_tier: bool = False,
+) -> bool:
     if not keys:
         return False
     url = f"{AGNES_BASE}/v1/images/generations"
     full_prompt = f"{prompt} Avoid: {negative_prompt}."
-    for idx, key in enumerate(keys):
-        for retry in range(2):
-            try:
-                resp = requests.post(
-                    url,
-                    headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                    json={"model": AGNES_IMAGE_MODEL, "prompt": full_prompt, "size": f"{REF_W}x{REF_H}", "n": 1},
-                    timeout=(20, 120),
-                )
-                if resp.status_code == 200:
-                    items = resp.json().get("data") or []
-                    if items:
-                        img_url = str(items[0].get("url") or "").strip()
-                        b64 = str(items[0].get("b64_json") or "").strip()
-                        if img_url.startswith(("http://", "https://")):
-                            dl = requests.get(img_url, timeout=(20, 90))
-                            if dl.status_code == 200 and len(dl.content) > 12_000:
-                                _fit_cover(Image.open(io.BytesIO(dl.content)), REF_W, REF_H).save(out_path, "PNG")
-                                print(f"[image] Agnes Image ({AGNES_IMAGE_MODEL}, key#{idx+1}) -> {out_path.name}", flush=True)
+    data_uris = [_png_to_data_uri(p) for p in (ref_images or [])[:3] if p.exists()]
+    payload_modes: list[dict[str, Any]] = []
+    if data_uris:
+        payload_modes.append({
+            "model": AGNES_IMAGE_MODEL,
+            "prompt": full_prompt,
+            "size": "1K",
+            "ratio": "3:4",
+            "extra_body": {"image": data_uris, "response_format": "url"},
+        })
+    payload_modes.append({
+        "model": AGNES_IMAGE_MODEL,
+        "prompt": full_prompt,
+        "size": "1K" if use_size_tier else f"{REF_W}x{REF_H}",
+        **({"ratio": "3:4", "extra_body": {"response_format": "url"}} if use_size_tier else {"n": 1}),
+    })
+
+    for payload in payload_modes:
+        using_refs = "extra_body" in payload and "image" in payload.get("extra_body", {})
+        for idx, key in enumerate(keys):
+            for retry in range(2):
+                try:
+                    resp = requests.post(
+                        url,
+                        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                        json=payload,
+                        timeout=(20, 140),
+                    )
+                    if resp.status_code == 200:
+                        items = resp.json().get("data") or []
+                        if items:
+                            img_url = str(items[0].get("url") or "").strip()
+                            b64 = str(items[0].get("b64_json") or "").strip()
+                            if img_url.startswith(("http://", "https://")):
+                                dl = requests.get(img_url, timeout=(20, 90))
+                                if dl.status_code == 200 and len(dl.content) > 12_000:
+                                    _fit_cover(Image.open(io.BytesIO(dl.content)), REF_W, REF_H).save(out_path, "PNG")
+                                    tag = f"i2i:{len(data_uris)}ref" if using_refs else "t2i"
+                                    print(f"[image] Agnes Image ({AGNES_IMAGE_MODEL}, {tag}, key#{idx+1}) -> {out_path.name}", flush=True)
+                                    return True
+                            elif b64:
+                                _fit_cover(Image.open(io.BytesIO(base64.b64decode(b64))), REF_W, REF_H).save(out_path, "PNG")
+                                tag = f"i2i:{len(data_uris)}ref" if using_refs else "t2i"
+                                print(f"[image] Agnes Image b64 ({tag}, key#{idx+1}) -> {out_path.name}", flush=True)
                                 return True
-                        elif b64:
-                            _fit_cover(Image.open(io.BytesIO(base64.b64decode(b64))), REF_W, REF_H).save(out_path, "PNG")
-                            print(f"[image] Agnes Image b64 (key#{idx+1}) -> {out_path.name}", flush=True)
-                            return True
-                print(f"[image] Agnes Image key#{idx+1} try#{retry+1} HTTP {resp.status_code}: {resp.text[:220]}", flush=True)
-                if resp.status_code in (429, 503) and retry == 0:
-                    time.sleep(6)
-                    continue
-                break
-            except Exception as exc:
-                print(f"[image] Agnes Image key#{idx+1} error: {str(exc)[:180]}", flush=True)
-                break
+                    print(f"[image] Agnes Image ({'i2i' if using_refs else 't2i'}) key#{idx+1} try#{retry+1} HTTP {resp.status_code}: {resp.text[:220]}", flush=True)
+                    if resp.status_code in (429, 503) and retry == 0:
+                        time.sleep(6)
+                        continue
+                    break
+                except Exception as exc:
+                    print(f"[image] Agnes Image key#{idx+1} error: {str(exc)[:180]}", flush=True)
+                    break
+        if using_refs:
+            print("[image] Agnes i2i unavailable; falling back to plain t2i...", flush=True)
+    return False
+
+
+def generate_mouth_open_variant(
+    closed_png: Path,
+    speaker_en: str,
+    out_open_png: Path,
+    agnes_keys: list[str],
+    negative_prompt: str,
+) -> bool:
+    """Create a pixel-consistent mouth-open twin for classic 2D anime kuchi-paku lip-sync."""
+    if not agnes_keys or not closed_png.exists():
+        return False
+    edit_prompt = (
+        f"Edit ONLY {speaker_en}'s mouth in the input anime image to be naturally open mid-speech "
+        "(classic flat 2D anime talking mouth shape). "
+        "Keep the ENTIRE rest of the image 100% strictly identical — exact same face shape, eyes, eyebrows, "
+        "hair, pose, hands, clothes, background, lighting, colors, ink outlines, and framing. "
+        "Do NOT change any other character's face or mouth."
+    )
+    url = f"{AGNES_BASE}/v1/images/generations"
+    payload = {
+        "model": AGNES_IMAGE_MODEL,
+        "prompt": f"{edit_prompt} Avoid: {negative_prompt}.",
+        "size": "1K",
+        "ratio": "3:4",
+        "extra_body": {"image": [_png_to_data_uri(closed_png)], "response_format": "url"},
+    }
+    for idx, key in enumerate(agnes_keys):
+        try:
+            resp = requests.post(
+                url,
+                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                json=payload,
+                timeout=(20, 140),
+            )
+            if resp.status_code == 200:
+                items = resp.json().get("data") or []
+                if items:
+                    img_url = str(items[0].get("url") or "").strip()
+                    b64 = str(items[0].get("b64_json") or "").strip()
+                    raw = b""
+                    if img_url.startswith(("http://", "https://")):
+                        dl = requests.get(img_url, timeout=(20, 90))
+                        if dl.status_code == 200:
+                            raw = dl.content
+                    elif b64:
+                        raw = base64.b64decode(b64)
+                    if len(raw) > 12_000:
+                        _fit_cover(Image.open(io.BytesIO(raw)), REF_W, REF_H).save(out_open_png, "PNG")
+                        print(f"[lip-sync] Generated mouth-open twin for {speaker_en} -> {out_open_png.name}", flush=True)
+                        return True
+            print(f"[lip-sync] Agnes mouth-edit key#{idx+1} HTTP {resp.status_code}: {resp.text[:200]}", flush=True)
+        except Exception as exc:
+            print(f"[lip-sync] Agnes mouth-edit key#{idx+1} error: {str(exc)[:160]}", flush=True)
     return False
 
 
@@ -279,6 +373,7 @@ def generate_flat_2d_image(
     out_path: Path,
     seed: int,
     agnes_keys: list[str],
+    ref_images: list[Path] | None = None,
 ) -> Path:
     style_prefix = str(chars_cfg["style_prefix"]).strip()
     negative_prompt = str(chars_cfg["negative_prompt"]).strip()
@@ -286,7 +381,7 @@ def generate_flat_2d_image(
     print(f"[image] Prompt -> {out_path.name}: {prompt[:320]}...", flush=True)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     # Prefer Agnes Image first: watermark-free, crisp dark ink outlines, exact locked outfit fidelity
-    if _try_agnes_image(prompt, out_path, agnes_keys, negative_prompt):
+    if _try_agnes_image(prompt, out_path, agnes_keys, negative_prompt, ref_images=ref_images):
         return out_path
     if _try_cloudflare_image(prompt, out_path, negative_prompt):
         return out_path
@@ -419,7 +514,7 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
                         response_format={"type": "audio"},
                         generation_config={"speech_config": [{"voice": voice}]},
                     ),
-                    timeout_sec=75.0,
+                    timeout_sec=30.0,
                 )
                 raw = _extract_audio_bytes_from_interaction(resp)
                 if raw:
@@ -438,7 +533,7 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
                             "speech_config": {"voice_config": {"prebuilt_voice_config": {"voice_name": voice}}},
                         },
                     ),
-                    timeout_sec=75.0,
+                    timeout_sec=45.0,
                 )
                 for cand in getattr(resp, "candidates", None) or []:
                     for part in getattr(getattr(cand, "content", None), "parts", None) or []:
@@ -560,7 +655,7 @@ _EXHAUSTED_HF_TOKENS: set[int] = set()
 
 def load_hf_tokens() -> list[str]:
     tokens: list[str] = []
-    for name in ("HF_TOKEN", "HF_TOKEN_2", "HF_TOKEN_3"):
+    for name in ("HF_TOKEN", "HF_TOKEN_2", "HF_TOKEN_3", "HF_TOKEN_4", "HF_TOKEN_5"):
         val = os.environ.get(name, "").strip()
         if val and val not in tokens:
             tokens.append(val)
@@ -822,14 +917,97 @@ def _detect_shot_mood(shot: dict[str, Any]) -> str:
     return "romance"
 
 
+def _wav_mouth_open_flags(wav_path: Path, total_frames: int) -> list[bool]:
+    """Compute 24fps speaking mouth-open flags from Hindi WAV RMS envelope with hysteresis."""
+    import struct, math
+    try:
+        with wave.open(str(wav_path), "rb") as wf:
+            ch = wf.getnchannels()
+            sw = wf.getsampwidth()
+            sr = wf.getframerate()
+            raw = wf.readframes(wf.getnframes())
+    except Exception:
+        return [(i // 4) % 2 == 1 for i in range(total_frames)]
+    if sw != 2 or sr <= 0 or not raw:
+        return [False] * total_frames
+    samples = struct.unpack(f"<{len(raw) // 2}h", raw)
+    if ch > 1:
+        samples = samples[::ch]
+    spf = max(1, int(round(sr / OUT_FPS)))
+    rms_vals: list[float] = []
+    for f in range(total_frames):
+        st = f * spf
+        chunk = samples[st:st + spf]
+        if not chunk:
+            rms_vals.append(0.0)
+        else:
+            rms_vals.append(math.sqrt(sum(s * s for s in chunk) / len(chunk)))
+    peak = max(rms_vals) if rms_vals else 0.0
+    if peak < 150.0:
+        return [False] * total_frames
+    hi_th = peak * 0.24
+    lo_th = peak * 0.14
+    flags: list[bool] = []
+    state = False
+    hold = 0
+    for r in rms_vals:
+        if hold > 0:
+            hold -= 1
+            flags.append(state)
+            continue
+        if not state and r >= hi_th:
+            state = True
+            hold = 1
+        elif state and r <= lo_th:
+            state = False
+            hold = 1
+        flags.append(state)
+    return flags
+
+
+def _build_kuchipaku_base_mp4(closed_png: Path, open_png: Path, wav_path: Path, dur_s: float, out_mp4: Path) -> Path:
+    """Build exact 24fps mouth-closed / mouth-open video synced to Hindi WAV envelope."""
+    frames = max(60, int(round(dur_s * OUT_FPS)))
+    flags = _wav_mouth_open_flags(wav_path, frames)
+    frame_dir = out_mp4.parent / f"_kp_{out_mp4.stem}"
+    frame_dir.mkdir(parents=True, exist_ok=True)
+    seq_txt = frame_dir / "seq.txt"
+    closed_abs = closed_png.resolve()
+    open_abs = open_png.resolve()
+    fd = 1.0 / OUT_FPS
+    lines = []
+    for is_open in flags:
+        p = open_abs if is_open else closed_abs
+        lines.append(f"file '{p}'\nduration {fd:.6f}")
+    lines.append(f"file '{closed_abs}'")
+    seq_txt.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-f", "concat", "-safe", "0", "-i", str(seq_txt),
+            "-vf", f"scale={REF_W}:{REF_H},fps={OUT_FPS},format=yuv420p",
+            "-frames:v", str(frames),
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
+            str(out_mp4),
+        ],
+        check=True,
+    )
+    shutil.rmtree(frame_dir, ignore_errors=True)
+    open_pct = 100.0 * sum(flags) / max(1, len(flags))
+    print(f"[lip-sync] Built 24fps kuchi-paku base -> {out_mp4.name} (mouth open {open_pct:.0f}% of frames)", flush=True)
+    return out_mp4
+
+
 def render_hybrid_2d_fx_clip(
     image_path: Path,
     shot_idx: int,
     dur_s: float,
     out_mp4: Path,
     shot: dict[str, Any] | None = None,
+    open_mouth_png: Path | None = None,
+    wav_path: Path | None = None,
 ) -> str:
-    """Angle- & mood-matched Hybrid 2D FX (camera motion + rain/petals/fireflies/comedy pop/vignette)."""
+    """Angle- & mood-matched Hybrid 2D FX (+ optional audio-synced kuchi-paku anime lip-flap!)."""
     dur = max(2.5, float(dur_s))
     frames = max(60, int(round(dur * OUT_FPS)))
     up_w, up_h = OUT_W * 2, OUT_H * 2
@@ -839,19 +1017,29 @@ def render_hybrid_2d_fx_clip(
     angle = str(shot.get("camera_angle") or "").lower()
     mood = _detect_shot_mood(shot)
 
-    # Match camera position & move directly to camera_angle semantics
+    kp_base: Path | None = None
+    has_lip_sync = False
+    if open_mouth_png is not None and open_mouth_png.exists() and wav_path is not None and wav_path.exists():
+        kp_base = out_mp4.with_name(f"{out_mp4.stem}_kp_base.mp4")
+        _build_kuchipaku_base_mp4(image_path, open_mouth_png, wav_path, dur, kp_base)
+        src_path = kp_base
+        is_video_in = True
+        has_lip_sync = True
+    else:
+        src_path = image_path
+        is_video_in = False
+
+    zp_d = 1 if is_video_in else frames
     use_loop = False
     if "reaction" in angle or mood == "comedy":
-        # Snappy comedic micro-bounce + slight zoom-in on speaker reaction
         cam_vf = (
             f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
             f"zoompan=z='1.03+0.09*(0.5-0.5*cos(PI*on/{frames}))+0.015*sin(on*0.42)*exp(-on/18)':"
-            f"x='iw/2-(iw/zoom/2)':y='(ih*0.43)-(ih/zoom*0.43)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+            f"x='iw/2-(iw/zoom/2)':y='(ih*0.43)-(ih/zoom*0.43)':d={zp_d}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
         )
         cam_tag = "comedy_pop"
     elif "over-the-shoulder" in angle or "ots" in angle:
-        # Smooth lateral drift toward the focused speaking character
-        use_loop = True
+        use_loop = not is_video_in
         cam_vf = (
             f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
             f"crop={OUT_W}:{OUT_H}:"
@@ -860,33 +1048,30 @@ def render_hybrid_2d_fx_clip(
         )
         cam_tag = "ots_drift"
     elif "close-up" in angle:
-        # Intimate steady push-in toward eyes & speaking mouth
         cam_vf = (
             f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
             f"zoompan=z='1.02+0.13*(0.5-0.5*cos(PI*on/{frames}))':"
-            f"x='iw/2-(iw/zoom/2)':y='(ih*0.41)-(ih/zoom*0.41)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+            f"x='iw/2-(iw/zoom/2)':y='(ih*0.41)-(ih/zoom*0.41)':d={zp_d}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
         )
         cam_tag = "closeup_eyes"
     elif "cliffhanger" in angle or mood == "cliffhanger":
-        # Dramatic slow tension pull-back
         cam_vf = (
             f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
             f"zoompan=z='1.15-0.13*(0.5-0.5*cos(PI*on/{frames}))':"
-            f"x='iw/2-(iw/zoom/2)':y='(ih*0.48)-(ih/zoom*0.48)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+            f"x='iw/2-(iw/zoom/2)':y='(ih*0.48)-(ih/zoom*0.48)':d={zp_d}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
         )
         cam_tag = "cliff_pullback"
     else:
-        # Establishing / medium tracking pan varied by shot index
         if shot_idx % 2 == 0:
             cam_vf = (
                 f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
                 f"zoompan=z='1.0+0.13*(0.5-0.5*cos(PI*on/{frames}))':"
                 f"x='(iw*0.48)-(iw/zoom*0.48)+on*0.22':"
-                f"y='(ih*0.50)-(ih/zoom*0.50)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+                f"y='(ih*0.50)-(ih/zoom*0.50)':d={zp_d}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
             )
             cam_tag = "wide_dolly"
         else:
-            use_loop = True
+            use_loop = not is_video_in
             cam_vf = (
                 f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
                 f"crop={OUT_W}:{OUT_H}:"
@@ -923,9 +1108,9 @@ def render_hybrid_2d_fx_clip(
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
     if use_loop:
-        cmd.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur:.3f}", "-i", str(image_path)])
+        cmd.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur:.3f}", "-i", str(src_path)])
     else:
-        cmd.extend(["-i", str(image_path)])
+        cmd.extend(["-i", str(src_path)])
 
     if overlay_png is not None and ov_expr is not None:
         cmd.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur:.3f}", "-i", str(overlay_png)])
@@ -948,8 +1133,11 @@ def render_hybrid_2d_fx_clip(
     subprocess.run(cmd, check=True)
     if overlay_png is not None:
         overlay_png.unlink(missing_ok=True)
-    print(f"[2D-FX] Shot {shot_idx + 1} cam={cam_tag} mood={mood} -> {out_mp4.name} ({dur:.2f}s)", flush=True)
-    return f"hybrid_2d_{mood}"
+    if kp_base is not None:
+        kp_base.unlink(missing_ok=True)
+    tag = f"kuchipaku_2d_{mood}" if has_lip_sync else f"hybrid_2d_{mood}"
+    print(f"[2D-FX] Shot {shot_idx + 1} cam={cam_tag} mood={mood} lip_sync={has_lip_sync} -> {out_mp4.name} ({dur:.2f}s)", flush=True)
+    return tag
 
 
 # ---------------------------------------------------------------------------
@@ -1308,24 +1496,24 @@ def main() -> int:
                 listeners = [chars_cfg["characters"][c]["name_en"] for c in char_ids if c != speaker and c in chars_cfg["characters"]]
                 if listeners and ("over-the-shoulder" in angle.lower() or "ots" in angle.lower()):
                     sp_focus = (
-                        f" ACTIVE SPEAKER: {sp_en} is focused in midground facing camera clearly with unobstructed expressive open mouth mid-speech."
+                        f" ACTIVE SPEAKER: {sp_en} is focused in midground facing camera clearly with unobstructed face and naturally closed/relaxed mouth."
                         f" FOREGROUND SILENT LISTENER (back/shoulder edge only, exact locked outfit, mouth closed): {', '.join(listeners)}."
                     )
                 elif listeners:
                     sp_focus = (
-                        f" ACTIVE SPEAKER: {sp_en} stands prominent facing camera clearly with expressive mouth mid-speech and clear eye line."
+                        f" ACTIVE SPEAKER: {sp_en} stands prominent facing camera clearly with expressive eyes and naturally closed/relaxed mouth."
                         f" SILENT LISTENER(S) (slightly aside, mouth closed, reacting attentively): {', '.join(listeners)}."
                     )
                 else:
-                    sp_focus = f" ACTIVE SPEAKER: {sp_en} faces camera clearly with expressive mouth mid-speech and vivid eyes."
+                    sp_focus = f" ACTIVE SPEAKER: {sp_en} faces camera clearly with vivid eyes and naturally closed/relaxed mouth."
             body = (
                 f"CAMERA ANGLE: {angle}.{sp_focus} "
                 f"LOCKED CHARACTER OUTFITS (MUST MATCH REFERENCE PNGS {[p.name for p in ref_files]} EXACTLY — same faces, hairstyles, clothes): {locked_desc}. "
                 f"SCENE: {shot['scene_prompt']}"
             )
-            generate_flat_2d_image(body, chars_cfg, kf_path, 7000 + ep_num * 100 + s_idx * 13, agnes_keys)
+            generate_flat_2d_image(body, chars_cfg, kf_path, 7000 + ep_num * 100 + s_idx * 13, agnes_keys, ref_images=ref_files)
 
-        # 3. Animation: Real AI first (Agnes -> HF ZeroGPU with lip-sync prompts), optional mood-matched Hybrid 2D FX
+        # 3. Animation: Real AI first (Agnes -> HF_TOKEN..HF_TOKEN_5), then FREE Kuchi-Paku lip-sync + mood FX
         clip_path = ep_dir / f"{shot['id']}.mp4"
         if clip_path.exists() and clip_path.stat().st_size > 25_000:
             print(f"[i2v] Reusing cached real AI clip {clip_path.name}", flush=True)
@@ -1355,13 +1543,31 @@ def main() -> int:
                     err_s = str(exc)
                     errs.append(f"HF: {err_s}")
                     print(f"[HF] Failed for {shot['id']}: {err_s}", flush=True)
-                    if _is_zerogpu_quota_error(err_s):
+                    if "all configured hf_token accounts exhausted" in err_s.lower():
                         hf_exhausted = True
             if not got_vid:
                 if allow_2d_fx:
                     fx_dur = beat_dur + (PAUSE_SEC if s_idx < len(shots) - 1 else 0.35)
-                    print(f"[2D-FX] Real AI unavailable for {shot['id']} -> mood-matched Hybrid 2D FX ({fx_dur:.2f}s).", flush=True)
-                    bname = render_hybrid_2d_fx_clip(kf_path, s_idx, fx_dur, clip_path, shot=shot)
+                    open_png: Path | None = None
+                    speaker = str(shot.get("speaker") or "narrator").strip()
+                    if speaker != "narrator" and speaker in chars_cfg["characters"]:
+                        cand_open = ep_dir / f"{shot['id']}_open.png"
+                        if cand_open.exists() and cand_open.stat().st_size > 15_000:
+                            open_png = cand_open
+                        else:
+                            sp_en = chars_cfg["characters"][speaker]["name_en"]
+                            if generate_mouth_open_variant(kf_path, sp_en, cand_open, agnes_keys, str(chars_cfg["negative_prompt"])):
+                                open_png = cand_open
+                    print(f"[2D-FX] Real AI unavailable for {shot['id']} -> Kuchi-Paku={open_png is not None} + mood FX ({fx_dur:.2f}s).", flush=True)
+                    bname = render_hybrid_2d_fx_clip(
+                        kf_path,
+                        s_idx,
+                        fx_dur,
+                        clip_path,
+                        shot=shot,
+                        open_mouth_png=open_png,
+                        wav_path=wav_path if open_png is not None else None,
+                    )
                     used_backends.append(bname)
                 else:
                     raise RuntimeError(
