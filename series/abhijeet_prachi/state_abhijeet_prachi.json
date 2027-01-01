@@ -1,8 +1,8 @@
 {
   "series_title": "आख़िरी बेंच से ख़ामोशी तक",
   "total_episodes": 10,
-  "last_completed_episode": 1,
-  "next_episode": 2,
+  "last_completed_episode": 2,
+  "next_episode": 3,
   "completed": [
     {
       "episode": 1,
@@ -24,6 +24,27 @@
         "scene_2d_cliffhanger"
       ],
       "completed_at_utc": "2027-01-01T14:41:16.909361+00:00"
+    },
+    {
+      "episode": 2,
+      "title_hi": "व्हाट्सऐप, इंस्टा और पहली बात",
+      "youtube_url": "https://youtube.com/shorts/yc0j7cVABv4",
+      "mode": "lipsync_2d",
+      "backends": [
+        "cached_clip",
+        "scene_2d_romance",
+        "kuchipaku_2d_comedy",
+        "kuchipaku_2d_comedy",
+        "kuchipaku_2d_romance",
+        "scene_2d_romance",
+        "kuchipaku_2d_romance",
+        "kuchipaku_2d_romance",
+        "kuchipaku_2d_comedy",
+        "scene_2d_warm_dust",
+        "kuchipaku_2d_romance",
+        "scene_2d_cliffhanger"
+      ],
+      "completed_at_utc": "2027-01-01T16:58:16.662423+00:00"
     }
   ]
 }
