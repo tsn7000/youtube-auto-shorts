@@ -51,7 +51,7 @@ OUTPUTS_DIR = SERIES_DIR / "outputs"
 
 OUT_W, OUT_H, OUT_FPS = 1080, 1920, 24
 REF_W, REF_H = 768, 1024  # Exact 3:4 avoids upstream Agnes 9:16 rotation defect
-PAUSE_SEC = 0.25
+PAUSE_SEC = 0.16  # Tight beat-synced conversational cuts (3-5s per shot, 8-12 shots/episode)
 
 AGNES_BASE = os.environ.get("AGNES_API_BASE", "https://apihub.agnes-ai.com").rstrip("/")
 if AGNES_BASE.endswith("/v1"):
@@ -812,36 +812,48 @@ def main() -> int:
     if not agnes_keys:
         raise RuntimeError("AGNES_API_KEY is required (strict real-animation mode; no static fallback).")
 
+    shots: list[dict[str, Any]] = ep["shots"]
+    if not (8 <= len(shots) <= 12):
+        raise ValueError(f"EP {ep_num} must have 8-12 distinct shots; got {len(shots)}")
+
     ep_dir = OUTPUTS_DIR / f"ep{ep_num:02d}"
     ep_dir.mkdir(parents=True, exist_ok=True)
-    print(f"[college-love] Starting EP {ep_num}/{total_eps}: {ep['title_hi']} ({len(ep['shots'])} shots)", flush=True)
+    print(f"[college-love] Starting EP {ep_num}/{total_eps}: {ep['title_hi']} ({len(shots)} DISTINCT shots, tight 3-5s beat cuts)", flush=True)
 
     shot_clips: list[Path] = []
     shot_wavs: list[Path] = []
     key_idx = 0
 
-    for s_idx, shot in enumerate(ep["shots"]):
-        # 1. Hindi expressive TTS
+    for s_idx, shot in enumerate(shots):
+        # 1. Hindi expressive TTS (gemini-3.8-flash-tts primary)
         wav_path = ep_dir / f"{shot['id']}.wav"
         if wav_path.exists() and wav_path.stat().st_size > 1000:
             print(f"[tts] Reusing cached {wav_path.name}", flush=True)
         else:
             synthesize_hindi_wav(shot, chars_cfg, wav_path)
+        beat_dur = _probe_duration(wav_path)
+        print(f"[beat] {s_idx + 1}/{len(shots)} {shot['id']} | angle='{shot.get('camera_angle', 'medium')}' | audio={beat_dur:.2f}s", flush=True)
         shot_wavs.append(wav_path)
 
-        # 2. Locked flat-2D anime keyframe
+        # 2. Locked flat-2D anime keyframe (DISTINCT PNG per shot, verified refs)
         kf_path = ep_dir / f"{shot['id']}.png"
         if kf_path.exists() and kf_path.stat().st_size > 15_000:
             print(f"[image] Reusing cached {kf_path.name}", flush=True)
         else:
             char_ids = shot.get("characters") or []
+            ref_files = [REFS_DIR / f"{cid}.png" for cid in char_ids if cid in chars_cfg["characters"]]
+            missing_refs = [p.name for p in ref_files if not p.exists()]
+            if missing_refs:
+                raise FileNotFoundError(f"Missing locked character reference(s) in {REFS_DIR}: {missing_refs}")
             locked_desc = " | ".join(
                 chars_cfg["characters"][cid]["visual_lock"]
                 for cid in char_ids
                 if cid in chars_cfg["characters"]
             )
+            angle = str(shot.get("camera_angle") or "medium shot").strip()
             body = (
-                f"LOCKED CHARACTER OUTFITS (MUST MATCH REFERENCES EXACTLY): {locked_desc}. "
+                f"CAMERA ANGLE: {angle}. "
+                f"LOCKED CHARACTER OUTFITS (MUST MATCH REFERENCE PNGS {[p.name for p in ref_files]} EXACTLY — same faces, hairstyles, clothes): {locked_desc}. "
                 f"SCENE: {shot['scene_prompt']}"
             )
             generate_flat_2d_image(body, chars_cfg, kf_path, 7000 + ep_num * 100 + s_idx * 13, agnes_keys)
@@ -851,12 +863,12 @@ def main() -> int:
         if clip_path.exists() and clip_path.stat().st_size > 25_000:
             print(f"[agnes-i2v] Reusing cached {clip_path.name}", flush=True)
         else:
-            dur_s = min(5, max(4, int(round(_probe_duration(wav_path)))))
+            dur_s = min(5, max(4, int(round(beat_dur))))
             _, key_idx = generate_agnes_i2v_clip(kf_path, str(shot.get("motion_prompt") or ""), dur_s, agnes_keys, key_idx, clip_path)
         shot_clips.append(clip_path)
 
     final_mp4 = OUTPUTS_DIR / f"pehli_nazar_ep{ep_num:02d}.mp4"
-    assemble_episode(shot_clips, shot_wavs, ep["shots"], chars_cfg, final_mp4)
+    assemble_episode(shot_clips, shot_wavs, shots, chars_cfg, final_mp4)
 
     yt_url = ""
     if not args.skip_upload:
