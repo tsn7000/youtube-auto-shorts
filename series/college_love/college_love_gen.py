@@ -230,6 +230,20 @@ def _try_agnes_image(
     return False
 
 
+def _composite_localized_mouth_edit(closed_png: Path, raw_open_png: Path, out_open_png: Path) -> tuple[bool, float]:
+    from PIL import ImageChops, ImageFilter
+    base = Image.open(closed_png).convert("RGB").resize((REF_W, REF_H), Image.Resampling.LANCZOS)
+    edited = Image.open(raw_open_png).convert("RGB").resize((REF_W, REF_H), Image.Resampling.LANCZOS)
+    diff_gray = ImageChops.difference(base, edited).convert("L")
+    mask_bin = diff_gray.point(lambda p: 255 if p >= 26 else 0)
+    pct = 100.0 * mask_bin.histogram()[255] / (REF_W * REF_H)
+    if pct < 0.03 or pct > 32.0 or not mask_bin.getbbox():
+        return False, pct
+    soft_mask = mask_bin.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(radius=4))
+    Image.composite(edited, base, soft_mask).save(out_open_png, "PNG")
+    return True, pct
+
+
 def generate_mouth_open_variant(
     closed_png: Path,
     speaker_en: str,
@@ -237,15 +251,15 @@ def generate_mouth_open_variant(
     agnes_keys: list[str],
     negative_prompt: str,
 ) -> bool:
-    """Create a pixel-consistent mouth-open twin for classic 2D anime kuchi-paku lip-sync."""
+    """Create a flicker-free pixel-locked mouth-open twin for classic 2D anime kuchi-paku lip-sync."""
     if not agnes_keys or not closed_png.exists():
         return False
     edit_prompt = (
         f"Edit ONLY {speaker_en}'s mouth in the input anime image to be naturally open mid-speech "
         "(classic flat 2D anime talking mouth shape). "
-        "Keep the ENTIRE rest of the image 100% strictly identical — exact same face shape, eyes, eyebrows, "
+        "Keep EVERY other pixel 100% strictly identical — exact same head position, face shape, eyes, eyebrows, "
         "hair, pose, hands, clothes, background, lighting, colors, ink outlines, and framing. "
-        "Do NOT change any other character's face or mouth."
+        "Do NOT shift the camera. Do NOT change any other character's face or mouth."
     )
     url = f"{AGNES_BASE}/v1/images/generations"
     payload = {
@@ -255,6 +269,7 @@ def generate_mouth_open_variant(
         "ratio": "3:4",
         "extra_body": {"image": [_png_to_data_uri(closed_png)], "response_format": "url"},
     }
+    raw_tmp = out_open_png.with_name(f"{out_open_png.stem}_raw.png")
     for idx, key in enumerate(agnes_keys):
         try:
             resp = requests.post(
@@ -276,12 +291,17 @@ def generate_mouth_open_variant(
                     elif b64:
                         raw = base64.b64decode(b64)
                     if len(raw) > 12_000:
-                        _fit_cover(Image.open(io.BytesIO(raw)), REF_W, REF_H).save(out_open_png, "PNG")
-                        print(f"[lip-sync] Generated mouth-open twin for {speaker_en} -> {out_open_png.name}", flush=True)
-                        return True
+                        _fit_cover(Image.open(io.BytesIO(raw)), REF_W, REF_H).save(raw_tmp, "PNG")
+                        ok, pct = _composite_localized_mouth_edit(closed_png, raw_tmp, out_open_png)
+                        raw_tmp.unlink(missing_ok=True)
+                        if ok:
+                            print(f"[lip-sync] Pixel-locked mouth-open twin for {speaker_en} ({pct:.2f}% delta) -> {out_open_png.name}", flush=True)
+                            return True
+                        print(f"[lip-sync] Edit rejected ({pct:.2f}% delta) for {speaker_en}", flush=True)
             print(f"[lip-sync] Agnes mouth-edit key#{idx+1} HTTP {resp.status_code}: {resp.text[:200]}", flush=True)
         except Exception as exc:
             print(f"[lip-sync] Agnes mouth-edit key#{idx+1} error: {str(exc)[:160]}", flush=True)
+    raw_tmp.unlink(missing_ok=True)
     return False
 
 
@@ -489,66 +509,71 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
 
     last_err: Exception | None = None
     for model_name in TTS_MODELS:
-        try:
-            if "3.8" in model_name:
-                resp = _call_with_timeout(
-                    lambda m=model_name: client.interactions.create(
-                        model=m,
-                        input=[
-                            {
-                                "type": "user_input",
-                                "content": [
-                                    {
-                                        "type": "text",
-                                        "text": text,
-                                        "annotations": [
-                                            {
-                                                "type": "speech_metadata",
-                                                "style": style,
-                                            }
-                                        ],
-                                    }
-                                ],
-                            }
-                        ],
-                        response_format={"type": "audio"},
-                        generation_config={"speech_config": [{"voice": voice}]},
-                    ),
-                    timeout_sec=30.0,
-                )
-                raw = _extract_audio_bytes_from_interaction(resp)
-                if raw:
-                    out_wav.parent.mkdir(parents=True, exist_ok=True)
-                    out_wav.write_bytes(_ensure_wav_24k_mono(raw))
-                    print(f"[tts] {shot['id']} ({model_name}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
-                    return out_wav
-            else:
-                prompt = f"Speak ONLY the following natural conversational Hindi line with this emotion ({style}):\n\n{text}"
-                resp = _call_with_timeout(
-                    lambda m=model_name: client.models.generate_content(
-                        model=m,
-                        contents=prompt,
-                        config={
-                            "response_modalities": ["AUDIO"],
-                            "speech_config": {"voice_config": {"prebuilt_voice_config": {"voice_name": voice}}},
-                        },
-                    ),
-                    timeout_sec=45.0,
-                )
-                for cand in getattr(resp, "candidates", None) or []:
-                    for part in getattr(getattr(cand, "content", None), "parts", None) or []:
-                        inline = getattr(part, "inline_data", None)
-                        if inline and getattr(inline, "data", None):
-                            raw = base64.b64decode(inline.data) if isinstance(inline.data, str) else bytes(inline.data)
-                            out_wav.parent.mkdir(parents=True, exist_ok=True)
-                            out_wav.write_bytes(_ensure_wav_24k_mono(raw))
-                            print(f"[tts] {shot['id']} ({model_name}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
-                            return out_wav
-            raise RuntimeError(f"Empty audio returned by {model_name}")
-        except Exception as exc:
-            last_err = exc
-            print(f"[tts] {model_name} skipped for {shot['id']}: {str(exc)[:180]}", flush=True)
-            time.sleep(2.0)
+        attempts = [30.0, 45.0] if "3.8" in model_name else ([45.0] if "3.1" in model_name else [45.0, 45.0])
+        for a_idx, t_sec in enumerate(attempts):
+            try:
+                if "3.8" in model_name:
+                    resp = _call_with_timeout(
+                        lambda m=model_name: client.interactions.create(
+                            model=m,
+                            input=[
+                                {
+                                    "type": "user_input",
+                                    "content": [
+                                        {
+                                            "type": "text",
+                                            "text": text,
+                                            "annotations": [
+                                                {
+                                                    "type": "speech_metadata",
+                                                    "style": style,
+                                                }
+                                            ],
+                                        }
+                                    ],
+                                }
+                            ],
+                            response_format={"type": "audio"},
+                            generation_config={"speech_config": [{"voice": voice}]},
+                        ),
+                        timeout_sec=t_sec,
+                    )
+                    raw = _extract_audio_bytes_from_interaction(resp)
+                    if raw:
+                        out_wav.parent.mkdir(parents=True, exist_ok=True)
+                        out_wav.write_bytes(_ensure_wav_24k_mono(raw))
+                        print(f"[tts] {shot['id']} ({model_name}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
+                        return out_wav
+                else:
+                    use_text = re.sub(r"\s+", " ", _CUE_TAG_RE.sub("", text)).strip() if (a_idx > 0 and "2.5" in model_name) else text
+                    prompt = f"Speak ONLY the following natural conversational Hindi line with this emotion ({style}):\n\n{use_text}"
+                    resp = _call_with_timeout(
+                        lambda m=model_name, pr=prompt: client.models.generate_content(
+                            model=m,
+                            contents=pr,
+                            config={
+                                "response_modalities": ["AUDIO"],
+                                "speech_config": {"voice_config": {"prebuilt_voice_config": {"voice_name": voice}}},
+                            },
+                        ),
+                        timeout_sec=t_sec,
+                    )
+                    for cand in getattr(resp, "candidates", None) or []:
+                        for part in getattr(getattr(cand, "content", None), "parts", None) or []:
+                            inline = getattr(part, "inline_data", None)
+                            if inline and getattr(inline, "data", None):
+                                raw = base64.b64decode(inline.data) if isinstance(inline.data, str) else bytes(inline.data)
+                                out_wav.parent.mkdir(parents=True, exist_ok=True)
+                                out_wav.write_bytes(_ensure_wav_24k_mono(raw))
+                                print(f"[tts] {shot['id']} ({model_name}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
+                                return out_wav
+                raise RuntimeError(f"Empty audio returned by {model_name}")
+            except Exception as exc:
+                last_err = exc
+                print(f"[tts] {model_name} try#{a_idx+1} skipped for {shot['id']}: {str(exc)[:180]}", flush=True)
+                if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+                    break
+                time.sleep(2.5)
 
     raise RuntimeError(f"All Gemini TTS models failed for {shot['id']}. Last error: {last_err}")
 
@@ -1383,7 +1408,8 @@ def upload_to_youtube(video_path: Path, ep: dict[str, Any], privacy: str) -> str
         creds.refresh(Request())
     youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
 
-    title = str(ep.get("youtube_title") or f"पहली नज़र | EP {ep['episode']}/10 #Shorts")[:100]
+    raw_title = str(ep.get("youtube_title") or f"पहली नज़र | EP {ep['episode']}/10 #Shorts").strip()
+    title = raw_title[:100].rsplit(" ", 1)[0].strip() if len(raw_title) > 100 else raw_title
     desc = str(ep.get("youtube_description") or "")
     body = {
         "snippet": {
@@ -1508,6 +1534,7 @@ def main() -> int:
                     sp_focus = f" ACTIVE SPEAKER: {sp_en} faces camera clearly with vivid eyes and naturally closed/relaxed mouth."
             body = (
                 f"CAMERA ANGLE: {angle}.{sp_focus} "
+                f"STRICT COUNT: Draw EXACTLY {len(char_ids)} named character(s) once each ({', '.join(char_ids)}) — NEVER draw duplicates or twins of any character. "
                 f"LOCKED CHARACTER OUTFITS (MUST MATCH REFERENCE PNGS {[p.name for p in ref_files]} EXACTLY — same faces, hairstyles, clothes): {locked_desc}. "
                 f"SCENE: {shot['scene_prompt']}"
             )
