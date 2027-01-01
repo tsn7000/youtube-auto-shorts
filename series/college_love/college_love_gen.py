@@ -724,6 +724,103 @@ def generate_hf_i2v_clip(image_path: Path, motion_prompt: str, seconds: int, out
     raise RuntimeError("All HuggingFace ZeroGPU I2V Spaces failed: " + " | ".join(errors))
 
 
+def _make_campus_petals_png(out_png: Path, seed: int, count: int = 24) -> Path:
+    import random
+    rng = random.Random(seed)
+    img = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    palette = [(255, 200, 214, 155), (255, 232, 200, 140), (255, 178, 198, 145)]
+    for _ in range(count):
+        x = rng.randint(0, OUT_W - 1)
+        y = rng.randint(0, OUT_H - 1)
+        rx = rng.randint(6, 13)
+        ry = rng.randint(3, 7)
+        col = rng.choice(palette)
+        for sy in (0, -OUT_H, OUT_H):
+            draw.ellipse((x - rx, y + sy - ry, x + rx, y + sy + ry), fill=col)
+    img.save(out_png, "PNG")
+    return out_png
+
+
+def render_hybrid_2d_fx_clip(image_path: Path, shot_idx: int, dur_s: float, out_mp4: Path) -> str:
+    """Explicit opt-in Hybrid 2D FX: 6 varied smooth camera moves + floating petals/dust."""
+    dur = max(2.5, float(dur_s))
+    frames = max(60, int(round(dur * OUT_FPS)))
+    up_w, up_h = OUT_W * 2, OUT_H * 2
+    pw, ph = int(OUT_W * 1.22), int(OUT_H * 1.22)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    petals_png = out_mp4.with_name(f"{out_mp4.stem}_petals.png")
+    _make_campus_petals_png(petals_png, seed=8100 + shot_idx * 31)
+
+    mode = shot_idx % 6
+    use_loop = mode in (1, 3, 4)
+    if mode == 0:
+        cam_vf = (
+            f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
+            f"zoompan=z='1.0+0.14*(0.5-0.5*cos(PI*on/{frames}))':"
+            f"x='(iw*0.46)-(iw/zoom*0.46)+on*0.28':"
+            f"y='(ih*0.54)-(ih/zoom*0.54)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+        )
+    elif mode == 1:
+        cam_vf = (
+            f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
+            f"crop={OUT_W}:{OUT_H}:"
+            f"x='(iw-{OUT_W})*(0.18+0.64*(0.5-0.5*cos(PI*t/{dur:.3f})))':"
+            f"y='(ih-{OUT_H})*(0.72-0.46*(0.5-0.5*cos(PI*t/{dur:.3f})))'"
+        )
+    elif mode == 2:
+        cam_vf = (
+            f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
+            f"zoompan=z='1.04+0.12*(0.5-0.5*cos(PI*on/{frames}))':"
+            f"x='(iw*0.56)-(iw/zoom*0.56)-on*0.24':"
+            f"y='(ih*0.48)-(ih/zoom*0.48)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+        )
+    elif mode == 3:
+        cam_vf = (
+            f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
+            f"crop={OUT_W}:{OUT_H}:"
+            f"x='(iw-{OUT_W})*(0.82-0.64*(0.5-0.5*cos(PI*t/{dur:.3f})))':"
+            f"y='(ih-{OUT_H})*(0.50+0.08*sin(t*1.1))'"
+        )
+    elif mode == 4:
+        cam_vf = (
+            f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
+            f"crop={OUT_W}:{OUT_H}:"
+            f"x='(iw-{OUT_W})*(0.20+0.60*(0.5-0.5*cos(PI*t/{dur:.3f})))':"
+            f"y='(ih-{OUT_H})*(0.58-0.32*(0.5-0.5*cos(PI*t/{dur:.3f})))'"
+        )
+    else:
+        cam_vf = (
+            f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
+            f"zoompan=z='1.13-0.11*(0.5-0.5*cos(PI*on/{frames}))':"
+            f"x='iw/2-(iw/zoom/2)':y='(ih*0.50)-(ih/zoom*0.50)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+        )
+
+    fc = (
+        f"[0:v]{cam_vf},eq=brightness='0.01+0.012*sin(t*1.2)':contrast=1.03:saturation=1.05:eval=frame[bg];"
+        f"[1:v]format=rgba,split=2[p1][p2];"
+        f"[bg][p1]overlay=x='sin(t*1.05)*34':y='mod(t*86,{OUT_H})':format=auto[t1];"
+        f"[t1][p2]overlay=x='sin(t*1.05)*34':y='mod(t*86,{OUT_H})-{OUT_H}':format=auto,format=yuv420p[vout]"
+    )
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    if use_loop:
+        cmd.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur:.3f}", "-i", str(image_path)])
+    else:
+        cmd.extend(["-i", str(image_path)])
+    cmd.extend([
+        "-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur:.3f}", "-i", str(petals_png),
+        "-filter_complex", fc,
+        "-map", "[vout]",
+        "-frames:v", str(frames),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
+        str(out_mp4),
+    ])
+    subprocess.run(cmd, check=True)
+    petals_png.unlink(missing_ok=True)
+    print(f"[2D-FX] Rendered shot {shot_idx + 1} hybrid camera+petals (mode={mode}) -> {out_mp4.name} ({dur:.2f}s)", flush=True)
+    return "hybrid_2d_fx"
+
+
 # ---------------------------------------------------------------------------
 # 4. Clean FFmpeg Assembly (Mute clips, 48kHz loudnorm, BGM, Hindi Subtitles)
 # ---------------------------------------------------------------------------
@@ -1017,8 +1114,10 @@ def main() -> int:
     used_backends: list[str] = []
     key_idx = 0
     agnes_queue_full = False
+    hf_exhausted = False
+    allow_2d_fx = os.environ.get("COLLEGE_LOVE_ALLOW_2D_FX", "0").strip().lower() in {"1", "true", "yes"}
     hf_tokens = load_hf_tokens()
-    print(f"[college-love] Video providers: agnes_keys={len(agnes_keys)} | hf_tokens={len(hf_tokens)} | STRICT_NO_STATIC_FALLBACK=ON", flush=True)
+    print(f"[college-love] Video providers: agnes_keys={len(agnes_keys)} | hf_tokens={len(hf_tokens)} | allow_2d_fx={allow_2d_fx}", flush=True)
 
     for s_idx, shot in enumerate(shots):
         # 1. Hindi expressive TTS (gemini-3.8-flash-tts primary with annotations speech_metadata)
@@ -1054,11 +1153,11 @@ def main() -> int:
             )
             generate_flat_2d_image(body, chars_cfg, kf_path, 7000 + ep_num * 100 + s_idx * 13, agnes_keys)
 
-        # 3. Real AI moving animation ONLY (Agnes I2V -> HF ZeroGPU I2V; NO silent static fallback!)
+        # 3. Animation: Real AI first (Agnes -> HF ZeroGPU), optional Hybrid 2D FX if quotas full
         clip_path = ep_dir / f"{shot['id']}.mp4"
         if clip_path.exists() and clip_path.stat().st_size > 25_000:
-            print(f"[i2v] Reusing cached {clip_path.name}", flush=True)
-            used_backends.append("cached")
+            print(f"[i2v] Reusing cached real AI clip {clip_path.name}", flush=True)
+            used_backends.append("cached_real_ai")
         else:
             dur_s = min(5, max(4, int(round(beat_dur))))
             errs: list[str] = []
@@ -1074,19 +1173,28 @@ def main() -> int:
                     print(f"[agnes-i2v] {err_s}", flush=True)
                     if "video_queue_full" in err_s.lower() or "503" in err_s:
                         agnes_queue_full = True
-            if not got_vid and hf_tokens:
+            if not got_vid and hf_tokens and not hf_exhausted:
                 try:
                     bname = generate_hf_i2v_clip(kf_path, str(shot.get("motion_prompt") or ""), dur_s, clip_path)
                     used_backends.append(bname)
                     got_vid = True
                 except Exception as exc:
-                    errs.append(f"HF: {exc}")
-                    print(f"[HF] Failed for {shot['id']}: {exc}", flush=True)
+                    err_s = str(exc)
+                    errs.append(f"HF: {err_s}")
+                    print(f"[HF] Failed for {shot['id']}: {err_s}", flush=True)
+                    if _is_zerogpu_quota_error(err_s):
+                        hf_exhausted = True
             if not got_vid:
-                raise RuntimeError(
-                    f"ALL real AI video providers failed for {shot['id']} "
-                    f"(STRICT NO STATIC FALLBACK): {' || '.join(errs)}"
-                )
+                if allow_2d_fx:
+                    fx_dur = beat_dur + (PAUSE_SEC if s_idx < len(shots) - 1 else 0.35)
+                    print(f"[2D-FX] Real AI unavailable for {shot['id']} -> rendering Hybrid 2D camera+petals FX ({fx_dur:.2f}s).", flush=True)
+                    bname = render_hybrid_2d_fx_clip(kf_path, s_idx, fx_dur, clip_path)
+                    used_backends.append(bname)
+                else:
+                    raise RuntimeError(
+                        f"ALL real AI video providers failed for {shot['id']} "
+                        f"(STRICT NO STATIC FALLBACK): {' || '.join(errs)}"
+                    )
         shot_clips.append(clip_path)
 
     final_mp4 = OUTPUTS_DIR / f"pehli_nazar_ep{ep_num:02d}.mp4"
