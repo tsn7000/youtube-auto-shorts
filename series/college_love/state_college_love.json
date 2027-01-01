@@ -1,7 +1,14 @@
 {
   "series_title": "पहली नज़र",
   "total_episodes": 10,
-  "last_completed_episode": 0,
-  "next_episode": 1,
-  "completed": []
+  "last_completed_episode": 1,
+  "next_episode": 2,
+  "completed": [
+    {
+      "episode": 1,
+      "title_hi": "पहली नज़र",
+      "youtube_url": "https://youtube.com/shorts/YY4odWpVA14",
+      "completed_at_utc": "2027-01-01T13:34:28.152249+00:00"
+    }
+  ]
 }
