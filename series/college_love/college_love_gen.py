@@ -374,7 +374,17 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
         sp_cfg = chars_cfg["characters"].get(speaker) or chars_cfg["narrator"]
 
     voice = str(sp_cfg.get("voice") or "Charon").strip()
-    style = str(shot.get("emotion_style") or sp_cfg.get("default_style") or "warm expressive Hindi").strip()
+    base_style = str(shot.get("emotion_style") or sp_cfg.get("default_style") or "warm expressive Hindi").strip()
+    mood = _detect_shot_mood(shot)
+    mood_hint = {
+        "rain": "intimate soft monsoon atmosphere, tender gentle cadence",
+        "heartbreak": "fragile quiet emotional ache, restrained pacing",
+        "comedy": "lively upbeat comedic timing, expressive playful energy",
+        "fireflies": "warm dreamy romantic golden-hour softness",
+        "cliffhanger": "suspenseful dramatic pause and emotional tension",
+        "romance": "sweet heartfelt natural conversational warmth",
+    }.get(mood, "")
+    style = f"{base_style}; scene mood: {mood_hint}" if mood_hint else base_style
     text = str(shot.get("dialogue_hi") or "").strip()
     if not text:
         raise ValueError(f"Shot {shot['id']} has empty dialogue_hi")
@@ -742,73 +752,193 @@ def _make_campus_petals_png(out_png: Path, seed: int, count: int = 24) -> Path:
     return out_png
 
 
-def render_hybrid_2d_fx_clip(image_path: Path, shot_idx: int, dur_s: float, out_mp4: Path) -> str:
-    """Explicit opt-in Hybrid 2D FX: 6 varied smooth camera moves + floating petals/dust."""
+def _make_rain_overlay_png(out_png: Path, seed: int, count: int = 120) -> Path:
+    import random
+    rng = random.Random(seed)
+    img = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    for _ in range(count):
+        x = rng.randint(0, OUT_W - 1)
+        y = rng.randint(0, OUT_H - 1)
+        length = rng.randint(44, 120)
+        dx = -int(length * 0.16)
+        col = (205, 226, 255, rng.randint(55, 120))
+        draw.line([(x, y), (x + dx, y + length)], fill=col, width=2)
+        if y + length > OUT_H:
+            draw.line([(x, y - OUT_H), (x + dx, y + length - OUT_H)], fill=col, width=2)
+    img.save(out_png, "PNG")
+    return out_png
+
+
+def _make_fireflies_png(out_png: Path, seed: int, count: int = 18) -> Path:
+    import random
+    from PIL import ImageFilter
+    rng = random.Random(seed)
+    glow = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
+    core = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
+    gd, cd = ImageDraw.Draw(glow), ImageDraw.Draw(core)
+    for _ in range(count):
+        x = rng.randint(40, OUT_W - 40)
+        y = rng.randint(60, OUT_H - 60)
+        r = rng.randint(4, 9)
+        a = rng.randint(80, 155)
+        for sy in (0, -OUT_H, OUT_H):
+            gd.ellipse((x - r * 3, y + sy - r * 3, x + r * 3, y + sy + r * 3), fill=(255, 200, 90, a // 2))
+            cd.ellipse((x - r, y + sy - r, x + r, y + sy + r), fill=(255, 242, 188, min(235, a + 60)))
+    Image.alpha_composite(glow.filter(ImageFilter.GaussianBlur(radius=14)), core).save(out_png, "PNG")
+    return out_png
+
+
+def _build_speaking_motion_prompt(shot: dict[str, Any], chars_cfg: dict[str, Any]) -> str:
+    base = str(shot.get("motion_prompt") or "").strip()
+    speaker = str(shot.get("speaker") or "narrator").strip()
+    if speaker == "narrator" or speaker not in chars_cfg.get("characters", {}):
+        return base
+    sp_name = chars_cfg["characters"][speaker].get("name_en", speaker.title())
+    lip_clause = (
+        f"SPEAKING CHARACTER LIP-SYNC: {sp_name} faces clearly toward the camera with unobstructed mouth, "
+        "lips opening and closing naturally while speaking expressive Hindi dialogue, natural eyebrow movement, "
+        "soft blinking, and subtle head nod; listeners react warmly with natural blinking and eye contact. "
+    )
+    return base if "LIP-SYNC" in base else f"{lip_clause}{base}"
+
+
+def _detect_shot_mood(shot: dict[str, Any]) -> str:
+    blob = " ".join([
+        str(shot.get("camera_angle") or ""),
+        str(shot.get("emotion_style") or ""),
+        str(shot.get("scene_prompt") or ""),
+    ]).lower()
+    if any(k in blob for k in ("rain", "monsoon", "umbrella", "wet", "downpour")):
+        return "rain"
+    if any(k in blob for k in ("tear", "heartbreak", "sorrow", "broken", "shock", "freeze", "sad")):
+        return "heartbreak"
+    if any(k in blob for k in ("funny", "comedy", "laugh", "hilarious", "tease", "panic", "sweat-drop")):
+        return "comedy"
+    if any(k in blob for k in ("fireflies", "fairy light", "golden-hour", "twilight", "confession", "rooftop")):
+        return "fireflies"
+    if any(k in blob for k in ("cliffhanger", "shadow")):
+        return "cliffhanger"
+    return "romance"
+
+
+def render_hybrid_2d_fx_clip(
+    image_path: Path,
+    shot_idx: int,
+    dur_s: float,
+    out_mp4: Path,
+    shot: dict[str, Any] | None = None,
+) -> str:
+    """Angle- & mood-matched Hybrid 2D FX (camera motion + rain/petals/fireflies/comedy pop/vignette)."""
     dur = max(2.5, float(dur_s))
     frames = max(60, int(round(dur * OUT_FPS)))
     up_w, up_h = OUT_W * 2, OUT_H * 2
     pw, ph = int(OUT_W * 1.22), int(OUT_H * 1.22)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
-    petals_png = out_mp4.with_name(f"{out_mp4.stem}_petals.png")
-    _make_campus_petals_png(petals_png, seed=8100 + shot_idx * 31)
+    shot = shot or {}
+    angle = str(shot.get("camera_angle") or "").lower()
+    mood = _detect_shot_mood(shot)
 
-    mode = shot_idx % 6
-    use_loop = mode in (1, 3, 4)
-    if mode == 0:
+    # Match camera position & move directly to camera_angle semantics
+    use_loop = False
+    if "reaction" in angle or mood == "comedy":
+        # Snappy comedic micro-bounce + slight zoom-in on speaker reaction
         cam_vf = (
             f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
-            f"zoompan=z='1.0+0.14*(0.5-0.5*cos(PI*on/{frames}))':"
-            f"x='(iw*0.46)-(iw/zoom*0.46)+on*0.28':"
-            f"y='(ih*0.54)-(ih/zoom*0.54)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+            f"zoompan=z='1.03+0.09*(0.5-0.5*cos(PI*on/{frames}))+0.015*sin(on*0.42)*exp(-on/18)':"
+            f"x='iw/2-(iw/zoom/2)':y='(ih*0.43)-(ih/zoom*0.43)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
         )
-    elif mode == 1:
+        cam_tag = "comedy_pop"
+    elif "over-the-shoulder" in angle or "ots" in angle:
+        # Smooth lateral drift toward the focused speaking character
+        use_loop = True
         cam_vf = (
             f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
             f"crop={OUT_W}:{OUT_H}:"
-            f"x='(iw-{OUT_W})*(0.18+0.64*(0.5-0.5*cos(PI*t/{dur:.3f})))':"
-            f"y='(ih-{OUT_H})*(0.72-0.46*(0.5-0.5*cos(PI*t/{dur:.3f})))'"
+            f"x='(iw-{OUT_W})*(0.24+0.52*(0.5-0.5*cos(PI*t/{dur:.3f})))':"
+            f"y='(ih-{OUT_H})*(0.42+0.04*sin(t*1.1))'"
         )
-    elif mode == 2:
+        cam_tag = "ots_drift"
+    elif "close-up" in angle:
+        # Intimate steady push-in toward eyes & speaking mouth
         cam_vf = (
             f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
-            f"zoompan=z='1.04+0.12*(0.5-0.5*cos(PI*on/{frames}))':"
-            f"x='(iw*0.56)-(iw/zoom*0.56)-on*0.24':"
-            f"y='(ih*0.48)-(ih/zoom*0.48)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+            f"zoompan=z='1.02+0.13*(0.5-0.5*cos(PI*on/{frames}))':"
+            f"x='iw/2-(iw/zoom/2)':y='(ih*0.41)-(ih/zoom*0.41)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
         )
-    elif mode == 3:
+        cam_tag = "closeup_eyes"
+    elif "cliffhanger" in angle or mood == "cliffhanger":
+        # Dramatic slow tension pull-back
         cam_vf = (
-            f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
-            f"crop={OUT_W}:{OUT_H}:"
-            f"x='(iw-{OUT_W})*(0.82-0.64*(0.5-0.5*cos(PI*t/{dur:.3f})))':"
-            f"y='(ih-{OUT_H})*(0.50+0.08*sin(t*1.1))'"
+            f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
+            f"zoompan=z='1.15-0.13*(0.5-0.5*cos(PI*on/{frames}))':"
+            f"x='iw/2-(iw/zoom/2)':y='(ih*0.48)-(ih/zoom*0.48)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
         )
-    elif mode == 4:
-        cam_vf = (
-            f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
-            f"crop={OUT_W}:{OUT_H}:"
-            f"x='(iw-{OUT_W})*(0.20+0.60*(0.5-0.5*cos(PI*t/{dur:.3f})))':"
-            f"y='(ih-{OUT_H})*(0.58-0.32*(0.5-0.5*cos(PI*t/{dur:.3f})))'"
-        )
+        cam_tag = "cliff_pullback"
     else:
-        cam_vf = (
-            f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
-            f"zoompan=z='1.13-0.11*(0.5-0.5*cos(PI*on/{frames}))':"
-            f"x='iw/2-(iw/zoom/2)':y='(ih*0.50)-(ih/zoom*0.50)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
-        )
+        # Establishing / medium tracking pan varied by shot index
+        if shot_idx % 2 == 0:
+            cam_vf = (
+                f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
+                f"zoompan=z='1.0+0.13*(0.5-0.5*cos(PI*on/{frames}))':"
+                f"x='(iw*0.48)-(iw/zoom*0.48)+on*0.22':"
+                f"y='(ih*0.50)-(ih/zoom*0.50)':d={frames}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+            )
+            cam_tag = "wide_dolly"
+        else:
+            use_loop = True
+            cam_vf = (
+                f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
+                f"crop={OUT_W}:{OUT_H}:"
+                f"x='(iw-{OUT_W})*(0.76-0.52*(0.5-0.5*cos(PI*t/{dur:.3f})))':"
+                f"y='(ih-{OUT_H})*(0.54-0.18*(0.5-0.5*cos(PI*t/{dur:.3f})))'"
+            )
+            cam_tag = "med_pan"
 
-    fc = (
-        f"[0:v]{cam_vf},eq=brightness='0.01+0.012*sin(t*1.2)':contrast=1.03:saturation=1.05:eval=frame[bg];"
-        f"[1:v]format=rgba,split=2[p1][p2];"
-        f"[bg][p1]overlay=x='sin(t*1.05)*34':y='mod(t*86,{OUT_H})':format=auto[t1];"
-        f"[t1][p2]overlay=x='sin(t*1.05)*34':y='mod(t*86,{OUT_H})-{OUT_H}':format=auto,format=yuv420p[vout]"
-    )
+    overlay_png: Path | None = None
+    if mood == "rain":
+        overlay_png = out_mp4.with_name(f"{out_mp4.stem}_rain.png")
+        _make_rain_overlay_png(overlay_png, seed=8200 + shot_idx * 29)
+        grade = "eq=brightness=-0.02:contrast=1.06:saturation=0.92,colorbalance=rs=-0.04:gs=-0.01:bs=0.06,vignette=PI/4.6"
+        ov_expr = f"x='0':y='mod(t*980,{OUT_H})'", f"x='0':y='mod(t*980,{OUT_H})-{OUT_H}'"
+    elif mood == "heartbreak":
+        grade = "eq=brightness='-0.025+0.008*sin(t*1.0)':contrast=1.05:saturation=0.86:eval=frame,colorbalance=rs=-0.04:gs=-0.02:bs=0.07,vignette=PI/4.4"
+        ov_expr = None
+    elif mood == "comedy":
+        grade = "eq=brightness='0.02+0.012*sin(t*2.4)':contrast=1.05:saturation=1.10:eval=frame"
+        ov_expr = None
+    elif mood == "fireflies":
+        overlay_png = out_mp4.with_name(f"{out_mp4.stem}_ff.png")
+        _make_fireflies_png(overlay_png, seed=8300 + shot_idx * 37)
+        grade = "eq=brightness='0.015+0.012*sin(t*1.2)':contrast=1.04:saturation=1.08:eval=frame,colorbalance=rh=0.05:gh=0.02:bh=-0.03,vignette=PI/5.8"
+        ov_expr = f"x='sin(t*0.9)*28':y='{OUT_H}-mod(t*56,{OUT_H})'", f"x='sin(t*0.9)*28':y='-mod(t*56,{OUT_H})'"
+    elif mood == "cliffhanger":
+        grade = "eq=brightness=-0.015:contrast=1.07:saturation=1.02,vignette=PI/4.2"
+        ov_expr = None
+    else:
+        overlay_png = out_mp4.with_name(f"{out_mp4.stem}_petals.png")
+        _make_campus_petals_png(overlay_png, seed=8100 + shot_idx * 31)
+        grade = "eq=brightness='0.01+0.01*sin(t*1.2)':contrast=1.03:saturation=1.06:eval=frame"
+        ov_expr = f"x='sin(t*1.05)*32':y='mod(t*84,{OUT_H})'", f"x='sin(t*1.05)*32':y='mod(t*84,{OUT_H})-{OUT_H}'"
+
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
     if use_loop:
         cmd.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur:.3f}", "-i", str(image_path)])
     else:
         cmd.extend(["-i", str(image_path)])
+
+    if overlay_png is not None and ov_expr is not None:
+        cmd.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur:.3f}", "-i", str(overlay_png)])
+        fc = (
+            f"[0:v]{cam_vf},{grade}[bg];"
+            f"[1:v]format=rgba,split=2[p1][p2];"
+            f"[bg][p1]overlay={ov_expr[0]}:format=auto[t1];"
+            f"[t1][p2]overlay={ov_expr[1]}:format=auto,format=yuv420p[vout]"
+        )
+    else:
+        fc = f"[0:v]{cam_vf},{grade},format=yuv420p[vout]"
+
     cmd.extend([
-        "-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur:.3f}", "-i", str(petals_png),
         "-filter_complex", fc,
         "-map", "[vout]",
         "-frames:v", str(frames),
@@ -816,9 +946,10 @@ def render_hybrid_2d_fx_clip(image_path: Path, shot_idx: int, dur_s: float, out_
         str(out_mp4),
     ])
     subprocess.run(cmd, check=True)
-    petals_png.unlink(missing_ok=True)
-    print(f"[2D-FX] Rendered shot {shot_idx + 1} hybrid camera+petals (mode={mode}) -> {out_mp4.name} ({dur:.2f}s)", flush=True)
-    return "hybrid_2d_fx"
+    if overlay_png is not None:
+        overlay_png.unlink(missing_ok=True)
+    print(f"[2D-FX] Shot {shot_idx + 1} cam={cam_tag} mood={mood} -> {out_mp4.name} ({dur:.2f}s)", flush=True)
+    return f"hybrid_2d_{mood}"
 
 
 # ---------------------------------------------------------------------------
@@ -837,19 +968,32 @@ def _find_hindi_font() -> str:
     return ""
 
 
-def _render_subtitle_overlay(text: str, speaker_hi: str, out_png: Path) -> Path:
+_SPEAKER_COLORS: dict[str, tuple[int, int, int]] = {
+    "shruti": (253, 230, 138),   # warm cream-gold
+    "jay": (125, 211, 252),      # sky-blue
+    "rohan": (253, 164, 175),    # maroon-rose
+    "tejas": (190, 242, 100),    # olive-lime
+    "dinesh": (250, 204, 21),    # mustard-yellow
+    "pruthvi": (147, 197, 253),  # navy/indigo accent
+    "radha": (253, 186, 116),    # peach-coral
+    "sona": (216, 180, 254),     # lavender
+    "priya": (110, 231, 183),    # mint-green
+    "narrator": (229, 231, 235), # soft white
+}
+
+
+def _render_subtitle_overlay(text: str, speaker_hi: str, out_png: Path, speaker_id: str = "narrator") -> Path:
     img = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     clean_text = re.sub(r"\s+", " ", _CUE_TAG_RE.sub("", text)).strip()
     font_path = _find_hindi_font()
     if font_path:
         font = ImageFont.truetype(font_path, 48)
-        name_font = ImageFont.truetype(font_path, 36)
+        name_font = ImageFont.truetype(font_path, 34)
     else:
         font = ImageFont.load_default()
         name_font = font
 
-    # Simple word wrap targeting ~26 Devanagari chars per line
     words = clean_text.split(" ")
     lines: list[str] = []
     cur = ""
@@ -863,19 +1007,30 @@ def _render_subtitle_overlay(text: str, speaker_hi: str, out_png: Path) -> Path:
     if cur:
         lines.append(cur)
 
-    box_h = 62 * len(lines) + (56 if speaker_hi else 24)
-    y0 = OUT_H - 360 - box_h // 2
-    draw.rounded_rectangle((64, y0 - 18, OUT_W - 64, y0 + box_h + 18), radius=24, fill=(10, 14, 24, 178))
-    ty = y0
+    accent = _SPEAKER_COLORS.get(speaker_id, (255, 214, 102))
+    box_h = 62 * len(lines) + 28
+    y0 = OUT_H - 350 - box_h // 2
+    left, right = 64, OUT_W - 64
+    draw.rounded_rectangle((left, y0 - 18, right, y0 + box_h + 18), radius=24, fill=(10, 14, 24, 186), outline=(*accent, 210), width=3)
+    # Left color accent bar for instant speaker recognition
+    draw.rounded_rectangle((left + 14, y0, left + 24, y0 + box_h), radius=5, fill=(*accent, 255))
+
+    # Active-speaker pill floating cleanly above the top edge of the box
     if speaker_hi:
         nb = draw.textbbox((0, 0), speaker_hi, font=name_font)
         nw = nb[2] - nb[0]
-        draw.text(((OUT_W - nw) // 2, ty), speaker_hi, font=name_font, fill=(255, 214, 102, 255))
-        ty += 48
+        pill_w = nw + 64
+        px0 = (OUT_W - pill_w) // 2
+        py0 = y0 - 66
+        draw.rounded_rectangle((px0, py0, px0 + pill_w, py0 + 50), radius=25, fill=(*accent, 245))
+        draw.ellipse((px0 + 16, py0 + 16, px0 + 34, py0 + 34), fill=(15, 20, 32, 235))
+        draw.text((px0 + 44, py0 + 4), speaker_hi, font=name_font, fill=(15, 20, 32, 255))
+
+    ty = y0 + 14
     for ln in lines:
         lb = draw.textbbox((0, 0), ln, font=font)
         lw = lb[2] - lb[0]
-        draw.text(((OUT_W - lw) // 2 + 2, ty + 2), ln, font=font, fill=(0, 0, 0, 220))
+        draw.text(((OUT_W - lw) // 2 + 2, ty + 2), ln, font=font, fill=(0, 0, 0, 225))
         draw.text(((OUT_W - lw) // 2, ty), ln, font=font, fill=(255, 255, 255, 255))
         ty += 58
     img.save(out_png, "PNG")
@@ -912,11 +1067,11 @@ def assemble_episode(
         )
         wav_padded.append(pad_wav)
 
-        # Subtitle PNG overlay
+        # Color-coded active-speaker subtitle PNG overlay
         speaker = str(shot.get("speaker") or "narrator")
         sp_hi = "" if speaker == "narrator" else str(chars_cfg["characters"].get(speaker, {}).get("name_hi", ""))
         sub_png = work / f"sub_{idx}.png"
-        _render_subtitle_overlay(str(shot.get("dialogue_hi") or ""), sp_hi, sub_png)
+        _render_subtitle_overlay(str(shot.get("dialogue_hi") or ""), sp_hi, sub_png, speaker_id=speaker)
 
         # Fit muted 3:4 animated clip cleanly to 1080x1920@24fps & match exact seg_dur
         raw_d = max(0.5, _probe_duration(clip))
@@ -1146,25 +1301,43 @@ def main() -> int:
                 if cid in chars_cfg["characters"]
             )
             angle = str(shot.get("camera_angle") or "medium shot").strip()
+            speaker = str(shot.get("speaker") or "narrator").strip()
+            sp_focus = ""
+            if speaker != "narrator" and speaker in chars_cfg["characters"]:
+                sp_en = chars_cfg["characters"][speaker]["name_en"]
+                listeners = [chars_cfg["characters"][c]["name_en"] for c in char_ids if c != speaker and c in chars_cfg["characters"]]
+                if listeners and ("over-the-shoulder" in angle.lower() or "ots" in angle.lower()):
+                    sp_focus = (
+                        f" ACTIVE SPEAKER: {sp_en} is focused in midground facing camera clearly with unobstructed expressive open mouth mid-speech."
+                        f" FOREGROUND SILENT LISTENER (back/shoulder edge only, exact locked outfit, mouth closed): {', '.join(listeners)}."
+                    )
+                elif listeners:
+                    sp_focus = (
+                        f" ACTIVE SPEAKER: {sp_en} stands prominent facing camera clearly with expressive mouth mid-speech and clear eye line."
+                        f" SILENT LISTENER(S) (slightly aside, mouth closed, reacting attentively): {', '.join(listeners)}."
+                    )
+                else:
+                    sp_focus = f" ACTIVE SPEAKER: {sp_en} faces camera clearly with expressive mouth mid-speech and vivid eyes."
             body = (
-                f"CAMERA ANGLE: {angle}. "
+                f"CAMERA ANGLE: {angle}.{sp_focus} "
                 f"LOCKED CHARACTER OUTFITS (MUST MATCH REFERENCE PNGS {[p.name for p in ref_files]} EXACTLY — same faces, hairstyles, clothes): {locked_desc}. "
                 f"SCENE: {shot['scene_prompt']}"
             )
             generate_flat_2d_image(body, chars_cfg, kf_path, 7000 + ep_num * 100 + s_idx * 13, agnes_keys)
 
-        # 3. Animation: Real AI first (Agnes -> HF ZeroGPU), optional Hybrid 2D FX if quotas full
+        # 3. Animation: Real AI first (Agnes -> HF ZeroGPU with lip-sync prompts), optional mood-matched Hybrid 2D FX
         clip_path = ep_dir / f"{shot['id']}.mp4"
         if clip_path.exists() and clip_path.stat().st_size > 25_000:
             print(f"[i2v] Reusing cached real AI clip {clip_path.name}", flush=True)
             used_backends.append("cached_real_ai")
         else:
             dur_s = min(5, max(4, int(round(beat_dur))))
+            lip_motion = _build_speaking_motion_prompt(shot, chars_cfg)
             errs: list[str] = []
             got_vid = False
             if agnes_keys and not agnes_queue_full:
                 try:
-                    _, key_idx = generate_agnes_i2v_clip(kf_path, str(shot.get("motion_prompt") or ""), dur_s, agnes_keys, key_idx, clip_path)
+                    _, key_idx = generate_agnes_i2v_clip(kf_path, lip_motion, dur_s, agnes_keys, key_idx, clip_path)
                     used_backends.append("agnes_video_2_5_flash")
                     got_vid = True
                 except Exception as exc:
@@ -1175,7 +1348,7 @@ def main() -> int:
                         agnes_queue_full = True
             if not got_vid and hf_tokens and not hf_exhausted:
                 try:
-                    bname = generate_hf_i2v_clip(kf_path, str(shot.get("motion_prompt") or ""), dur_s, clip_path)
+                    bname = generate_hf_i2v_clip(kf_path, lip_motion, dur_s, clip_path)
                     used_backends.append(bname)
                     got_vid = True
                 except Exception as exc:
@@ -1187,8 +1360,8 @@ def main() -> int:
             if not got_vid:
                 if allow_2d_fx:
                     fx_dur = beat_dur + (PAUSE_SEC if s_idx < len(shots) - 1 else 0.35)
-                    print(f"[2D-FX] Real AI unavailable for {shot['id']} -> rendering Hybrid 2D camera+petals FX ({fx_dur:.2f}s).", flush=True)
-                    bname = render_hybrid_2d_fx_clip(kf_path, s_idx, fx_dur, clip_path)
+                    print(f"[2D-FX] Real AI unavailable for {shot['id']} -> mood-matched Hybrid 2D FX ({fx_dur:.2f}s).", flush=True)
+                    bname = render_hybrid_2d_fx_clip(kf_path, s_idx, fx_dur, clip_path, shot=shot)
                     used_backends.append(bname)
                 else:
                     raise RuntimeError(
