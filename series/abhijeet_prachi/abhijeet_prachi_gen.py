@@ -554,6 +554,15 @@ def _strip_cue_tags(text: str) -> str:
     return re.sub(r"\s+", " ", _CUE_TAG_RE.sub("", text)).strip()
 
 
+def load_gemini_keys() -> list[str]:
+    keys: list[str] = []
+    for name in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"):
+        val = os.environ.get(name, "").strip()
+        if val and val not in keys:
+            keys.append(val)
+    return keys
+
+
 def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wav: Path) -> Path:
     text = str(shot.get("dialogue_hi") or "").strip()
     spoken_clean = _strip_cue_tags(text).strip(".… ")
@@ -562,8 +571,8 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
         print(f"[tts] Silent dramatic beat for {shot['id']} -> 2.80s silence", flush=True)
         return _make_silence_wav(out_wav, dur_s=2.8)
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
+    gemini_keys = load_gemini_keys()
+    if not gemini_keys:
         raise RuntimeError("GEMINI_API_KEY is required for expressive Hindi TTS (gemini-3.8-flash-tts).")
 
     speaker = str(shot.get("speaker") or "narrator").strip()
@@ -586,74 +595,74 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
     style = f"{base_style}; scene mood: {mood_hint}" if mood_hint else base_style
 
     from google import genai
-    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 90_000})
-
     last_err: Exception | None = None
-    for model_name in TTS_MODELS:
-        attempts = [28.0, 28.0] if "3.8" in model_name else ([45.0] if "3.1" in model_name else [45.0, 45.0])
-        for a_idx, t_sec in enumerate(attempts):
-            try:
-                clean_t = _strip_cue_tags(text).replace("…", ", ").strip()
-                clean_s = re.sub(r"\bwhisper\b", "soft quiet speaking voice", style, flags=re.IGNORECASE)
-                use_text = clean_t if a_idx > 0 else text
-                use_style = clean_s if a_idx > 0 else style
-                if "3.8" in model_name:
-                    resp = _call_with_timeout(
-                        lambda m=model_name, ut=use_text, us=use_style: client.interactions.create(
-                            model=m,
-                            input=[
-                                {
-                                    "type": "user_input",
-                                    "content": [
-                                        {
-                                            "type": "text",
-                                            "text": ut,
-                                            "annotations": [{"type": "speech_metadata", "style": us}],
-                                        }
-                                    ],
-                                }
-                            ],
-                            response_format={"type": "audio"},
-                            generation_config={"speech_config": [{"voice": voice}]},
-                        ),
-                        timeout_sec=t_sec,
-                    )
-                    raw = _extract_audio_bytes_from_interaction(resp)
-                    if raw:
-                        out_wav.parent.mkdir(parents=True, exist_ok=True)
-                        out_wav.write_bytes(_ensure_wav_24k_mono(raw))
-                        tag = "clean" if a_idx > 0 else "full"
-                        print(f"[tts] {shot['id']} ({model_name}, {tag}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
-                        return out_wav
-                else:
-                    prompt = f"Speak ONLY the following natural conversational Hindi line with this emotion ({use_style}):\n\n{use_text}"
-                    resp = _call_with_timeout(
-                        lambda m=model_name, pr=prompt: client.models.generate_content(
-                            model=m,
-                            contents=pr,
-                            config={
-                                "response_modalities": ["AUDIO"],
-                                "speech_config": {"voice_config": {"prebuilt_voice_config": {"voice_name": voice}}},
-                            },
-                        ),
-                        timeout_sec=t_sec,
-                    )
-                    for cand in getattr(resp, "candidates", None) or []:
-                        for part in getattr(getattr(cand, "content", None), "parts", None) or []:
-                            inline = getattr(part, "inline_data", None)
-                            if inline and getattr(inline, "data", None):
-                                raw = base64.b64decode(inline.data) if isinstance(inline.data, str) else bytes(inline.data)
-                                out_wav.parent.mkdir(parents=True, exist_ok=True)
-                                out_wav.write_bytes(_ensure_wav_24k_mono(raw))
-                                print(f"[tts] {shot['id']} ({model_name}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
-                                return out_wav
-                raise RuntimeError(f"Empty audio returned by {model_name}")
-            except Exception as exc:
-                last_err = exc
-                print(f"[tts] {model_name} try#{a_idx+1} skipped for {shot['id']}: {str(exc)[:180]}", flush=True)
-                if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
-                    break
-                time.sleep(2.0)
+    for k_idx, api_key in enumerate(gemini_keys):
+        client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 90_000})
+        for model_name in TTS_MODELS:
+            attempts = [28.0, 28.0] if "3.8" in model_name else ([45.0] if "3.1" in model_name else [45.0, 45.0])
+            for a_idx, t_sec in enumerate(attempts):
+                try:
+                    clean_t = _strip_cue_tags(text).replace("…", ", ").strip()
+                    clean_s = re.sub(r"\bwhisper\b", "soft quiet speaking voice", style, flags=re.IGNORECASE)
+                    use_text = clean_t if a_idx > 0 else text
+                    use_style = clean_s if a_idx > 0 else style
+                    if "3.8" in model_name:
+                        resp = _call_with_timeout(
+                            lambda m=model_name, ut=use_text, us=use_style: client.interactions.create(
+                                model=m,
+                                input=[
+                                    {
+                                        "type": "user_input",
+                                        "content": [
+                                            {
+                                                "type": "text",
+                                                "text": ut,
+                                                "annotations": [{"type": "speech_metadata", "style": us}],
+                                            }
+                                        ],
+                                    }
+                                ],
+                                response_format={"type": "audio"},
+                                generation_config={"speech_config": [{"voice": voice}]},
+                            ),
+                            timeout_sec=t_sec,
+                        )
+                        raw = _extract_audio_bytes_from_interaction(resp)
+                        if raw:
+                            out_wav.parent.mkdir(parents=True, exist_ok=True)
+                            out_wav.write_bytes(_ensure_wav_24k_mono(raw))
+                            tag = "clean" if a_idx > 0 else "full"
+                            print(f"[tts] {shot['id']} ({model_name}, key#{k_idx+1}, {tag}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
+                            return out_wav
+                    else:
+                        prompt = f"Speak ONLY the following natural conversational Hindi line with this emotion ({use_style}):\n\n{use_text}"
+                        resp = _call_with_timeout(
+                            lambda m=model_name, pr=prompt: client.models.generate_content(
+                                model=m,
+                                contents=pr,
+                                config={
+                                    "response_modalities": ["AUDIO"],
+                                    "speech_config": {"voice_config": {"prebuilt_voice_config": {"voice_name": voice}}},
+                                },
+                            ),
+                            timeout_sec=t_sec,
+                        )
+                        for cand in getattr(resp, "candidates", None) or []:
+                            for part in getattr(getattr(cand, "content", None), "parts", None) or []:
+                                inline = getattr(part, "inline_data", None)
+                                if inline and getattr(inline, "data", None):
+                                    raw = base64.b64decode(inline.data) if isinstance(inline.data, str) else bytes(inline.data)
+                                    out_wav.parent.mkdir(parents=True, exist_ok=True)
+                                    out_wav.write_bytes(_ensure_wav_24k_mono(raw))
+                                    print(f"[tts] {shot['id']} ({model_name}, key#{k_idx+1}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
+                                    return out_wav
+                    raise RuntimeError(f"Empty audio returned by {model_name}")
+                except Exception as exc:
+                    last_err = exc
+                    print(f"[tts] {model_name} key#{k_idx+1} try#{a_idx+1} skipped for {shot['id']}: {str(exc)[:180]}", flush=True)
+                    if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+                        break
+                    time.sleep(2.0)
 
     raise RuntimeError(f"All Gemini TTS models failed for {shot['id']}. Last error: {last_err}")
 
