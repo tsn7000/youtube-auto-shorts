@@ -1,9 +1,9 @@
 name: Painterly Song Reels (15s Daily)
 
 on:
-  schedule:
-    # Daily at 03:30 UTC (9:00 AM IST)
-    - cron: '30 3 * * *'
+  # PAUSED temporarily by user on 2027-01-02 (next theme ready: sahayadri_chai_window)
+  # schedule:
+  #   - cron: '30 3 * * *'
   workflow_dispatch:
     inputs:
       theme_id:
