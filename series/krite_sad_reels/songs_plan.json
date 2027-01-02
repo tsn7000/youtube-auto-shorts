@@ -8,7 +8,7 @@
       "song_name": "Bairan",
       "artist": "Banjaare",
       "ig_search": "Bairan Banjaare",
-      "ig_start_hint": "Start right where 'Manne sambh-sambh rakhe tere jhanjhara ke jode' begins",
+      "ig_start_hint": "Play song right where 'Manne sambh-sambh rakhe tere jhanjhara ke jode' starts (sync B3 anklets reveal around 0:09!)",
       "theme_title": "Tere Jhanjhar Aur Teri Yaad (2026 #1 Viral)",
       "ig_caption": "तेरी झांझरें आज भी सँभाल रखी हैं… और तू कहती है भूल जाओ। 💔✨\n@krite_lab\n\n#Bairan #Banjaare #ViralSong2026 #SadShayari #HindiShayari #HeartbreakReels #2DAnime #krite_lab #ReelsIndia #ExplorePage",
       "boy_lock": "22-year-old gentle Indian young man, muted warm earthy-olive cotton kurta over dark jeans, neat slightly tousled black hair, deeply soulful expressive dark anime eyes",
@@ -63,7 +63,7 @@
           "shayari_l2": "हर रात मेरे साथ ये भी रोती हैं।",
           "voice_line": "सँभाल कर रखी हैं निशानियाँ तेरी... <sigh> हर रात मेरे साथ ये भी रोती हैं।",
           "voice_style": "broken quiet young Indian man speaking trembling sad Hindi shayari",
-          "prompt": "Heartbreaking dry twilight dim room anime medium shot (NO rain, NO floating dots). Lone boy sits slumped quietly on wooden bed edge holding a pair of delicate silver anklets (jhanjhar) gently in both palms, head bowed in deep grief. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Heartbreaking dry twilight dim room anime medium shot (NO rain, NO floating dots). Lone boy sits slumped quietly on wooden bed edge holding a pair of delicate silver anklets (jhanjhar) gently in both palms, head bowed in deep grief. STRICT COUNT: Solo 1 boy ONLY. Warm earthy brass oil-lamp glow on wooden bed corner alongside the silver anklets.",
           "blink_edit": "Edit ONLY his eyes closing tightly in silent grief. Keep anklets, hands, room, and posture 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
         },
@@ -80,7 +80,7 @@
           "shayari_l2": "अब तो ख़ामोशी से भी डर लगता है।",
           "voice_line": "बावला बना दिया तेरी जुदाई ने... <short pause> अब तो ख़ामोशी से भी डर लगता है।",
           "voice_style": "choked tear-filled young Indian man holding back sobs speaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by warm side lamp. Boy holds delicate silver anklets close to his chest; reddened eyes brim with REAL SHIMMERING TEARS, one clear tear rolling down his cheek, agonized furrowed brows. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by warm side lamp. Boy holds delicate silver anklets close to his chest; reddened eyes brim with REAL SHIMMERING TEARS, one clear tear rolling down his cheek, agonized furrowed brows. STRICT COUNT: Solo 1 boy ONLY. Anklets glinting softly in warm side light against indigo shadows.",
           "blink_edit": "Edit ONLY his tear-soaked eyes squeezed shut with a fresh teardrop lower on his cheek. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted trembling in heartbreak. Keep eyes, tear, anklets, and wall 100% strictly identical."
         },
@@ -117,7 +117,16 @@
           "prompt": "Wide rear-view dry night anime silhouette of lone boy sitting bowed on left edge of wooden bench beneath warm streetlamp, empty right side beside him. STRICT COUNT: Solo 1 boy silhouette ONLY.",
           "blink_edit": "Edit ONLY his head bowing slightly deeper into solitude. Keep bench, lamp, and sky 100% strictly identical."
         }
-      ]
+      ],
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.5,
+        6.0,
+        5.0,
+        4.5
+      ],
+      "bed_mood": "folk_drone"
     },
     {
       "index": 1,
@@ -125,7 +134,7 @@
       "song_name": "Saiyaara (Title Track)",
       "artist": "Faheem Abdullah, Tanishk Bagchi",
       "ig_search": "Saiyaara Faheem Abdullah",
-      "ig_start_hint": "Start right where 'Saiyaara tu toh badla nahin hai, mausam zara sa rootha hua hai' begins",
+      "ig_start_hint": "Play song right where 'Saiyaara tu toh badla nahin hai, mausam zara sa rootha hua hai' starts (drop B4 tears on the high note at 0:14!)",
       "theme_title": "Badla Nahin Hai Pyaar (Massive Viral Anthem)",
       "ig_caption": "मैं तो बदला नहीं… बस वक़्त थोड़ा रूठ गया था। 💔🌙\n@krite_lab\n\n#Saiyaara #FaheemAbdullah #ViralReels #SadShayari #HindiShayari #Heartbreak #2DAnime #krite_lab #ReelsIndia #ExplorePage",
       "boy_lock": "22-year-old gentle Indian young man, soft charcoal denim jacket over ivory t-shirt, dark jeans, tousled black hair, soulful vulnerable eyes",
@@ -180,7 +189,7 @@
           "shayari_l2": "मैं तो आज भी तुम्हारा ही हूँ।",
           "voice_line": "मौसम बस थोड़ा रूठा हुआ था... <sigh> मैं तो आज भी तुम्हारा ही हूँ।",
           "voice_style": "broken quiet young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight hilltop balcony anime medium shot. Lone boy leans slumped heavily over empty railing gazing sadly into empty blue dusk valley where she once stood. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Dim dry twilight hilltop balcony anime medium shot. Lone boy leans slumped heavily over empty railing gazing sadly into empty blue dusk valley where she once stood. STRICT COUNT: Solo 1 boy ONLY. An acoustic guitar leans silently untouched against the dark wall beside him.",
           "blink_edit": "Edit ONLY his eyes closing tightly in silent grief. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
         },
@@ -197,7 +206,7 @@
           "shayari_l2": "पर आवाज़ गले में ही टूट गई।",
           "voice_line": "कितना चाहा तुम्हें रोक लूँ... <short pause> पर आवाज़ गले में ही टूट गई।",
           "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by dim side glow. Boy's reddened eyes brim with REAL SHIMMERING TEARS, one clear tear rolling visibly down his cheek, grieving brows. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by dim side glow. Boy's reddened eyes brim with REAL SHIMMERING TEARS, one clear tear rolling visibly down his cheek, grieving brows. STRICT COUNT: Solo 1 boy ONLY. Faint distant warm stage-spotlight bokeh glow far behind dark shadows.",
           "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted trembling in deep sorrow. Keep eyes, tear, and night wall 100% strictly identical."
         },
@@ -234,7 +243,16 @@
           "prompt": "Wide rear-view dry night anime silhouette of lone boy standing quietly along empty hilltop railing beneath clear midnight-blue starry sky. STRICT COUNT: Solo 1 boy silhouette ONLY.",
           "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep EVERYTHING else 100% strictly identical."
         }
-      ]
+      ],
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "slow_piano"
     },
     {
       "index": 2,
@@ -242,7 +260,7 @@
       "song_name": "Gehra Hua",
       "artist": "Arijit Singh, Armaan Khan",
       "ig_search": "Gehra Hua Arijit Singh",
-      "ig_start_hint": "Start right on the emotional 'Gehra hua' chorus swell",
+      "ig_start_hint": "Play song right on the soft lead-in into the soaring 'Gehra hua' chorus swell (sync B4 at 0:14!)",
       "theme_title": "Khamosh Ishq Aur Gehri Yaadein (2026 #2 Viral)",
       "ig_caption": "इश्क़ जितना गहरा होता है… ख़ामोशी उतनी ही भारी हो जाती है। 💔\n@krite_lab\n\n#GehraHua #ArijitSingh #ViralSong2026 #SadShayari #EmotionalReels #2DAnime #krite_lab #ReelsIndia #ExplorePage",
       "boy_lock": "23-year-old Indian young man, muted dark slate-blue button-up shirt over plain white tee, charcoal trousers, neat dark wavy hair, soulful tired eyes",
@@ -297,7 +315,7 @@
           "shayari_l2": "और हवाओं में भी बस तेरी ख़ुशबू है।",
           "voice_line": "आज उसी किनारे अकेला बैठा हूँ... <sigh> और हवाओं में भी बस तेरी ख़ुशबू है।",
           "voice_style": "broken quiet young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight stone terrace anime medium shot. Lone boy sits slumped quietly beside the empty stone spot where she once sat, staring sadly down. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Dim dry twilight stone terrace anime medium shot. Lone boy sits slumped quietly beside the empty stone spot where she once sat, staring sadly down. STRICT COUNT: Solo 1 boy ONLY. Wide dark calm river surface below stone steps reflecting deep indigo sky cleanly.",
           "blink_edit": "Edit ONLY his eyes closing softly in silent pain. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
         },
@@ -314,7 +332,7 @@
           "shayari_l2": "अकेलेपन का दर्द उतना ही बढ़ता गया।",
           "voice_line": "दिल जितना गहरा तुम्हें चाहता रहा... <short pause> अकेलेपन का दर्द उतना ही बढ़ता गया।",
           "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly from side glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek, agonized furrowed brows. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly from side glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek, agonized furrowed brows. STRICT COUNT: Solo 1 boy ONLY. Cool moonlit water reflection rippling gently beneath dark stone arches behind him.",
           "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted trembling in grief. Keep eyes, tear, and night background 100% strictly identical."
         },
@@ -351,7 +369,16 @@
           "prompt": "Wide rear-view dry night anime silhouette of lone boy sitting calmly on left edge of dark terrace bench beneath warm lamp glow, empty space beside him. STRICT COUNT: Solo 1 boy silhouette ONLY.",
           "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep EVERYTHING else 100% strictly identical."
         }
-      ]
+      ],
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "deep_cello"
     },
     {
       "index": 3,
@@ -359,7 +386,7 @@
       "song_name": "Raanjhan (Do Patti)",
       "artist": "Parampara Tandon, Sachet-Parampara",
       "ig_search": "Raanjhan Do Patti Parampara",
-      "ig_start_hint": "Start right on the emotional 'Raanjhan' heartbreak hook",
+      "ig_start_hint": "Play song right where the emotional 'Raanjhan' heartbreak hook rises (sync B4 broken-trust tear at 0:14!)",
       "theme_title": "Toote Waade Aur Jhoothi Tasalli (2026 Top 5 Viral)",
       "ig_caption": "भरोसा टूटे तो आवाज़ नहीं होती… बस इंसान अंदर से ख़ामोश हो जाता है। 💔\n@krite_lab\n\n#Raanjhan #DoPatti #ParamparaTandon #ViralSadSong #HindiShayari #BrokenTrust #2DAnime #krite_lab #ReelsIndia",
       "boy_lock": "22-year-old Indian young man, muted espresso-brown casual jacket over black tee, dark jeans, neat black hair, hurt vulnerable eyes",
@@ -414,7 +441,7 @@
           "shayari_l2": "और तुमने मुड़कर हाल तक न पूछा।",
           "voice_line": "रांझण की तरह सब हार गए हम... <sigh> और तुमने मुड़कर हाल तक न पूछा।",
           "voice_style": "broken quiet young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight room anime medium shot. Lone boy sits slumped heavily on the floor leaning his back against the wall, knees drawn up in deep silence. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Dim dry twilight room anime medium shot. Lone boy sits slumped heavily on the floor leaning his back against the wall, knees drawn up in deep silence. STRICT COUNT: Solo 1 boy ONLY. A neatly folded torn cream paper letter lies quietly beside him on the floor (NO readable text).",
           "blink_edit": "Edit ONLY his eyes closing tightly in silent heartbreak. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
         },
@@ -431,7 +458,7 @@
           "shayari_l2": "मगर टूटा भरोसा कभी लौटता नहीं।",
           "voice_line": "टूटा दिल फिर जुड़ भी जाए शायद... <short pause> मगर टूटा भरोसा कभी लौटता नहीं।",
           "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly from side glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling visibly down his cheek. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly from side glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling visibly down his cheek. STRICT COUNT: Solo 1 boy ONLY. Holding the corner of the torn blank-cream letter with trembling fingers.",
           "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted trembling in grief. Keep eyes, tear, and shadows 100% strictly identical."
         },
@@ -468,7 +495,16 @@
           "prompt": "Wide rear-view dry night anime silhouette of lone boy standing quietly beside dim glowing window overlooking empty dark street. STRICT COUNT: Solo 1 boy silhouette ONLY.",
           "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep EVERYTHING else 100% strictly identical."
         }
-      ]
+      ],
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "deep_cello"
     },
     {
       "index": 4,
@@ -476,7 +512,7 @@
       "song_name": "Barbaad (Saiyaara)",
       "artist": "Jubin Nautiyal, The Rish",
       "ig_search": "Barbaad Jubin Nautiyal Saiyaara",
-      "ig_start_hint": "Start right on the soaring 'Barbaad' heartbreak chorus",
+      "ig_start_hint": "Play song right where 'Barbaad' vocal peaks (sync B3/B4 raw pain between 0:09–0:20!)",
       "theme_title": "Sab Kuch Khokar Bhi Pyaar Karna",
       "ig_caption": "दिल लगा कर सब हार गए… फिर भी तुम्हें बुरा नहीं कह सके। 💔\n@krite_lab\n\n#Barbaad #JubinNautiyal #Saiyaara #SadShayari #BrokenHeart #2DAnime #krite_lab #ReelsIndia #ViralReels",
       "boy_lock": "22-year-old Indian young man, muted charcoal-black Henley shirt over dark jeans, messy wavy black hair, tired intense soulful eyes",
@@ -531,7 +567,7 @@
           "shayari_l2": "और मैं बस थकी हुई मुस्कान दे देता हूँ।",
           "voice_line": "अब तो लोग पूछते हैं क्या हुआ... <sigh> और मैं बस थकी हुई मुस्कान दे देता हूँ।",
           "voice_style": "hollow broken young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry night study desk anime medium shot. Lone boy sits heavily slumped resting chin on palm beside cold untouched tea mug, dark circles of exhaustion under sad eyes. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Dim dry night study desk anime medium shot. Lone boy sits heavily slumped resting chin on palm beside cold untouched tea mug, dark circles of exhaustion under sad eyes. STRICT COUNT: Solo 1 boy ONLY. A wilted dried red rose rests quietly beside the cold untouched mug on the cluttered wooden desk.",
           "blink_edit": "Edit ONLY his eyes closing tightly in exhaustion. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
         },
@@ -548,7 +584,7 @@
           "shayari_l2": "फिर भी दिल ने कभी बद्दुआ नहीं दी।",
           "voice_line": "बर्बाद भी हुए तो तुम्हारी ख़ातिर... <short pause> फिर भी दिल ने कभी बद्दुआ नहीं दी।",
           "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by warm dim lamp. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling visibly down his cheek. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by warm dim lamp. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling visibly down his cheek. STRICT COUNT: Solo 1 boy ONLY. Strong warm-amber doorway slant cutting across cool slate-blue shadows.",
           "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted trembling in grief. Keep eyes, tear, and shadows 100% strictly identical."
         },
@@ -585,7 +621,16 @@
           "prompt": "Wide rear-view dry night anime silhouette of lone boy standing quietly on dark balcony overlooking still night horizon. STRICT COUNT: Solo 1 boy silhouette ONLY.",
           "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep EVERYTHING else 100% strictly identical."
         }
-      ]
+      ],
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "deep_cello"
     },
     {
       "index": 5,
@@ -593,7 +638,7 @@
       "song_name": "Dhun (Saiyaara)",
       "artist": "Arijit Singh, Mithoon",
       "ig_search": "Dhun Saiyaara Arijit Singh",
-      "ig_start_hint": "Start right where the slow aching 'Dhun' hook begins",
+      "ig_start_hint": "Play song right on the aching slow 'Dhun' intro line (sync B2 single earphone at 0:04.5, B4 tears at 0:14!)",
       "theme_title": "Akelepan Mein Usi Ek Dhun Ko Sunna",
       "ig_caption": "कानों में Headphones और दिल में बस तुम्हारी याद… 🎧💔\n@krite_lab\n\n#Dhun #Saiyaara #ArijitSingh #SadSlowmo #HindiShayari #LateNightVibes #2DAnime #krite_lab #ReelsIndia",
       "boy_lock": "22-year-old Indian young man, muted navy-slate hoodie over white tee, dark joggers, black wired headphones resting around neck/ears, soft messy black hair, tender tired eyes",
@@ -647,7 +692,7 @@
           "shayari_l2": "जैसे तुम्हें पास बुला रहा हूँ।",
           "voice_line": "वो एक गाना आज भी बजा देता हूँ... <sigh> जैसे तुम्हें पास बुला रहा हूँ।",
           "voice_style": "broken quiet young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight rooftop anime medium shot. Lone boy sits slumped quietly leaning back wearing headphones, eyes shadowed in deep longing. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Dim dry twilight rooftop anime medium shot. Lone boy sits slumped quietly leaning back wearing headphones, eyes shadowed in deep longing. STRICT COUNT: Solo 1 boy ONLY. Glowing distant city skyline lights cleanly framed behind rooftop fence.",
           "blink_edit": "Edit ONLY his eyes closing softly in quiet grief. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
         },
@@ -664,7 +709,7 @@
           "shayari_l2": "पर हर सुर तुम्हारी ही याद दिलाता है।",
           "voice_line": "गीतों में बातें नहीं होतीं शायद... <short pause> पर हर सुर तुम्हारी ही याद दिलाता है।",
           "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP wearing headphones in dim cool-blue lamp glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Devastating dry night anime EXTREME CLOSE-UP wearing headphones in dim cool-blue lamp glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek. STRICT COUNT: Solo 1 boy ONLY. Black wired headphones pressed softly against his ears catching dim blue light.",
           "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted trembling in deep sorrow. Keep eyes, tear, headphones, and wall 100% strictly identical."
         },
@@ -701,7 +746,16 @@
           "prompt": "Wide rear-view dry night anime silhouette of lone boy sitting calmly on left side of rooftop bench beneath single glowing lamp. STRICT COUNT: Solo 1 boy silhouette ONLY.",
           "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep EVERYTHING else 100% strictly identical."
         }
-      ]
+      ],
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "slow_piano"
     },
     {
       "index": 6,
@@ -709,7 +763,7 @@
       "song_name": "Channa Mereya",
       "artist": "Arijit Singh",
       "ig_search": "Channa Mereya Arijit Singh",
-      "ig_start_hint": "1:54 – 2:24 ('Achha chalta hoon, duaon mein yaad rakhna…')",
+      "ig_start_hint": "1:54 – 2:24 ('Achha chalta hoon, duaon mein yaad rakhna…' hits right at B4 tear drop around 0:14!)",
       "theme_title": "Unki Shaadi Mein Chupchaap Muskurana",
       "ig_caption": "अच्छा चलता हूँ, दुआओं में याद रखना… 💔✨\nजो सबसे ज़्यादा टूटा होता है, वो महफ़िल में सबसे मीठा मुस्कुराता है। @krite_lab\n\n#ChannaMereya #ArijitSingh #SadShayari #OneSidedLove #HeartbreakReels #HindiShayari #2DAnime #krite_lab #ReelsIndia #ViralReels",
       "boy_lock": "23-year-old gentle Indian young man, crisp deep navy-blue bandhgala kurta jacket over cream churidar, neatly styled wavy dark black hair, soulful expressive dark anime eyes",
@@ -764,7 +818,7 @@
           "shayari_l2": "दरवाज़े के बाहर किसी ने न देखा।",
           "voice_line": "महफ़िल में सबने मेरी मुस्कान देखी... <sigh> दरवाज़े के बाहर किसी ने न देखा।",
           "voice_style": "broken quiet young Indian man speaking aching lonely Hindi shayari",
-          "prompt": "Heartbreaking dry night anime medium shot in a dim empty cool-blue stone hallway just outside warm glowing doorway light (NO rain, NO floating dots). Boy stands leaning his shoulder against the cold wall, head slumped down gripping his chest quietly. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Heartbreaking dry night anime medium shot in a dim empty cool-blue stone hallway just outside warm glowing doorway light (NO rain, NO floating dots). Boy stands leaning his shoulder against the cold wall, head slumped down gripping his chest quietly. STRICT COUNT: Solo 1 boy ONLY. Festive marigold-gold light glows warmly inside the doorway behind him as he steps into cool dark blue hallway.",
           "blink_edit": "Edit ONLY the boy's eyes closing tightly in silent heartbreak with slightly furrowed brows. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY the boy's mouth slightly parted open mid-whisper. Keep EVERYTHING else 100% strictly identical."
         },
@@ -781,7 +835,7 @@
           "shayari_l2": "इतना कहकर हम खुद को हार गए।",
           "voice_line": "अच्छा चलता हूँ, दुआओं में याद रखना... <short pause> इतना कहकर हम खुद को हार गए।",
           "voice_style": "choked tearful young Indian man holding back sobs speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly from side against dark midnight blue wall. Boy's eyes are reddened and FILLED WITH REAL SHIMMERING TEARS, one clear tear rolling down his cheek, trembling hurt eyebrows and parted grieving lips. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly from side against dark midnight blue wall. Boy's eyes are reddened and FILLED WITH REAL SHIMMERING TEARS, one clear tear rolling down his cheek, trembling hurt eyebrows and parted grieving lips. STRICT COUNT: Solo 1 boy ONLY. Navy bandhgala collar framed crisply against cold dark stone wedding hall corridor.",
           "blink_edit": "Edit ONLY his tear-filled eyes squeezed gently shut with a fresh teardrop lower on his cheek. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted clearly in a trembling emotional speaking shape. Keep eyes, tears, hair, and wall 100% strictly identical."
         },
@@ -818,7 +872,16 @@
           "prompt": "Wide rear-view dry night anime silhouette of lone boy walking slowly away down a quiet lamp-lit empty lane away from distant warm wedding hall glow. STRICT COUNT: Solo 1 boy silhouette ONLY.",
           "blink_edit": "Edit ONLY the boy's posture bowing his head slightly deeper into solitude. Keep streetlamp, lane, and sky 100% strictly identical."
         }
-      ]
+      ],
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "slow_piano"
     },
     {
       "index": 7,
@@ -826,7 +889,7 @@
       "song_name": "Tum Ho Toh (Saiyaara)",
       "artist": "Vishal Mishra, Hansika Pareek",
       "ig_search": "Tum Ho Toh Vishal Mishra Saiyaara",
-      "ig_start_hint": "Start right on the emotional 'Tum ho toh' chorus line",
+      "ig_start_hint": "Play song right where 'Tum ho toh' chorus line begins (sync B2 chai memory at 0:04.5, B3 empty chair at 0:09!)",
       "theme_title": "Tumhare Bina Sab Soona Lagna",
       "ig_caption": "तुम हो तो सब कुछ था… आज भीड़ में भी अकेलापन है। 💔\n@krite_lab\n\n#TumHoToh #VishalMishra #Saiyaara #SadShayari #HindiQuotes #2DAnime #krite_lab #ReelsIndia #ViralReels",
       "boy_lock": "22-year-old Indian young man, muted warm taupe cardigan over crisp white tee, dark jeans, neat dark wavy hair, gentle emotional eyes",
@@ -881,7 +944,7 @@
           "shayari_l2": "बस तुम नहीं हो सामने मेरे।",
           "voice_line": "आज वही शाम है, वही चाय है... <sigh> बस तुम नहीं हो सामने मेरे।",
           "voice_style": "broken quiet young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight balcony anime medium shot. Lone boy sits slumped quietly beside untouched cooling cup staring sadly across at the empty chair. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Dim dry twilight balcony anime medium shot. Lone boy sits slumped quietly beside untouched cooling cup staring sadly across at the empty chair. STRICT COUNT: Solo 1 boy ONLY. Two ceramic cups of tea sit silently on the small wooden balcony table beside the empty chair.",
           "blink_edit": "Edit ONLY his eyes closing softly in quiet grief. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
         },
@@ -898,7 +961,7 @@
           "shayari_l2": "पर आदतों से कैसे लड़े कोई?",
           "voice_line": "लोग कहते हैं आगे बढ़ जाओ... <short pause> पर आदतों से कैसे लड़े कोई?",
           "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by warm side lamp. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by warm side lamp. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek. STRICT COUNT: Solo 1 boy ONLY. Holding the warm rim of a single teacup gently in shadowed twilight.",
           "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted trembling in grief. Keep eyes, tear, and night background 100% strictly identical."
         },
@@ -935,7 +998,16 @@
           "prompt": "Wide rear-view dry night anime silhouette of lone boy sitting calmly on dark balcony beside empty chair under clear midnight sky. STRICT COUNT: Solo 1 boy silhouette ONLY.",
           "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep EVERYTHING else 100% strictly identical."
         }
-      ]
+      ],
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "warm_acoustic"
     },
     {
       "index": 8,
@@ -943,7 +1015,7 @@
       "song_name": "Agar Tum Saath Ho",
       "artist": "Alka Yagnik, Arijit Singh",
       "ig_search": "Agar Tum Saath Ho Arijit Singh",
-      "ig_start_hint": "2:24 – 2:54 ('Teri nazron mein hai tere sapne…')",
+      "ig_start_hint": "2:24 – 2:54 ('Teri nazron mein hai tere sapne…' — sync B3 empty chair at 0:09, B4 tears at 0:14!)",
       "theme_title": "Chupchaap Haath Chhoot Jaana",
       "ig_caption": "रिश्ते झगड़ों से नहीं… ख़ामोशी से टूटते हैं। 💔\nअगर तुम साथ हो… तो हर मुश्किल आसान थी। @krite_lab\n\n#AgarTumSaathHo #ArijitSingh #SadReels #HeartbreakShayari #HindiQuotes #2DAnime #krite_lab #ReelsIndia #ViralReels",
       "boy_lock": "22-year-old Indian young man, olive charcoal hoodie over white tee, dark jeans, messy wavy black hair, tired soulful eyes",
@@ -998,7 +1070,7 @@
           "shayari_l2": "हम बस तुम्हें रोकना भूल गए।",
           "voice_line": "तेरे सपने तेरे लिए ज़रूरी थे... <sigh> हम बस तुम्हें रोकना भूल गए।",
           "voice_style": "fragile heartbroken young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight café medium shot. Lone boy sits slumped quietly staring at the empty chair across from him beside cooling coffee cup. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Dim dry twilight café medium shot. Lone boy sits slumped quietly staring at the empty chair across from him beside cooling coffee cup. STRICT COUNT: Solo 1 boy ONLY. Soft café interior window reflection glowing behind the empty wooden chair.",
           "blink_edit": "Edit ONLY the boy's eyes shutting tightly in sorrow. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
         },
@@ -1015,7 +1087,7 @@
           "shayari_l2": "अगर तुम एक बार कह देते — साथ रहो।",
           "voice_line": "हम आज भी वहीं रुक जाते... <short pause> अगर तुम एक बार कह देते, साथ रहो।",
           "voice_style": "choked tear-filled young Indian man speaking emotional Hindi shayari",
-          "prompt": "Emotional dry night anime EXTREME CLOSE-UP beside window glass shadows (NO rain). Boy's reddened anime eyes brim with REAL SHIMMERING TEARS, one clear tear rolling down his cheek, agonized furrowed brows. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Emotional dry night anime EXTREME CLOSE-UP beside window glass shadows (NO rain). Boy's reddened anime eyes brim with REAL SHIMMERING TEARS, one clear tear rolling down his cheek, agonized furrowed brows. STRICT COUNT: Solo 1 boy ONLY. Hand resting lightly on cold café window glass in dim dusk shadow.",
           "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted clearly mid-whisper in heartbreak. Keep eyes, tear, hair, and background 100% strictly identical."
         },
@@ -1052,7 +1124,16 @@
           "prompt": "Wide rear dry night anime silhouette of lone boy sitting silently on edge of dark balcony looking out at distant clear night horizon. STRICT COUNT: Solo 1 boy ONLY.",
           "blink_edit": "Edit ONLY his head bowing slightly deeper into quiet solitude. Keep balcony and sky 100% strictly identical."
         }
-      ]
+      ],
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "slow_piano"
     },
     {
       "index": 9,
@@ -1060,7 +1141,7 @@
       "song_name": "Tera Yaar Hoon Main",
       "artist": "Arijit Singh",
       "ig_search": "Tera Yaar Hoon Main Arijit Singh",
-      "ig_start_hint": "1:08 – 1:38 ('Jaate hue lamhon zara thehro…')",
+      "ig_start_hint": "1:08 – 1:38 ('Jaate hue lamhon zara thehro…' — sync B5 golden dawn healing smile at 0:20!)",
       "theme_title": "Khushi Se Vida Karna",
       "ig_caption": "जाते हुए लम्हों ज़रा ठहरो… 💔🌅\nकुछ लोग साथ नहीं चलते, मगर उम्र भर दुआओं में रहते हैं। @krite_lab\n\n#TeraYaarHoonMain #ArijitSingh #SadShayari #Goodbye #HindiQuotes #2DAnime #krite_lab #ReelsIndia #ViralReels",
       "boy_lock": "22-year-old Indian young man, warm ochre-beige casual jacket over white t-shirt, dark jeans, neat wavy black hair, kind emotional eyes",
@@ -1115,7 +1196,7 @@
           "shayari_l2": "ये शाम उतनी ही अपनी लगती है।",
           "voice_line": "तुम्हारे जाने के बाद भी... <sigh> ये शाम उतनी ही अपनी लगती है।",
           "voice_style": "quiet aching young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim cool twilight hilltop bench anime medium shot. Lone boy sits calmly on the left side looking sadly down at the empty seat beside him. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Dim cool twilight hilltop bench anime medium shot. Lone boy sits calmly on the left side looking sadly down at the empty seat beside him. STRICT COUNT: Solo 1 boy ONLY. Warm fading amber-violet horizon stretching across the peaceful hilltop ridge.",
           "blink_edit": "Edit ONLY his eyes closing softly in silent grief. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
         },
@@ -1132,7 +1213,7 @@
           "shayari_l2": "रो इसलिए रहा हूँ कि तुम्हारी याद बहुत प्यारी है।",
           "voice_line": "रो इसलिए नहीं रहा कि तुम चले गए... <short pause> रो इसलिए रहा हूँ कि तुम्हारी याद बहुत प्यारी है।",
           "voice_style": "choked tender tear-filled young Indian man speaking emotional Hindi shayari",
-          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly from side glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek alongside a faint grateful smile. STRICT COUNT: Solo 1 boy ONLY.",
+          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly from side glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek alongside a faint grateful smile. STRICT COUNT: Solo 1 boy ONLY. Gentle golden-amber edge glow softening the tear on his cheek into a grateful smile.",
           "blink_edit": "Edit ONLY his tear-soaked eyes closing gently with a fresh teardrop lower on his cheek. Keep EVERYTHING else 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted trembling softly. Keep eyes, tear, and background 100% strictly identical."
         },
@@ -1169,7 +1250,16 @@
           "prompt": "Wide rear-view dry sunrise hilltop anime frame of lone boy standing serenely facing clear warm golden horizon above calm valley. STRICT COUNT: Solo 1 boy silhouette ONLY.",
           "blink_edit": "Edit ONLY his head tilting peacefully slightly higher. Keep horizon and sky 100% strictly identical."
         }
-      ]
+      ],
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "warm_acoustic"
     }
   ]
 }

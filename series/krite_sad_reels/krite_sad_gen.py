@@ -532,9 +532,20 @@ def render_animated_beat_clip(
     return f"blink={100*bf/frames:.0f}%,lip={100*mf/frames:.0f}%"
 
 
-def synthesize_sad_bed(out_wav: Path, total_sec: float) -> Path:
+def synthesize_sad_bed(out_wav: Path, total_sec: float, bed_mood: str = "slow_piano") -> Path:
     sr, n = 48000, int(48000 * total_sec)
-    chords = [(196.00, 233.08, 293.66), (155.56, 196.00, 233.08), (174.61, 220.00, 261.63), (146.83, 174.61, 220.00), (155.56, 196.00, 233.08), (196.00, 233.08, 293.66)]
+    if bed_mood == "folk_drone":
+        chords = [(146.83, 220.00, 293.66), (146.83, 174.61, 220.00), (130.81, 196.00, 261.63), (146.83, 220.00, 293.66), (116.54, 174.61, 233.08), (146.83, 220.00, 293.66)]
+        lp_freq, pluck_decay, pluck_gain = 1450, 1.9, 0.20
+    elif bed_mood == "deep_cello":
+        chords = [(130.81, 155.56, 196.00), (103.83, 155.56, 207.65), (116.54, 146.83, 174.61), (98.00, 130.81, 196.00), (103.83, 155.56, 207.65), (130.81, 155.56, 196.00)]
+        lp_freq, pluck_decay, pluck_gain = 1200, 1.6, 0.12
+    elif bed_mood == "warm_acoustic":
+        chords = [(196.00, 246.94, 293.66), (164.81, 196.00, 246.94), (130.81, 164.81, 196.00), (146.83, 185.00, 220.00), (164.81, 196.00, 246.94), (196.00, 246.94, 293.66)]
+        lp_freq, pluck_decay, pluck_gain = 2200, 3.2, 0.22
+    else:  # slow_piano
+        chords = [(196.00, 233.08, 293.66), (155.56, 196.00, 233.08), (174.61, 220.00, 261.63), (146.83, 174.61, 220.00), (155.56, 196.00, 233.08), (196.00, 233.08, 293.66)]
+        lp_freq, pluck_decay, pluck_gain = 1850, 2.8, 0.18
     seg_s = total_sec / len(chords)
     pad_wav = out_wav.with_name("_pad.wav")
     buf = bytearray()
@@ -551,15 +562,15 @@ def synthesize_sad_bed(out_wav: Path, total_sec: float) -> Path:
         sig = 0.38 * math.sin(2 * math.pi * f1 * t) + 0.28 * math.sin(2 * math.pi * f2 * t) + 0.20 * math.sin(2 * math.pi * f3 * t) + 0.14 * math.sin(2 * math.pi * (f1 * 0.5) * t)
         note_f = [f1 * 2, f2 * 2, f3 * 2, f2 * 2][min(3, int((lt / seg_s) * 4))]
         nt = lt - int((lt / seg_s) * 4) * (seg_s / 4.0)
-        pluck = math.exp(-nt * 2.8) * 0.26 * math.sin(2 * math.pi * note_f * t)
-        v = int(max(-0.85, min(0.85, sig * env * 0.20 + pluck * 0.18)) * 32767)
+        pluck = math.exp(-nt * pluck_decay) * 0.26 * math.sin(2 * math.pi * note_f * t)
+        v = int(max(-0.85, min(0.85, sig * env * 0.20 + pluck * pluck_gain)) * 32767)
         buf.extend(struct.pack("<hh", v, v))
     with wave.open(str(pad_wav), "wb") as wf:
         wf.setnchannels(2)
         wf.setsampwidth(2)
         wf.setframerate(sr)
         wf.writeframes(bytes(buf))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(pad_wav), "-af", "lowpass=f=1850,aresample=48000,loudnorm=I=-19:TP=-2.0:LRA=9", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_wav)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(pad_wav), "-af", f"lowpass=f={lp_freq},aresample=48000,loudnorm=I=-19:TP=-2.0:LRA=9", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_wav)], check=True)
     pad_wav.unlink(missing_ok=True)
     return out_wav
 
@@ -572,6 +583,7 @@ def assemble_reel(
     wm_png: Path,
     out_mp4: Path,
     with_voice: bool,
+    bed_mood: str = "slow_piano",
 ) -> Path:
     work = out_mp4.parent / f"_tmp_{out_mp4.stem}"
     work.mkdir(parents=True, exist_ok=True)
@@ -600,7 +612,7 @@ def assemble_reel(
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(v_list), "-c", "copy", str(cat_v)], check=True)
 
     bed_wav = work / "sad_bed.wav"
-    synthesize_sad_bed(bed_wav, total_sec=total_d + 0.3)
+    synthesize_sad_bed(bed_wav, total_sec=total_d + 0.3, bed_mood=bed_mood)
 
     if with_voice:
         pad_wavs = []
@@ -637,7 +649,9 @@ def main() -> int:
     idx = idx % len(songs)
     song = songs[idx]
     slug = song["slug"]
-    print(f"[krite_sad_reels] Day {idx+1}/{len(songs)}: {song['song_name']} — {song['artist']} | page={PAGE_HANDLE} | theme='{song['theme_title']}'", flush=True)
+    song_durs = [float(x) for x in (song.get("beat_durs") or [5.0] * 6)]
+    bed_mood = str(song.get("bed_mood") or "slow_piano")
+    print(f"[krite_sad_reels] Day {idx+1}/{len(songs)}: {song['song_name']} — {song['artist']} | mood={bed_mood} | durs={song_durs} | page={PAGE_HANDLE}", flush=True)
 
     agnes_keys = load_agnes_keys()
     if not agnes_keys:
@@ -676,6 +690,7 @@ def main() -> int:
             synthesize_shayari_voice(beat, wav)
         wd = max(3.6, _probe_duration(wav))
         dur_v = wd + (0.9 if b_idx == 5 else 0.45)
+        dur_s = song_durs[b_idx] if b_idx < len(song_durs) else 5.0
         beat_wavs.append(wav)
         beat_durs.append(dur_v)
 
@@ -698,7 +713,7 @@ def main() -> int:
         v_clip = work_dir / f"{bid}_voiced.mp4"
         s_clip = work_dir / f"{bid}_song.mp4"
         st_v = render_animated_beat_clip(base_png, blink_png if has_blink else None, mouth_png if has_mouth else None, wav, beat, b_idx, dur_v, v_clip, use_lipsync=has_mouth)
-        render_animated_beat_clip(base_png, blink_png if has_blink else None, None, None, beat, b_idx, 5.0, s_clip, use_lipsync=False)
+        render_animated_beat_clip(base_png, blink_png if has_blink else None, None, None, beat, b_idx, dur_s, s_clip, use_lipsync=False)
         voiced_clips.append(v_clip)
         song_clips.append(s_clip)
         stats.append(f"{bid}:{st_v}")
@@ -706,16 +721,22 @@ def main() -> int:
     print(f"[krite_sad_reels] Animation stats: {stats}", flush=True)
     song_mp4 = OUT_DIR / f"krite_{idx+1:02d}_{slug}_song_ready_30s.mp4"
     voiced_mp4 = OUT_DIR / f"krite_{idx+1:02d}_{slug}_voiced_30s.mp4"
-    assemble_reel(song_clips, [5.0] * 6, beat_wavs, shayari_pngs, wm_png, song_mp4, with_voice=False)
-    assemble_reel(voiced_clips, beat_durs, beat_wavs, shayari_pngs, wm_png, voiced_mp4, with_voice=True)
+    assemble_reel(song_clips, song_durs, beat_wavs, shayari_pngs, wm_png, song_mp4, with_voice=False, bed_mood=bed_mood)
+    assemble_reel(voiced_clips, beat_durs, beat_wavs, shayari_pngs, wm_png, voiced_mp4, with_voice=True, bed_mood=bed_mood)
 
-    # Write Instagram posting guide alongside MP4s
+    # Write Instagram posting guide with exact beat-by-beat cue timings
+    cum = 0.0
+    beat_lines = []
+    for b_idx, (beat, d) in enumerate(zip(song["beats"], song_durs)):
+        beat_lines.append(f"  {cum:04.1f}s–{cum+d:04.1f}s: {beat['title']} | {beat['shayari_l1']} / {beat['shayari_l2']}")
+        cum += d
     guide = (
         f"SONG: {song['song_name']} — {song['artist']}\n"
         f"IG SEARCH: {song['ig_search']}\n"
-        f"START AT: {song['ig_start_hint']}\n"
-        f"PAGE: {PAGE_HANDLE}\n"
+        f"SYNC CUE: {song['ig_start_hint']}\n"
+        f"MOOD: {bed_mood} | PAGE: {PAGE_HANDLE}\n"
         f"THEME: {song['theme_title']}\n\n"
+        f"BEAT TIMELINE (30.00s):\n" + "\n".join(beat_lines) + "\n\n"
         f"INSTAGRAM CAPTION:\n{song['ig_caption']}\n"
     )
     (OUT_DIR / "instagram_post_guide.txt").write_text(guide, encoding="utf-8")
