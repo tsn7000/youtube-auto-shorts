@@ -1,0 +1,54 @@
+name: Check Instagram API Setup (@krite_lab)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check-ig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify IG_USER_ID & IG_ACCESS_TOKEN (read-only)
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error, urllib.parse
+
+          uid = os.environ.get("IG_USER_ID", "").strip()
+          tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+          if not uid or not tok:
+              raise SystemExit(f"Missing secret(s): IG_USER_ID={bool(uid)} IG_ACCESS_TOKEN={bool(tok)}")
+
+          def get_json(url):
+              try:
+                  with urllib.request.urlopen(url, timeout=25) as r:
+                      return r.status, json.loads(r.read().decode("utf-8"))
+              except urllib.error.HTTPError as e:
+                  body = e.read().decode("utf-8", errors="replace").replace(tok, "***")
+                  return e.code, body[:400]
+
+          ver = "v21.0"
+          q_user = urllib.parse.urlencode({"fields": "id,username,media_count", "access_token": tok})
+          st, data = get_json(f"https://graph.facebook.com/{ver}/{uid}?{q_user}")
+          print("IG_USER CHECK:", st, data)
+
+          q_perm = urllib.parse.urlencode({"access_token": tok})
+          st2, pdata = get_json(f"https://graph.facebook.com/{ver}/me/permissions?{q_perm}")
+          if st2 == 200 and isinstance(pdata, dict):
+              granted = sorted(x["permission"] for x in pdata.get("data", []) if x.get("status") == "granted")
+              declined = sorted(x["permission"] for x in pdata.get("data", []) if x.get("status") != "granted")
+              print("GRANTED:", granted)
+              print("DECLINED:", declined)
+          else:
+              print("PERMISSIONS CHECK:", st2, pdata)
+
+          q_dbg = urllib.parse.urlencode({"input_token": tok, "access_token": tok})
+          st3, ddata = get_json(f"https://graph.facebook.com/{ver}/debug_token?{q_dbg}")
+          if st3 == 200 and isinstance(ddata, dict):
+              info = ddata.get("data", {})
+              print("TOKEN INFO:", {k: info.get(k) for k in ("type", "is_valid", "expires_at", "data_access_expires_at", "scopes")})
+          else:
+              print("DEBUG_TOKEN:", st3, ddata)
+          PY
