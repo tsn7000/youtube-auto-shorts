@@ -1,0 +1,95 @@
+{
+  "series_id": "chiranjeevi",
+  "series_title_hi": "कलियुग के 7 अमर",
+  "series_title_en": "Kaliyug Ke 7 Amar",
+  "language": "hi",
+  "style_prefix": "flat 2D hand-drawn cel-shaded Indian mythological anime screencap, crisp bold dark ink outlines, dignified respectful sacred Hindu iconography, expressive anime eyes, flat color blocks, saffron gold and twilight indigo painted background, zero 3D shading",
+  "negative_prompt": "3d, 3d render, pixar, disney, cgi, blender, unreal engine, octane render, glossy plastic skin, photorealistic, realistic photo, semi-realistic, rain, falling rain, umbrella, floating dust, floating dots, glowing particles, fireflies, petals, snow, blood, gore, graphic wound, horror monster, cartoon parody, mismatched faces, changed outfits, extra arms, extra fingers, text, watermark, logo",
+  "voice_model_primary": "gemini-3.8-flash-tts",
+  "cast_order": [
+    "ashwatthama",
+    "hanuman",
+    "parashurama",
+    "bali",
+    "vibhishana",
+    "kripacharya",
+    "vyasa"
+  ],
+  "narrator": {
+    "name_hi": "सूत्रधार",
+    "voice": "Charon",
+    "default_style": "deep commanding goosebumps-inducing Hindi mythology storyteller, calm reverent pacing, dramatic suspenseful pauses"
+  },
+  "characters": {
+    "ashwatthama": {
+      "id": "ashwatthama",
+      "name_hi": "अश्वत्थामा",
+      "name_en": "Ashwatthama",
+      "role": "The Cursed Immortal Warrior",
+      "voice": "Fenrir",
+      "default_style": "haunting, weary, ancient aching gravity speaking deep natural Hindi with quiet sorrow",
+      "visual_lock": "tall solemn ancient Indian warrior sage Ashwatthama, weathered dusty slate-brown hooded traveler cloak over a dark charcoal dhoti tunic, tied long black-and-grey streaked hair, a neat clean cloth headband or faint dim golden scar mark centered on his forehead (respectful, NO blood, NO gore), sharp tired compassionate dark anime eyes, wooden walking staff",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with solemn ancient eyes and calm weary expression, weathered slate-brown cloak and forehead cloth band clearly visible, holding wooden staff, distant misty Himalayan pine silhouettes under twilight blue-gold sky, NO rain, NO floating dots, NO other people, NO text"
+    },
+    "hanuman": {
+      "id": "hanuman",
+      "name_hi": "हनुमानजी",
+      "name_en": "Hanumanji",
+      "role": "The Eternal Devotee of Shri Ram",
+      "voice": "Orus",
+      "default_style": "deep noble thunderous yet deeply humble and loving Hindi voice filled with devotion and courage",
+      "visual_lock": "reverent dignified depiction of Lord Hanuman, radiant bright saffron-orange silk dhoti with gold border, gleaming ornate gold mukut crown and traditional golden armlets and necklaces, strong serene heroic silhouette, calm compassionate glowing amber-brown eyes, subtle tilak on forehead, holding a classic ornate golden gada mace resting respectfully at his side",
+      "ref_pose": "Solo three-quarter full-body dignified heroic standing portrait facing slightly forward with serene humble smile and compassionate eyes, holding golden gada mace at side, soft warm saffron sunrise glow behind crisp Himalayan mountain peaks, NO rain, NO floating dots, NO other people, NO text"
+    },
+    "parashurama": {
+      "id": "parashurama",
+      "name_hi": "परशुराम",
+      "name_en": "Parashurama",
+      "role": "The Sixth Avatar Waiting for Kalki",
+      "voice": "Algieba",
+      "default_style": "calm intense disciplined warrior-sage voice in resonant dignified Hindi",
+      "visual_lock": "fierce serene ancient Indian sage-warrior Parashurama, muscular ascetic build, deep vermilion-saffron dhoti wrapped cleanly, rudraksha mala necklace, long tied dark hair in ascetic topknot, thick neat beard, intense calm focused eyes, holding a traditional bronze-and-wood battle axe (parashu) resting peacefully over his shoulder",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with calm commanding gaze, vermilion dhoti and topknot hair clearly visible, holding parashu axe respectfully over shoulder, sunlit ancient Mahendragiri cliff plateau background, NO rain, NO floating dots, NO other people, NO text"
+    },
+    "bali": {
+      "id": "bali",
+      "name_hi": "राजा बली",
+      "name_en": "Raja Bali",
+      "role": "The Noble King of Sacrifice",
+      "voice": "Puck",
+      "default_style": "noble, warm, generous, steady royal Hindi voice with humble dignity",
+      "visual_lock": "noble generous ancient Indian king Raja Bali, royal deep indigo-and-gold silk dhoti and angavastram shawl, ornate antique golden crown, refined short royal beard, warm dignified gentle smile, kind courageous dark anime eyes, traditional golden armbands",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with serene generous posture and hands gracefully poised, royal indigo-gold attire and crown clearly visible, warm golden pillared ancient palace courtyard background, NO rain, NO floating dots, NO other people, NO text"
+    },
+    "vibhishana": {
+      "id": "vibhishana",
+      "name_hi": "विभीषण",
+      "name_en": "Vibhishana",
+      "role": "The Righteous King Who Chose Dharma",
+      "voice": "Zubenelgenubi",
+      "default_style": "reflective, dignified, poignant Hindi voice speaking with painful honesty and devotion to dharma",
+      "visual_lock": "dignified noble righteous Indian king Vibhishana, crisp royal white-and-gold dhoti with crimson silk shoulder drape, tall slender golden crown, calm thoughtful serious anime eyes, neat dark beard, slight vertical tilak, serene stoic bearing",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with thoughtful resolute expression, white-gold dhoti and crimson drape clearly visible, tranquil golden twilight ocean shore and distant palace pillars behind him, NO rain, NO floating dots, NO other people, NO text"
+    },
+    "kripacharya": {
+      "id": "kripacharya",
+      "name_hi": "कृपाचार्य",
+      "name_en": "Kripacharya",
+      "role": "The Eternal Guru of Dharma",
+      "voice": "Algieba",
+      "default_style": "wise, gentle, measured elder Indian teacher voice in crisp calm Hindi",
+      "visual_lock": "wise noble elder Indian royal guru Kripacharya, spotless ivory-white dhoti and warm ochre cotton angavastram shawl, silver-grey streaked hair tied cleanly back, trimmed white-and-grey beard, serene sharp compassionate eyes, sacred thread across chest, holding a calm wooden bow resting vertically beside him",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with serene wise mentor gaze, ivory dhoti and ochre shawl clearly visible, wooden bow resting gently at side, peaceful sunlit stone riverbank ashram background, NO rain, NO floating dots, NO other people, NO text"
+    },
+    "vyasa": {
+      "id": "vyasa",
+      "name_hi": "महर्षि वेदव्यास",
+      "name_en": "Maharshi Ved Vyasa",
+      "role": "The Immortal Keeper of Sacred Wisdom",
+      "voice": "Orus",
+      "default_style": "deep serene timeless sage voice in resonant crystal-clear Hindi",
+      "visual_lock": "revered timeless Indian sage Maharshi Ved Vyasa, warm deep-brown ascetic complexion, long flowing dark-and-silver hair and sage beard, simple earthy saffron-ochre cotton dhoti and shoulder shawl, rudraksha beads, luminous calm wise eyes, holding a tied palm-leaf manuscript scroll and reed stylus",
+      "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with serene radiant wisdom and gentle half-smile, holding palm-leaf manuscript scroll respectfully, sunlit sandstone Himalayan cave entrance background, NO rain, NO floating dots, NO other people, NO text"
+    }
+  }
+}

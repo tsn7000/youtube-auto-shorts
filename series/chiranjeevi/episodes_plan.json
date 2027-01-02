@@ -1,0 +1,1482 @@
+{
+  "series_id": "chiranjeevi",
+  "series_title_hi": "कलियुग के 7 अमर",
+  "series_title_en": "Kaliyug Ke 7 Amar",
+  "total_episodes": 10,
+  "episodes": [
+    {
+      "episode": 1,
+      "title_hi": "क्या कलियुग में भी वे ज़िंदा हैं?",
+      "title_en": "Are They Still Alive in Kaliyug?",
+      "palette": "twilight_indigo",
+      "transition": "dissolve",
+      "youtube_title": "क्या कलियुग में भी ये 7 अमर ज़िंदा हैं? | EP 1/10 #Shorts #SanatanDharma",
+      "youtube_description": "शास्त्रों के अनुसार 7 महान चिरंजीवी आज भी धरती पर जीवित हैं! क्या आप सबके नाम जानते हैं?\n\nकल EP 2: अश्वत्थामा — 5000 साल का शाप!\nकमेंट में लिखो: जय श्री राम 🙏 हर हर महादेव 🔱\n\n#Shorts #KaliyugKe7Amar #Chiranjeevi #Hanumanji #Ashwatthama #HinduMythology #2DAnimation #ViralShorts #SanatanDharma",
+      "shots": [
+        {
+          "id": "ep1_01_hook",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide high-angle bird's-eye establishing shot",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "shocking urgent goosebumps Hindi hook, dramatic pause",
+          "dialogue_hi": "<short pause> क्या आप जानते हैं... हमारे शास्त्रों में सात ऐसे नाम हैं, जो आज भी ज़िंदा हैं!",
+          "scene_prompt": "Sweeping twilight indigo Himalayan mountain ridge towering above vast silent valley, crisp ancient stone temple shrine glowing softly amber-gold on a cliff edge, clean clear sky with zero clouds of debris."
+        },
+        {
+          "id": "ep1_02_seven_pillars",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "low-angle dramatic wide shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "deep reverent awe-filled Hindi narration",
+          "dialogue_hi": "कलियुग आ गया, सदियाँ बीत गईं... पर इन्हें मौत आज तक छू नहीं पाई।",
+          "scene_prompt": "Seven tall ancient carved stone pillars standing symmetrically in a semicircle on a high mountaintop overlooking deep blue dawn horizon, crisp clean air and long dramatic painted shadows."
+        },
+        {
+          "id": "ep1_03_ashwatthama_shadow",
+          "speaker": "narrator",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "medium over-the-shoulder mystery shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "haunting low suspenseful Hindi narration",
+          "dialogue_hi": "पहला नाम है अश्वत्थामा... <short pause> पाँच हज़ार साल का दर्द लेकर भटकता एक योद्धा।",
+          "scene_prompt": "Back-three-quarter view of tall cloaked warrior sage Ashwatthama standing quietly on an ancient stone trail facing a dim mountain forest, weathered slate-brown cloak, wooden staff firmly held."
+        },
+        {
+          "id": "ep1_04_ashwatthama_speaks",
+          "speaker": "ashwatthama",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "close-up emotional face shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "weary ancient regretful Hindi voice, fragile stillness",
+          "dialogue_hi": "मैंने मौत माँगी थी... <sigh> मगर वक़्त ने मुझे सज़ा की तरह ज़िंदा छोड़ दिया।",
+          "scene_prompt": "Intimate crisp close-up of Ashwatthama facing camera under twilight indigo light, tired deep dark eyes, clean forehead cloth band clearly visible, solemn unblinking sorrow."
+        },
+        {
+          "id": "ep1_05_hanuman_reveal",
+          "speaker": "narrator",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "low-angle heroic power shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "rising powerful goosebumps Hindi narration",
+          "dialogue_hi": "दूसरा नाम... जिनके बिना हर संकट अधूरा है — बजरंगबली हनुमान!",
+          "scene_prompt": "Grand low-angle upward shot of Lord Hanuman standing tall on a golden sunlit stone terrace before snow-bright Himalayan peaks, bright saffron silk dhoti, gleaming golden mukut and gada resting at his side."
+        },
+        {
+          "id": "ep1_06_hanuman_speaks",
+          "speaker": "hanuman",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "medium dignified portrait shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "warm thunderous yet humble devoted Hindi voice",
+          "dialogue_hi": "जहाँ भी सच्चे दिल से राम का नाम पुकारा जाता है... <short pause> वहाँ मैं आज भी हूँ।",
+          "scene_prompt": "Dignified medium front-three-quarter shot of Lord Hanuman with compassionate serene amber-brown eyes and gentle humble smile, clear golden sunrise halo glow painted behind the peaks."
+        },
+        {
+          "id": "ep1_07_parashurama_peek",
+          "speaker": "narrator",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "medium wide cliff shot",
+          "fx_hint": "crimson_power",
+          "emotion_style": "intense commanding Hindi narration",
+          "dialogue_hi": "तीसरे हैं भगवान परशुराम — जो आज भी अंतिम अवतार के इंतज़ार में शांत बैठे हैं।",
+          "scene_prompt": "Fierce serene sage-warrior Parashurama seated tall in meditation atop Mahendragiri sandstone cliff against rich saffron-crimson sunset sky, bronze-wood parashu axe resting upright cleanly beside him."
+        },
+        {
+          "id": "ep1_08_bali_vibhishana",
+          "speaker": "narrator",
+          "characters": [
+            "bali",
+            "vibhishana"
+          ],
+          "camera_angle": "medium balanced split-horizon shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "steady dignified storytelling Hindi voice",
+          "dialogue_hi": "दान के अमर राजा बली... और धर्म के लिए सब कुछ छोड़ने वाले विभीषण।",
+          "scene_prompt": "Left side Raja Bali in indigo-gold royal dhoti standing calmly beside golden stone arches; right side Vibhishana in white-gold dhoti and crimson drape looking thoughtfully across a quiet twilight ocean horizon, crisp clean composition."
+        },
+        {
+          "id": "ep1_09_kripacharya_vyasa",
+          "speaker": "narrator",
+          "characters": [
+            "kripacharya",
+            "vyasa"
+          ],
+          "camera_angle": "medium serene courtyard shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "reverent calm wisdom-filled Hindi narration",
+          "dialogue_hi": "गुरु कृपाचार्य और महर्षि वेदव्यास... जिनका ज्ञान कभी बूढ़ा नहीं हुआ।",
+          "scene_prompt": "Elder guru Kripacharya in ivory dhoti with wooden bow standing calmly beside serene sage Maharshi Ved Vyasa holding a tied palm-leaf manuscript at a sunlit stone Himalayan ashram courtyard."
+        },
+        {
+          "id": "ep1_10_extreme_eye",
+          "speaker": "narrator",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "extreme close-up eyes shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "quiet intense goosebumps Hindi narration",
+          "dialogue_hi": "कहा जाता है... ये सातों चिरंजीवी तब एक साथ आएँगे, जब अधर्म हद पार कर जाएगा।",
+          "scene_prompt": "Extreme close-up of Lord Hanuman's serene resolute golden-lit eyes reflecting crisp dawn mountains, sharp bold dark ink line art, commanding calm energy."
+        },
+        {
+          "id": "ep1_11_temple_lamp",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "close-up macro insert shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "warm haunting devotional Hindi narration",
+          "dialogue_hi": "<short pause> शायद किसी मोड़ पर... वे आज भी हमें चुपचाप देख रहे हैं।",
+          "scene_prompt": "Close-up of a single traditional brass diya lamp burning steadily with a clean calm flame on ancient carved temple stone steps facing deep blue mountain twilight."
+        },
+        {
+          "id": "ep1_12_cliffhanger",
+          "speaker": "narrator",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "slow pullback silhouette cliffhanger",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "gripping dramatic suspenseful Hindi cliffhanger",
+          "dialogue_hi": "अगले एपिसोड में देखिए... अश्वत्थामा का वो भयानक शाप, जो आज भी ज़िंदा है! <short pause> जय श्री राम!",
+          "scene_prompt": "Wide rear silhouette of Ashwatthama walking slowly away along a quiet stone mountain ridge into deep indigo dusk, wooden staff silhouetted sharply against a pale amber horizon band."
+        }
+      ]
+    },
+    {
+      "episode": 2,
+      "title_hi": "अश्वत्थामा: 5000 साल का शाप",
+      "title_en": "Ashwatthama: The 5000-Year Curse",
+      "palette": "twilight_indigo",
+      "transition": "dissolve",
+      "youtube_title": "अश्वत्थामा आज भी ज़िंदा हैं? 5000 साल का शाप | EP 2/10 #Shorts #Ashwatthama",
+      "youtube_description": "क्यों श्रीकृष्ण ने दिया था अश्वत्थामा को अनंत जीवन का सबसे कठिन शाप? जानिए असली सच!\n\nकल EP 3: हनुमानजी — जहाँ राम नाम, वहाँ वे!\n\n#Shorts #Ashwatthama #KaliyugKe7Amar #Mahabharata #2DAnimation #SanatanDharma",
+      "shots": [
+        {
+          "id": "ep2_01_hook",
+          "speaker": "narrator",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "low-angle dramatic silhouette shot",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "intense shocking Hindi hook",
+          "dialogue_hi": "ज़िंदा रहने की दुआ सब माँगते हैं... <short pause> पर क्या अमर होना सबसे बड़ी सज़ा बन सकता है?",
+          "scene_prompt": "Low-angle dark silhouette of ancient warrior sage Ashwatthama standing motionless before a towering ruined stone temple archway under a deep blue-indigo moonlit sky."
+        },
+        {
+          "id": "ep2_02_kurukshetra_echo",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide panoramic dusk shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "solemn tragic historical Hindi narration",
+          "dialogue_hi": "महाभारत की आख़िरी रात... एक क्रोध ने अश्वत्थामा की पूरी किस्मत बदल दी।",
+          "scene_prompt": "Vast quiet ancient battlefield plain at cold blue dusk after battle, empty broken chariot wheel resting still on dry earth, pale horizon glowing softly, no violence, no bodies."
+        },
+        {
+          "id": "ep2_03_forehead_band",
+          "speaker": "narrator",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "extreme close-up forehead insert",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "quiet chilling sorrowful Hindi narration",
+          "dialogue_hi": "मस्तक की दिव्य मणि छिन गई... और पीछे छूट गया एक कभी न भरने वाला दर्द।",
+          "scene_prompt": "Respectful crisp close-up of Ashwatthama's solemn upper face and eyes, neatly wrapped clean cloth band across forehead over faint muted golden scar hint, calm tragic expression."
+        },
+        {
+          "id": "ep2_04_ashwatthama_plea",
+          "speaker": "ashwatthama",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "medium close-up emotional shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "breaking weary ancient Hindi voice",
+          "dialogue_hi": "सब कहते हैं मुझे शांति नहीं मिली... <sigh> पर सच ये है, मैंने उस रात के बाद खुद को माफ़ नहीं किया।",
+          "scene_prompt": "Medium close-up of Ashwatthama seated calmly on cold stone steps of an ancient abandoned forest shrine, looking down with heavy sorrowful eyes, weathered cloak wrapped tightly."
+        },
+        {
+          "id": "ep2_05_five_thousand_years",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "high-angle winding path shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "deep echoing timeless Hindi narration",
+          "dialogue_hi": "पाँच हज़ार साल... न कोई घर, न कोई अपना, न किसी कंधे का सहारा।",
+          "scene_prompt": "High-angle bird's-eye view of a solitary winding stone footpath crossing vast ancient misty mountain ridges in quiet dusk blue tones."
+        },
+        {
+          "id": "ep2_06_forest_temple",
+          "speaker": "narrator",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "over-the-shoulder temple doorway shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "soft mysterious reverent Hindi narration",
+          "dialogue_hi": "मध्य प्रदेश के प्राचीन शिव मंदिरों में आज भी लोग सुबह ताज़े फूल देखते हैं।",
+          "scene_prompt": "Over-the-shoulder view of Ashwatthama standing silently outside a carved sandstone Shiva temple entrance where a single warm brass lamp illuminates the inner sanctum."
+        },
+        {
+          "id": "ep2_07_quiet_offering",
+          "speaker": "ashwatthama",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "medium respectful side-front shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "humble quiet remorseful Hindi speaking voice",
+          "dialogue_hi": "महादेव... <short pause> मुझे मुक्ति नहीं, बस इतनी शक्ति दो कि मेरे भीतर का क्रोध शांत रहे।",
+          "scene_prompt": "Medium shot of Ashwatthama bowing humbly with folded hands before a simple stone Shivlinga inside a clean sunlit ancient stone sanctum, warm calm ochre lighting."
+        },
+        {
+          "id": "ep2_08_lesson_dutch",
+          "speaker": "narrator",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "dutch-angle tilted contemplation shot",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "sharp thought-provoking Hindi narration",
+          "dialogue_hi": "क्रोध एक पल का होता है... <short pause> मगर उसकी सज़ा कई जन्मों तक चलती है।",
+          "scene_prompt": "Dramatic tilted Dutch-angle medium shot of Ashwatthama looking silently at his own open weathered palm on dark stone steps, stark twilight contrast."
+        },
+        {
+          "id": "ep2_09_guru_memory",
+          "speaker": "narrator",
+          "characters": [
+            "kripacharya"
+          ],
+          "camera_angle": "medium warm memory flashback shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "gentle wistful nostalgic Hindi narration",
+          "dialogue_hi": "सिर्फ़ एक ही रिश्ता था जो बचा रहा... उनके मामा, गुरु कृपाचार्य।",
+          "scene_prompt": "Warm golden sunlit portrait of elder guru Kripacharya standing peacefully beside riverbank stone steps holding his wooden bow, compassionate sorrow in his wise eyes."
+        },
+        {
+          "id": "ep2_10_two_paths",
+          "speaker": "ashwatthama",
+          "characters": [
+            "ashwatthama",
+            "kripacharya"
+          ],
+          "camera_angle": "medium quiet conversation shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "quiet vulnerable honest Hindi voice",
+          "dialogue_hi": "मामा... क्या एक दिन मेरा ये शाप ख़त्म होगा?",
+          "scene_prompt": "Two-shot on a quiet ancient stone ridge at sunrise: Ashwatthama in slate-brown cloak standing facing elder guru Kripacharya in ivory-ochre robes, solemn dignified silence between them."
+        },
+        {
+          "id": "ep2_11_kripacharya_reply",
+          "speaker": "kripacharya",
+          "characters": [
+            "kripacharya"
+          ],
+          "camera_angle": "close-up gentle guru shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "wise calm soothing elder Hindi voice",
+          "dialogue_hi": "जब तुम अपने अतीत को भूलकर धर्म की रक्षा करोगे... <short pause> तभी मुक्ति तुम्हें खुद खोज लेगी।",
+          "scene_prompt": "Warm sunlit close-up of Kripacharya with calm serene wise eyes and gentle reassuring half-smile, clean painted dawn ridge behind him."
+        },
+        {
+          "id": "ep2_12_cliffhanger",
+          "speaker": "narrator",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "low-angle dramatic sunrise cliffhanger",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "powerful excited goosebumps Hindi cliffhanger",
+          "dialogue_hi": "एक अमर शाप से जी रहा है... और एक भक्ति से! अगले एपिसोड में मिलिए — बजरंगबली हनुमान से!",
+          "scene_prompt": "Sudden dramatic low-angle silhouette of Lord Hanuman rising heroically against blazing saffron-gold mountain sunrise, golden gada gleaming sharply, crisp bold ink outlines."
+        }
+      ]
+    },
+    {
+      "episode": 3,
+      "title_hi": "हनुमानजी: जहाँ राम नाम, वहाँ वे",
+      "title_en": "Hanumanji: Wherever Ram Naam Echoes",
+      "palette": "sacred_sunrise",
+      "transition": "dissolve",
+      "youtube_title": "क्या हनुमानजी आज भी हिमालय में हैं? | EP 3/10 #Shorts #Hanumanji",
+      "youtube_description": "माता सीता का वो अमर वरदान और आज भी गूंजती राम-भक्ति की शक्ति!\n\nकल EP 4: भगवान परशुराम — क्रोध की सीमा!\nकमेंट में लिखो: जय बजरंगबली 🙏\n\n#Shorts #Hanumanji #JaiShriRam #KaliyugKe7Amar #2DAnimation #BhaktiShorts",
+      "shots": [
+        {
+          "id": "ep3_01_hook",
+          "speaker": "narrator",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "low-angle monumental hero shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "electrifying powerful Hindi hook",
+          "dialogue_hi": "दुनिया की सबसे बड़ी शक्ति अहंकार में नहीं... <short pause> सबसे बड़ी भक्ति में होती है!",
+          "scene_prompt": "Towering low-angle flat-2D anime view of Lord Hanuman standing serenely on a sunlit cliff terrace high above golden clouds, bright saffron silk dhoti and golden gada radiating quiet majesty."
+        },
+        {
+          "id": "ep3_02_boon_flash",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide serene palace courtyard shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "reverent emotional Hindi narration",
+          "dialogue_hi": "माता सीता ने कहा था — जब तक धरती पर राम का नाम रहेगा, तुम अमर रहोगे!",
+          "scene_prompt": "Grand peaceful ancient sandstone palace courtyard bathed in calm golden morning light, traditional carved pillars and clean red-gold ceremonial doorway."
+        },
+        {
+          "id": "ep3_03_hanuman_bow",
+          "speaker": "hanuman",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "medium humble folded-hands shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "deeply humble tear-softened Hindi devotion",
+          "dialogue_hi": "मुझे मोक्ष नहीं चाहिए माँ... <short pause> बस हर युग में अपने प्रभु के नाम का गीत सुनने का अधिकार दे दो।",
+          "scene_prompt": "Medium shot of Lord Hanuman standing with palms gently folded near his heart, serene humble closed-mouth-to-speaking expression, glowing warm saffron morning backdrop."
+        },
+        {
+          "id": "ep3_04_kalyug_presence",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "high-angle Himalayan valley shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "calm mystical goosebumps Hindi narration",
+          "dialogue_hi": "कहा जाता है... आज भी हिमालय के शांत शिखरों और छोटे मंदिरों के बाहर...",
+          "scene_prompt": "Breathtaking high-angle panoramic flat-2D anime painting of snow-bright Himalayan valleys and a solitary ancient saffron-flagged stone shrine nestled cleanly between pines."
+        },
+        {
+          "id": "ep3_05_silent_guardian",
+          "speaker": "narrator",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "over-the-shoulder temple lookout shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "protective warm steady Hindi narration",
+          "dialogue_hi": "एक सच्चा भक्त जब टूटकर रोता है... तो उसे अकेले गिरने नहीं देते बजरंगबली।",
+          "scene_prompt": "Over-the-shoulder framing from behind Lord Hanuman's strong saffron-draped shoulder as he gazes quietly down over a peaceful sunrise village temple valley."
+        },
+        {
+          "id": "ep3_06_gada_detail",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "extreme close-up sacred weapon insert",
+          "fx_hint": "divine_gold",
+          "emotion_style": "commanding reverent Hindi narration",
+          "dialogue_hi": "उनकी गदा सिर्फ़ युद्ध के लिए नहीं... हर कमज़ोर के भीतर हिम्मत जगाने के लिए है।",
+          "scene_prompt": "Extreme close-up of the ornate gleaming golden gada mace resting peacefully upright on carved grey temple granite, crisp dark ink outlines and sunlit gold flat highlights."
+        },
+        {
+          "id": "ep3_07_hanuman_eyes",
+          "speaker": "hanuman",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "extreme close-up compassionate eyes shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "warm strong reassuring Hindi voice",
+          "dialogue_hi": "डर मत... <short pause> संकट कितना भी बड़ा हो, मेरे राम का नाम उससे हमेशा बड़ा होता है।",
+          "scene_prompt": "Extreme close-up of Lord Hanuman's calm compassionate amber-brown eyes framed by traditional golden mukut rim and crisp saffron tilak, serene unstoppable courage."
+        },
+        {
+          "id": "ep3_08_ram_naam",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide calm dawn temple courtyard shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "uplifting peaceful goosebumps Hindi narration",
+          "dialogue_hi": "इसीलिए आज भी जब कोई अकेला इंसान थककर कहता है — जय श्री राम...",
+          "scene_prompt": "Peaceful clean stone temple courtyard at bright golden sunrise, long symmetric shadows from carved pillars stretching cleanly across pale courtyard floor."
+        },
+        {
+          "id": "ep3_09_mountain_wind",
+          "speaker": "narrator",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "medium side-profile heroic shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "soaring majestic Hindi narration",
+          "dialogue_hi": "हवाओं की ख़ामोशी भी जैसे कह उठती है — चिंता मत कर, मैं साथ हूँ!",
+          "scene_prompt": "Clean side-profile medium shot of Lord Hanuman standing tall on high ridge against vast golden-orange sunrise sky, calm slight smile, saffron shawl draped gracefully."
+        },
+        {
+          "id": "ep3_10_humility_lesson",
+          "speaker": "hanuman",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "medium gentle front portrait shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "wise humble loving Hindi voice",
+          "dialogue_hi": "असली ताक़त वो नहीं जो सबको झुका दे... असली ताक़त वो है जो किसी टूटे हुए को उठा ले।",
+          "scene_prompt": "Dignified warm front medium shot of Lord Hanuman smiling gently with one hand raised in calm blessing gesture, clean painted mountain sky behind him."
+        },
+        {
+          "id": "ep3_11_temple_bell",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "close-up brass temple bell insert",
+          "fx_hint": "divine_gold",
+          "emotion_style": "reverent echoing Hindi narration",
+          "dialogue_hi": "और हर बार जब मंदिर की घंटी बजती है... एक अनदेखा पहरेदार मुस्कुरा उठता है।",
+          "scene_prompt": "Close-up of a classic antique brass temple bell hanging motionless in a carved stone arch framed cleanly against glowing saffron morning sky."
+        },
+        {
+          "id": "ep3_12_cliffhanger",
+          "speaker": "narrator",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "low-angle fierce sunset cliffhanger",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "bold dramatic suspenseful Hindi cliffhanger",
+          "dialogue_hi": "पर एक और अमर है... जिसके क्रोध से पूरी धरती काँपी थी! कल देखिए — भगवान परशुराम!",
+          "scene_prompt": "Dramatic low-angle silhouette of fierce ascetic sage-warrior Parashurama standing atop a steep crimson-lit cliff holding his heavy bronze-wood parashu axe over his shoulder."
+        }
+      ]
+    },
+    {
+      "episode": 4,
+      "title_hi": "परशुराम: छठा अवतार और क्रोध की सीमा",
+      "title_en": "Parashurama: The Axe That Waits",
+      "palette": "crimson_dawn",
+      "transition": "cut",
+      "youtube_title": "परशुराम आज भी किसका इंतज़ार कर रहे हैं? | EP 4/10 #Shorts #Parashurama",
+      "youtube_description": "क्रोध से तपस्या तक का सफ़र! भगवान विष्णु के छठे अवतार आज भी महेंद्रगिरी पर्वत पर हैं!\n\nकल EP 5: राजा बली — दान की सबसे बड़ी परीक्षा!\n\n#Shorts #Parashurama #KaliyugKe7Amar #Kalki #2DAnimation #SanatanDharma",
+      "shots": [
+        {
+          "id": "ep4_01_hook",
+          "speaker": "narrator",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "low-angle fiery cliff hook shot",
+          "fx_hint": "crimson_power",
+          "emotion_style": "thunderous gripping Hindi hook",
+          "dialogue_hi": "एक ऐसा ऋषि जिसने अन्याय के आगे कभी सिर नहीं झुकाया... <short pause> आज भी शांत क्यों है?",
+          "scene_prompt": "Commanding low-angle shot of Parashurama standing firm atop steep Mahendragiri peak against dramatic deep crimson-saffron painted sky, topknot hair and rudraksha beads clearly sharp."
+        },
+        {
+          "id": "ep4_02_axe_macro",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "extreme close-up parashu axe insert",
+          "fx_hint": "crimson_power",
+          "emotion_style": "intense solemn Hindi narration",
+          "dialogue_hi": "हाथ में महादेव का दिया परशु... और मन में धर्म के लिए जलती आग।",
+          "scene_prompt": "Extreme close-up of the ancient traditional bronze-and-wood parashu battle axe resting upright firmly in a sandstone rock crevice under crisp vermilion sunset light."
+        },
+        {
+          "id": "ep4_03_fury_to_calm",
+          "speaker": "parashurama",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "medium close-up intense shot",
+          "fx_hint": "crimson_power",
+          "emotion_style": "deep firm disciplined Hindi voice",
+          "dialogue_hi": "क्रोध जब अन्याय के ख़िलाफ़ उठे तो वह कर्तव्य बनता है... <short pause> मगर बेलगाम हो जाए तो विनाश।",
+          "scene_prompt": "Crisp medium close-up of Parashurama facing camera with calm fierce focused eyes, neat thick dark beard, vermilion-saffron dhoti, clean sunset mountain backdrop."
+        },
+        {
+          "id": "ep4_04_mahendragiri",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide panoramic mountain plateau shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "calm majestic reverent Hindi narration",
+          "dialogue_hi": "इसीलिए युद्ध ख़त्म होते ही... परशुराम ने सब छोड़कर महेंद्रगिरी की तपस्या चुन ली।",
+          "scene_prompt": "Expansive flat-2D anime view of the quiet ancient green-and-ochre Mahendragiri sandstone plateau overlooking calm horizon clouds at dawn, complete stillness."
+        },
+        {
+          "id": "ep4_05_silent_meditation",
+          "speaker": "narrator",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "high-angle tranquil meditation shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "peaceful awe-struck Hindi narration",
+          "dialogue_hi": "कहते हैं... जब तुम सबसे बड़ी जीत के बाद भी शांत बैठ सको, तभी तुम सच में महान होते हो।",
+          "scene_prompt": "High-angle peaceful view of Parashurama seated tall in steady lotus meditation on a flat carved mountain stone, parashu axe resting horizontally cleanly beside him."
+        },
+        {
+          "id": "ep4_06_prophecy_dutch",
+          "speaker": "narrator",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "dutch-angle rising tension shot",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "dramatic prophetic Hindi narration",
+          "dialogue_hi": "पुराणों में एक और गहरा रहस्य लिखा है... <short pause> कलियुग के अंत में जब अंतिम अवतार जन्म लेंगे...",
+          "scene_prompt": "Tilted Dutch-angle medium shot of Parashurama opening his sharp glowing calm eyes abruptly toward the brightening amber horizon."
+        },
+        {
+          "id": "ep4_07_parashurama_vow",
+          "speaker": "parashurama",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "close-up commanding vow shot",
+          "fx_hint": "crimson_power",
+          "emotion_style": "resonant commanding unwavering Hindi voice",
+          "dialogue_hi": "मैं फिर उठूँगा... शस्त्र उठाने नहीं, <short pause> बल्कि कल्कि को धर्म का गुरु बनने के लिए!",
+          "scene_prompt": "Strong close-up of Parashurama facing forward cleanly with unwavering serene determination, bold crisp ink line art and vermilion-gold rim accents."
+        },
+        {
+          "id": "ep4_08_two_faces",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide split-tone mountain dusk shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "reflective poetic Hindi narration",
+          "dialogue_hi": "जिसने क्षत्रिय क्रोध भी देखा और ब्राह्मण का संयम भी... वही सही दिशा दिखा सकता है।",
+          "scene_prompt": "Wide balanced landscape showing half rugged crimson cliff peak on left and serene calm sunlit sage grove on right, crisp painted flat color blocks."
+        },
+        {
+          "id": "ep4_09_discipline_lesson",
+          "speaker": "parashurama",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "medium noble standing shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "steady firm mentor Hindi voice",
+          "dialogue_hi": "याद रखो... सबसे बड़ी लड़ाई बाहर नहीं, अपने भीतर के गुस्से के ख़िलाफ़ होती है।",
+          "scene_prompt": "Dignified medium standing shot of Parashurama with calm hand resting lightly on his wooden-handled parashu axe, peaceful sunrise behind steep peaks."
+        },
+        {
+          "id": "ep4_10_teacher_shadow",
+          "speaker": "narrator",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "over-the-shoulder horizon shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "quiet noble Hindi narration",
+          "dialogue_hi": "सदियाँ गुज़र गईं... पर एक गुरु का इंतज़ार आज भी ख़त्म नहीं हुआ।",
+          "scene_prompt": "Over-the-shoulder view behind Parashurama looking out across a luminous amber dawn valley where distant ancient peaks line the sky cleanly."
+        },
+        {
+          "id": "ep4_11_calm_stone",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "close-up rudraksha beads insert",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "soft grounding Hindi narration",
+          "dialogue_hi": "कभी पहाड़ों की शांत सुबह में लगता है... मानो समय ने यहाँ साँस थाम रखी हो।",
+          "scene_prompt": "Clean close-up of a traditional dark rudraksha prayer mala draped quietly across smooth sunlit sandstone rock."
+        },
+        {
+          "id": "ep4_12_cliffhanger",
+          "speaker": "narrator",
+          "characters": [
+            "bali"
+          ],
+          "camera_angle": "low-angle golden palace cliffhanger",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "intriguing dramatic Hindi cliffhanger",
+          "dialogue_hi": "क्रोध के बाद अब बात त्याग की! कल देखिए — एक ऐसा राजा, जिसने खुद भगवान से जीत लिया दिल: राजा बली!",
+          "scene_prompt": "Grand dramatic silhouette of noble crowned King Raja Bali standing inside towering golden ancient palace arches lit by radiant dawn beams."
+        }
+      ]
+    },
+    {
+      "episode": 5,
+      "title_hi": "राजा बली: दान की सबसे बड़ी परीक्षा",
+      "title_en": "Raja Bali: The Noble King of Sacrifice",
+      "palette": "saffron_gold",
+      "transition": "dissolve",
+      "youtube_title": "जब भगवान ने खुद माँग लिए राजा बली के 3 पग! | EP 5/10 #Shorts #RajaBali",
+      "youtube_description": "अहंकार नहीं, विनम्रता ने बनाया राजा बली को अमर! जानिए दान की सबसे बड़ी सीख।\n\nकल EP 6: विभीषण — धर्म के लिए अपनों का त्याग!\n\n#Shorts #RajaBali #VamanAvatar #KaliyugKe7Amar #2DAnimation #HinduStories",
+      "shots": [
+        {
+          "id": "ep5_01_hook",
+          "speaker": "narrator",
+          "characters": [
+            "bali"
+          ],
+          "camera_angle": "low-angle grand golden palace hook",
+          "fx_hint": "divine_gold",
+          "emotion_style": "captivating energetic Hindi hook",
+          "dialogue_hi": "दुनिया के सबसे बड़े राजा ने एक छोटे से वचन में अपना पूरा साम्राज्य दे दिया!",
+          "scene_prompt": "Grand low-angle flat-2D anime view of Raja Bali standing tall beneath carved golden palace arches, deep indigo-and-gold royal dhoti and antique crown gleaming warmly."
+        },
+        {
+          "id": "ep5_02_three_steps",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide symbolic courtyard shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "vivid dramatic Hindi narration",
+          "dialogue_hi": "तीन पग ज़मीन माँगी गई थी... दो पग में ही धरती और आकाश नाप लिए गए।",
+          "scene_prompt": "Sweeping golden ancient courtyard with three glowing clean painted concentric step marks carved softly into polished sandstone pavement beneath soaring pillars."
+        },
+        {
+          "id": "ep5_03_bali_shock",
+          "speaker": "narrator",
+          "characters": [
+            "bali"
+          ],
+          "camera_angle": "dutch-angle stunned royal shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "tense suspenseful Hindi narration",
+          "dialogue_hi": "अब तीसरा पग कहाँ रखें? <short pause> पूरी सभा साँस रोककर खड़ी रह गई।",
+          "scene_prompt": "Tilted Dutch-angle medium shot of Raja Bali looking slightly upward in calm awestruck realization, hand resting steadily over his heart."
+        },
+        {
+          "id": "ep5_04_bali_bows",
+          "speaker": "bali",
+          "characters": [
+            "bali"
+          ],
+          "camera_angle": "medium dignified serene surrender shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "humble fearless royal Hindi voice",
+          "dialogue_hi": "प्रभु... वचन मेरे साम्राज्य से बड़ा है। <short pause> तीसरा पग... मेरे शीश पर रख दीजिए।",
+          "scene_prompt": "Medium front-three-quarter shot of Raja Bali kneeling gracefully with calm courageous smile and folded palms, glowing golden morning light bathing his indigo-gold robes."
+        },
+        {
+          "id": "ep5_05_crown_closeup",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "extreme close-up royal crown insert",
+          "fx_hint": "divine_gold",
+          "emotion_style": "emotional reverent Hindi narration",
+          "dialogue_hi": "उस एक पल में राजा बली ने ताज खोया... <short pause> मगर अमरता जीत ली।",
+          "scene_prompt": "Extreme close-up of Raja Bali's gleaming antique golden crown resting cleanly and peacefully beside folded silk angavastram on warm marble."
+        },
+        {
+          "id": "ep5_06_patal_realm",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide majestic golden hall shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "grand awe-filled Hindi narration",
+          "dialogue_hi": "भगवान विष्णु ने प्रसन्न होकर उन्हें पाताल का अमर राजा और अपना संरक्षक बना दिया।",
+          "scene_prompt": "Vast majestic serene subterranean golden stone palace hall illuminated by clean warm amber archways and tall calm lotus-carved pillars."
+        },
+        {
+          "id": "ep5_07_bali_lesson",
+          "speaker": "bali",
+          "characters": [
+            "bali"
+          ],
+          "camera_angle": "medium warm close portrait shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "warm generous wise Hindi voice",
+          "dialogue_hi": "जो तुम्हारे पास है वह एक दिन छूट जाएगा... <short pause> मगर जो तुमने किसी को दिया, वही तुम्हें अमर बनाता है।",
+          "scene_prompt": "Warm sunlit medium portrait of Raja Bali smiling kindly with open reassuring hands, rich indigo-gold royal attire clearly detailed."
+        },
+        {
+          "id": "ep5_08_yearly_return",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "high-angle festive oil-lamp courtyard",
+          "fx_hint": "divine_gold",
+          "emotion_style": "joyful nostalgic Hindi narration",
+          "dialogue_hi": "आज भी हर साल ओणम और दिवाली के दीयों में... अपनी प्रजा से मिलने लौटते हैं राजा बली।",
+          "scene_prompt": "High-angle peaceful view of a clean South-Indian palace courtyard lined neatly with rows of glowing warm golden earthen brass lamps in crisp twilight."
+        },
+        {
+          "id": "ep5_09_ego_contrast",
+          "speaker": "narrator",
+          "characters": [
+            "bali"
+          ],
+          "camera_angle": "over-the-shoulder palace balcony shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "thoughtful grounding Hindi narration",
+          "dialogue_hi": "दुनिया झुकने वाले को कमज़ोर समझती है... पर सच्चा राजा वही है जो अहंकार झुका दे।",
+          "scene_prompt": "Over-the-shoulder shot from behind Raja Bali gazing calmly from an elevated carved golden balcony across tranquil evening hills."
+        },
+        {
+          "id": "ep5_10_smiling_king",
+          "speaker": "bali",
+          "characters": [
+            "bali"
+          ],
+          "camera_angle": "close-up gentle dignified smile",
+          "fx_hint": "divine_gold",
+          "emotion_style": "soft proud serene Hindi voice",
+          "dialogue_hi": "धन दौलत तो बहुत से राजाओं के पास थी... याद सिर्फ़ वो रहते हैं जिन्होंने देना सीखा।",
+          "scene_prompt": "Crisp close-up of Raja Bali's calm wise eyes and noble gentle smile, warm flat-colored saffron-gold rim background."
+        },
+        {
+          "id": "ep5_11_diya_row",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "close-up calm earthen lamp insert",
+          "fx_hint": "divine_gold",
+          "emotion_style": "peaceful devotional Hindi narration",
+          "dialogue_hi": "इसीलिए विनम्रता हमेशा ताक़त से बड़ी मानी जाती है।",
+          "scene_prompt": "Close-up of a neatly carved stone ledge holding three steady glowing brass lamps against calm dark indigo sky."
+        },
+        {
+          "id": "ep5_12_cliffhanger",
+          "speaker": "narrator",
+          "characters": [
+            "vibhishana"
+          ],
+          "camera_angle": "wide twilight ocean cliffhanger",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "poignant gripping Hindi cliffhanger",
+          "dialogue_hi": "मगर जब धर्म और परिवार एक दूसरे के ख़िलाफ़ खड़े हों... तब क्या चुनोगे? कल देखिए — विभीषण!",
+          "scene_prompt": "Wide rear-three-quarter silhouette of Vibhishana standing alone on Lanka's stone cliff shoreline gazing across deep indigo twilight sea waves toward golden dawn."
+        }
+      ]
+    },
+    {
+      "episode": 6,
+      "title_hi": "विभीषण: धर्म के लिए अपनों का त्याग",
+      "title_en": "Vibhishana: The Lonely Crown of Dharma",
+      "palette": "twilight_indigo",
+      "transition": "dissolve",
+      "youtube_title": "विभीषण ग़द्दार नहीं थे? जानिए सबसे कठिन फ़ैसला | EP 6/10 #Shorts #Vibhishana",
+      "youtube_description": "जब अपने ही भाई के सामने सत्य चुनना पड़े — विभीषण के सबसे दर्दनाक बलिदान की कहानी!\n\nकल EP 7: गुरु कृपाचार्य — मौन कर्तव्य!\n\n#Shorts #Vibhishana #Ramayana #KaliyugKe7Amar #2DAnimation #SanatanDharma",
+      "shots": [
+        {
+          "id": "ep6_01_hook",
+          "speaker": "narrator",
+          "characters": [
+            "vibhishana"
+          ],
+          "camera_angle": "dutch-angle tense throne-hall hook",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "bold shocking debate-sparking Hindi hook",
+          "dialogue_hi": "दुनिया ने जिसे घर का भेदी कह दिया... <short pause> असल में उसने सबसे कठिन सच चुना था!",
+          "scene_prompt": "Dramatic tilted Dutch-angle medium shot of righteous king Vibhishana standing upright in white-gold dhoti and crimson drape amidst looming dark palace pillars."
+        },
+        {
+          "id": "ep6_02_lanka_coast",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide dramatic golden twilight sea shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "deep solemn cinematic-free painted mood Hindi voice",
+          "dialogue_hi": "सोने की लंका जल रही थी अहंकार में... और एक भाई हर रात सत्य की गुहार लगा रहा था।",
+          "scene_prompt": "Sweeping twilight shoreline view of distant grand golden palace towers perched atop dark coastal cliffs over calm deep blue ocean waves."
+        },
+        {
+          "id": "ep6_03_lonely_choice",
+          "speaker": "vibhishana",
+          "characters": [
+            "vibhishana"
+          ],
+          "camera_angle": "medium close-up pained noble shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "aching restrained honest Hindi voice",
+          "dialogue_hi": "क्या अपनों का साथ देने के लिए ग़लत का साथ देना ज़रूरी है? <sigh> मेरा दिल इसकी इजाज़त नहीं देता।",
+          "scene_prompt": "Medium close-up of Vibhishana standing facing camera with sorrowful resolute dark eyes, hand pressed lightly on his chest, crisp crimson shoulder drape."
+        },
+        {
+          "id": "ep6_04_walking_away",
+          "speaker": "narrator",
+          "characters": [
+            "vibhishana"
+          ],
+          "camera_angle": "over-the-shoulder parting corridor shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "heavy poignant Hindi narration",
+          "dialogue_hi": "उसने राजमहल छोड़ा, रिश्ते छोड़े... और अकेले सत्य के रास्ते पर चल पड़ा।",
+          "scene_prompt": "Over-the-shoulder shot from behind Vibhishana walking calmly away down a vast empty pillared stone corridor leading toward bright clear dawn light outside."
+        },
+        {
+          "id": "ep6_05_meets_hanuman",
+          "speaker": "narrator",
+          "characters": [
+            "vibhishana",
+            "hanuman"
+          ],
+          "camera_angle": "medium respectful alliance shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "warm hopeful uplifting Hindi narration",
+          "dialogue_hi": "और उसी सच्चाई ने उसे मिलाया... प्रभु श्रीराम के सबसे बड़े दूत हनुमानजी से।",
+          "scene_prompt": "Sunlit coastal stone ridge where noble Vibhishana in white-gold-crimson stands respectfully with folded palms facing serene mighty Lord Hanuman in bright saffron dhoti holding golden gada."
+        },
+        {
+          "id": "ep6_06_hanuman_trust",
+          "speaker": "hanuman",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "medium reassuring warm shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "strong encouraging noble Hindi voice",
+          "dialogue_hi": "जहाँ मन में छल न हो और राह धर्म की हो... वहाँ प्रभु की शरण कभी बंद नहीं होती।",
+          "scene_prompt": "Warm sunlit medium shot of Lord Hanuman smiling encouragingly with steady compassionate gaze, bright clear coastal sky behind him."
+        },
+        {
+          "id": "ep6_07_lonely_crown",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "extreme close-up crown on stone insert",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "bittersweet haunting Hindi narration",
+          "dialogue_hi": "युद्ध ख़त्म हुआ, लंका का ताज मिला... मगर जीत के बाद भी उस महल में एक सन्नाटा था।",
+          "scene_prompt": "Extreme close-up of a slender golden royal crown resting quietly on a carved grey cliffside pedestal overlooking deep blue twilight sea."
+        },
+        {
+          "id": "ep6_08_vibhishana_vow",
+          "speaker": "vibhishana",
+          "characters": [
+            "vibhishana"
+          ],
+          "camera_angle": "close-up resolute emotional shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "firm poignant dignified Hindi voice",
+          "dialogue_hi": "अगर फिर से वही दिन आए... तब भी मैं परिवार के मोह पर नहीं, <short pause> धर्म के सच पर ही खड़ा रहूँगा।",
+          "scene_prompt": "Crisp close-up of Vibhishana facing forward calmly, slender crown gleaming subtly, unwavering thoughtful eyes against clear dawn blue-gold horizon."
+        },
+        {
+          "id": "ep6_09_life_mirror",
+          "speaker": "narrator",
+          "characters": [
+            "vibhishana"
+          ],
+          "camera_angle": "medium wide shoreline reflection shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "sharp relatable modern-life Hindi narration",
+          "dialogue_hi": "आज के वक़्त में भी सच का रास्ता सबसे अकेला होता है... पर सबसे सही भी वही है।",
+          "scene_prompt": "Balanced wide shot of Vibhishana standing serene and straight on flat coastal sandstone facing glowing saffron sunrise horizon above calm sea."
+        },
+        {
+          "id": "ep6_10_eternal_rule",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "high-angle calm ocean coast shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "reverent calm timeless Hindi narration",
+          "dialogue_hi": "श्रीराम ने उन्हें लंका के धर्म-रक्षक के रूप में अमर रहने का वरदान दिया।",
+          "scene_prompt": "High-angle peaceful view of curved sandy coast and calm golden-tinted ocean beside ancient white sandstone temple domes."
+        },
+        {
+          "id": "ep6_11_two_paths_insert",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "close-up carved dharma pillar insert",
+          "fx_hint": "divine_gold",
+          "emotion_style": "steady grounding Hindi narration",
+          "dialogue_hi": "क्योंकि सच्ची वफ़ादारी इंसान से नहीं... सही और ग़लत के विवेक से होती है।",
+          "scene_prompt": "Close-up of a crisp ancient carved stone pillar inscribed symbolically with a clean geometric sun emblem bathed in warm morning light, zero text."
+        },
+        {
+          "id": "ep6_12_cliffhanger",
+          "speaker": "narrator",
+          "characters": [
+            "kripacharya"
+          ],
+          "camera_angle": "medium dramatic dawn cliffhanger",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "mysterious reverent Hindi cliffhanger",
+          "dialogue_hi": "पाँच अमर जान चुके हैं... पर महाभारत का वो कौन सा गुरु था, जो आज भी सिखाता है धर्म का मौन पाठ? कल EP 7!",
+          "scene_prompt": "Dramatic low-angle silhouette of wise elder guru Kripacharya standing serene beside ancient riverbank stone steps holding his vertical wooden bow against bright dawn horizon."
+        }
+      ]
+    },
+    {
+      "episode": 7,
+      "title_hi": "कृपाचार्य: गुरु का मौन कर्तव्य",
+      "title_en": "Kripacharya: The Eternal Teacher",
+      "palette": "sacred_sunrise",
+      "transition": "dissolve",
+      "youtube_title": "महाभारत के सबसे शांत अमर योद्धा: गुरु कृपाचार्य | EP 7/10 #Shorts #Mahabharata",
+      "youtube_description": "युद्ध के बाद भी जिन्होंने नहीं छोड़ा धर्म और अनुशासन का साथ — गुरु कृपाचार्य की अनसुनी गाथा!\n\nकल EP 8: महर्षि वेदव्यास — ज्ञान जो कभी नहीं मरता!\n\n#Shorts #Kripacharya #KaliyugKe7Amar #Mahabharata #2DAnimation #SanatanDharma",
+      "shots": [
+        {
+          "id": "ep7_01_hook",
+          "speaker": "narrator",
+          "characters": [
+            "kripacharya"
+          ],
+          "camera_angle": "low-angle serene guru hook shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "calm intriguing goosebumps Hindi hook",
+          "dialogue_hi": "भीष्म चले गए, द्रोण चले गए... <short pause> मगर महाभारत का एक गुरु आज भी ज़िंदा है!",
+          "scene_prompt": "Low-angle dignified flat-2D anime view of elder royal guru Kripacharya standing upright beside a peaceful sunlit riverbank ashram, ivory dhoti, ochre shawl, wooden bow vertical at side."
+        },
+        {
+          "id": "ep7_02_empty_ashram",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide quiet stone riverbank shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "nostalgic peaceful Hindi narration",
+          "dialogue_hi": "कुलगुरु कृपाचार्य — जिन्होंने पांडवों और कौरवों, दोनों को बराबर धनुर्विद्या सिखाई थी।",
+          "scene_prompt": "Tranquil wide painting of an ancient riverside sandstone ashram courtyard at morning sunrise, calm blue river surface reflecting crisp clean golden sky."
+        },
+        {
+          "id": "ep7_03_bow_detail",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "extreme close-up wooden bow insert",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "reverent steady Hindi narration",
+          "dialogue_hi": "उनके धनुष की सबसे बड़ी ताक़त बाण नहीं... असीम धैर्य और निष्पक्षता थी।",
+          "scene_prompt": "Extreme close-up of a finely crafted traditional curved wooden bow resting peacefully against warm carved stone veranda steps in clean morning light."
+        },
+        {
+          "id": "ep7_04_kripacharya_speaks",
+          "speaker": "kripacharya",
+          "characters": [
+            "kripacharya"
+          ],
+          "camera_angle": "medium close-up gentle guru shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "wise calm measured elder Hindi voice",
+          "dialogue_hi": "एक सच्चा गुरु जीत या हार नहीं देखता... <short pause> वह सिर्फ़ इतना देखता है कि अगली पीढ़ी सही राह न भूले।",
+          "scene_prompt": "Medium close-up of Kripacharya facing forward cleanly with serene sharp eyes, silver-grey beard, ivory dhoti and ochre cotton shawl against bright morning trees."
+        },
+        {
+          "id": "ep7_05_survivor_weight",
+          "speaker": "narrator",
+          "characters": [
+            "kripacharya"
+          ],
+          "camera_angle": "over-the-shoulder riverbank contemplation",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "poignant heavy quiet Hindi narration",
+          "dialogue_hi": "जिसने अपने शिष्यों को रणभूमि में गिरते देखा हो... उसका मौन बहुत गहरा होता है।",
+          "scene_prompt": "Over-the-shoulder view behind Kripacharya gazing out silently across wide calm dusk-blue river plains, long painted twilight shadows."
+        },
+        {
+          "id": "ep7_06_teaching_parikshit",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide warm sandstone terrace shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "hopeful uplifting Hindi narration",
+          "dialogue_hi": "युद्ध के बाद भी उन्होंने हथियार नहीं फेंके — नए राजा परीक्षित को धर्म की शिक्षा देकर राज्य संभाला।",
+          "scene_prompt": "Warm sunlit sandstone palace veranda with neat ancient scrolls and a small curved training bow resting respectfully beside a wooden seat."
+        },
+        {
+          "id": "ep7_07_quiet_duty",
+          "speaker": "kripacharya",
+          "characters": [
+            "kripacharya"
+          ],
+          "camera_angle": "close-up resolute calm teacher eyes",
+          "fx_hint": "divine_gold",
+          "emotion_style": "steady dignified compassionate Hindi voice",
+          "dialogue_hi": "जब सब टूट जाएँ... तब किसी एक को संभलकर खड़ा रहना पड़ता है। <short pause> यही गुरु का कर्तव्य है।",
+          "scene_prompt": "Crisp close-up of Kripacharya's calm unwavering eyes filled with timeless compassion and resolve, crisp bold ink outlines."
+        },
+        {
+          "id": "ep7_08_brother_bond",
+          "speaker": "narrator",
+          "characters": [
+            "kripacharya",
+            "ashwatthama"
+          ],
+          "camera_angle": "medium somber ridge two-shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "gentle poignant Hindi narration",
+          "dialogue_hi": "आज भी वे चुपचाप अपने भांजे अश्वत्थामा की तरह हर भटके हुए मन को संभालते रहते हैं।",
+          "scene_prompt": "Dusk-blue mountain ridge where wise elder Kripacharya in ivory-ochre places a calm reassuring hand softly on the shoulder of solemn cloaked Ashwatthama."
+        },
+        {
+          "id": "ep7_09_ashwatthama_nod",
+          "speaker": "ashwatthama",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "close-up softened gratitude shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "soft grateful hushed Hindi voice",
+          "dialogue_hi": "मामा... दुनिया में अगर कोई भरोसा बचा है, तो वो आपकी ही शांत नज़र है।",
+          "scene_prompt": "Close-up of Ashwatthama lifting his tired eyes slightly with quiet genuine warmth and subtle softened expression under pale amber dawn light."
+        },
+        {
+          "id": "ep7_10_teacher_legacy",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "high-angle sunlit river bend shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "inspiring uplifting Hindi narration",
+          "dialogue_hi": "योद्धा इतिहास बनाते हैं... मगर गुरु उसे सँवारते हैं।",
+          "scene_prompt": "High-angle peaceful view of a broad calm river curving gracefully through green-and-ochre foothills beneath clear bright sunrise sky."
+        },
+        {
+          "id": "ep7_11_scroll_and_bow",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "close-up bow beside manuscript insert",
+          "fx_hint": "divine_gold",
+          "emotion_style": "calm grounded Hindi narration",
+          "dialogue_hi": "इसीलिए ज्ञान देने वाला कभी नहीं मरता।",
+          "scene_prompt": "Clean close-up of a tied palm-leaf bundle resting gently beside a polished wooden bow on a calm stone bench."
+        },
+        {
+          "id": "ep7_12_cliffhanger",
+          "speaker": "narrator",
+          "characters": [
+            "vyasa"
+          ],
+          "camera_angle": "low-angle cave entrance cliffhanger",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "deep mysterious awe-filled Hindi cliffhanger",
+          "dialogue_hi": "पर इन सभी अमरों की कहानी जिसने लिखी... वो खुद अमर हैं! कल मिलिए — महर्षि वेदव्यास से!",
+          "scene_prompt": "Grand dramatic silhouette of sage Maharshi Ved Vyasa seated calmly at the glowing sunlit mouth of a high sandstone Himalayan cave holding a palm-leaf scroll."
+        }
+      ]
+    },
+    {
+      "episode": 8,
+      "title_hi": "महर्षि वेदव्यास: ज्ञान जो कभी नहीं मरता",
+      "title_en": "Ved Vyasa: The Immortal Storyteller",
+      "palette": "saffron_gold",
+      "transition": "dissolve",
+      "youtube_title": "महर्षि वेदव्यास आज भी जीवित हैं? महाभारत का रहस्य | EP 8/10 #Shorts #VedVyasa",
+      "youtube_description": "वेद, पुराण और महाभारत के रचयिता! क्यों आज भी हिमालय की गुफा में अमर माने जाते हैं महर्षि वेदव्यास?\n\nकल EP 9: कल्कि का इंतज़ार — जब सातों मिलेंगे!\n\n#Shorts #VedVyasa #KaliyugKe7Amar #SanatanDharma #2DAnimation #Wisdom",
+      "shots": [
+        {
+          "id": "ep8_01_hook",
+          "speaker": "narrator",
+          "characters": [
+            "vyasa"
+          ],
+          "camera_angle": "wide glowing Himalayan cave hook",
+          "fx_hint": "divine_gold",
+          "emotion_style": "commanding awe-inspiring Hindi hook",
+          "dialogue_hi": "इंसान मिट्टी में मिल जाता है... <short pause> मगर लिखा हुआ सच पाँच हज़ार साल बाद भी बोलता है!",
+          "scene_prompt": "Grand wide view of a carved high Himalayan sandstone cave bathed in bright saffron sunrise light where timeless sage Maharshi Ved Vyasa sits serenely writing."
+        },
+        {
+          "id": "ep8_02_manuscript_macro",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "extreme close-up palm-leaf scroll insert",
+          "fx_hint": "divine_gold",
+          "emotion_style": "reverent poetic Hindi narration",
+          "dialogue_hi": "चारों वेदों का विभाजन... अट्ठारह पुराण... और एक लाख श्लोकों का महाभारत।",
+          "scene_prompt": "Extreme close-up of antique golden-brown tied palm-leaf manuscript scrolls and a neat wooden reed stylus resting on smooth sunlit sandstone rock, zero readable text."
+        },
+        {
+          "id": "ep8_03_vyasa_speaks",
+          "speaker": "vyasa",
+          "characters": [
+            "vyasa"
+          ],
+          "camera_angle": "medium dignified sage portrait shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "deep serene crystal-clear timeless Hindi voice",
+          "dialogue_hi": "मैंने सिर्फ़ राजाओं के युद्ध नहीं लिखे... <short pause> मैंने हर इंसान के मन का सच लिखा है।",
+          "scene_prompt": "Dignified medium front-three-quarter shot of Maharshi Ved Vyasa with luminous wise calm eyes, long silver-streaked hair and sage beard, earthy saffron-ochre dhoti, holding palm-leaf scroll."
+        },
+        {
+          "id": "ep8_04_four_vedas",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "high-angle stone shelf scrolls shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "steady majestic Hindi narration",
+          "dialogue_hi": "जब ज्ञान बिखरने लगा... तब उन्होंने उसे सहेजकर आने वाली हर पीढ़ी तक पहुँचा दिया।",
+          "scene_prompt": "High-angle peaceful view of four neat tied golden palm-leaf bundles arranged symmetrically on a warm sunlit carved cave stone alcove."
+        },
+        {
+          "id": "ep8_05_gita_echo",
+          "speaker": "narrator",
+          "characters": [
+            "vyasa"
+          ],
+          "camera_angle": "medium close-up serene contemplation",
+          "fx_hint": "divine_gold",
+          "emotion_style": "deep goosebumps-inducing Hindi narration",
+          "dialogue_hi": "अगर वे न होते... तो आज दुनिया के पास भगवद्गीता का अमर प्रकाश न होता।",
+          "scene_prompt": "Medium close-up of Maharshi Ved Vyasa gazing serenely toward warm glowing sunrise horizon through wide arched cave mouth, deep quiet reverence."
+        },
+        {
+          "id": "ep8_06_badarikashram",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide serene snowy mountain valley",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "tranquil mystical Hindi narration",
+          "dialogue_hi": "कहा जाता है बद्रीनाथ से ऊपर हिमालय की शांत गुफाओं में आज भी उनकी तपस्या जारी है।",
+          "scene_prompt": "Sweeping flat-2D anime landscape of serene blue-white snow-crowned Himalayan peaks rising cleanly above quiet amber stone hermitages."
+        },
+        {
+          "id": "ep8_07_vyasa_truth",
+          "speaker": "vyasa",
+          "characters": [
+            "vyasa"
+          ],
+          "camera_angle": "close-up radiant sage eyes shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "gentle powerful eternal Hindi voice",
+          "dialogue_hi": "कलियुग की सबसे बड़ी ताक़त अज्ञान नहीं... <short pause> सत्य से मुँह मोड़ लेना है।",
+          "scene_prompt": "Crisp close-up of Maharshi Ved Vyasa's luminous calm wise eyes framed cleanly by sage beard and saffron shawl, flat golden-amber rim contrast."
+        },
+        {
+          "id": "ep8_08_two_keepers",
+          "speaker": "narrator",
+          "characters": [
+            "vyasa",
+            "hanuman"
+          ],
+          "camera_angle": "medium grand mountain meeting shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "joyful goosebumps reverence Hindi narration",
+          "dialogue_hi": "ज्ञान का प्रकाश और भक्ति की शक्ति — ये दोनों मिलकर ही हर युग को बचाते हैं।",
+          "scene_prompt": "Sunlit Himalayan cliff overlook where serene Maharshi Ved Vyasa holding palm-leaf scroll stands respectfully facing mighty humble Lord Hanuman holding golden gada."
+        },
+        {
+          "id": "ep8_09_hanuman_bows_wisdom",
+          "speaker": "hanuman",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "medium respectful humble greeting",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "warm deeply humble devoted Hindi voice",
+          "dialogue_hi": "हे महर्षि... जब तक आपके ग्रंथ और राम-नाम धरती पर हैं, अंधेरा कभी जीत नहीं सकता।",
+          "scene_prompt": "Medium front-three-quarter view of Lord Hanuman nodding respectfully with folded palms, radiant saffron silk dhoti gleaming warmly against crisp peaks."
+        },
+        {
+          "id": "ep8_10_eternal_lesson",
+          "speaker": "vyasa",
+          "characters": [
+            "vyasa"
+          ],
+          "camera_angle": "over-the-shoulder mountain vista shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "calm timeless inspiring Hindi voice",
+          "dialogue_hi": "अमर होने के लिए सदियाँ जीना ज़रूरी नहीं... बस ऐसा कुछ लिख या कर जाओ जो हमेशा सच रहे।",
+          "scene_prompt": "Over-the-shoulder shot from behind Maharshi Ved Vyasa gazing peacefully over endless layered dawn mountain silhouettes."
+        },
+        {
+          "id": "ep8_11_brass_lamp_scroll",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "close-up calm lamp beside scroll",
+          "fx_hint": "divine_gold",
+          "emotion_style": "soft grounding Hindi narration",
+          "dialogue_hi": "सातों अमरों के नाम अब पूरे हुए... <short pause> पर असली कहानी अभी बाक़ी है!",
+          "scene_prompt": "Clean close-up of a single bright brass diya burning calmly right beside a tied palm-leaf manuscript on warm sandstone."
+        },
+        {
+          "id": "ep8_12_cliffhanger",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide dramatic seven-pillars cliffhanger",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "thrilling goosebumps suspense Hindi cliffhanger",
+          "dialogue_hi": "आख़िर ये सातों अमर धरती पर एक साथ किस दिन आएँगे? <short pause> कल देखिए महा-रहस्य — कल्कि का इंतज़ार!",
+          "scene_prompt": "Grand wide dramatic silhouette of seven tall carved stone pillars standing on a soaring mountain peak against a blazing saffron-and-indigo dawn sky, epic suspense."
+        }
+      ]
+    },
+    {
+      "episode": 9,
+      "title_hi": "कल्कि का इंतज़ार: जब सातों मिलेंगे!",
+      "title_en": "The Prophecy: When All 7 Unite",
+      "palette": "crimson_dawn",
+      "transition": "cut",
+      "youtube_title": "जब कलियुग में सातों अमर एक साथ आएँगे! | EP 9/10 #Shorts #KalkiAvatar",
+      "youtube_description": "क्यों रखा गया है इन 7 चिरंजीवियों को आज तक जीवित? जानिए कलियुग के अंत की सबसे बड़ी भविष्यवाणी!\n\nकल EP 10 (Grand Finale): अमर होने का असली सच!\n\n#Shorts #Kalki #KaliyugKe7Amar #Chiranjeevi #2DAnimation #SanatanDharma",
+      "shots": [
+        {
+          "id": "ep9_01_hook",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "high-angle thunderous dawn ridge hook",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "explosive shocking goosebumps Hindi hook",
+          "dialogue_hi": "कभी सोचा है... भगवान ने सात महान योद्धाओं को एक ही युग के लिए क्यों रोका हुआ है?",
+          "scene_prompt": "Dramatic high-angle panoramic flat-2D anime view of a soaring stone Himalayan ridge split boldly between deep indigo twilight and blazing crimson-gold sunrise."
+        },
+        {
+          "id": "ep9_02_seven_paths",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide panoramic crossroads ridge shot",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "deep rhythmic suspenseful Hindi narration",
+          "dialogue_hi": "कोई गुफा में, कोई पहाड़ों पर, कोई सागर पार... मगर सबकी निगाह एक ही सुबह पर टिकी है।",
+          "scene_prompt": "Wide crisp painted vista showing stone footpaths converging from distant mountains toward a single luminous sunrise plateau."
+        },
+        {
+          "id": "ep9_03_hanuman_rises",
+          "speaker": "hanuman",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "low-angle fierce devoted rise shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "thunderous resolute goosebumps Hindi voice",
+          "dialogue_hi": "जब अधर्म अपनी हद पार करेगा... <short pause> सबसे पहले भक्ति की दहाड़ गूँजेगी!",
+          "scene_prompt": "Mighty low-angle view of Lord Hanuman gripping his golden gada firmly beside glowing saffron sunrise clouds, calm fearless blazing gaze."
+        },
+        {
+          "id": "ep9_04_parashurama_stands",
+          "speaker": "parashurama",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "low-angle warrior-sage rise shot",
+          "fx_hint": "crimson_power",
+          "emotion_style": "intense commanding unwavering Hindi voice",
+          "dialogue_hi": "तब महेंद्रगिरी से उतरेगा छठा अवतार... अंतिम अवतार का मार्ग तैयार करने!",
+          "scene_prompt": "Dramatic low-angle shot of Parashurama standing tall on cliff edge lifting his parashu axe gracefully across his shoulder against vivid vermilion dawn."
+        },
+        {
+          "id": "ep9_05_ashwatthama_awakens",
+          "speaker": "ashwatthama",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "medium close-up awakening eyes",
+          "fx_hint": "twilight_mystery",
+          "emotion_style": "deep solemn redeemed Hindi voice",
+          "dialogue_hi": "पाँच हज़ार साल की ख़ामोशी के बाद... <short pause> शायद उस दिन मेरे हिस्से भी प्रायश्चित आएगा।",
+          "scene_prompt": "Crisp medium close-up of Ashwatthama stepping calmly forward out of twilight blue arch shadows into faint amber dawn rays, determined quiet eyes."
+        },
+        {
+          "id": "ep9_06_bali_vibhishana_stand",
+          "speaker": "narrator",
+          "characters": [
+            "bali",
+            "vibhishana"
+          ],
+          "camera_angle": "medium noble twin monarchs shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "noble rising heroic Hindi narration",
+          "dialogue_hi": "दान के राजा बली और धर्म के रक्षक विभीषण... सत्य के स्तंभ बनकर खड़े होंगे।",
+          "scene_prompt": "Balanced heroic two-shot on wide sandstone terrace: Raja Bali in royal indigo-gold beside resolute Vibhishana in white-gold-crimson against blazing golden horizon."
+        },
+        {
+          "id": "ep9_07_kripacharya_vyasa_watch",
+          "speaker": "narrator",
+          "characters": [
+            "kripacharya",
+            "vyasa"
+          ],
+          "camera_angle": "medium dignified sages horizon shot",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "reverent timeless Hindi narration",
+          "dialogue_hi": "गुरु कृपाचार्य और महर्षि वेदव्यास... ज्ञान और अनुशासन का शंख फिर फूँकेंगे।",
+          "scene_prompt": "Elder guru Kripacharya holding his wooden bow tall beside calm Maharshi Ved Vyasa clutching his palm-leaf scroll atop sunlit ridge."
+        },
+        {
+          "id": "ep9_08_confluence_dutch",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "dutch-angle dramatic sunrise shaft",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "high-tension breathless Hindi narration",
+          "dialogue_hi": "इतिहास में पहली बार... सात अलग-अलग कहानियाँ एक ही धर्म-युद्ध में मिलेंगी।",
+          "scene_prompt": "Dramatic tilted Dutch-angle wide view of radiant crisp saffron-gold sunbeams breaking sharply over jagged dark mountain peaks."
+        },
+        {
+          "id": "ep9_09_kalki_hint",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide white-horse silhouette horizon",
+          "fx_hint": "divine_gold",
+          "emotion_style": "reverent awe-struck goosebumps Hindi narration",
+          "dialogue_hi": "दूर क्षितिज पर... एक श्वेत अश्व की आहट, और अंधेरा छँटने की पहली किरण।",
+          "scene_prompt": "Respectful minimalist wide distant silhouette of a noble white stallion rider outlined softly against radiant pure golden sunrise horizon, zero clutter."
+        },
+        {
+          "id": "ep9_10_extreme_lamp",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "extreme close-up glowing flame insert",
+          "fx_hint": "divine_gold",
+          "emotion_style": "quiet intense anticipation Hindi narration",
+          "dialogue_hi": "<short pause> वो दिन कब आएगा? कोई नहीं जानता... मगर उम्मीद आज भी ज़िंदा है।",
+          "scene_prompt": "Extreme close-up of a single bright calm golden flame rising cleanly from an antique temple brass lamp against deep indigo backdrop."
+        },
+        {
+          "id": "ep9_11_hanuman_promise",
+          "speaker": "hanuman",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "close-up serene invincible promise",
+          "fx_hint": "divine_gold",
+          "emotion_style": "warm heroic reassuring Hindi voice",
+          "dialogue_hi": "क्योंकि जब तक धर्म को बचाने वाले खड़े हैं... कलियुग कभी जीत नहीं सकता!",
+          "scene_prompt": "Strong close-up of Lord Hanuman facing forward with calm fearless warm smile and glowing golden dawn light across the sky behind him."
+        },
+        {
+          "id": "ep9_12_finale_tease",
+          "speaker": "narrator",
+          "characters": [
+            "vyasa"
+          ],
+          "camera_angle": "slow pullback cliffhanger shot",
+          "fx_hint": "cliffhanger",
+          "emotion_style": "deep emotional reverent Hindi cliffhanger",
+          "dialogue_hi": "कल आख़िरी एपिसोड में देखिए... अमर होने का वो असली सच, जो आपकी ज़िंदगी बदल देगा! जय श्री राम!",
+          "scene_prompt": "Quiet wide pullback silhouette of Maharshi Ved Vyasa standing serenely at the sunlit mouth of the stone mountain cave facing vast golden dawn."
+        }
+      ]
+    },
+    {
+      "episode": 10,
+      "title_hi": "अमर होने का असली सच (Finale)",
+      "title_en": "The True Secret of Immortality",
+      "palette": "sacred_sunrise",
+      "transition": "dissolve",
+      "youtube_title": "अमर होने का असली सच | कलियुग के 7 अमर EP 10/10 (Finale) #Shorts",
+      "youtube_description": "10 एपिसोड की इस यात्रा का सबसे बड़ा संदेश! ये 7 चिरंजीवी सिर्फ़ कहानी नहीं, जीवन जीने का रास्ता हैं।\n\nअगर दिल को छू जाए तो कमेंट में ज़रूर लिखो:\n🙏 जय श्री राम | हर हर महादेव 🔱\n\n#Shorts #KaliyugKe7Amar #Chiranjeevi #Hanumanji #GrandFinale #SanatanDharma #2DAnimation",
+      "shots": [
+        {
+          "id": "ep10_01_hook",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide radiant golden sunrise hook",
+          "fx_hint": "divine_gold",
+          "emotion_style": "warm gripping awe-filled Hindi finale hook",
+          "dialogue_hi": "दस एपिसोड से आप पूछ रहे हैं... <short pause> आख़िर अमर होने का असली मतलब क्या है?",
+          "scene_prompt": "Sweeping luminous flat-2D anime panoramic sunrise breaking over vast clean Himalayan mountain peaks painted in rich saffron, amber, and clear azure."
+        },
+        {
+          "id": "ep10_02_ashwatthama_lesson",
+          "speaker": "ashwatthama",
+          "characters": [
+            "ashwatthama"
+          ],
+          "camera_angle": "medium calm dawn reflection",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "soft humbled healing Hindi voice",
+          "dialogue_hi": "मैंने सिखाया... कि क्रोध को थाम लो, वरना ज़िंदगी भी सज़ा बन जाती है।",
+          "scene_prompt": "Medium shot of Ashwatthama standing peacefully facing warm sunrise rays, softened calm eyes, weathered cloak bathed gently in morning gold."
+        },
+        {
+          "id": "ep10_03_hanuman_lesson",
+          "speaker": "hanuman",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "medium glowing devoted portrait",
+          "fx_hint": "divine_gold",
+          "emotion_style": "strong loving humble Hindi voice",
+          "dialogue_hi": "मैंने सिखाया... कि सच्ची शक्ति अहंकार में नहीं, निस्वार्थ सेवा और भक्ति में है।",
+          "scene_prompt": "Radiant dignified medium shot of Lord Hanuman standing tall with calm gentle smile and folded palms, golden gada gleaming respectfully beside him."
+        },
+        {
+          "id": "ep10_04_parashurama_lesson",
+          "speaker": "parashurama",
+          "characters": [
+            "parashurama"
+          ],
+          "camera_angle": "medium serene cliffside portrait",
+          "fx_hint": "crimson_power",
+          "emotion_style": "steady commanding sage-warrior Hindi voice",
+          "dialogue_hi": "मैंने सिखाया... कि अन्याय के विरुद्ध उठो, मगर सही समय पर शांत रहना भी सीखो।",
+          "scene_prompt": "Medium sunlit shot of Parashurama on serene Mahendragiri cliff plateau holding his parashu axe calmly down at his side."
+        },
+        {
+          "id": "ep10_05_bali_lesson",
+          "speaker": "bali",
+          "characters": [
+            "bali"
+          ],
+          "camera_angle": "medium noble golden courtyard",
+          "fx_hint": "divine_gold",
+          "emotion_style": "warm generous royal Hindi voice",
+          "dialogue_hi": "मैंने सिखाया... कि दुनिया उसी को याद रखती है, जो देना जानता है।",
+          "scene_prompt": "Dignified warm medium shot of Raja Bali smiling kindly beneath sunlit golden palace arches, royal indigo-gold robes sharply inked."
+        },
+        {
+          "id": "ep10_06_vibhishana_lesson",
+          "speaker": "vibhishana",
+          "characters": [
+            "vibhishana"
+          ],
+          "camera_angle": "medium resolute sunrise coast",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "honest steady poignant Hindi voice",
+          "dialogue_hi": "मैंने सिखाया... कि अकेले चलना पड़े तो भी सत्य का दामन कभी मत छोड़ना।",
+          "scene_prompt": "Crisp medium shot of Vibhishana standing straight beside tranquil bright golden morning ocean waves, crimson drape flowing calmly."
+        },
+        {
+          "id": "ep10_07_kripacharya_lesson",
+          "speaker": "kripacharya",
+          "characters": [
+            "kripacharya"
+          ],
+          "camera_angle": "medium peaceful ashram portrait",
+          "fx_hint": "serene_dawn",
+          "emotion_style": "wise calm elder Hindi voice",
+          "dialogue_hi": "मैंने सिखाया... कि हर परिस्थिति में धैर्य रखकर अगली पीढ़ी का सहारा बनो।",
+          "scene_prompt": "Gentle sunlit medium shot of wise elder guru Kripacharya holding his wooden bow softly beside peaceful stone ashram pillars."
+        },
+        {
+          "id": "ep10_08_vyasa_lesson",
+          "speaker": "vyasa",
+          "characters": [
+            "vyasa"
+          ],
+          "camera_angle": "medium radiant cave sunrise",
+          "fx_hint": "divine_gold",
+          "emotion_style": "deep eternal luminous Hindi voice",
+          "dialogue_hi": "और मैंने सिखाया... कि ज्ञान और सत्य से बड़ा कोई धन इस धरती पर नहीं।",
+          "scene_prompt": "Serene radiant medium shot of Maharshi Ved Vyasa holding his tied palm-leaf scroll calmly against bright golden Himalayan dawn."
+        },
+        {
+          "id": "ep10_09_seven_pillars_gold",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "wide grand golden sanctuary shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "soaring emotional goosebumps Hindi narration",
+          "dialogue_hi": "सातों अमर शायद कहीं दूर हिमालय में नहीं... <short pause> ये सातों गुण हमारे ही भीतर रहते हैं!",
+          "scene_prompt": "Grand symmetrical wide painting of seven ancient carved stone pillars bathed brightly in golden morning sunlight overlooking endless peaceful valleys."
+        },
+        {
+          "id": "ep10_10_temple_diya_final",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "close-up steady bright diya flame",
+          "fx_hint": "divine_gold",
+          "emotion_style": "deep heart-touching Hindi narration",
+          "dialogue_hi": "शरीर एक दिन चला जाएगा... पर तुम्हारा धर्म, तुम्हारी करुणा और तुम्हारा कर्म हमेशा अमर रहेगा।",
+          "scene_prompt": "Close-up of a pristine antique brass diya burning steadily and brightly on clean sunlit temple marble facing clear blue-gold dawn."
+        },
+        {
+          "id": "ep10_11_hanuman_blessing",
+          "speaker": "hanuman",
+          "characters": [
+            "hanuman"
+          ],
+          "camera_angle": "low-angle serene blessing shot",
+          "fx_hint": "divine_gold",
+          "emotion_style": "warm majestic emotional farewell Hindi voice",
+          "dialogue_hi": "आप जहाँ भी हों... सत्य, साहस और भक्ति हमेशा आपके साथ रहे।",
+          "scene_prompt": "Iconic reverent low-angle portrait of Lord Hanuman raising one palm calmly in warm blessing beneath radiant saffron-gold sunrise peaks."
+        },
+        {
+          "id": "ep10_12_grand_closing",
+          "speaker": "narrator",
+          "characters": [],
+          "camera_angle": "slow pullback eternal sunrise horizon",
+          "fx_hint": "divine_gold",
+          "emotion_style": "deep unforgettable goosebumps closing chant",
+          "dialogue_hi": "अगर ये कहानी दिल को छू गई... तो कमेंट में लिखें — <short pause> जय श्री राम... हर हर महादेव!",
+          "scene_prompt": "Breathtaking sweeping pullback view of a serene ancient saffron-flagged mountaintop temple overlooking infinite glowing golden sunrise clouds, total peaceful grandeur."
+        }
+      ]
+    }
+  ]
+}
