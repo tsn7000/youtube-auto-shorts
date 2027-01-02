@@ -2,8 +2,8 @@ name: Pehli Nazar - College Love Story (Hindi 2D Anime)
 
 on:
   schedule:
-    # Daily at 13:30 UTC (7:00 PM IST)
-    - cron: '30 13 * * *'
+    # Daily at 02:30 UTC (8:00 AM IST)
+    - cron: '30 2 * * *'
   workflow_dispatch:
     inputs:
       generate_refs:

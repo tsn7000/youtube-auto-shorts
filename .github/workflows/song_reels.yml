@@ -2,8 +2,8 @@ name: Painterly Song Reels (15s Daily)
 
 on:
   schedule:
-    # Daily at 14:30 UTC (8:00 PM IST)
-    - cron: '30 14 * * *'
+    # Daily at 03:30 UTC (9:00 AM IST)
+    - cron: '30 3 * * *'
   workflow_dispatch:
     inputs:
       theme_id:

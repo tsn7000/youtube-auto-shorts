@@ -2,8 +2,8 @@ name: Aakhiri Bench Se Khamoshi Tak (Hindi 2D Anime)
 
 on:
   schedule:
-    # Daily at 15:00 UTC (8:30 PM IST)
-    - cron: '0 15 * * *'
+    # Daily at 03:00 UTC (8:30 AM IST)
+    - cron: '0 3 * * *'
   workflow_dispatch:
     inputs:
       generate_refs:

@@ -590,12 +590,16 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
 
     last_err: Exception | None = None
     for model_name in TTS_MODELS:
-        attempts = [40.0, 55.0] if "3.8" in model_name else ([45.0] if "3.1" in model_name else [45.0, 45.0])
+        attempts = [28.0, 28.0] if "3.8" in model_name else ([45.0] if "3.1" in model_name else [45.0, 45.0])
         for a_idx, t_sec in enumerate(attempts):
             try:
+                clean_t = _strip_cue_tags(text).replace("…", ", ").strip()
+                clean_s = re.sub(r"\bwhisper\b", "soft quiet speaking voice", style, flags=re.IGNORECASE)
+                use_text = clean_t if a_idx > 0 else text
+                use_style = clean_s if a_idx > 0 else style
                 if "3.8" in model_name:
                     resp = _call_with_timeout(
-                        lambda m=model_name: client.interactions.create(
+                        lambda m=model_name, ut=use_text, us=use_style: client.interactions.create(
                             model=m,
                             input=[
                                 {
@@ -603,13 +607,8 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
                                     "content": [
                                         {
                                             "type": "text",
-                                            "text": text,
-                                            "annotations": [
-                                                {
-                                                    "type": "speech_metadata",
-                                                    "style": style,
-                                                }
-                                            ],
+                                            "text": ut,
+                                            "annotations": [{"type": "speech_metadata", "style": us}],
                                         }
                                     ],
                                 }
@@ -623,12 +622,11 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
                     if raw:
                         out_wav.parent.mkdir(parents=True, exist_ok=True)
                         out_wav.write_bytes(_ensure_wav_24k_mono(raw))
-                        print(f"[tts] {shot['id']} ({model_name}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
+                        tag = "clean" if a_idx > 0 else "full"
+                        print(f"[tts] {shot['id']} ({model_name}, {tag}, speaker={speaker}, voice={voice}) -> {_probe_duration(out_wav):.2f}s", flush=True)
                         return out_wav
                 else:
-                    # On second attempt of 2.5-preview, strip inline <tag> cues in case they caused empty audio
-                    use_text = _strip_cue_tags(text) if (a_idx > 0 and "2.5" in model_name) else text
-                    prompt = f"Speak ONLY the following natural conversational Hindi line with this emotion ({style}):\n\n{use_text}"
+                    prompt = f"Speak ONLY the following natural conversational Hindi line with this emotion ({use_style}):\n\n{use_text}"
                     resp = _call_with_timeout(
                         lambda m=model_name, pr=prompt: client.models.generate_content(
                             model=m,
@@ -655,7 +653,7 @@ def synthesize_hindi_wav(shot: dict[str, Any], chars_cfg: dict[str, Any], out_wa
                 print(f"[tts] {model_name} try#{a_idx+1} skipped for {shot['id']}: {str(exc)[:180]}", flush=True)
                 if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
                     break
-                time.sleep(3.0)
+                time.sleep(2.0)
 
     raise RuntimeError(f"All Gemini TTS models failed for {shot['id']}. Last error: {last_err}")
 
@@ -1261,15 +1259,71 @@ _SPEAKER_COLORS: dict[str, tuple[int, int, int]] = {
 }
 
 
-def _render_subtitle_overlay(text: str, speaker_hi: str, out_png: Path, speaker_id: str = "narrator") -> Path:
+def _find_latin_bold_font() -> str:
+    for p in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+    ):
+        if Path(p).exists():
+            return p
+    return ""
+
+
+def _draw_top_ep_badge(
+    draw: ImageDraw.ImageDraw,
+    ep_num_label: str,
+    series_hi: str,
+    hi_font_path: str,
+    accent: tuple[int, int, int],
+) -> None:
+    if not ep_num_label:
+        return
+    lat_path = _find_latin_bold_font() or hi_font_path
+    ep_font = ImageFont.truetype(lat_path, 38) if lat_path else ImageFont.load_default()
+    eb = draw.textbbox((0, 0), ep_num_label, font=ep_font)
+    ew, eh = eb[2] - eb[0], eb[3] - eb[1]
+    px0, py0 = 46, 78
+    pw, ph = ew + 82, max(62, eh + 28)
+    draw.rounded_rectangle((px0, py0, px0 + pw, py0 + ph), radius=ph // 2, fill=(10, 14, 24, 212), outline=(*accent, 235), width=3)
+    draw.ellipse((px0 + 20, py0 + ph // 2 - 9, px0 + 38, py0 + ph // 2 + 9), fill=(*accent, 255))
+    tx = px0 + 50
+    ty = py0 + (ph - eh) // 2 - eb[1]
+    draw.text((tx + 2, ty + 2), ep_num_label, font=ep_font, fill=(0, 0, 0, 220))
+    draw.text((tx, ty), ep_num_label, font=ep_font, fill=(255, 255, 255, 255))
+
+    if series_hi and hi_font_path:
+        s_font = ImageFont.truetype(hi_font_path, 32)
+        sb = draw.textbbox((0, 0), series_hi, font=s_font)
+        sw, sh = sb[2] - sb[0], sb[3] - sb[1]
+        spw, sph = sw + 52, max(62, sh + 26)
+        sx0 = OUT_W - 46 - spw
+        draw.rounded_rectangle((sx0, py0, sx0 + spw, py0 + sph), radius=sph // 2, fill=(10, 14, 24, 190), outline=(*accent, 185), width=2)
+        stx = sx0 + (spw - sw) // 2 - sb[0]
+        sty = py0 + (sph - sh) // 2 - sb[1]
+        draw.text((stx + 1, sty + 1), series_hi, font=s_font, fill=(0, 0, 0, 210))
+        draw.text((stx, sty), series_hi, font=s_font, fill=(255, 255, 255, 245))
+
+
+def _render_subtitle_overlay(
+    text: str,
+    speaker_hi: str,
+    out_png: Path,
+    speaker_id: str = "narrator",
+    ep_label: str = "",
+    ep_accent: tuple[int, int, int] = (253, 230, 138),
+) -> Path:
     img = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    font_path = _find_hindi_font()
+    if ep_label:
+        _draw_top_ep_badge(draw, ep_label, "आख़िरी बेंच से ख़ामोशी तक", font_path, ep_accent)
+
     clean_text = _strip_cue_tags(text)
     if not clean_text or not clean_text.strip(".… "):
         img.save(out_png, "PNG")
         return out_png
 
-    draw = ImageDraw.Draw(img)
-    font_path = _find_hindi_font()
     if font_path:
         font = ImageFont.truetype(font_path, 48)
         name_font = ImageFont.truetype(font_path, 34)
@@ -1394,7 +1448,21 @@ def assemble_episode(
         speaker = str(shot.get("speaker") or "narrator")
         sp_hi = "" if speaker == "narrator" else str(chars_cfg["characters"].get(speaker, {}).get("name_hi", ""))
         sub_png = work / f"sub_{idx}.png"
-        _render_subtitle_overlay(str(shot.get("dialogue_hi") or ""), sp_hi, sub_png, speaker_id=speaker)
+        ep_accent = {
+            "warm_golden": (253, 224, 71),
+            "stormy_teal": (103, 232, 249),
+            "dark_slate": (148, 163, 184),
+            "silence_shadow": (248, 113, 113),
+        }.get(str(ep.get("palette") or "warm_golden"), (253, 224, 71))
+        ep_label = "" if shot.get("fx_hint") == "silence_black" else f"EP {ep_num}/10"
+        _render_subtitle_overlay(
+            str(shot.get("dialogue_hi") or ""),
+            sp_hi,
+            sub_png,
+            speaker_id=speaker,
+            ep_label=ep_label,
+            ep_accent=ep_accent,
+        )
 
         raw_d = max(0.5, _probe_duration(clip))
         stretch = seg_dur / raw_d
