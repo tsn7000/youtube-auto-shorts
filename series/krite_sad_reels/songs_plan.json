@@ -130,120 +130,17 @@
     },
     {
       "index": 1,
-      "slug": "saiyaara",
-      "song_name": "Saiyaara (Title Track)",
-      "artist": "Faheem Abdullah, Tanishk Bagchi",
-      "ig_search": "Saiyaara Faheem Abdullah",
-      "ig_start_hint": "Play song right where 'Saiyaara tu toh badla nahin hai, mausam zara sa rootha hua hai' starts (drop B4 tears on the high note at 0:14!)",
-      "theme_title": "Badla Nahin Hai Pyaar (Massive Viral Anthem)",
-      "ig_caption": "मैं तो बदला नहीं… बस वक़्त थोड़ा रूठ गया था। 💔🌙\n@krite_lab\n\n#Saiyaara #FaheemAbdullah #ViralReels #SadShayari #HindiShayari #Heartbreak #2DAnime #krite_lab #ReelsIndia #ExplorePage #EkTarfaPyaar #OneSidedLove",
+      "slug": "channa_mereya",
+      "song_name": "Channa Mereya",
+      "artist": "Arijit Singh, Pritam",
+      "ig_search": "Channa Mereya Arijit Singh",
+      "ig_start_hint": "Slide Instagram audio right onto 'Accha chalta hoon, duaon mein yaad rakhna' (land B4 tears on 'Mere zikr ka zubaan pe swaad rakhna'!)",
+      "theme_title": "Ek Tarfa Pyaar: Chupchaap Vida Lena",
+      "ig_caption": "अच्छा चलता हूँ, दुआओं में याद रखना… 💔\nतुम्हें खुश देखने के लिए चुपचाप मुस्कराकर लौट आए। @krite_lab\n\n#ChannaMereya #ArijitSingh #EkTarfaPyaar #OneSidedLove #SadShayari #HindiShayari #HeartbreakReels #2DAnime #krite_lab #ReelsIndia",
       "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
       "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
       "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
       "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
-      "beats": [
-        {
-          "id": "v2_b1",
-          "title": "Golden promise facing each other",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "slow_push",
-          "lip_sync": false,
-          "shayari_l1": "लोग बदल जाते हैं वक़्त के साथ,",
-          "shayari_l2": "मेरा दिल आज भी वहीं रुका है।",
-          "voice_line": "लोग बदल जाते हैं वक़्त के साथ... <short pause> मेरा दिल आज भी वहीं रुका है।",
-          "voice_style": "warm aching nostalgic young Indian man speaking Hindi shayari",
-          "prompt": "Dry golden-hour hilltop overlook anime medium shot (NO rain, NO floating dots). Boy and girl stand facing EACH OTHER closely with deep tender eye contact and gentle fond smiles. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY their eyes blinking gently in fond warmth. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v2_b2",
-          "title": "Head on shoulder sunset glow",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "gentle_drift",
-          "lip_sync": false,
-          "shayari_l1": "चाहे पूरी दुनिया कुछ भी कहे,",
-          "shayari_l2": "तेरे बिना कुछ अधूरा सा लगता है।",
-          "voice_line": "चाहे पूरी दुनिया कुछ भी कहे... <short pause> तेरे बिना कुछ अधूरा सा लगता है।",
-          "voice_style": "tender heartfelt young Indian man speaking Hindi shayari",
-          "prompt": "Close-medium dry sunset balcony anime frame. Girl rests her head peacefully against boy's shoulder, hands intertwined tenderly in warm amber evening glow. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the boy's eyes softly closing in peaceful longing. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v2_b3",
-          "title": "Alone at same railing twilight",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "sad_pullback",
-          "lip_sync": true,
-          "shayari_l1": "मौसम बस थोड़ा रूठा हुआ था,",
-          "shayari_l2": "मैं तो आज भी तुम्हारा ही हूँ।",
-          "voice_line": "मौसम बस थोड़ा रूठा हुआ था... <sigh> मैं तो आज भी तुम्हारा ही हूँ।",
-          "voice_style": "broken quiet young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight hilltop balcony anime medium shot. Lone boy leans slumped heavily over empty railing gazing sadly into empty blue dusk valley where she once stood. STRICT COUNT: Solo 1 boy ONLY. An acoustic guitar leans silently untouched against the dark wall beside him. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing tightly in silent grief. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v2_b4",
-          "title": "Real tears clutching sweater sleeve",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "tear_ecu",
-          "lip_sync": true,
-          "shayari_l1": "कितना चाहा तुम्हें रोक लूँ,",
-          "shayari_l2": "पर आवाज़ गले में ही टूट गई।",
-          "voice_line": "कितना चाहा तुम्हें रोक लूँ... <short pause> पर आवाज़ गले में ही टूट गई।",
-          "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by dim side glow. Boy's reddened eyes brim with REAL SHIMMERING TEARS, one clear tear rolling visibly down his cheek, grieving brows. STRICT COUNT: Solo 1 boy ONLY. Faint distant warm stage-spotlight bokeh glow far behind dark shadows. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth parted trembling in deep sorrow. Keep eyeglasses, eyes, tear, and night wall 100% strictly identical."
-        },
-        {
-          "id": "v2_b5",
-          "title": "Gazing up at stars bittersweet",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "emotional_tiltup",
-          "lip_sync": true,
-          "shayari_l1": "सैयारा बनकर दूर सही,",
-          "shayari_l2": "पर रोशनी आज भी मेरी तुम्हीं हो।",
-          "voice_line": "सैयारा बनकर दूर सही... <short pause> पर रोशनी आज भी मेरी तुम्हीं हो।",
-          "voice_style": "deeply moved bittersweet young Indian man speaking Hindi shayari",
-          "prompt": "Dry starry-night side-three-quarter anime shot under clear crescent moon. Lone boy tilts his face upward with glistening wet eyes and fragile tear-smile. STRICT COUNT: Solo 1 boy ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes gently closing in calm exhale. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v2_b6",
-          "title": "Quiet horizon silhouette fade",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "fade_out_pull",
-          "lip_sync": false,
-          "shayari_l1": "दिल आज भी इंतज़ार में है…",
-          "shayari_l2": "चाहे सदी बीत जाए।",
-          "voice_line": "दिल आज भी इंतज़ार में है... <short pause> चाहे सदी बीत जाए।",
-          "voice_style": "soft breathless fading final Hindi line",
-          "prompt": "Wide rear-view dry night anime silhouette of lone boy standing quietly along empty hilltop railing beneath clear midnight-blue starry sky. STRICT COUNT: Solo 1 boy silhouette ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        }
-      ],
       "beat_durs": [
         4.5,
         4.5,
@@ -252,124 +149,124 @@
         5.5,
         4.5
       ],
-      "bed_mood": "slow_piano"
+      "bed_mood": "slow_piano",
+      "beats": [
+        {
+          "id": "cm_b1",
+          "title": "Watching her shine from afar",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "slow_push",
+          "lip_sync": false,
+          "shayari_l1": "तुम्हें हँसता देखकर ही दिल भर आया,",
+          "shayari_l2": "हमने अपनी उदासी भी हँसी में छुपा ली।",
+          "voice_line": "तुम्हें हँसता देखकर ही दिल भर आया... <short pause> हमने अपनी उदासी भी हँसी में छुपा ली।",
+          "voice_style": "soft aching tender young Indian man speaking heartbroken Hindi shayari",
+          "prompt": "Warm golden festive courtyard evening anime medium shot with soft distant lantern glow. Girl laughs happily looking away toward warm lights while boy stands a short distance back watching her tenderly with a fragile polite smile masking deep one-sided heartbreak. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses into a slow bittersweet blink as his smile softens slightly. Keep eyeglasses, clothes, girl, and background 100% strictly identical."
+        },
+        {
+          "id": "cm_b2",
+          "title": "Stepping back silently",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "gentle_drift",
+          "lip_sync": false,
+          "shayari_l1": "तेरे हिस्से की ख़ुशियाँ तेरे पास रहें,",
+          "shayari_l2": "हम बस किनारे खड़े होकर दुआ करते रहे।",
+          "voice_line": "तेरे हिस्से की ख़ुशियाँ तेरे पास रहें... <short pause> हम बस किनारे खड़े होकर दुआ करते रहे।",
+          "voice_style": "restrained sorrowful gentle young Indian man speaking Hindi shayari",
+          "prompt": "Golden dusk hallway doorway anime medium-wide shot. Girl faces forward smiling warmly into soft amber light while boy gently takes one slow step backward toward the cooler shadow edge holding his small wrapped gift box quietly against his side. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses lowering briefly in quiet sacrifice. Keep eyeglasses, gift box, clothes, girl, and background 100% strictly identical."
+        },
+        {
+          "id": "cm_b3",
+          "title": "Walking out of the light",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_push",
+          "lip_sync": true,
+          "shayari_l1": "अच्छा चलता हूँ, दुआओं में याद रखना,",
+          "shayari_l2": "कुछ बातें अधूरी रह जाएँ वही ठीक है।",
+          "voice_line": "अच्छा चलता हूँ... <sigh> दुआओं में याद रखना... <short pause> कुछ बातें अधूरी रह जाएँ वही ठीक है।",
+          "voice_style": "choked trembling sad young Indian man whispering emotional Hindi shayari",
+          "prompt": "Dry dim doorway anime medium shot contrasting warm glowing interior behind him against cool deep blue night ahead. Lone boy steps silently outside with head bowed slightly, black zip jacket collar raised, forced quiet heartbreak across his face. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses closing slowly in heavy pain. Keep eyeglasses, clothes, doorway light, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth softly parted whispering goodbye. Keep eyeglasses, eyes, and background 100% strictly identical."
+        },
+        {
+          "id": "cm_b4",
+          "title": "Broken smile & rolling tear",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "tear_ecu",
+          "lip_sync": true,
+          "shayari_l1": "मेरा ज़िक्र ज़ुबाँ पर आए तो बस मुस्करा देना,",
+          "shayari_l2": "हम रोकर भी तेरे नाम की इज़्ज़त बचा आए।",
+          "voice_line": "मेरा ज़िक्र ज़ुबाँ पर आए तो बस मुस्करा देना... <sigh> हम रोकर भी तेरे नाम की इज़्ज़त बचा आए।",
+          "voice_style": "broken tear-filled young Indian man speaking raw emotional Hindi shayari",
+          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly by cool blue side light and faint distant amber edge glow. Boy's reddened eyes behind his thin metallic eyeglasses fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek while his lips hold a tiny broken smile. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his tear-soaked eyes behind his eyeglasses blinking softly as the teardrop rolls lower on his cheek. Keep eyeglasses, stubble, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth trembling gently as he whispers. Keep eyeglasses, eyes, tear, and background 100% strictly identical."
+        },
+        {
+          "id": "cm_b5",
+          "title": "One final look back at her window",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": true,
+          "shayari_l1": "चन्ना मेरेया… तू मेरा ना हो सका तो क्या,",
+          "shayari_l2": "तेरे लिए मेरा प्यार आज भी सच्चा है।",
+          "voice_line": "चन्ना मेरेया... तू मेरा ना हो सका तो क्या... <short pause> तेरे लिए मेरा प्यार आज भी सच्चा है।",
+          "voice_style": "soft dignified heartbroken young Indian man speaking Hindi shayari",
+          "prompt": "Dry quiet evening courtyard anime side-three-quarter shot. Lone boy turns back one last time toward a glowing warm golden upper window far across the courtyard, damp glistening eyes behind his eyeglasses reflecting the distant light. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses blinking slowly in lingering farewell. Keep eyeglasses, clothes, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth gently parted speaking silently. Keep eyeglasses, eyes, and background 100% strictly identical."
+        },
+        {
+          "id": "cm_b6",
+          "title": "Walking into the silent night",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": false,
+          "shayari_l1": "तेरे बिना चलना सीख लेंगे शायद…",
+          "shayari_l2": "बस तुझे भूलना कभी नहीं आएगा।",
+          "voice_line": "तेरे बिना चलना सीख लेंगे शायद... <short pause> बस तुझे भूलना कभी नहीं आएगा।",
+          "voice_style": "calm hollow deeply devoted young Indian man speaking closing Hindi shayari",
+          "prompt": "Wide rear-three-quarter dry night anime shot of lone boy walking slowly away down an empty moonlit quiet lane beneath a clear dark starry sky, shoulders softly slumped, faint warm lights far behind him. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY a subtle downward tilt of his head in quiet acceptance. Keep clothes, lane, and sky 100% strictly identical. Keep his eyeglasses, black zip jacket, and red wrist thread 100% intact."
+        }
+      ]
     },
     {
       "index": 2,
-      "slug": "gehra_hua",
-      "song_name": "Gehra Hua",
-      "artist": "Arijit Singh, Armaan Khan",
-      "ig_search": "Gehra Hua Arijit Singh",
-      "ig_start_hint": "Play song right on the soft lead-in into the soaring 'Gehra hua' chorus swell (sync B4 at 0:14!)",
-      "theme_title": "Khamosh Ishq Aur Gehri Yaadein (2026 #2 Viral)",
-      "ig_caption": "इश्क़ जितना गहरा होता है… ख़ामोशी उतनी ही भारी हो जाती है। 💔\n@krite_lab\n\n#GehraHua #ArijitSingh #ViralSong2026 #SadShayari #EmotionalReels #2DAnime #krite_lab #ReelsIndia #ExplorePage #EkTarfaPyaar #OneSidedLove",
+      "slug": "tu_jaane_na",
+      "song_name": "Tu Jaane Na",
+      "artist": "Atif Aslam, Pritam",
+      "ig_search": "Tu Jaane Na Atif Aslam",
+      "ig_start_hint": "Slide Instagram audio right onto 'Kaise batayein kyun tujhko chahein, yaara bata na paayein' (drop B4 tears on 'Khaamoshiyan… baatein karein'!)",
+      "theme_title": "Ek Tarfa Pyaar: Jo Kabhi Keh Na Sake",
+      "ig_caption": "कैसे बताएँ क्यों तुझको चाहें… यारा बता ना पाएँ। 💔\nकुछ बातें दिल में ही दफ़न रह जाती हैं… @krite_lab\n\n#TuJaaneNa #AtifAslam #EkTarfaPyaar #OneSidedLove #SadShayari #UnspokenLove #2DAnime #krite_lab #ReelsIndia #ViralReels",
       "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
       "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
       "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
       "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
-      "beats": [
-        {
-          "id": "v3_b1",
-          "title": "Deep eye contact golden riverbank",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "slow_push",
-          "lip_sync": false,
-          "shayari_l1": "पता भी नहीं चला कब,",
-          "shayari_l2": "तुम आदत से ज़रूरत बन गए।",
-          "voice_line": "पता भी नहीं चला कब... <short pause> तुम आदत से ज़रूरत बन गए।",
-          "voice_style": "warm nostalgic young Indian man speaking Hindi shayari",
-          "prompt": "Dry golden-hour quiet stone river terrace anime medium shot (NO rain, NO floating dots). Boy and girl stand facing EACH OTHER smiling gently, warm amber light illuminating both faces. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY their eyes gently blinking in shared tenderness. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v3_b2",
-          "title": "Quiet walk side by side",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "gentle_drift",
-          "lip_sync": false,
-          "shayari_l1": "कुछ पल ज़िंदगी में इतने गहरे होते हैं,",
-          "shayari_l2": "कि फिर कभी भुलाए नहीं जाते।",
-          "voice_line": "कुछ पल ज़िंदगी में इतने गहरे होते हैं... <short pause> कि फिर कभी भुलाए नहीं जाते।",
-          "voice_style": "tender wistful young Indian man speaking Hindi shayari",
-          "prompt": "Close-medium dry sunset terrace anime shot. Boy and girl sit calmly beside each other shoulder-to-shoulder watching glowing amber dusk horizon, peaceful happy smiles. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the girl's eyes blinking softly with warm smile. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v3_b3",
-          "title": "Empty seat by the silent water",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "sad_pullback",
-          "lip_sync": true,
-          "shayari_l1": "आज उसी किनारे अकेला बैठा हूँ,",
-          "shayari_l2": "और हवाओं में भी बस तेरी ख़ुशबू है।",
-          "voice_line": "आज उसी किनारे अकेला बैठा हूँ... <sigh> और हवाओं में भी बस तेरी ख़ुशबू है।",
-          "voice_style": "broken quiet young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight stone terrace anime medium shot. Lone boy sits slumped quietly beside the empty stone spot where she once sat, staring sadly down. STRICT COUNT: Solo 1 boy ONLY. Wide dark calm river surface below stone steps reflecting deep indigo sky cleanly. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing softly in silent pain. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v3_b4",
-          "title": "Real tears at dusk close-up",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "tear_ecu",
-          "lip_sync": true,
-          "shayari_l1": "दिल जितना गहरा तुम्हें चाहता रहा,",
-          "shayari_l2": "अकेलेपन का दर्द उतना ही बढ़ता गया।",
-          "voice_line": "दिल जितना गहरा तुम्हें चाहता रहा... <short pause> अकेलेपन का दर्द उतना ही बढ़ता गया।",
-          "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly from side glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek, agonized furrowed brows. STRICT COUNT: Solo 1 boy ONLY. Cool moonlit water reflection rippling gently beneath dark stone arches behind him. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth parted trembling in grief. Keep eyeglasses, eyes, tear, and night background 100% strictly identical."
-        },
-        {
-          "id": "v3_b5",
-          "title": "Bittersweet calm gaze upward",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "emotional_tiltup",
-          "lip_sync": true,
-          "shayari_l1": "शिकायत तो आज भी नहीं तुमसे…",
-          "shayari_l2": "बस ये दिल थोड़ा थक सा गया है।",
-          "voice_line": "शिकायत तो आज भी नहीं तुमसे... <short pause> बस ये दिल थोड़ा थक सा गया है।",
-          "voice_style": "tender bittersweet young Indian man speaking gentle Hindi shayari",
-          "prompt": "Dry starry-night side-three-quarter anime shot beside stone terrace railing. Lone boy tilts his face toward calm night sky with wet glistening eyes and fragile weary half-smile. STRICT COUNT: Solo 1 boy ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes gently closing in calm exhale. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v3_b6",
-          "title": "Empty bench quiet night fade",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "fade_out_pull",
-          "lip_sync": false,
-          "shayari_l1": "इश्क़ बहुत गहरा था…",
-          "shayari_l2": "इसलिए ख़ामोशी भी गहरी है।",
-          "voice_line": "इश्क़ बहुत गहरा था... <short pause> इसलिए ख़ामोशी भी गहरी है।",
-          "voice_style": "soft breathless fading final Hindi line",
-          "prompt": "Wide rear-view dry night anime silhouette of lone boy sitting calmly on left edge of dark terrace bench beneath warm lamp glow, empty space beside him. STRICT COUNT: Solo 1 boy silhouette ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        }
-      ],
       "beat_durs": [
         4.5,
         4.5,
@@ -378,772 +275,120 @@
         5.5,
         4.5
       ],
-      "bed_mood": "deep_cello"
+      "bed_mood": "slow_piano",
+      "beats": [
+        {
+          "id": "tj_b1",
+          "title": "Listening mesmerized across the café",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "slow_push",
+          "lip_sync": false,
+          "shayari_l1": "तुम हर रोज़ अपने क़िस्से सुनाती रहीं,",
+          "shayari_l2": "और मैं बस चुपचाप तुम्हें ही देखता रहा।",
+          "voice_line": "तुम हर रोज़ अपने क़िस्से सुनाती रहीं... <short pause> और मैं बस चुपचाप तुम्हें ही देखता रहा।",
+          "voice_style": "soft warm longing young Indian man speaking tender Hindi shayari",
+          "prompt": "Warm golden afternoon dry café table anime medium shot. Girl smiles and talks cheerfully gesturing lightly with coffee mug between them while boy leans slightly forward gazing silently at her with shy aching adoration hidden behind his eyeglasses. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses blinking softly in shy admiration. Keep eyeglasses, clothes, girl, and café 100% strictly identical."
+        },
+        {
+          "id": "tj_b2",
+          "title": "Almost confessing, then stopping",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "gentle_drift",
+          "lip_sync": false,
+          "shayari_l1": "कितनी दफ़ा लफ़्ज़ होंठों तक आए,",
+          "shayari_l2": "पर तेरी दोस्ती खोने से डर गया।",
+          "voice_line": "कितनी दफ़ा लफ़्ज़ होंठों तक आए... <short pause> पर तेरी दोस्ती खोने से डर गया।",
+          "voice_style": "hesitant vulnerable aching young Indian man speaking Hindi shayari",
+          "prompt": "Dry sunset campus bench anime medium shot. Girl glances playfully down at her phone smiling innocently while boy sits beside her with his hand half-raised hovering anxiously, unable to break the silence between them. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses lowering quietly in hesitation. Keep eyeglasses, hand, clothes, girl, and bench 100% strictly identical."
+        },
+        {
+          "id": "tj_b3",
+          "title": "Unopened folded note in his palm",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_push",
+          "lip_sync": true,
+          "shayari_l1": "कैसे बताएँ क्यों तुझको चाहें,",
+          "shayari_l2": "यारा… आज भी बता ना पाएँ।",
+          "voice_line": "कैसे बताएँ क्यों तुझको चाहें... <sigh> यारा... आज भी बता ना पाएँ।",
+          "voice_style": "trembling quiet heartbroken young Indian man speaking Hindi shayari",
+          "prompt": "Dim dry twilight room desk anime medium shot lit by a soft warm desk lamp against cool indigo shadows. Lone boy sits slumped holding a small folded white handwritten letter tightly between both palms, staring down in quiet defeat. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses shutting gently in silent ache. Keep eyeglasses, folded letter, lamp, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth slightly parted whispering silently. Keep eyeglasses, eyes, letter, and background 100% strictly identical."
+        },
+        {
+          "id": "tj_b4",
+          "title": "Silent tears behind glasses",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "tear_ecu",
+          "lip_sync": true,
+          "shayari_l1": "बातें दिलों की देखो जो बाक़ी थीं,",
+          "shayari_l2": "आँखें कह देतीं… पर तूने पढ़ा ही नहीं।",
+          "voice_line": "बातें दिलों की देखो जो बाक़ी थीं... <short pause> आँखें कह देतीं... पर तूने पढ़ा ही नहीं।",
+          "voice_style": "choked tear-filled broken young Indian man speaking raw Hindi shayari",
+          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly by cool moonlight. Boy's reddened eyes behind his thin metallic eyeglasses overflow with REAL SHIMMERING TEARS, one clear teardrop slipping quietly down his cheek. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his tear-soaked eyes behind his eyeglasses closing briefly as the tear moves lower down his cheek. Keep eyeglasses, stubble, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth parted trembling in helpless silence. Keep eyeglasses, eyes, tear, and background 100% strictly identical."
+        },
+        {
+          "id": "tj_b5",
+          "title": "Staring at her old smiling photo",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": true,
+          "shayari_l1": "ख़ामोशियाँ आज भी बातें करती हैं,",
+          "shayari_l2": "बस तेरे हिस्से में मेरा नाम नहीं।",
+          "voice_line": "ख़ामोशियाँ आज भी बातें करती हैं... <short pause> बस तेरे हिस्से में मेरा नाम नहीं।",
+          "voice_style": "soft hollow numb young Indian man speaking sad Hindi shayari",
+          "prompt": "Dry dim night bedroom anime medium close-up. Lone boy sits leaning against the wall holding his glowing phone gently against his chest, soft light reflecting on his eyeglasses and damp sad eyes. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses blinking slowly into exhausted stillness. Keep eyeglasses, phone glow, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth softly parted exhaling a sigh. Keep eyeglasses, eyes, phone, and background 100% strictly identical."
+        },
+        {
+          "id": "tj_b6",
+          "title": "Quiet silhouette facing the moon",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": false,
+          "shayari_l1": "मैं तेरा हूँ, ये तुझे आज भी खबर नहीं…",
+          "shayari_l2": "तू जाने ना… तू जाने ना।",
+          "voice_line": "मैं तेरा हूँ, ये तुझे आज भी खबर नहीं... <short pause> तू जाने ना... तू जाने ना।",
+          "voice_style": "whispered fragile tender young Indian man speaking closing Hindi shayari",
+          "prompt": "Wide rear-three-quarter dry night anime shot of lone boy leaning quietly against an empty terrace wall gazing up at a clear silver moon in a dark sky. Still lonely acceptance. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY a very subtle lowering of his shoulders in quiet release. Keep clothes, wall, and moon 100% strictly identical. Keep his eyeglasses, black zip jacket, and red wrist thread 100% intact."
+        }
+      ]
     },
     {
       "index": 3,
-      "slug": "raanjhan",
-      "song_name": "Raanjhan (Do Patti)",
-      "artist": "Parampara Tandon, Sachet-Parampara",
-      "ig_search": "Raanjhan Do Patti Parampara",
-      "ig_start_hint": "Play song right where the emotional 'Raanjhan' heartbreak hook rises (sync B4 broken-trust tear at 0:14!)",
-      "theme_title": "Toote Waade Aur Jhoothi Tasalli (2026 Top 5 Viral)",
-      "ig_caption": "भरोसा टूटे तो आवाज़ नहीं होती… बस इंसान अंदर से ख़ामोश हो जाता है। 💔\n@krite_lab\n\n#Raanjhan #DoPatti #ParamparaTandon #ViralSadSong #HindiShayari #BrokenTrust #2DAnime #krite_lab #ReelsIndia #EkTarfaPyaar #OneSidedLove",
-      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
-      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
-      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
-      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
-      "beats": [
-        {
-          "id": "v4_b1",
-          "title": "Trusted moment together",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "slow_push",
-          "lip_sync": false,
-          "shayari_l1": "तुम पर आँख बंद कर भरोसा किया था,",
-          "shayari_l2": "क्योंकि दिल ने कभी शक करना नहीं सीखा।",
-          "voice_line": "तुम पर आँख बंद कर भरोसा किया था... <short pause> क्योंकि दिल ने कभी शक करना नहीं सीखा।",
-          "voice_style": "warm trusting nostalgic young Indian man speaking Hindi shayari",
-          "prompt": "Dry golden-hour balcony anime medium shot (NO rain, NO floating dots). Boy smiles tenderly looking deeply at girl facing him, trusting genuine warmth. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the boy's eyes blinking softly with warm trust. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v4_b2",
-          "title": "Her eyes turning distant",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "gentle_drift",
-          "lip_sync": false,
-          "shayari_l1": "पर धीरे-धीरे जवाब छोटे होते गए,",
-          "shayari_l2": "और हम ख़ुद को तसल्ली देते रहे।",
-          "voice_line": "पर धीरे-धीरे जवाब छोटे होते गए... <short pause> और हम ख़ुद को तसल्ली देते रहे।",
-          "voice_style": "quiet hurt anxious young Indian man speaking Hindi shayari",
-          "prompt": "Close-medium dry evening balcony anime frame. Boy looks patiently at girl while she turns her face slightly away with quiet distant eyes, subtle tension between them. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the girl's eyes glancing further down softly. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v4_b3",
-          "title": "Sitting alone after heartbreak",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "sad_pullback",
-          "lip_sync": true,
-          "shayari_l1": "रांझण की तरह सब हार गए हम,",
-          "shayari_l2": "और तुमने मुड़कर हाल तक न पूछा।",
-          "voice_line": "रांझण की तरह सब हार गए हम... <sigh> और तुमने मुड़कर हाल तक न पूछा।",
-          "voice_style": "broken quiet young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight room anime medium shot. Lone boy sits slumped heavily on the floor leaning his back against the wall, knees drawn up in deep silence. STRICT COUNT: Solo 1 boy ONLY. A neatly folded torn cream paper letter lies quietly beside him on the floor (NO readable text). NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing tightly in silent heartbreak. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v4_b4",
-          "title": "Unstoppable tears close-up",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "tear_ecu",
-          "lip_sync": true,
-          "shayari_l1": "टूटा दिल फिर जुड़ भी जाए शायद,",
-          "shayari_l2": "मगर टूटा भरोसा कभी लौटता नहीं।",
-          "voice_line": "टूटा दिल फिर जुड़ भी जाए शायद... <short pause> मगर टूटा भरोसा कभी लौटता नहीं।",
-          "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly from side glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling visibly down his cheek. STRICT COUNT: Solo 1 boy ONLY. Holding the corner of the torn blank-cream letter with trembling fingers. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth parted trembling in grief. Keep eyeglasses, eyes, tear, and shadows 100% strictly identical."
-        },
-        {
-          "id": "v4_b5",
-          "title": "Rising softly toward night sky",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "emotional_tiltup",
-          "lip_sync": true,
-          "shayari_l1": "अब दर्द भी अपना सा लगता है,",
-          "shayari_l2": "कम से कम ये साथ तो नहीं छोड़ता।",
-          "voice_line": "अब दर्द भी अपना सा लगता है... <short pause> कम से कम ये साथ तो नहीं छोड़ता।",
-          "voice_style": "hollow bittersweet young Indian man speaking Hindi shayari",
-          "prompt": "Dry starry-night side-three-quarter anime shot beside quiet window. Lone boy gazes softly upward at clear dark blue sky with wet glistening eyes and fragile weary sigh. STRICT COUNT: Solo 1 boy ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing softly in quiet exhale. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v4_b6",
-          "title": "Quiet dark silhouette fade",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "fade_out_pull",
-          "lip_sync": false,
-          "shayari_l1": "कुछ कहानियाँ अधूरी ही ठीक हैं…",
-          "shayari_l2": "बस सबक़ याद रखना।",
-          "voice_line": "कुछ कहानियाँ अधूरी ही ठीक हैं... <short pause> बस सबक़ याद रखना।",
-          "voice_style": "soft breathless fading final Hindi line",
-          "prompt": "Wide rear-view dry night anime silhouette of lone boy standing quietly beside dim glowing window overlooking empty dark street. STRICT COUNT: Solo 1 boy silhouette ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        }
-      ],
-      "beat_durs": [
-        4.5,
-        4.5,
-        5.0,
-        6.0,
-        5.5,
-        4.5
-      ],
-      "bed_mood": "deep_cello"
-    },
-    {
-      "index": 4,
-      "slug": "barbaad",
-      "song_name": "Barbaad (Saiyaara)",
-      "artist": "Jubin Nautiyal, The Rish",
-      "ig_search": "Barbaad Jubin Nautiyal Saiyaara",
-      "ig_start_hint": "Play song right where 'Barbaad' vocal peaks (sync B3/B4 raw pain between 0:09–0:20!)",
-      "theme_title": "Sab Kuch Khokar Bhi Pyaar Karna",
-      "ig_caption": "दिल लगा कर सब हार गए… फिर भी तुम्हें बुरा नहीं कह सके। 💔\n@krite_lab\n\n#Barbaad #JubinNautiyal #Saiyaara #SadShayari #BrokenHeart #2DAnime #krite_lab #ReelsIndia #ViralReels #EkTarfaPyaar #OneSidedLove",
-      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
-      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
-      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
-      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
-      "beats": [
-        {
-          "id": "v5_b1",
-          "title": "Laughing golden moment",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "slow_push",
-          "lip_sync": false,
-          "shayari_l1": "कभी लगता था तुम्हारे साथ,",
-          "shayari_l2": "हर टूटा सपना पूरा हो जाएगा।",
-          "voice_line": "कभी लगता था तुम्हारे साथ... <short pause> हर टूटा सपना पूरा हो जाएगा।",
-          "voice_style": "warm nostalgic young Indian man speaking Hindi shayari",
-          "prompt": "Dry golden-hour terrace anime medium shot (NO rain, NO floating dots). Boy and girl laugh softly standing close facing each other in glowing sunset light. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY their eyes gently blinking mid-smile. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v5_b2",
-          "title": "Fading warmth holding hands",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "gentle_drift",
-          "lip_sync": false,
-          "shayari_l1": "इतना खो चुके थे हम तुममें,",
-          "shayari_l2": "कि खुद को बचाना याद ही न रहा।",
-          "voice_line": "इतना खो चुके थे हम तुममें... <short pause> कि खुद को बचाना याद ही न रहा।",
-          "voice_style": "tender wistful young Indian man speaking Hindi shayari",
-          "prompt": "Close-medium dry evening terrace anime shot. Boy holds her hand gently looking down with deep quiet adoration as sunset dims softly behind them. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the boy's eyes softly blinking downward. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v5_b3",
-          "title": "Empty dark desk staring blankly",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "sad_pullback",
-          "lip_sync": true,
-          "shayari_l1": "अब तो लोग पूछते हैं क्या हुआ,",
-          "shayari_l2": "और मैं बस थकी हुई मुस्कान दे देता हूँ।",
-          "voice_line": "अब तो लोग पूछते हैं क्या हुआ... <sigh> और मैं बस थकी हुई मुस्कान दे देता हूँ।",
-          "voice_style": "hollow broken young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry night study desk anime medium shot. Lone boy sits heavily slumped resting chin on palm beside cold untouched tea mug, dark circles of exhaustion under sad eyes. STRICT COUNT: Solo 1 boy ONLY. A wilted dried red rose rests quietly beside the cold untouched mug on the cluttered wooden desk. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing tightly in exhaustion. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v5_b4",
-          "title": "Devastating tears close-up",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "tear_ecu",
-          "lip_sync": true,
-          "shayari_l1": "बर्बाद भी हुए तो तुम्हारी ख़ातिर,",
-          "shayari_l2": "फिर भी दिल ने कभी बद्दुआ नहीं दी।",
-          "voice_line": "बर्बाद भी हुए तो तुम्हारी ख़ातिर... <short pause> फिर भी दिल ने कभी बद्दुआ नहीं दी।",
-          "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by warm dim lamp. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling visibly down his cheek. STRICT COUNT: Solo 1 boy ONLY. Strong warm-amber doorway slant cutting across cool slate-blue shadows. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth parted trembling in grief. Keep eyeglasses, eyes, tear, and shadows 100% strictly identical."
-        },
-        {
-          "id": "v5_b5",
-          "title": "Bittersweet calm night glance",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "emotional_tiltup",
-          "lip_sync": true,
-          "shayari_l1": "आज भी कोई तेरा नाम ले ले,",
-          "shayari_l2": "तो धड़कन एक पल को थम जाती है।",
-          "voice_line": "आज भी कोई तेरा नाम ले ले... <short pause> तो धड़कन एक पल को थम जाती है।",
-          "voice_style": "deeply moved bittersweet young Indian man speaking Hindi shayari",
-          "prompt": "Dry starry-night window side-three-quarter anime shot. Boy looks upward calmly at dark sky with wet glistening eyes and fragile weary smile. STRICT COUNT: Solo 1 boy ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing softly in exhale. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v5_b6",
-          "title": "Quiet balcony fade silhouette",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "fade_out_pull",
-          "lip_sync": false,
-          "shayari_l1": "कुछ मोहब्बतें जीतकर भी हार जाती हैं…",
-          "shayari_l2": "और कुछ हारकर भी अमर हो जाती हैं।",
-          "voice_line": "कुछ मोहब्बतें जीतकर भी हार जाती हैं... <short pause> और कुछ हारकर भी अमर हो जाती हैं।",
-          "voice_style": "soft breathless fading final Hindi line",
-          "prompt": "Wide rear-view dry night anime silhouette of lone boy standing quietly on dark balcony overlooking still night horizon. STRICT COUNT: Solo 1 boy silhouette ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        }
-      ],
-      "beat_durs": [
-        4.5,
-        4.5,
-        5.0,
-        6.0,
-        5.5,
-        4.5
-      ],
-      "bed_mood": "deep_cello"
-    },
-    {
-      "index": 5,
-      "slug": "dhun_saiyaara",
-      "song_name": "Dhun (Saiyaara)",
-      "artist": "Arijit Singh, Mithoon",
-      "ig_search": "Dhun Saiyaara Arijit Singh",
-      "ig_start_hint": "Play song right on the aching slow 'Dhun' intro line (sync B2 single earphone at 0:04.5, B4 tears at 0:14!)",
-      "theme_title": "Akelepan Mein Usi Ek Dhun Ko Sunna",
-      "ig_caption": "कानों में Headphones और दिल में बस तुम्हारी याद… 🎧💔\n@krite_lab\n\n#Dhun #Saiyaara #ArijitSingh #SadSlowmo #HindiShayari #LateNightVibes #2DAnime #krite_lab #ReelsIndia #EkTarfaPyaar #OneSidedLove",
-      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
-      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
-      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
-      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
-      "beats": [
-        {
-          "id": "v6_b1",
-          "title": "Sharing earphones golden memory",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "slow_push",
-          "lip_sync": false,
-          "shayari_l1": "कभी एक ही गाना सुनते थे दोनों,",
-          "shayari_l2": "एक कान मेरे पास, एक तेरे पास।",
-          "voice_line": "कभी एक ही गाना सुनते थे दोनों... <short pause> एक कान मेरे पास, एक तेरे पास।",
-          "voice_style": "warm nostalgic tender young Indian man speaking Hindi shayari",
-          "prompt": "Dry golden-hour rooftop bench anime medium shot (NO rain, NO floating dots). Boy and girl sit happily close sharing wired earphones with warm gentle smiles facing each other. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY their eyes gently blinking in shared warmth. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v6_b2",
-          "title": "One earphone dangling empty",
-          "chars": [
-            "boy"
-          ],
-          "palette": "warm_golden",
-          "cam": "gentle_drift",
-          "lip_sync": false,
-          "shayari_l1": "आज दोनों कान मेरे ही हैं…",
-          "shayari_l2": "पर धुन अब अधूरी सी लगती है।",
-          "voice_line": "आज दोनों कान मेरे ही हैं... <short pause> पर धुन अब अधूरी सी लगती है।",
-          "voice_style": "quiet aching young Indian man speaking Hindi shayari",
-          "prompt": "Dry dusk rooftop bench anime close-medium shot. Lone boy holds one hanging wired earphone quietly between his fingers looking sadly down at the empty seat beside him. STRICT COUNT: Solo 1 boy ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes blinking sadly downward. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v6_b3",
-          "title": "Alone at dusk listening in silence",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "sad_pullback",
-          "lip_sync": true,
-          "shayari_l1": "वो एक गाना आज भी बजा देता हूँ,",
-          "shayari_l2": "जैसे तुम्हें पास बुला रहा हूँ।",
-          "voice_line": "वो एक गाना आज भी बजा देता हूँ... <sigh> जैसे तुम्हें पास बुला रहा हूँ।",
-          "voice_style": "broken quiet young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight rooftop anime medium shot. Lone boy sits slumped quietly leaning back wearing headphones, eyes shadowed in deep longing. STRICT COUNT: Solo 1 boy ONLY. Glowing distant city skyline lights cleanly framed behind rooftop fence. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing softly in quiet grief. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v6_b4",
-          "title": "Real tears listening to song",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "tear_ecu",
-          "lip_sync": true,
-          "shayari_l1": "गीतों में बातें नहीं होतीं शायद,",
-          "shayari_l2": "पर हर सुर तुम्हारी ही याद दिलाता है।",
-          "voice_line": "गीतों में बातें नहीं होतीं शायद... <short pause> पर हर सुर तुम्हारी ही याद दिलाता है।",
-          "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP wearing headphones in dim cool-blue lamp glow. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek. STRICT COUNT: Solo 1 boy ONLY. Black wired headphones pressed softly against his ears catching dim blue light. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth parted trembling in deep sorrow. Keep eyeglasses, eyes, tear, headphones, and wall 100% strictly identical."
-        },
-        {
-          "id": "v6_b5",
-          "title": "Bittersweet smile under night sky",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "emotional_tiltup",
-          "lip_sync": true,
-          "shayari_l1": "तुम साथ हो या ना हो,",
-          "shayari_l2": "ये धुन मुझे हमेशा तुम तक ले जाएगी।",
-          "voice_line": "तुम साथ हो या ना हो... <short pause> ये धुन मुझे हमेशा तुम तक ले जाएगी।",
-          "voice_style": "tender bittersweet young Indian man speaking gentle Hindi shayari",
-          "prompt": "Dry starry-night rooftop side-three-quarter anime shot. Boy gazes gently up at clear midnight sky wearing headphones, wet glistening eyes and fragile peaceful smile. STRICT COUNT: Solo 1 boy ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing calmly in exhale. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v6_b6",
-          "title": "Empty rooftop bench fade",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "fade_out_pull",
-          "lip_sync": false,
-          "shayari_l1": "बस एक गाना…",
-          "shayari_l2": "और हज़ार पुरानी यादें।",
-          "voice_line": "बस एक गाना... <short pause> और हज़ार पुरानी यादें।",
-          "voice_style": "soft breathless fading final Hindi line",
-          "prompt": "Wide rear-view dry night anime silhouette of lone boy sitting calmly on left side of rooftop bench beneath single glowing lamp. STRICT COUNT: Solo 1 boy silhouette ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        }
-      ],
-      "beat_durs": [
-        4.5,
-        4.5,
-        5.0,
-        6.0,
-        5.5,
-        4.5
-      ],
-      "bed_mood": "slow_piano"
-    },
-    {
-      "index": 6,
-      "slug": "channa_mereya",
-      "song_name": "Channa Mereya",
-      "artist": "Arijit Singh",
-      "ig_search": "Channa Mereya Arijit Singh",
-      "ig_start_hint": "1:54 – 2:24 ('Achha chalta hoon, duaon mein yaad rakhna…' hits right at B4 tear drop around 0:14!)",
-      "theme_title": "Unki Shaadi Mein Chupchaap Muskurana",
-      "ig_caption": "अच्छा चलता हूँ, दुआओं में याद रखना… 💔✨\nजो सबसे ज़्यादा टूटा होता है, वो महफ़िल में सबसे मीठा मुस्कुराता है। @krite_lab\n\n#ChannaMereya #ArijitSingh #SadShayari #OneSidedLove #HeartbreakReels #HindiShayari #2DAnime #krite_lab #ReelsIndia #ViralReels #EkTarfaPyaar #OneSidedLove",
-      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
-      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
-      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
-      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
-      "beats": [
-        {
-          "id": "s1_b1",
-          "title": "Greeting smile from afar",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "slow_push",
-          "lip_sync": false,
-          "shayari_l1": "तुम्हें खुश देखकर ही सुकून मिला,",
-          "shayari_l2": "बस दिल थोड़ा चुपचाप रो दिया।",
-          "voice_line": "तुम्हें खुश देखकर ही सुकून मिला... <short pause> बस दिल थोड़ा चुपचाप रो दिया।",
-          "voice_style": "soft aching restrained young Indian man speaking trembling sad Hindi shayari",
-          "prompt": "Warm golden festive dry courtyard anime medium shot (NO rain, NO floating dots, NO doodles, warm lantern lights far in background). Girl smiles joyfully in her locked blue-and-white gingham sleeveless peplum top and cream wide-leg trousers while boy watches her tenderly from a short distance wearing a fragile polite smile masking one-sided heartbreak. STRICT COUNT: EXACTLY 1 boy and 1 girl.",
-          "blink_edit": "Edit ONLY the boy's eyes into a slow gentle blink softening his bittersweet smile slightly. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "s1_b2",
-          "title": "Brief farewell eye contact",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "gentle_drift",
-          "lip_sync": false,
-          "shayari_l1": "भीड़ बहुत थी तुम्हारी हँसी के पास,",
-          "shayari_l2": "हम बस एक नज़र लेकर लौट आए।",
-          "voice_line": "भीड़ बहुत थी तुम्हारी हँसी के पास... <short pause> हम बस एक नज़र लेकर लौट आए।",
-          "voice_style": "tender wistful quiet young Indian man speaking poignant Hindi shayari",
-          "prompt": "Close-medium golden evening dry courtyard anime frame. Boy and girl face EACH OTHER quietly for one last heartfelt second, gentle polite smiles filled with unspoken past memories. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the girl's eyes softly lowered in a gentle shy blink. Keep poses, outfits, lighting, and background 100% strictly identical."
-        },
-        {
-          "id": "s1_b3",
-          "title": "Stepping out to quiet hallway",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "sad_pullback",
-          "lip_sync": true,
-          "shayari_l1": "महफ़िल में सबने मेरी मुस्कान देखी,",
-          "shayari_l2": "दरवाज़े के बाहर किसी ने न देखा।",
-          "voice_line": "महफ़िल में सबने मेरी मुस्कान देखी... <sigh> दरवाज़े के बाहर किसी ने न देखा।",
-          "voice_style": "broken quiet young Indian man speaking aching lonely Hindi shayari",
-          "prompt": "Heartbreaking dry night anime medium shot in a dim empty cool-blue stone hallway just outside warm glowing doorway light (NO rain, NO floating dots). Boy stands leaning his shoulder against the cold wall, head slumped down gripping his chest quietly. STRICT COUNT: Solo 1 boy ONLY. Festive marigold-gold light glows warmly inside the doorway behind him as he steps into cool dark blue hallway. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the boy's eyes closing tightly in silent heartbreak with slightly furrowed brows. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY the boy's mouth slightly parted open mid-whisper. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "s1_b4",
-          "title": "Real tears in dark corner",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "tear_ecu",
-          "lip_sync": true,
-          "shayari_l1": "अच्छा चलता हूँ, दुआओं में याद रखना,",
-          "shayari_l2": "इतना कहकर हम खुद को हार गए।",
-          "voice_line": "अच्छा चलता हूँ, दुआओं में याद रखना... <short pause> इतना कहकर हम खुद को हार गए।",
-          "voice_style": "choked tearful young Indian man holding back sobs speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly from side against dark midnight blue wall. Boy's eyes are reddened and FILLED WITH REAL SHIMMERING TEARS, one clear tear rolling down his cheek, trembling hurt eyebrows and parted grieving lips. STRICT COUNT: Solo 1 boy ONLY. Navy bandhgala collar framed crisply against cold dark stone wedding hall corridor. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his tear-filled eyes squeezed gently shut with a fresh teardrop lower on his cheek. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth parted clearly in a trembling emotional speaking shape. Keep eyeglasses, eyes, tears, hair, and wall 100% strictly identical."
-        },
-        {
-          "id": "s1_b5",
-          "title": "Walking away under streetlights",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "emotional_tiltup",
-          "lip_sync": true,
-          "shayari_l1": "किस्मत ने तुम्हें किसी और का लिखा,",
-          "shayari_l2": "पर दुआओं में नाम आज भी तुम्हारा है।",
-          "voice_line": "किस्मत ने तुम्हें किसी और का लिखा... <short pause> पर दुआओं में नाम आज भी तुम्हारा है।",
-          "voice_style": "deeply moved bittersweet young Indian man speaking calm tearful Hindi shayari",
-          "prompt": "Poignant dry starry-night side-three-quarter anime shot on an empty quiet stone street. Lone boy looks softly upward at clear indigo sky with wet glistening eyes and a fragile peaceful half-smile. STRICT COUNT: Solo 1 boy ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing gently for a long bittersweet exhale. Keep head angle, clothes, and background 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "s1_b6",
-          "title": "Empty road fading silhouette",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "fade_out_pull",
-          "lip_sync": false,
-          "shayari_l1": "तेरे जाने से ख़फ़ा नहीं हुए हम…",
-          "shayari_l2": "बस ख़ामोश हो गए।",
-          "voice_line": "तेरे जाने से ख़फ़ा नहीं हुए हम... <short pause> बस ख़ामोश हो गए।",
-          "voice_style": "soft breathless fading heartbreak young Indian man speaking final Hindi line",
-          "prompt": "Wide rear-view dry night anime silhouette of lone boy walking slowly away down a quiet lamp-lit empty lane away from distant warm wedding hall glow. STRICT COUNT: Solo 1 boy silhouette ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the boy's posture bowing his head slightly deeper into solitude. Keep streetlamp, lane, and sky 100% strictly identical."
-        }
-      ],
-      "beat_durs": [
-        4.5,
-        4.5,
-        5.0,
-        6.0,
-        5.5,
-        4.5
-      ],
-      "bed_mood": "slow_piano"
-    },
-    {
-      "index": 7,
-      "slug": "tum_ho_toh",
-      "song_name": "Tum Ho Toh (Saiyaara)",
-      "artist": "Vishal Mishra, Hansika Pareek",
-      "ig_search": "Tum Ho Toh Vishal Mishra Saiyaara",
-      "ig_start_hint": "Play song right where 'Tum ho toh' chorus line begins (sync B2 chai memory at 0:04.5, B3 empty chair at 0:09!)",
-      "theme_title": "Tumhare Bina Sab Soona Lagna",
-      "ig_caption": "तुम हो तो सब कुछ था… आज भीड़ में भी अकेलापन है। 💔\n@krite_lab\n\n#TumHoToh #VishalMishra #Saiyaara #SadShayari #HindiQuotes #2DAnime #krite_lab #ReelsIndia #ViralReels #EkTarfaPyaar #OneSidedLove",
-      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
-      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
-      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
-      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
-      "beats": [
-        {
-          "id": "v8_b1",
-          "title": "Sunlit joyful memory together",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "slow_push",
-          "lip_sync": false,
-          "shayari_l1": "तुम साथ थे तो छोटे से पल भी,",
-          "shayari_l2": "पूरी दुनिया जैसे लगते थे।",
-          "voice_line": "तुम साथ थे तो छोटे से पल भी... <short pause> पूरी दुनिया जैसे लगते थे।",
-          "voice_style": "warm nostalgic young Indian man speaking Hindi shayari",
-          "prompt": "Dry golden-hour courtyard anime medium shot (NO rain, NO floating dots). Boy and girl stand happily close laughing softly facing each other in glowing afternoon warmth. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY their eyes gently blinking in joyful warmth. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v8_b2",
-          "title": "Warm chai evening memory",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "gentle_drift",
-          "lip_sync": false,
-          "shayari_l1": "चाय भी उतनी ही मीठी लगती थी,",
-          "shayari_l2": "जितनी तेरी शांत हँसी।",
-          "voice_line": "चाय भी उतनी ही मीठी लगती थी... <short pause> जितनी तेरी शांत हँसी।",
-          "voice_style": "tender wistful young Indian man speaking Hindi shayari",
-          "prompt": "Close-medium dry evening balcony anime shot. Boy and girl sit beside two warm cups of chai smiling softly across the small wooden table. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the girl's eyes blinking softly mid-smile. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v8_b3",
-          "title": "Same table empty chair blue dusk",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "sad_pullback",
-          "lip_sync": true,
-          "shayari_l1": "आज वही शाम है, वही चाय है…",
-          "shayari_l2": "बस तुम नहीं हो सामने मेरे।",
-          "voice_line": "आज वही शाम है, वही चाय है... <sigh> बस तुम नहीं हो सामने मेरे।",
-          "voice_style": "broken quiet young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight balcony anime medium shot. Lone boy sits slumped quietly beside untouched cooling cup staring sadly across at the empty chair. STRICT COUNT: Solo 1 boy ONLY. Two ceramic cups of tea sit silently on the small wooden balcony table beside the empty chair. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing softly in quiet grief. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v8_b4",
-          "title": "Real tears in quiet dusk",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "tear_ecu",
-          "lip_sync": true,
-          "shayari_l1": "लोग कहते हैं आगे बढ़ जाओ,",
-          "shayari_l2": "पर आदतों से कैसे लड़े कोई?",
-          "voice_line": "लोग कहते हैं आगे बढ़ जाओ... <short pause> पर आदतों से कैसे लड़े कोई?",
-          "voice_style": "choked tear-filled young Indian man speaking heartbreaking Hindi shayari",
-          "prompt": "Devastating dry night anime EXTREME CLOSE-UP lit softly by warm side lamp. Boy's reddened eyes fill with REAL SHIMMERING TEARS, one clear tear rolling down his cheek. STRICT COUNT: Solo 1 boy ONLY. Holding the warm rim of a single teacup gently in shadowed twilight. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth parted trembling in grief. Keep eyeglasses, eyes, tear, and night background 100% strictly identical."
-        },
-        {
-          "id": "v8_b5",
-          "title": "Looking up at moon fragile smile",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "emotional_tiltup",
-          "lip_sync": true,
-          "shayari_l1": "कभी-कभी बस इतना काफ़ी होता है…",
-          "shayari_l2": "कि कोई तुम्हें सच में समझे।",
-          "voice_line": "कभी-कभी बस इतना काफ़ी होता है... <short pause> कि कोई तुम्हें सच में समझे।",
-          "voice_style": "tender bittersweet young Indian man speaking gentle Hindi shayari",
-          "prompt": "Dry starry-night window side-three-quarter anime shot. Boy looks upward calmly at crescent moon with glistening wet eyes and fragile weary half-smile. STRICT COUNT: Solo 1 boy ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes gently closing in exhale. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "v8_b6",
-          "title": "Lonely evening silhouette fade",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "fade_out_pull",
-          "lip_sync": false,
-          "shayari_l1": "तुम हो तो सब कुछ था…",
-          "shayari_l2": "अब बस ख़ामोशी बाक़ी है।",
-          "voice_line": "तुम हो तो सब कुछ था... <short pause> अब बस ख़ामोशी बाक़ी है।",
-          "voice_style": "soft breathless fading final Hindi line",
-          "prompt": "Wide rear-view dry night anime silhouette of lone boy sitting calmly on dark balcony beside empty chair under clear midnight sky. STRICT COUNT: Solo 1 boy silhouette ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his head bowing slightly deeper quietly. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        }
-      ],
-      "beat_durs": [
-        4.5,
-        4.5,
-        5.0,
-        6.0,
-        5.5,
-        4.5
-      ],
-      "bed_mood": "warm_acoustic"
-    },
-    {
-      "index": 8,
-      "slug": "agar_tum_saath_ho",
-      "song_name": "Agar Tum Saath Ho",
-      "artist": "Alka Yagnik, Arijit Singh",
-      "ig_search": "Agar Tum Saath Ho Arijit Singh",
-      "ig_start_hint": "2:24 – 2:54 ('Teri nazron mein hai tere sapne…' — sync B3 empty chair at 0:09, B4 tears at 0:14!)",
-      "theme_title": "Chupchaap Haath Chhoot Jaana",
-      "ig_caption": "रिश्ते झगड़ों से नहीं… ख़ामोशी से टूटते हैं। 💔\nअगर तुम साथ हो… तो हर मुश्किल आसान थी। @krite_lab\n\n#AgarTumSaathHo #ArijitSingh #SadReels #HeartbreakShayari #HindiQuotes #2DAnime #krite_lab #ReelsIndia #ViralReels #EkTarfaPyaar #OneSidedLove",
-      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
-      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
-      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
-      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
-      "beats": [
-        {
-          "id": "s2_b1",
-          "title": "Silent table facing opposite ways",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "slow_push",
-          "lip_sync": false,
-          "shayari_l1": "एक ही मेज़ पर बैठे रहे दोनों,",
-          "shayari_l2": "पर दूरियाँ मीलों की हो गई थीं।",
-          "voice_line": "एक ही मेज़ पर बैठे रहे दोनों... <short pause> पर दूरियाँ मीलों की हो गई थीं।",
-          "voice_style": "soft heavy aching young Indian man speaking quiet sad Hindi shayari",
-          "prompt": "Dry golden-dusk quiet café window anime two-shot (NO rain, NO floating dots). Boy and girl sit across a wooden table beside two silent cups; she looks sadly out the window while he looks helplessly at her. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the boy's eyes blinking down slowly in quiet pain. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "s2_b2",
-          "title": "Hands almost touching",
-          "chars": [
-            "boy",
-            "girl"
-          ],
-          "palette": "warm_golden",
-          "cam": "gentle_drift",
-          "lip_sync": false,
-          "shayari_l1": "कहने को बहुत कुछ था दिल में,",
-          "shayari_l2": "बस किसी ने पलटकर पूछा नहीं।",
-          "voice_line": "कहने को बहुत कुछ था दिल में... <short pause> बस किसी ने पलटकर पूछा नहीं।",
-          "voice_style": "tender hurt quiet young Indian man speaking Hindi shayari",
-          "prompt": "Intimate dry evening café medium close-up. Boy gently reaches one hand across the wooden table toward her resting hand, just inches apart, both faces full of aching hesitation. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the girl's eyes softly glistening closed for a quiet sigh. Keep hands, table, clothes, and lighting 100% strictly identical."
-        },
-        {
-          "id": "s2_b3",
-          "title": "She leaves empty chair",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "sad_pullback",
-          "lip_sync": true,
-          "shayari_l1": "तेरे सपने तेरे लिए ज़रूरी थे,",
-          "shayari_l2": "हम बस तुम्हें रोकना भूल गए।",
-          "voice_line": "तेरे सपने तेरे लिए ज़रूरी थे... <sigh> हम बस तुम्हें रोकना भूल गए।",
-          "voice_style": "fragile heartbroken young Indian man speaking trembling Hindi shayari",
-          "prompt": "Dim dry twilight café medium shot. Lone boy sits slumped quietly staring at the empty chair across from him beside cooling coffee cup. STRICT COUNT: Solo 1 boy ONLY. Soft café interior window reflection glowing behind the empty wooden chair. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY the boy's eyes shutting tightly in sorrow. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "s2_b4",
-          "title": "Tears falling near window",
-          "chars": [
-            "boy"
-          ],
-          "palette": "melancholy_blue",
-          "cam": "tear_ecu",
-          "lip_sync": true,
-          "shayari_l1": "हम आज भी वहीं रुक जाते,",
-          "shayari_l2": "अगर तुम एक बार कह देते — साथ रहो।",
-          "voice_line": "हम आज भी वहीं रुक जाते... <short pause> अगर तुम एक बार कह देते, साथ रहो।",
-          "voice_style": "choked tear-filled young Indian man speaking emotional Hindi shayari",
-          "prompt": "Emotional dry night anime EXTREME CLOSE-UP beside window glass shadows (NO rain). Boy's reddened anime eyes brim with REAL SHIMMERING TEARS, one clear tear rolling down his cheek, agonized furrowed brows. STRICT COUNT: Solo 1 boy ONLY. Hand resting lightly on cold café window glass in dim dusk shadow. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his tear-soaked eyes closing tightly with a fresh teardrop lower on his cheek. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth parted clearly mid-whisper in heartbreak. Keep eyeglasses, eyes, tear, hair, and background 100% strictly identical."
-        },
-        {
-          "id": "s2_b5",
-          "title": "Checking phone — empty screen",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "emotional_tiltup",
-          "lip_sync": true,
-          "shayari_l1": "सबसे ज़्यादा दर्द तब होता है,",
-          "shayari_l2": "जब शिकायत का हक़ भी न रहे।",
-          "voice_line": "सबसे ज़्यादा दर्द तब होता है... <short pause> जब शिकायत का हक़ भी न रहे।",
-          "voice_style": "hollow quiet sad young Indian man speaking slow Hindi shayari",
-          "prompt": "Quiet dry midnight bedroom side-angle anime shot. Faint cool phone glow illuminates boy's wet glistening eyes as he lowers the phone to his chest looking helplessly upward. STRICT COUNT: Solo 1 boy ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his eyes closing softly in quiet acceptance. Keep eyeglasses, black jacket, red wrist thread, and EVERYTHING else 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth gently parted speaking softly. Keep EVERYTHING else 100% strictly identical."
-        },
-        {
-          "id": "s2_b6",
-          "title": "Empty doorway silence",
-          "chars": [
-            "boy"
-          ],
-          "palette": "starry_night",
-          "cam": "fade_out_pull",
-          "lip_sync": false,
-          "shayari_l1": "जाने दो उन्हें जो जाना चाहते हैं…",
-          "shayari_l2": "दिल में रखकर भी क्या बाँध सकोगे।",
-          "voice_line": "जाने दो उन्हें जो जाना चाहते हैं... <short pause> दिल में रखकर भी क्या बाँध सकोगे।",
-          "voice_style": "soft breathless final Hindi shayari line",
-          "prompt": "Wide rear dry night anime silhouette of lone boy sitting silently on edge of dark balcony looking out at distant clear night horizon. STRICT COUNT: Solo 1 boy ONLY. NO floating doodles, NO white crown, NO floating hearts.",
-          "blink_edit": "Edit ONLY his head bowing slightly deeper into quiet solitude. Keep balcony and sky 100% strictly identical."
-        }
-      ],
-      "beat_durs": [
-        4.5,
-        4.5,
-        5.0,
-        6.0,
-        5.5,
-        4.5
-      ],
-      "bed_mood": "slow_piano"
-    },
-    {
-      "index": 9,
       "slug": "ae_dil_hai_mushkil",
       "song_name": "Ae Dil Hai Mushkil (Title Track)",
       "artist": "Arijit Singh, Pritam",
       "ig_search": "Ae Dil Hai Mushkil Arijit Singh",
-      "ig_start_hint": "Play right where 'Tu safar mera, hai tu hi meri manzil' starts (drop B4 one-sided tears on 'Tere bina guzara ae dil hai mushkil' at 0:14!)",
-      "theme_title": "Ek Tarfa Pyaar Ki Khamosh Taqat (Iconic One-Sided Love)",
-      "ig_caption": "एकतरफ़ा प्यार की ताक़त ही कुछ और होती है… बाँटने वाला कोई नहीं होता, बस दिल पूरा का पूरा तेरा रहता है। 💔🌙\n@krite_lab\n\n#AeDilHaiMushkil #ArijitSingh #EkTarfaPyaar #OneSidedLove #SadShayari #HindiShayari #HeartbreakReels #2DAnime #krite_lab #ReelsIndia",
+      "ig_start_hint": "Slide Instagram audio right onto 'Tu safar mera, hai tu hi meri manzil' (land B4 tears on 'Tere bina guzara ae dil hai mushkil'!)",
+      "theme_title": "Ek Tarfa Pyaar Ki Khamosh Taqat",
+      "ig_caption": "एकतरफ़ा प्यार की ताक़त ही कुछ और होती है…\nबाँटने वाला कोई नहीं होता, बस दिल पूरा तेरा रहता है। 💔🌙 @krite_lab\n\n#AeDilHaiMushkil #ArijitSingh #EkTarfaPyaar #OneSidedLove #SadShayari #HeartbreakReels #2DAnime #krite_lab #ReelsIndia",
       "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
       "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
       "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
@@ -1159,8 +404,8 @@
       "bed_mood": "deep_cello",
       "beats": [
         {
-          "id": "v10_b1",
-          "title": "Secret glance across the café",
+          "id": "ad_b1",
+          "title": "Secret glance one table behind",
           "chars": [
             "boy",
             "girl"
@@ -1172,11 +417,11 @@
           "shayari_l2": "ना उम्मीद टूटती है, ना इंतज़ार रुकता है।",
           "voice_line": "एकतरफ़ा प्यार भी कमाल होता है... <short pause> ना उम्मीद टूटती है, ना इंतज़ार रुकता है।",
           "voice_style": "soft aching intimate young Indian man speaking emotional Hindi shayari",
-          "prompt": "Dry warm golden evening café anime medium shot (NO rain, NO floating dots, NO doodles). Girl laughs happily looking away at her coffee cup while boy sits one table behind gazing silently at her with a gentle bittersweet longing smile, keeping his eyeglasses and black zip jacket intact. STRICT COUNT: EXACTLY 1 boy and 1 girl.",
-          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses into a slow tender blink while keeping his gentle longing expression. Keep glasses, clothes, girl, and background 100% strictly identical."
+          "prompt": "Dry warm golden evening café anime medium shot. Girl laughs happily looking away at her coffee cup while boy sits one table behind gazing silently at her with a gentle bittersweet longing smile behind his eyeglasses. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses into a slow tender blink. Keep eyeglasses, clothes, girl, and background 100% strictly identical."
         },
         {
-          "id": "v10_b2",
+          "id": "ad_b2",
           "title": "She walks ahead, he stays silent",
           "chars": [
             "boy",
@@ -1189,11 +434,11 @@
           "shayari_l2": "ज़ुबाँ ने आज भी तेरा नाम चुपचाप रखा है।",
           "voice_line": "तू मेरी मंज़िल थी, ये सिर्फ़ दिल जानता था... <short pause> ज़ुबाँ ने आज भी तेरा नाम चुपचाप रखा है।",
           "voice_style": "soft bittersweet tender young Indian man speaking Hindi shayari",
-          "prompt": "Dry sunset campus walkway anime medium-wide shot (NO rain, NO floating dots, NO doodles). Girl walks forward slightly ahead turning back briefly with a friendly casual wave while boy stands two steps behind smiling softly to hide the ache in his heart. STRICT COUNT: EXACTLY 1 boy and 1 girl.",
-          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses blinking slowly with a softer wistful smile. Keep eyeglasses, clothes, girl, and background 100% strictly identical."
+          "prompt": "Dry sunset campus walkway anime medium-wide shot. Girl walks forward slightly ahead turning back briefly with a friendly casual wave while boy stands two steps behind smiling softly to hide deep pain. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses blinking slowly with a wistful smile. Keep eyeglasses, clothes, girl, and walkway 100% strictly identical."
         },
         {
-          "id": "v10_b3",
+          "id": "ad_b3",
           "title": "Typing confession and deleting it",
           "chars": [
             "boy"
@@ -1205,12 +450,12 @@
           "shayari_l2": "और सुबह डरकर हर मेसेज मिटा देता रहा।",
           "voice_line": "हर रात तुझे कहने को लफ़्ज़ लिखता रहा... <short pause> और सुबह डरकर हर मेसेज मिटा देता रहा।",
           "voice_style": "quiet trembling vulnerable young Indian man speaking lonely Hindi shayari",
-          "prompt": "Dry dim twilight bedroom anime medium shot (NO rain, NO floating dots, NO doodles). Lone boy sits slumped on bed edge holding his glowing smartphone softly illuminating his eyeglasses and worried eyes, one thumb hovering near the delete key with aching hesitation. STRICT COUNT: Solo 1 boy ONLY.",
-          "blink_edit": "Edit ONLY his eyes behind his eyeglasses lowering slightly into a tired sorrowful blink. Keep eyeglasses, phone glow, clothes, and background 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth slightly parted whispering silently. Keep eyeglasses, eyes, phone, and background 100% strictly identical."
+          "prompt": "Dry dim twilight bedroom anime medium shot. Lone boy sits slumped on bed edge holding his glowing smartphone softly illuminating his eyeglasses and worried eyes, thumb hovering nervously above the delete button. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses lowering into a sorrowful blink. Keep eyeglasses, phone glow, clothes, and room 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth slightly parted whispering silently. Keep eyeglasses, eyes, phone, and room 100% strictly identical."
         },
         {
-          "id": "v10_b4",
+          "id": "ad_b4",
           "title": "Unspoken tears close-up",
           "chars": [
             "boy"
@@ -1221,14 +466,14 @@
           "shayari_l1": "तेरे बिना गुज़ारा… ऐ दिल सच में मुश्किल है,",
           "shayari_l2": "क्योंकि तुझे चाहने का हक़ तक मेरे पास नहीं।",
           "voice_line": "तेरे बिना गुज़ारा... <sigh> ऐ दिल सच में मुश्किल है... <short pause> क्योंकि तुझे चाहने का हक़ तक मेरे पास नहीं।",
-          "voice_style": "choked tear-filled broken young Indian man speaking deep emotional Hindi shayari",
-          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly by cool side moonlight (NO rain, NO floating dots, NO doodles). Boy's reddened eyes behind his thin metallic eyeglasses fill with REAL SHIMMERING TEARS, one clear tear rolling gently down his cheek. STRICT COUNT: Solo 1 boy ONLY.",
-          "blink_edit": "Edit ONLY his tear-filled eyes behind his eyeglasses closing briefly as the teardrop glides slightly lower on his cheek. Keep eyeglasses, stubble, and background 100% strictly identical.",
+          "voice_style": "choked tear-filled broken young Indian man speaking raw emotional Hindi shayari",
+          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly by cool side moonlight. Boy's reddened eyes behind his thin metallic eyeglasses fill with REAL SHIMMERING TEARS, one clear tear rolling gently down his cheek. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his tear-filled eyes behind his eyeglasses closing briefly as the teardrop glides lower. Keep eyeglasses, stubble, and background 100% strictly identical.",
           "mouth_edit": "Edit ONLY his mouth parted trembling softly in silent heartbreak. Keep eyeglasses, eyes, tear, and background 100% strictly identical."
         },
         {
-          "id": "v10_b5",
-          "title": "Smiling quietly for her happiness",
+          "id": "ad_b5",
+          "title": "Quiet pride in loving her alone",
           "chars": [
             "boy"
           ],
@@ -1238,13 +483,13 @@
           "shayari_l1": "इस एकतरफ़ा प्यार पर अब भी नाज़ है मुझे,",
           "shayari_l2": "इस पर सिर्फ़ मेरा हक़ है… बाँटने वाला कोई नहीं।",
           "voice_line": "इस एकतरफ़ा प्यार पर अब भी नाज़ है मुझे... <short pause> इस पर सिर्फ़ मेरा हक़ है... <sigh> बाँटने वाला कोई नहीं।",
-          "voice_style": "soft proud heartbroken young Indian man speaking emotional Hindi shayari",
-          "prompt": "Dry clear starry-night rooftop side-three-quarter anime shot (NO rain, NO floating dots, NO doodles). Lone boy leans quietly beside the railing gazing calmly toward the distant warm city lights, glistening damp eyes behind his eyeglasses softened into a quiet dignified half-smile. STRICT COUNT: Solo 1 boy ONLY.",
-          "blink_edit": "Edit ONLY his eyes behind his eyeglasses softening into a calm lingering blink. Keep eyeglasses, clothes, and background 100% strictly identical.",
-          "mouth_edit": "Edit ONLY his mouth softly parted speaking quietly. Keep eyeglasses, eyes, and background 100% strictly identical."
+          "voice_style": "soft proud heartbroken young Indian man speaking Hindi shayari",
+          "prompt": "Dry clear starry-night rooftop side-three-quarter anime shot. Lone boy leans calmly beside the railing gazing toward distant warm city lights, glistening damp eyes behind his eyeglasses softened into a dignified half-smile. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses softening into a calm lingering blink. Keep eyeglasses, clothes, and skyline 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth softly parted speaking quietly. Keep eyeglasses, eyes, and skyline 100% strictly identical."
         },
         {
-          "id": "v10_b6",
+          "id": "ad_b6",
           "title": "Alone beneath the clear night sky",
           "chars": [
             "boy"
@@ -1256,8 +501,764 @@
           "shayari_l2": "मेरी हर दुआ में सबसे पहला नाम तेरा है।",
           "voice_line": "तू साथ ना हो तो भी कोई ग़म नहीं... <short pause> मेरी हर दुआ में सबसे पहला नाम तेरा है।",
           "voice_style": "calm hollow deeply devoted young Indian man speaking final Hindi shayari",
-          "prompt": "Wide rear-three-quarter dry night anime shot of lone boy standing quietly along an empty rooftop parapet beneath a clear dark starry sky (NO rain, NO floating dots, NO doodles). Calm dignified stillness overlooking distant amber city lights. STRICT COUNT: Solo 1 boy ONLY.",
-          "blink_edit": "Edit ONLY a very subtle lowering of his head and shoulders in quiet acceptance. Keep clothes, parapet, and sky 100% strictly identical."
+          "prompt": "Wide rear-three-quarter dry night anime shot of lone boy standing quietly along an empty rooftop parapet beneath a clear dark starry sky overlooking distant warm amber city lights. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY a subtle lowering of his head and shoulders in quiet acceptance. Keep clothes, parapet, and sky 100% strictly identical. Keep his eyeglasses, black zip jacket, and red wrist thread 100% intact."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "slug": "tujhe_kitna_chahne_lage",
+      "song_name": "Tujhe Kitna Chahne Lage",
+      "artist": "Arijit Singh, Mithoon",
+      "ig_search": "Tujhe Kitna Chahne Lage Arijit Singh",
+      "ig_start_hint": "Slide Instagram audio right onto 'Dil ka dariya beh hi gaya' (drop B4 tears on 'Tujhe kitna chahne lage hum'!)",
+      "theme_title": "Ek Tarfa Pyaar: Hadd Se Zyada Chahna",
+      "ig_caption": "दिल का दरिया बह ही गया… तुझे कितना चाहने लगे हम।\nऔर तुझे इस बात का एहसास तक नहीं। 💔 @krite_lab\n\n#TujheKitnaChahneLage #ArijitSingh #EkTarfaPyaar #OneSidedLove #SadShayari #KabirSingh #2DAnime #krite_lab #ReelsIndia",
+      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
+      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
+      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
+      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "deep_cello",
+      "beats": [
+        {
+          "id": "tk_b1",
+          "title": "The smile that undid him",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "slow_push",
+          "lip_sync": false,
+          "shayari_l1": "पहले बस अच्छा लगता था तुझे देखना,",
+          "shayari_l2": "कब दिल का दरिया बह गया पता ही न चला।",
+          "voice_line": "पहले बस अच्छा लगता था तुझे देखना... <short pause> कब दिल का दरिया बह गया पता ही न चला।",
+          "voice_style": "soft breathless tender young Indian man speaking Hindi shayari",
+          "prompt": "Warm sunlit corridor window dry anime medium shot. Girl turns laughing gently toward golden light while boy stands frozen slightly behind holding a notebook, completely overwhelmed by quiet adoration behind his eyeglasses. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses blinking softly in quiet wonder. Keep eyeglasses, clothes, girl, and corridor 100% strictly identical."
+        },
+        {
+          "id": "tk_b2",
+          "title": "Passing by un-noticed",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "gentle_drift",
+          "lip_sync": false,
+          "shayari_l1": "मैं हर भीड़ में सिर्फ़ तेरा इंतज़ार करता रहा,",
+          "shayari_l2": "और तू मेरे पास से चुपचाप गुज़र गई।",
+          "voice_line": "मैं हर भीड़ में सिर्फ़ तेरा इंतज़ार करता रहा... <short pause> और तू मेरे पास से चुपचाप गुज़र गई।",
+          "voice_style": "aching hollow saddened young Indian man speaking Hindi shayari",
+          "prompt": "Dry warm-to-cool staircase landing anime medium-wide shot. Girl walks briskly downward smiling at her phone screen completely unaware, while boy pauses mid-step watching her leave with slumped shoulders. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses lowering quietly in hurt. Keep eyeglasses, clothes, girl, and stairs 100% strictly identical."
+        },
+        {
+          "id": "tk_b3",
+          "title": "Collapsing quietly by the bed",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_push",
+          "lip_sync": true,
+          "shayari_l1": "ख़ुद को इतना खाली कभी नहीं पाया,",
+          "shayari_l2": "जब तक तेरा प्यार मेरी आदत नहीं बन गया।",
+          "voice_line": "ख़ुद को इतना खाली कभी नहीं पाया... <sigh> जब तक तेरा प्यार मेरी आदत नहीं बन गया।",
+          "voice_style": "exhausted broken aching young Indian man speaking lonely Hindi shayari",
+          "prompt": "Dry dim indigo bedroom anime medium shot. Lone boy sits slumped heavily on the floor leaning his back against the wooden bed frame, one hand pressed tightly over his chest, head drooping in raw emotional weight. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses closing heavily in pain. Keep eyeglasses, hand on chest, clothes, and room 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth slightly parted exhaling slowly. Keep eyeglasses, eyes, and room 100% strictly identical."
+        },
+        {
+          "id": "tk_b4",
+          "title": "Raw tears spilling free",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "tear_ecu",
+          "lip_sync": true,
+          "shayari_l1": "तेरे बिना अब साँस लेना भी भारी लगता है…",
+          "shayari_l2": "तुझे कितना चाहने लगे हम।",
+          "voice_line": "तेरे बिना अब साँस लेना भी भारी लगता है... <sigh> तुझे कितना चाहने लगे हम।",
+          "voice_style": "raw choked tear-filled young Indian man speaking devastating Hindi shayari",
+          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly by cool blue side glow. Boy's reddened eyes behind his thin metallic eyeglasses overflow with REAL SHIMMERING TEARS, twin clear teardrops slipping past his cheek. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his tear-soaked eyes behind his eyeglasses shutting briefly as a tear drops lower. Keep eyeglasses, stubble, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth trembling parted in choked sorrow. Keep eyeglasses, eyes, tears, and background 100% strictly identical."
+        },
+        {
+          "id": "tk_b5",
+          "title": "Facing tired red eyes in the mirror",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": true,
+          "shayari_l1": "लोग कहते हैं भूल जा, आसान है,",
+          "shayari_l2": "उन्हें क्या पता दिल ने सिर्फ़ तुझे चुना था।",
+          "voice_line": "लोग कहते हैं भूल जा, आसान है... <short pause> उन्हें क्या पता दिल ने सिर्फ़ तुझे चुना था।",
+          "voice_style": "tired quiet aching young Indian man speaking Hindi shayari",
+          "prompt": "Dry dim night washroom-mirror anime side shot. Lone boy leans quietly with both hands resting on the cool counter edge looking down softly with red damp eyes behind his eyeglasses. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses blinking heavily. Keep eyeglasses, mirror frame, clothes, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth softly parted whispering. Keep eyeglasses, eyes, and mirror 100% strictly identical."
+        },
+        {
+          "id": "tk_b6",
+          "title": "Solitary dusk horizon",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": false,
+          "shayari_l1": "कुछ मोहब्बतें हासिल नहीं होतीं…",
+          "shayari_l2": "फिर भी रूह तक उतर जाती हैं।",
+          "voice_line": "कुछ मोहब्बतें हासिल नहीं होतीं... <short pause> फिर भी रूह तक उतर जाती हैं।",
+          "voice_style": "deep calm aching young Indian man speaking closing Hindi shayari",
+          "prompt": "Wide rear-three-quarter dry dusk terrace anime shot of lone boy standing quietly staring toward a deep fading indigo horizon line. Absolute stillness and silent devotion. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY a subtle downward tilt of his head. Keep clothes, terrace, and sky 100% strictly identical. Keep his eyeglasses, black zip jacket, and red wrist thread 100% intact."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "slug": "jo_tu_na_mila",
+      "song_name": "Jo Tu Na Mila",
+      "artist": "Asim Azhar",
+      "ig_search": "Jo Tu Na Mila Asim Azhar",
+      "ig_start_hint": "Slide Instagram audio right onto 'Jo tu na mila mujhe, dil ko kya bataunga' (drop B4 tears on 'Dil ko kya dikhaunga'!)",
+      "theme_title": "Ek Tarfa Pyaar: Haath Mein Chhupa Hua Gulaab",
+      "ig_caption": "जो तू ना मिला मुझे… दिल को क्या बताऊँगा।\nगुलाब आज भी मेरे पास है… बस देने का हक़ नहीं रहा। 💔🌹 @krite_lab\n\n#JoTuNaMila #AsimAzhar #EkTarfaPyaar #OneSidedLove #SadShayari #Heartbreak #2DAnime #krite_lab #ReelsIndia #ViralReels",
+      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
+      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
+      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
+      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "warm_acoustic",
+      "beats": [
+        {
+          "id": "jt_b1",
+          "title": "Hiding a single rose behind his back",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "slow_push",
+          "lip_sync": false,
+          "shayari_l1": "आज हिम्मत करके सब कहने आया था,",
+          "shayari_l2": "हाथ में गुलाब और दिल में बस तेरा नाम।",
+          "voice_line": "आज हिम्मत करके सब कहने आया था... <short pause> हाथ में गुलाब और दिल में बस तेरा नाम।",
+          "voice_style": "hopeful nervous tender young Indian man speaking Hindi shayari",
+          "prompt": "Dry golden-hour campus garden walkway anime medium shot. Boy walks toward laughing girl carefully holding a single simple red rose hidden behind his back in nervous shy hope behind his eyeglasses. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses blinking nervously with a hopeful small smile. Keep rose, eyeglasses, clothes, girl, and walkway 100% strictly identical."
+        },
+        {
+          "id": "jt_b2",
+          "title": "She waves casually and walks away",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "gentle_drift",
+          "lip_sync": false,
+          "shayari_l1": "तूने बस 'चलती हूँ' कहकर अलविदा कहा,",
+          "shayari_l2": "और मेरा दिल वहीं का वहीं रुक गया।",
+          "voice_line": "तूने बस 'चलती हूँ' कहकर अलविदा कहा... <short pause> और मेरा दिल वहीं का वहीं रुक गया।",
+          "voice_style": "stunned quietly shattering young Indian man speaking Hindi shayari",
+          "prompt": "Dry sunset path anime medium-wide shot. Girl smiles casually waving goodbye walking away toward the golden horizon while boy freezes mid-step, his hand drooping weakly at his side still holding the single unseen rose. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses widening slightly then lowering in silent shock. Keep rose, eyeglasses, clothes, girl, and path 100% strictly identical."
+        },
+        {
+          "id": "jt_b3",
+          "title": "Untouched rose beside silent phone",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_push",
+          "lip_sync": true,
+          "shayari_l1": "जो तू ना मिला मुझे…",
+          "shayari_l2": "मैं इस पागल दिल को क्या बताऊँगा?",
+          "voice_line": "जो तू ना मिला मुझे... <sigh> मैं इस पागल दिल को क्या बताऊँगा?",
+          "voice_style": "trembling choked vulnerable young Indian man speaking sad Hindi shayari",
+          "prompt": "Dry dim indigo bedroom table anime medium shot. Lone boy sits slumped with elbows on the wooden table staring silently at the untouched single red rose resting beside his dark face-down phone. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses closing heavily looking down at the rose. Keep rose, phone, eyeglasses, and room 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth slightly parted whispering helplessly. Keep eyeglasses, eyes, rose, and room 100% strictly identical."
+        },
+        {
+          "id": "jt_b4",
+          "title": "Devastated tear close-up",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "tear_ecu",
+          "lip_sync": true,
+          "shayari_l1": "क्योंकि दिल तो आज भी तेरा ही है…",
+          "shayari_l2": "बस क़िस्मत ने मुझे तेरे लायक़ नहीं लिखा।",
+          "voice_line": "क्योंकि दिल तो आज भी तेरा ही है... <short pause> बस क़िस्मत ने मुझे तेरे लायक़ नहीं लिखा।",
+          "voice_style": "broken tear-filled young Indian man speaking raw emotional Hindi shayari",
+          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly by cool moonlight. Boy's reddened eyes behind his thin metallic eyeglasses fill with REAL SHIMMERING TEARS, one clear tear rolling slowly down his cheek in stunned heartbreak. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his tear-soaked eyes behind his eyeglasses blinking slowly as the tear rolls lower. Keep eyeglasses, stubble, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth trembling gently in silent pain. Keep eyeglasses, eyes, tear, and background 100% strictly identical."
+        },
+        {
+          "id": "jt_b5",
+          "title": "Two chairs, one untouched cup",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": true,
+          "shayari_l1": "वो जो वादे ख़ुद से किए थे मैंने,",
+          "shayari_l2": "आज वो सारे तन्हाई में डूब गए।",
+          "voice_line": "वो जो वादे ख़ुद से किए थे मैंने... <short pause> आज वो सारे तन्हाई में डूब गए।",
+          "voice_style": "quiet hollowed exhausted young Indian man speaking Hindi shayari",
+          "prompt": "Dry dim dusk outdoor café table anime medium-wide shot. Lone boy sits slumped at a small wooden table across from a glaringly empty chair with one untouched cold tea cup between them, subdued shadows stretching long. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses lowering toward the empty chair. Keep eyeglasses, table, empty chair, and cup 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth softly parted speaking quietly. Keep eyeglasses, eyes, and table 100% strictly identical."
+        },
+        {
+          "id": "jt_b6",
+          "title": "Fading alone down the quiet hall",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": false,
+          "shayari_l1": "जिसे चाहा वो मिला नहीं…",
+          "shayari_l2": "पर याद उसकी आज भी साँसों में है।",
+          "voice_line": "जिसे चाहा वो मिला नहीं... <short pause> पर याद उसकी आज भी साँसों में है।",
+          "voice_style": "soft hollow calm young Indian man speaking final Hindi shayari",
+          "prompt": "Wide rear-three-quarter dry dusk corridor anime shot of lone boy walking slowly away into quiet blue twilight shadows. Dignified lonely stillness. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY a subtle downward tilt of his head and shoulders. Keep clothes and corridor 100% strictly identical. Keep his eyeglasses, black zip jacket, and red wrist thread 100% intact."
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "slug": "phir_bhi_tumko_chaahunga",
+      "song_name": "Phir Bhi Tumko Chaahunga",
+      "artist": "Arijit Singh, Mithoon",
+      "ig_search": "Phir Bhi Tumko Chaahunga Arijit Singh",
+      "ig_start_hint": "Slide Instagram audio right onto 'Main phir bhi tumko chaahunga, iss chahat mein marr jaunga' (drop B4 tears on 'Main phir bhi tumko chaahunga'!)",
+      "theme_title": "Ek Tarfa Pyaar: Sachhi, Beparwah Chahat",
+      "ig_caption": "मैं फिर भी तुमको चाहूँगा… चाहे तुम कभी ना आओ।\nसच्चा प्यार वापस मिलने का सौदा नहीं होता। 💔 @krite_lab\n\n#PhirBhiTumkoChaahunga #ArijitSingh #EkTarfaPyaar #OneSidedLove #SadShayari #HindiShayari #2DAnime #krite_lab #ReelsIndia #ViralReels",
+      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
+      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
+      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
+      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "slow_piano",
+      "beats": [
+        {
+          "id": "pb_b1",
+          "title": "Her eyes on the horizon, his on her",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "slow_push",
+          "lip_sync": false,
+          "shayari_l1": "तुम दूर आसमान को निहारती रहीं,",
+          "shayari_l2": "और मेरे लिए पूरा आसमान तुम थीं।",
+          "voice_line": "तुम दूर आसमान को निहारती रहीं... <short pause> और मेरे लिए पूरा आसमान तुम थीं।",
+          "voice_style": "deeply devoted gentle young Indian man speaking Hindi shayari",
+          "prompt": "Warm sunset balcony anime medium shot. Girl stands looking calmly outward toward the golden horizon while boy stands two steps behind gazing silently at her profile with selfless quiet love behind his eyeglasses. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses blinking tenderly in quiet devotion. Keep eyeglasses, clothes, girl, and sunset 100% strictly identical."
+        },
+        {
+          "id": "pb_b2",
+          "title": "Quietly returning her forgotten notebook",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "gentle_drift",
+          "lip_sync": false,
+          "shayari_l1": "बिना बताए हर मुश्किल में साथ रहा,",
+          "shayari_l2": "क्योंकि प्यार जताने से ज़्यादा निभाने का नाम है।",
+          "voice_line": "बिना बताए हर मुश्किल में साथ रहा... <short pause> क्योंकि प्यार जताने से ज़्यादा निभाने का नाम है।",
+          "voice_style": "humble tender selfless young Indian man speaking Hindi shayari",
+          "prompt": "Warm late-afternoon classroom doorway anime medium shot. Boy gently sets her forgotten pastel notebook neatly on her desk edge and steps quietly out the doorway before she turns around from talking afar. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses softening into a quiet content blink. Keep eyeglasses, notebook, clothes, girl, and classroom 100% strictly identical."
+        },
+        {
+          "id": "pb_b3",
+          "title": "Writing her name by desk lamp",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_push",
+          "lip_sync": true,
+          "shayari_l1": "तुम ज़िंदगी में आओ या ना आओ,",
+          "shayari_l2": "मैं फिर भी सिर्फ़ तुमको ही चाहूँगा।",
+          "voice_line": "तुम ज़िंदगी में आओ या ना आओ... <sigh> मैं फिर भी सिर्फ़ तुमको ही चाहूँगा।",
+          "voice_style": "aching devoted trembling young Indian man speaking Hindi shayari",
+          "prompt": "Dry dim night study room anime medium shot lit by a soft warm desk lamp. Lone boy rests his forehead heavily on one folded arm on the desk, pen resting loosely beside an open diary page in quiet exhausted devotion. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses closing slowly against silent longing. Keep eyeglasses, diary, pen, lamp, and room 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth slightly parted whispering her name. Keep eyeglasses, eyes, diary, and room 100% strictly identical."
+        },
+        {
+          "id": "pb_b4",
+          "title": "Unwavering tears close-up",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "tear_ecu",
+          "lip_sync": true,
+          "shayari_l1": "इस चाहत में टूट भी जाऊँ तो ग़म नहीं,",
+          "shayari_l2": "आख़िरी साँस तक दिल में तेरा ही नाम होगा।",
+          "voice_line": "इस चाहत में टूट भी जाऊँ तो ग़म नहीं... <short pause> आख़िरी साँस तक दिल में तेरा ही नाम होगा।",
+          "voice_style": "choked deeply emotional tear-filled young Indian man speaking Hindi shayari",
+          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly by cool moonlight. Boy's reddened eyes behind his thin metallic eyeglasses glisten with REAL SHIMMERING TEARS, one clear teardrop gliding gently down his cheek with quiet fierce devotion. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his tear-soaked eyes behind his eyeglasses blinking softly as the teardrop moves lower. Keep eyeglasses, stubble, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth trembling softly whispering. Keep eyeglasses, eyes, tear, and background 100% strictly identical."
+        },
+        {
+          "id": "pb_b5",
+          "title": "Looking toward her distant lit window",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": true,
+          "shayari_l1": "बदल जाएँ मौसम, बदल जाए दुनिया,",
+          "shayari_l2": "मेरी हर दुआ का रुख़ आज भी तुम्हारी तरफ़ है।",
+          "voice_line": "बदल जाएँ मौसम, बदल जाए दुनिया... <short pause> मेरी हर दुआ का रुख़ आज भी तुम्हारी तरफ़ है।",
+          "voice_style": "soft peaceful heartbreaking young Indian man speaking Hindi shayari",
+          "prompt": "Dry clear starry-night balcony anime side shot. Lone boy holds one palm calmly against his heart gazing gently across dark rooftops toward a single tiny glowing amber window far away. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses softening into a calm blink. Keep eyeglasses, hand on heart, clothes, and buildings 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth gently parted whispering a prayer. Keep eyeglasses, eyes, and skyline 100% strictly identical."
+        },
+        {
+          "id": "pb_b6",
+          "title": "Steady silhouette under starry sky",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": false,
+          "shayari_l1": "ना पाने की ज़िद… ना खोने का डर,",
+          "shayari_l2": "बस एक शांत, अमर एकतरफ़ा प्यार।",
+          "voice_line": "ना पाने की ज़िद... ना खोने का डर... <short pause> बस एक शांत, अमर एकतरफ़ा प्यार।",
+          "voice_style": "serene solemn devoted young Indian man speaking final Hindi shayari",
+          "prompt": "Wide rear-three-quarter dry night anime shot of lone boy standing steadily along an empty rooftop edge facing a vast clear dark starry sky. Pure quiet devotion. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY a subtle downward calm tilt of his shoulders. Keep clothes, rooftop, and sky 100% strictly identical. Keep his eyeglasses, black zip jacket, and red wrist thread 100% intact."
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "slug": "hamari_adhuri_kahani",
+      "song_name": "Hamari Adhuri Kahani",
+      "artist": "Arijit Singh, Jeet Gannguli",
+      "ig_search": "Hamari Adhuri Kahani Arijit Singh",
+      "ig_start_hint": "Slide Instagram audio right onto 'Paas aaye, dooriyan phir bhi kam na hui' (drop B4 tears on 'Ek adhuri si hamari kahani rahi'!)",
+      "theme_title": "Ek Tarfa Pyaar: Paas Hokar Bhi Door Rehna",
+      "ig_caption": "पास आए… दूरियाँ फिर भी कम ना हुईं।\nएक अधूरी सी हमारी कहानी रही। 💔 @krite_lab\n\n#HamariAdhuriKahani #ArijitSingh #EkTarfaPyaar #OneSidedLove #SadShayari #HindiShayari #Heartbreak #2DAnime #krite_lab #ReelsIndia",
+      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
+      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
+      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
+      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "deep_cello",
+      "beats": [
+        {
+          "id": "ha_b1",
+          "title": "Standing close yet worlds apart",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "slow_push",
+          "lip_sync": false,
+          "shayari_l1": "हम कितने पास खड़े थे एक दूसरे के,",
+          "shayari_l2": "फिर भी दिलों के बीच सदियों का फ़ासला रहा।",
+          "voice_line": "हम कितने पास खड़े थे एक दूसरे के... <short pause> फिर भी दिलों के बीच सदियों का फ़ासला रहा।",
+          "voice_style": "soft aching sorrowful young Indian man speaking Hindi shayari",
+          "prompt": "Dry golden-dusk veranda railing anime medium shot. Boy and girl stand side-by-side inches apart yet looking in opposite directions — she stares calmly ahead into bright sky while he glances sadly sideways at her profile. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses blinking softly in quiet ache. Keep eyeglasses, clothes, girl, and railing 100% strictly identical."
+        },
+        {
+          "id": "ha_b2",
+          "title": "Shadows stretching apart",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "gentle_drift",
+          "lip_sync": false,
+          "shayari_l1": "पास आए… दूरियाँ फिर भी कम ना हुईं,",
+          "shayari_l2": "तेरा रास्ता अलग था, मेरा सफ़र अलग।",
+          "voice_line": "पास आए... दूरियाँ फिर भी कम ना हुईं... <short pause> तेरा रास्ता अलग था, मेरा सफ़र अलग।",
+          "voice_style": "hollow wistful young Indian man speaking Hindi shayari",
+          "prompt": "Wide dry sunset campus lawn walkway anime shot. Long warm evening shadows stretch diagonally apart across stone tiles as girl takes two calm steps ahead while boy stands still slightly behind gazing after her. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses lowering quietly watching her go. Keep eyeglasses, clothes, girl, and shadows 100% strictly identical."
+        },
+        {
+          "id": "ha_b3",
+          "title": "Holding an old paper stub alone",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_push",
+          "lip_sync": true,
+          "shayari_l1": "एक अधूरी सी हमारी कहानी रही,",
+          "shayari_l2": "जिसका हर पन्ना बस मैंने ही पढ़ा।",
+          "voice_line": "एक अधूरी सी हमारी कहानी रही... <sigh> जिसका हर पन्ना बस मैंने ही पढ़ा।",
+          "voice_style": "tired trembling heartbroken young Indian man speaking Hindi shayari",
+          "prompt": "Dry dim twilight park bench anime medium shot. Lone boy sits slumped holding a tiny faded old paper ticket carefully between both thumbs, staring straight down in hollow grief. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses shutting gently in pain. Keep eyeglasses, paper stub, bench, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth slightly parted whispering silently. Keep eyeglasses, eyes, paper, and bench 100% strictly identical."
+        },
+        {
+          "id": "ha_b4",
+          "title": "Agony of an unfinished story",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "tear_ecu",
+          "lip_sync": true,
+          "shayari_l1": "आसमाँ भी आज ख़ामोश सा खड़ा है,",
+          "shayari_l2": "जो मिला ही नहीं… उसे खोने का दर्द क्या होता है।",
+          "voice_line": "आसमाँ भी आज ख़ामोश सा खड़ा है... <sigh> जो मिला ही नहीं... उसे खोने का दर्द क्या होता है।",
+          "voice_style": "choked tear-soaked broken young Indian man speaking raw Hindi shayari",
+          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly by cool blue side glow. Boy's reddened eyes behind his thin metallic eyeglasses fill with REAL SHIMMERING TEARS, one clear teardrop slipping quietly down his cheek. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his tear-soaked eyes behind his eyeglasses closing briefly as the tear glides lower. Keep eyeglasses, stubble, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth trembling parted in choked sorrow. Keep eyeglasses, eyes, tear, and background 100% strictly identical."
+        },
+        {
+          "id": "ha_b5",
+          "title": "Tucking the memory inside his jacket",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": true,
+          "shayari_l1": "शिकायत किसी से नहीं की हमने,",
+          "shayari_l2": "कुछ अधूरे रिश्ते ही सबसे गहरे होते हैं।",
+          "voice_line": "शिकायत किसी से नहीं की हमने... <short pause> कुछ अधूरे रिश्ते ही सबसे गहरे होते हैं।",
+          "voice_style": "soft resigned dignified young Indian man speaking Hindi shayari",
+          "prompt": "Dry evening doorway anime medium close-up. Lone boy gently slips the tiny folded memory ticket inside the chest pocket of his black zip jacket with quiet dignified sorrow across his face. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses blinking slowly in calm acceptance. Keep eyeglasses, jacket pocket, and doorway 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth softly parted exhaling gently. Keep eyeglasses, eyes, and doorway 100% strictly identical."
+        },
+        {
+          "id": "ha_b6",
+          "title": "Vast empty dusk horizon",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": false,
+          "shayari_l1": "पूरी ना हो सकी तो क्या…",
+          "shayari_l2": "मेरे लिए ये कहानी आज भी ख़ूबसूरत है।",
+          "voice_line": "पूरी ना हो सकी तो क्या... <short pause> मेरे लिए ये कहानी आज भी ख़ूबसूरत है।",
+          "voice_style": "serene bittersweet young Indian man speaking closing Hindi shayari",
+          "prompt": "Wide rear-three-quarter dry twilight terrace anime shot of lone boy gazing silently across a huge clear fading twilight sky. Absolute stillness. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY a subtle downward calm tilt of his shoulders. Keep clothes, terrace, and sky 100% strictly identical. Keep his eyeglasses, black zip jacket, and red wrist thread 100% intact."
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "slug": "agar_tum_saath_ho",
+      "song_name": "Agar Tum Saath Ho",
+      "artist": "Alka Yagnik, Arijit Singh",
+      "ig_search": "Agar Tum Saath Ho Arijit Singh",
+      "ig_start_hint": "Slide Instagram audio right onto 'Teri nazron mein hai tere sapne' (drop B4 tears right on 'Agar tum saath ho'!)",
+      "theme_title": "Ek Tarfa Pyaar: Chupchaap Haath Chhoot Jaana",
+      "ig_caption": "हम आज भी वहीं रुक जाते… अगर तुम एक बार कह देते — साथ रहो। 💔\n@krite_lab\n\n#AgarTumSaathHo #ArijitSingh #EkTarfaPyaar #OneSidedLove #SadShayari #Tamasha #2DAnime #krite_lab #ReelsIndia #ViralReels",
+      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
+      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
+      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
+      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "slow_piano",
+      "beats": [
+        {
+          "id": "at_b1",
+          "title": "Silence across the same table",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "slow_push",
+          "lip_sync": false,
+          "shayari_l1": "एक ही मेज़ पर बैठे रहे दोनों,",
+          "shayari_l2": "पर तुम्हारी आँखों में सपने किसी और जहाँ के थे।",
+          "voice_line": "एक ही मेज़ पर बैठे रहे दोनों... <short pause> पर तुम्हारी आँखों में सपने किसी और जहाँ के थे।",
+          "voice_style": "soft hollow aching young Indian man speaking Hindi shayari",
+          "prompt": "Dry warm afternoon café window anime medium shot. Boy and girl sit across a small wooden table; girl gazes thoughtfully far out the window away from him while boy stares solely at her with deep silent longing. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses blinking slowly in quiet sadness. Keep eyeglasses, clothes, girl, table, and window 100% strictly identical."
+        },
+        {
+          "id": "at_b2",
+          "title": "Hand reaching halfway then stopping",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "gentle_drift",
+          "lip_sync": false,
+          "shayari_l1": "हाथ थामने को दिल ने हज़ार बार चाहा,",
+          "shayari_l2": "पर रोक लिया ख़ुद को… क्योंकि तुम दूर जा रही थीं।",
+          "voice_line": "हाथ थामने को दिल ने हज़ार बार चाहा... <short pause> पर रोक लिया ख़ुद को... क्योंकि तुम दूर जा रही थीं।",
+          "voice_style": "hesitant vulnerable pained young Indian man speaking Hindi shayari",
+          "prompt": "Dry golden-dusk café table anime medium close shot. Boy's right hand with red-and-black wrist thread reaches tentatively halfway across the table toward girl's hand, then hesitates anxiously as she glances calmly away gathering her bag strap. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses lowering quietly in defeat. Keep hands, wrist thread, eyeglasses, clothes, girl, and table 100% strictly identical."
+        },
+        {
+          "id": "at_b3",
+          "title": "Frozen as she steps toward the door",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_push",
+          "lip_sync": true,
+          "shayari_l1": "रोकना चाहता था उस पल में तुम्हें,",
+          "shayari_l2": "पर ज़ुबाँ ने तेरी ख़ुशी को ज़्यादा अहम माना।",
+          "voice_line": "रोकना चाहता था उस पल में तुम्हें... <sigh> पर ज़ुबाँ ने तेरी ख़ुशी को ज़्यादा अहम माना।",
+          "voice_style": "trembling choked restrained young Indian man speaking Hindi shayari",
+          "prompt": "Dry cooling dusk café anime medium shot. Lone boy stays seated frozen staring down silently at his untouched cup beside the glaringly empty chair across from him as golden light fades into cool blue shadows. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses closing briefly in quiet ache. Keep eyeglasses, cup, empty chair, and café 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth slightly parted whispering silently. Keep eyeglasses, eyes, cup, and café 100% strictly identical."
+        },
+        {
+          "id": "at_b4",
+          "title": "Single tear for unspoken love",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "tear_ecu",
+          "lip_sync": true,
+          "shayari_l1": "सब कुछ छोड़ देते सिर्फ़ एक इशारे पर…",
+          "shayari_l2": "अगर तुम बस एक बार कह देतीं — साथ रहो।",
+          "voice_line": "सब कुछ छोड़ देते सिर्फ़ एक इशारे पर... <short pause> अगर तुम बस एक बार कह देतीं... साथ रहो।",
+          "voice_style": "broken tear-filled young Indian man speaking raw emotional Hindi shayari",
+          "prompt": "Heartbreaking dry night anime EXTREME CLOSE-UP lit softly by cool moonlight. Boy's reddened eyes behind his thin metallic eyeglasses overflow with REAL SHIMMERING TEARS, one clear teardrop gliding gently down his cheek. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his tear-soaked eyes behind his eyeglasses blinking slowly as the tear rolls lower. Keep eyeglasses, stubble, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth trembling softly in quiet agony. Keep eyeglasses, eyes, tear, and background 100% strictly identical."
+        },
+        {
+          "id": "at_b5",
+          "title": "Emptiness across the amber table",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": true,
+          "shayari_l1": "सबसे ज़्यादा दर्द तब होता है,",
+          "shayari_l2": "जब शिकायत करने का हक़ भी ना रहे।",
+          "voice_line": "सबसे ज़्यादा दर्द तब होता है... <short pause> जब शिकायत करने का हक़ भी ना रहे।",
+          "voice_style": "hollow exhausted sad young Indian man speaking Hindi shayari",
+          "prompt": "Dry dim evening café anime medium-wide shot. Lone boy rests his cheek weakly on one palm gazing flatly at the empty wooden chair directly across the table in deep fading dusk. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses shutting briefly in silent acceptance. Keep eyeglasses, table, chair, and café 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth softly parted exhaling gently. Keep eyeglasses, eyes, and table 100% strictly identical."
+        },
+        {
+          "id": "at_b6",
+          "title": "Head resting against the evening window",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": false,
+          "shayari_l1": "जाने दो उन्हें जो जाना चाहते हैं…",
+          "shayari_l2": "दिल में बाँधकर भी कोई अपना नहीं बनता।",
+          "voice_line": "जाने दो उन्हें जो जाना चाहते हैं... <short pause> दिल में बाँधकर भी कोई अपना नहीं बनता।",
+          "voice_style": "calm solemn tender young Indian man speaking closing Hindi shayari",
+          "prompt": "Wide side-rear dry night anime shot of lone boy resting his forehead lightly against a quiet window pane gazing out over a silent empty dusk street beneath clear dark sky. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY a subtle downward relaxation of his shoulders against the glass. Keep clothes, window, and street 100% strictly identical. Keep his eyeglasses, black zip jacket, and red wrist thread 100% intact."
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "slug": "kabira_encore",
+      "song_name": "Kabira (Encore)",
+      "artist": "Harshdeep Kaur, Arijit Singh",
+      "ig_search": "Kabira Encore Arijit Singh",
+      "ig_start_hint": "Slide Instagram audio right onto 'Kaisi teri khudgarzi, na dhoop chune na chhaanv' (drop B4 tears on 'Toota toh jud na paaya'!)",
+      "theme_title": "Ek Tarfa Pyaar: Muskurakar Alvida Kehna",
+      "ig_caption": "कैसी तेरी ख़ुदग़र्ज़ी… टूटा तो जुड़ ना पाया। 💔🌅\nकुछ लोगों को ख़ुश देखकर जाने देना ही असली प्यार है। @krite_lab\n\n#KabiraEncore #ArijitSingh #EkTarfaPyaar #OneSidedLove #SadShayari #HindiShayari #2DAnime #krite_lab #ReelsIndia #ViralReels",
+      "boy_lock": "22-year-old Indian young man, messy textured short dark brown-black hair with faded sides, thin rectangular metallic-black eyeglasses, light trimmed stubble beard and neat moustache, black zip-up band-collar jacket with tiny white chest mark worn open over a plain dark black crew-neck t-shirt, red-and-black wrist thread on right wrist and dark watch on left wrist, light grey-beige relaxed trousers, black lace-up sneakers, warm soulful dark anime eyes",
+      "girl_lock": "21-year-old Indian young woman, long wavy dark brown hair parted near the middle flowing past her shoulders, blue-and-white gingham check sleeveless fitted peplum top, delicate bracelet on left wrist, cream off-white wide-leg relaxed trousers, defined dark eyebrows, warm dark anime eyes, soft rosy lips, gentle sweet smile",
+      "boy_ref_pose": "Solo three-quarter standing portrait wearing black zip-up band-collar jacket over plain black tee, eyeglasses, light stubble, light grey trousers, NO other people, NO rain, NO doodles, NO text",
+      "girl_ref_pose": "Solo three-quarter standing portrait wearing blue-and-white gingham sleeveless peplum top and cream wide-leg trousers, long wavy dark brown hair, gentle warm smile, NO other people, NO rain, NO crown doodle, NO text",
+      "beat_durs": [
+        4.5,
+        4.5,
+        5.0,
+        6.0,
+        5.5,
+        4.5
+      ],
+      "bed_mood": "folk_drone",
+      "beats": [
+        {
+          "id": "kb_b1",
+          "title": "Outer edge of her warm lights",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "slow_push",
+          "lip_sync": false,
+          "shayari_l1": "तुम्हारी दुनिया रोशनी से जगमगाती रही,",
+          "shayari_l2": "और मैं बाहर खड़े होकर बस मुस्कराता रहा।",
+          "voice_line": "तुम्हारी दुनिया रोशनी से जगमगाती रही... <short pause> और मैं बाहर खड़े होकर बस मुस्कराता रहा।",
+          "voice_style": "tender quiet aching young Indian man speaking Hindi shayari",
+          "prompt": "Warm golden festive archway dry anime medium-wide shot with soft distant lantern glow. Girl stands smiling happily near warm lit archway while boy stands quietly near the cooler outer shadow edge watching her fondly behind his eyeglasses. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses blinking softly in warm acceptance. Keep eyeglasses, clothes, girl, and archway 100% strictly identical."
+        },
+        {
+          "id": "kb_b2",
+          "title": "Letting her walk toward her own sun",
+          "chars": [
+            "boy",
+            "girl"
+          ],
+          "palette": "warm_golden",
+          "cam": "gentle_drift",
+          "lip_sync": false,
+          "shayari_l1": "जाने का वक़्त आया तो रोका नहीं मैंने,",
+          "shayari_l2": "तेरी आज़ादी मेरे प्यार से ज़्यादा प्यारी थी।",
+          "voice_line": "जाने का वक़्त आया तो रोका नहीं मैंने... <short pause> तेरी आज़ादी मेरे प्यार से ज़्यादा प्यारी थी।",
+          "voice_style": "calm bittersweet devoted young Indian man speaking Hindi shayari",
+          "prompt": "Dry sunlit garden pathway anime medium-wide shot. Girl walks peacefully away down the warm golden path while boy stands calmly still letting her go with a fragile gentle smile masking deep heartbreak. STRICT COUNT: EXACTLY 1 boy and 1 girl. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY the boy's eyes behind his eyeglasses lowering softly in peace. Keep eyeglasses, clothes, girl, and garden 100% strictly identical."
+        },
+        {
+          "id": "kb_b3",
+          "title": "Sitting silently on stone steps",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_push",
+          "lip_sync": true,
+          "shayari_l1": "रे कबीरा मान जा… वो अब लौटकर नहीं आएगी,",
+          "shayari_l2": "टूटा हुआ ये दिल अब फिर से जुड़ ना पाएगा।",
+          "voice_line": "रे कबीरा मान जा... <sigh> वो अब लौटकर नहीं आएगी... <short pause> टूटा हुआ ये दिल अब फिर से जुड़ ना पाएगा।",
+          "voice_style": "choked restrained broken young Indian man speaking sad Hindi shayari",
+          "prompt": "Dry quiet evening stone steps anime medium shot outside a glowing distant hall. Lone boy sits slumped with both hands clasped tightly between his knees, eyes cast down fighting back heavy heartbreak. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses shutting tightly against tears. Keep eyeglasses, clasped hands, steps, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth slightly parted exhaling slowly. Keep eyeglasses, eyes, and steps 100% strictly identical."
+        },
+        {
+          "id": "kb_b4",
+          "title": "Emotional release & rolling tears",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "tear_ecu",
+          "lip_sync": true,
+          "shayari_l1": "कैसी तेरी ख़ुदग़र्ज़ी… ना धूप चुने ना छाँव,",
+          "shayari_l2": "जिसने सबको हँसाया, आज वही चुपचाप रो पड़ा।",
+          "voice_line": "कैसी तेरी ख़ुदग़र्ज़ी... <short pause> जिसने सबको हँसाया... आज वही चुपचाप रो पड़ा।",
+          "voice_style": "raw choked tear-filled young Indian man speaking devastating Hindi shayari",
+          "prompt": "Heartbreaking dry dusk anime EXTREME CLOSE-UP lit softly by cool blue twilight and subtle amber rim. Boy's reddened eyes behind his thin metallic eyeglasses overflow with REAL SHIMMERING TEARS, one clear tear rolling gently down his cheek. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his tear-soaked eyes behind his eyeglasses closing briefly as the teardrop glides lower. Keep eyeglasses, stubble, and background 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth trembling parted in silent release. Keep eyeglasses, eyes, tear, and background 100% strictly identical."
+        },
+        {
+          "id": "kb_b5",
+          "title": "Wiping one tear behind his glasses",
+          "chars": [
+            "boy"
+          ],
+          "palette": "melancholy_blue",
+          "cam": "slow_pull",
+          "lip_sync": true,
+          "shayari_l1": "आँसू पोंछकर आज फिर मुस्करा लिया,",
+          "shayari_l2": "क्योंकि दुआ में तेरा नाम आज भी बाक़ी है।",
+          "voice_line": "आँसू पोंछकर आज फिर मुस्करा लिया... <short pause> क्योंकि दुआ में तेरा नाम आज भी बाक़ी है।",
+          "voice_style": "soft peaceful healed bittersweet young Indian man speaking Hindi shayari",
+          "prompt": "Dry calm evening terrace anime medium close-up. Lone boy raises one hand gently brushing a stray tear beside his cheek underneath his eyeglasses, exhaling into a tiny quiet peaceful bittersweet half-smile. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY his eyes behind his eyeglasses softening into a peaceful lingering blink. Keep eyeglasses, hand, clothes, and skyline 100% strictly identical.",
+          "mouth_edit": "Edit ONLY his mouth gently curving in calm acceptance. Keep eyeglasses, eyes, and skyline 100% strictly identical."
+        },
+        {
+          "id": "kb_b6",
+          "title": "Stepping forward at dawn alone",
+          "chars": [
+            "boy"
+          ],
+          "palette": "warm_golden",
+          "cam": "slow_pull",
+          "lip_sync": false,
+          "shayari_l1": "एकतरफ़ा प्यार ख़त्म नहीं होता…",
+          "shayari_l2": "बस शांत होकर दुआ बन जाता है।",
+          "voice_line": "एकतरफ़ा प्यार ख़त्म नहीं होता... <short pause> बस शांत होकर दुआ बन जाता है।",
+          "voice_style": "serene healing dignified young Indian man speaking closing Hindi shayari",
+          "prompt": "Wide rear-three-quarter dry golden-to-indigo dawn rooftop anime shot of lone boy walking slowly forward toward the quiet glowing sunrise horizon, carrying silent dignity and peace. STRICT COUNT: Solo 1 boy ONLY. NO rain, NO floating dots, NO doodles, NO white crown, NO floating hearts.",
+          "blink_edit": "Edit ONLY a subtle lifting of his head facing the dawn light. Keep clothes, rooftop, and sky 100% strictly identical. Keep his eyeglasses, black zip jacket, and red wrist thread 100% intact."
         }
       ]
     }
@@ -1265,5 +1266,5 @@
   "locked_couple_ref": "assets/references/couple.png",
   "locked_boy_ref": "assets/references/boy.png",
   "locked_girl_ref": "assets/references/girl.png",
-  "theme_focus": "Daily Viral One-Sided Love & Emotional Sad Shayari (@krite_lab)"
+  "theme_focus": "Daily Viral Full-Sad One-Sided Love (@krite_lab) — Scene-Wise Lyric Matched"
 }
