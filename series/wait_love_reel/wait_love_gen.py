@@ -126,35 +126,35 @@ BEATS: list[dict[str, Any]] = [
         "title": "The Long Wait (Verse 2)",
         "chars": ["boy"],
         "palette": "stormy_teal",
-        "fx": "rain",
+        "fx": "dust",
         "cam": "pullback",
         "prompt": (
-            "Moody blue twilight vertical anime wide shot at a quiet empty rainy Indian bus stop under one "
-            "glowing amber streetlamp. The lone boy stands holding a dark open umbrella, glancing softly at his "
-            "wristwatch then down the wet glistening empty road waiting patiently as cool rain begins to fall. "
-            "Solo boy only, NO other people."
+            "Dry calm blue-and-peach twilight vertical anime wide shot at a quiet empty college bus stop bench "
+            "beneath one glowing warm amber streetlamp and swaying neem trees (NO rain, completely dry road, clear sky). "
+            "The lone boy sits patiently checking his wristwatch then gazing down the peaceful empty golden-lit lane "
+            "waiting for someone. Solo boy only, NO umbrella, NO rain, NO other people."
         ),
         "motion": (
-            "Cool monsoon rain streaks falling past glowing amber streetlamp, rippling puddles, "
-            "boy gently lowering his watch hand and exhaling softly looking down the empty road; slow pullback."
+            "Soft evening breeze gently swaying tree leaves and hair, tiny warm golden specks drifting past lamp, "
+            "boy slowly lowering his watch hand and exhaling softly looking down the quiet empty road; slow pullback."
         ),
     },
     {
         "id": "b4_glass_heartbreak",
-        "title": "Heartbreak Through Rain (Pre-Chorus)",
+        "title": "Heartbreak at Sunset (Pre-Chorus)",
         "chars": ["boy", "girl"],
         "palette": "stormy_teal",
-        "fx": "rain",
+        "fx": "petals",
         "cam": "ecu_creep",
         "prompt": (
-            "Poignant split-depth anime close-up shot framed through rain-streaked glass window at dusk. "
-            "Inside cool blue shadow, the boy's soulful eyes glisten softly holding back tears watching out the glass; "
-            "softly blurred beyond the raindrops under warm golden café awning light, the girl smiles walking away out of reach. "
-            "Strictly draw 1 boy and 1 girl only."
+            "Poignant dry twilight anime close-up shot framed through a clear café wooden window at sunset "
+            "(NO rain, completely dry clear glass, NO droplets). Inside soft evening shadow, the boy's soulful eyes "
+            "glisten quietly holding back emotion looking outside; softly blurred beyond the window under glowing golden "
+            "bazaar lights, the girl smiles walking cheerfully away out of reach. Strictly draw 1 boy and 1 girl only."
         ),
         "motion": (
-            "Raindrops slowly sliding down glass window pane, boy blinking once with trembling quiet heartbreak, "
-            "his soft smile fading while distant warm light flickers; gentle tight push-in."
+            "Gentle evening breeze swaying curtains, soft sunset petals drifting outside window, boy blinking once "
+            "with trembling quiet heartbreak as his soft smile fades; gentle tight push-in."
         ),
     },
     {
@@ -162,17 +162,18 @@ BEATS: list[dict[str, Any]] = [
         "title": "Emotional Climax (Chorus)",
         "chars": ["boy"],
         "palette": "bittersweet_night",
-        "fx": "rain_fireflies",
+        "fx": "fireflies",
         "cam": "tilt_up",
         "prompt": (
-            "Breathtaking vertical anime emotional climax shot on a glistening rainy night street under warm "
-            "glowing amber streetlamps. The boy tilts his dark umbrella slightly back letting gentle raindrops touch his "
-            "shoulder, looking upward toward the misty midnight-blue sky with a fragile bittersweet accepting smile and "
-            "moist eyes as warm golden reflections ripple on the wet road. Solo boy only, NO other people."
+            "Breathtaking dry starry-night vertical anime emotional climax shot on a quiet terrace balcony overlooking "
+            "warm glowing distant town lights and a clear deep midnight-blue sky filled with soft stars and crescent moon "
+            "(NO rain, completely dry, NO clouds). The boy rests both hands lightly on the balcony railing, looking softly "
+            "upward toward the stars with a fragile bittersweet accepting smile and moist eyes as warm golden fireflies rise around him. "
+            "Solo boy only, NO other people."
         ),
         "motion": (
-            "Diagonal rain shimmering through warm amber streetlamp glow, tiny golden firefly specks drifting gently, "
-            "boy tilting head softly upward blinking with peaceful bittersweet smile, hair swaying slightly in breeze; slow tilt-up."
+            "Warm golden fireflies drifting gently upward under clear starry sky, soft breeze swaying his hair and "
+            "overshirt slightly, boy tilting head softly upward blinking with peaceful bittersweet smile; slow tilt-up."
         ),
     },
     {
@@ -180,17 +181,17 @@ BEATS: list[dict[str, Any]] = [
         "title": "Endless Wait (Outro)",
         "chars": ["boy"],
         "palette": "bittersweet_night",
-        "fx": "rain",
+        "fx": "fireflies",
         "cam": "fade_out_pull",
         "prompt": (
-            "Poetic quiet night vertical anime wide frame looking down a deserted rain-wet street illuminated "
-            "by one warm yellow lantern. In the foreground rests an empty wooden bench with a cooling glass of chai; "
-            "farther down the glistening lane, the boy's lone silhouette walks calmly away under his umbrella into "
-            "misty midnight-blue shadows. Solo boy silhouette only."
+            "Poetic quiet clear-night vertical anime wide frame looking down a peaceful dry lantern-lit campus lane "
+            "under glowing stars (NO rain, completely dry pavement, NO umbrella). In the foreground rests an empty wooden "
+            "bench with a cooling glass of chai; farther down the serene golden-lit path, the boy's lone silhouette walks "
+            "calmly away into soft twilight mist with tiny glowing fireflies drifting near the trees. Solo boy silhouette only."
         ),
         "motion": (
-            "Soft steady rain rippling wet pavement reflecting amber streetlamp, lone silhouette walking slowly deeper "
-            "into blue mist, slow quiet pull-back fading peacefully."
+            "Gentle golden fireflies floating softly around glowing lantern, lone silhouette walking calmly deeper "
+            "into peaceful starlit distance, slow quiet pull-back fading peacefully."
         ),
     },
 ]
@@ -643,12 +644,9 @@ def synthesize_emotional_bed(out_wav: Path, total_sec: float = 30.0) -> Path:
             + 0.22 * math.sin(2.0 * math.pi * f3 * t)
             + 0.14 * math.sin(2.0 * math.pi * (f1 * 0.5) * t)
         )
-        # Soft piano-like chime pluck on beat start (subtle, zero vocal clash)
-        pluck = math.exp(-local_t * 2.2) * 0.22 * math.sin(2.0 * math.pi * (f3 * 2.0) * t)
-        # Very soft pink-ish rain bed (stronger from beat 3 onward when rain begins!)
-        rain_lvl = 0.012 if t < 10.0 else 0.032
-        rain = (rng.random() * 2.0 - 1.0) * rain_lvl
-        s = max(-0.85, min(0.85, (sig * env * 0.18 + pluck * 0.14 + rain)))
+        # Soft piano-like chime pluck on beat start (subtle, zero vocal clash, zero rain)
+        pluck = math.exp(-local_t * 2.2) * 0.24 * math.sin(2.0 * math.pi * (f3 * 2.0) * t)
+        s = max(-0.85, min(0.85, (sig * env * 0.20 + pluck * 0.16)))
         val = int(s * 32767)
         buf.extend(struct.pack("<hh", val, val))
     with wave.open(str(pad_wav), "wb") as wf:
@@ -725,13 +723,13 @@ def upload_to_youtube(video_path: Path, privacy: str) -> str:
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     body = {
         "snippet": {
-            "title": "इंतज़ार… एकतरफ़ा प्यार 💔🌧️ | Wait Love 2D Anime #Shorts #EmotionalSong #OneSidedLove",
+            "title": "इंतज़ार… एकतरफ़ा प्यार 💔✨ | Wait Love 2D Anime #Shorts #EmotionalSong #OneSidedLove",
             "description": (
-                "पहली नज़र से लेकर बारिश की आख़िरी ख़ामोशी तक — कुछ इंतज़ार कभी ख़त्म नहीं होते। 💔🌧️\n"
+                "पहली नज़र से लेकर तारों भरी ख़ामोश रात तक — कुछ इंतज़ार कभी ख़त्म नहीं होते। 💔✨\n"
                 "Attach your favourite emotional Hindi/Marathi song on Reels/Shorts!\n\n"
                 "#Shorts #OneSidedLove #WaitLove #EmotionalStatus #2DAnime #Heartbreak #HindiSadSong #ReelsIndia"
             ),
-            "tags": ["Shorts", "OneSidedLove", "WaitLove", "2DAnime", "Emotional", "Heartbreak", "RainyLove", "HindiReels"],
+            "tags": ["Shorts", "OneSidedLove", "WaitLove", "2DAnime", "Emotional", "Heartbreak", "StarryNight", "HindiReels"],
             "categoryId": "24",
         },
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
