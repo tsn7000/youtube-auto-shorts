@@ -36,6 +36,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 SERIES_DIR = Path(__file__).resolve().parent
 PLAN_FILE = SERIES_DIR / "songs_plan.json"
 STATE_FILE = SERIES_DIR / "state_krite_sad.json"
+PERMANENT_REFS_DIR = SERIES_DIR / "assets" / "references"
 OUT_DIR = SERIES_DIR / "outputs"
 
 PAGE_HANDLE = "@krite_lab"
@@ -61,6 +62,7 @@ STYLE_PREFIX = (
 NEGATIVE_PROMPT = (
     "stiff passport pose, staring blankly at camera, emotionless face, rain, umbrella, wet road, droplets, "
     "floating particles, floating dots, dust motes, petals, fireflies, glowing orbs, sparkles, confetti, "
+    "white crown doodle, floating heart doodle, cartoon doodles, "
     "3d, 3d render, pixar, disney, cgi, blender, unreal engine, octane render, glossy plastic skin, "
     "photorealistic, realistic photo, semi-realistic, changed outfits, mismatched faces, duplicate character, "
     "twin, extra person, extra silhouette, extra fingers, text, watermark, captions, logo"
@@ -662,9 +664,14 @@ def main() -> int:
     work_dir.mkdir(parents=True, exist_ok=True)
     refs_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Per-song unique locked character refs
+    # 1. Permanent locked character refs (reuse user-approved couple across ALL upcoming songs)
     for cid in ("boy", "girl"):
         rp = refs_dir / f"{cid}.png"
+        perm = PERMANENT_REFS_DIR / f"{cid}.png"
+        if perm.exists() and perm.stat().st_size > 15_000:
+            shutil.copy2(perm, rp)
+            print(f"[refs] Locked permanent ref -> {perm.relative_to(SERIES_DIR)}", flush=True)
+            continue
         if rp.exists() and rp.stat().st_size > 15_000:
             continue
         p = f"Character design reference portrait of {song[f'{cid}_lock']}. {song[f'{cid}_ref_pose']}."
@@ -698,7 +705,11 @@ def main() -> int:
         if not (base_png.exists() and base_png.stat().st_size > 15_000):
             ref_files = [refs_dir / f"{c}.png" for c in beat["chars"]]
             lock_txt = " | ".join(song[f"{c}_lock"] for c in beat["chars"])
-            full = f"LOCKED CHARACTERS (MATCH FACES/HAIRSTYLES/OUTFITS FROM {[r.name for r in ref_files]}): {lock_txt}. SCENE: {beat['prompt']}"
+            full = (
+                f"STRICT PERMANENT IDENTITY LOCK (copy EXACT faces, hairstyles, eyeglasses, stubble, wrist thread/watch, "
+                f"and exact outfits from {[r.name for r in ref_files]} — do NOT change clothes, do NOT add doodles/crown/hearts): "
+                f"{lock_txt}. SCENE: {beat['prompt']}"
+            )
             if not generate_image_agnes(full, base_png, agnes_keys, ref_images=ref_files):
                 raise RuntimeError(f"Failed keyframe {bid}.png")
 
