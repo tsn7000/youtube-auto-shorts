@@ -1,31 +1,7 @@
-name: Sun Mere Humsafar (Sad) - 30s 2D Anime Reel
+name: Sun Mere Humsafar (Sad) - Emotional Animated Instagram Reel
 
 on:
   workflow_dispatch:
-    inputs:
-      privacy:
-        description: "YouTube upload privacy"
-        required: false
-        type: choice
-        options:
-          - unlisted
-          - public
-          - private
-        default: unlisted
-      use_hf:
-        description: "Try HF ZeroGPU real AI clips on beats before 2D FX"
-        required: false
-        type: boolean
-        default: true
-      skip_upload:
-        description: "Instagram-only mode: render direct MP4 without uploading to YouTube"
-        required: false
-        type: boolean
-        default: true
-      burn_shayari_from_run:
-        description: "Optional run ID to download humsafar_sad_30s.mp4 and quickly burn 6-beat fading Hindi shayari"
-        required: false
-        default: ""
 
 permissions:
   contents: write
@@ -41,32 +17,18 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: Check target date (2027-01-03) for scheduled run
-        id: gate
-        run: |
-          TODAY=$(date -u +%Y-%m-%d)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$TODAY" != "2027-01-03" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "Skipping scheduled run on $TODAY (target date is 2027-01-03)."
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Checkout repository
-        if: steps.gate.outputs.skip != 'true'
         uses: actions/checkout@v4
         with:
           ref: main
 
       - name: Set up Python 3.12
-        if: steps.gate.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
 
       - name: Install FFmpeg
-        if: steps.gate.outputs.skip != 'true'
         timeout-minutes: 4
         env:
           DEBIAN_FRONTEND: noninteractive
@@ -82,65 +44,41 @@ jobs:
           ffmpeg -version | head -n 1
 
       - name: Install Python dependencies
-        if: steps.gate.outputs.skip != 'true'
         run: |
           python -m pip install --upgrade pip
-          pip install -q gradio_client requests pillow google-api-python-client google-auth-oauthlib google-auth-httplib2
+          pip install -q google-genai requests pillow
 
-      - name: Render 30s Sun Mere Humsafar (Sad) reel
-        if: steps.gate.outputs.skip != 'true'
+      - name: Render emotional animated v2 Instagram reels (voiced + song-ready)
         env:
-          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           AGNES_API_KEY_2: ${{ secrets.AGNES_API_KEY_2 }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
-          HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
-          HF_TOKEN_4: ${{ secrets.HF_TOKEN_4 }}
-          HF_TOKEN_5: ${{ secrets.HF_TOKEN_5 }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
-          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
         run: |
-          if [ -n "${{ github.event.inputs.burn_shayari_from_run }}" ]; then
-            mkdir -p /tmp/hs_src series/humsafar_sad_reel/outputs
-            gh run download "${{ github.event.inputs.burn_shayari_from_run }}" -D /tmp/hs_src
-            SRC_MP4=$(find /tmp/hs_src -name "humsafar_sad_30s.mp4" | head -n 1)
-            echo "Found clean MP4: $SRC_MP4"
-            python -u series/humsafar_sad_reel/humsafar_sad_gen.py --burn-shayari-mp4 "$SRC_MP4" --skip-upload
-          else
-            ARGS="--privacy ${{ github.event.inputs.privacy || 'unlisted' }}"
-            if [ "${{ github.event.inputs.use_hf }}" != "false" ]; then
-              ARGS="$ARGS --use-hf"
-            fi
-            if [ "${{ github.event.inputs.skip_upload }}" = "true" ]; then
-              ARGS="$ARGS --skip-upload"
-            fi
-            python -u series/humsafar_sad_reel/humsafar_sad_gen.py $ARGS
-          fi
+          python -u series/humsafar_sad_reel/humsafar_sad_gen.py --skip-upload
 
-      - name: Upload 30s reel artifact
-        if: always() && steps.gate.outputs.skip != 'true'
+      - name: Upload outputs artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: humsafar-sad-reel-${{ github.run_number }}
+          name: humsafar-sad-v2-${{ github.run_number }}
           path: series/humsafar_sad_reel/outputs/
           retention-days: 14
           if-no-files-found: ignore
 
-      - name: Publish direct 1-tap MP4 download (GitHub Release)
-        if: success() && steps.gate.outputs.skip != 'true'
+      - name: Publish direct 1-tap MP4 downloads (GitHub Release)
+        if: success()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          TAG="humsafar-sad-v2-r${{ github.run_number }}"
           FILES=""
-          for f in series/humsafar_sad_reel/outputs/humsafar_sad_shayari_30s.mp4 series/humsafar_sad_reel/outputs/humsafar_sad_30s.mp4; do
+          for f in series/humsafar_sad_reel/outputs/humsafar_sad_voiced_30s.mp4 series/humsafar_sad_reel/outputs/humsafar_sad_song_ready_30s.mp4; do
             [ -f "$f" ] && FILES="$FILES $f"
           done
           if [ -n "$FILES" ]; then
-            TAG="humsafar-sad-30s-r${{ github.run_number }}"
-            gh release create "$TAG" $FILES --title "Sun Mere Humsafar (Sad) - 30s 2D Anime Reel (Instagram MP4)" --notes "Direct 1-tap MP4 download (30.0s, 1080x1920@24fps, zero rain, zero floating particles — ready for Instagram Reels with 'Sun Mere Humsafar (Sad / Slowed + Reverb)')." || true
+            gh release create "$TAG" $FILES --title "Sun Mere Humsafar (Sad) v2 - Emotional Animated Reels (Instagram MP4)" --notes "1) humsafar_sad_voiced_30s.mp4: crying/blinking 2D animation + trembling Hindi shayari voice + fading shayari + sad bed. 2) humsafar_sad_song_ready_30s.mp4: same animation + fading shayari, no voiceover (attach Sun Mere Humsafar Sad on Instagram!)." || true
             gh release view "$TAG" --json assets --jq '.assets[].url | "DIRECT_MP4_DOWNLOAD_URL=" + .' || true
           fi
