@@ -1,10 +1,6 @@
-name: Sun Mere Humsafar (Sad) - 30s 2D Anime Reel (Scheduled 3 Jan)
+name: Sun Mere Humsafar (Sad) - 30s 2D Anime Reel
 
 on:
-  schedule:
-    # Tomorrow morning ONLY: Sunday 3 Jan 2027 at 04:00 UTC (9:30 AM IST)
-    # Guarded in-job by date check so it runs once on 2027-01-03 without repeating daily.
-    - cron: '0 4 3 1 *'
   workflow_dispatch:
     inputs:
       privacy:

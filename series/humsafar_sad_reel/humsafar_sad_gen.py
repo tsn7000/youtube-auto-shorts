@@ -145,7 +145,7 @@ BEATS: list[dict[str, Any]] = [
             "Poignant dry night vertical anime close-up shot lit softly by a warm dim bedside lamp against cool blue shadows "
             "(NO rain, NO floating dust, NO sparkles). The boy looks down with glistening emotional eyes holding a small "
             "blank-white-bordered printed photo close to his chest (NO readable text, solo boy only). "
-            "STRICT COUNT: Solo 1 boy ONLY, NO other people."
+            "Clean empty wall and closed curtains behind him. STRICT COUNT: Solo 1 boy ONLY, NO other people, NO distant silhouette."
         ),
         "motion": (
             "Clean air with ZERO floating particles. Single glistening tear shimmering in warm lamp glow as boy blinks slowly "
@@ -161,8 +161,8 @@ BEATS: list[dict[str, Any]] = [
         "prompt": (
             "Breathtaking dry starry-night vertical anime climax shot on the SAME quiet hilltop terrace now beneath "
             "a vast clear midnight-blue sky with soft distant stars and a glowing crescent moon (NO rain, NO fireflies, NO floating glowing orbs). "
-            "The lone boy stands peacefully near the railing looking up at the moon with a fragile bittersweet tear-smile "
-            "and glistening eyes. STRICT COUNT: Solo 1 boy ONLY, NO other people."
+            "The lone boy stands peacefully near the empty railing looking up at the moon with a fragile bittersweet tear-smile "
+            "and glistening eyes. Completely empty terrace behind him. STRICT COUNT: Solo 1 boy ONLY, NO other people, NO background silhouette."
         ),
         "motion": (
             "Clean clear night air with ZERO floating particles or orbs. Gentle night breeze ruffling his hair, "
@@ -178,8 +178,8 @@ BEATS: list[dict[str, Any]] = [
         "prompt": (
             "Poetic silent night vertical anime wide shot from behind looking at the quiet hilltop wooden bench "
             "under one warm glowing streetlamp and clear dark blue sky (NO rain, NO fireflies, NO floating dots, dry stone path). "
-            "The lone boy's back-view silhouette sits calmly on one side leaving the other side empty. "
-            "STRICT COUNT: Solo 1 boy silhouette ONLY, NO other people."
+            "The lone boy's back-view silhouette sits calmly on the left side leaving the right side of the bench completely empty. "
+            "Empty dark horizon ahead. STRICT COUNT: Solo 1 boy silhouette ONLY, ZERO other people or silhouettes anywhere in frame."
         ),
         "motion": (
             "Clean still night air with ZERO floating particles. Warm lamp light glowing steadily over empty bench, "
