@@ -18,10 +18,10 @@ on:
         type: boolean
         default: true
       skip_upload:
-        description: "Render MP4 without uploading to YouTube"
+        description: "Instagram-only mode: render direct MP4 without uploading to YouTube"
         required: false
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
