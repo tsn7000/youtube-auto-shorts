@@ -2,7 +2,14 @@
   "series_id": "krite_sad_reels",
   "page_handle": "@krite_lab",
   "total_songs": 10,
-  "last_completed_index": -1,
-  "next_index": 0,
-  "completed": []
+  "last_completed_index": 0,
+  "next_index": 1,
+  "completed": [
+    {
+      "index": 0,
+      "slug": "bairan",
+      "song_name": "Bairan",
+      "completed_at_utc": "2027-01-02T12:29:05.276585+00:00"
+    }
+  ]
 }
