@@ -105,6 +105,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Publish direct 1-tap MP4 downloads (GitHub Release)
+        id: release
         if: success() && steps.gate.outputs.skip != 'true'
         continue-on-error: true
         env:
@@ -120,7 +121,19 @@ jobs:
           if [ -n "$FILES" ]; then
             gh release create "$TAG" $FILES --title "@krite_lab Daily Sad Reel #${{ github.run_number }} (Instagram MP4)" --notes "$NOTES" || true
             gh release view "$TAG" --json assets --jq '.assets[].url | "DIRECT_MP4_DOWNLOAD_URL=" + .' || true
+            VOICED_URL=$(gh release view "$TAG" --json assets --jq '.assets[] | select(.name | contains("_voiced_")) | .url' | head -n 1 || true)
+            echo "voiced_url=$VOICED_URL" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Auto-publish voiced Reel to Instagram (@krite_lab) if secrets configured
+        if: success() && steps.gate.outputs.skip != 'true' && steps.release.outputs.voiced_url != ''
+        continue-on-error: true
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_VIDEO_URL: ${{ steps.release.outputs.voiced_url }}
+          IG_GUIDE_FILE: series/krite_sad_reels/outputs/instagram_post_guide.txt
+        run: python -u series/krite_sad_reels/ig_publish.py
 
       - name: Commit updated state_krite_sad.json
         if: success() && steps.gate.outputs.skip != 'true' && github.event.inputs.no_state != 'true'
