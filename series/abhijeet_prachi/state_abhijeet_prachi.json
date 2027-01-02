@@ -1,8 +1,8 @@
 {
   "series_title": "आख़िरी बेंच से ख़ामोशी तक",
   "total_episodes": 10,
-  "last_completed_episode": 2,
-  "next_episode": 3,
+  "last_completed_episode": 3,
+  "next_episode": 4,
   "completed": [
     {
       "episode": 1,
@@ -45,6 +45,27 @@
         "scene_2d_cliffhanger"
       ],
       "completed_at_utc": "2027-01-01T16:58:16.662423+00:00"
+    },
+    {
+      "episode": 3,
+      "title_hi": "गार्डन की पहली मुलाक़ात",
+      "youtube_url": "https://youtube.com/shorts/QTSii5suiUg",
+      "mode": "lipsync_2d",
+      "backends": [
+        "scene_2d_warm_dust",
+        "kuchipaku_2d_romance",
+        "kuchipaku_2d_romance",
+        "kuchipaku_2d_romance",
+        "kuchipaku_2d_comedy",
+        "scene_2d_romance",
+        "scene_2d_warm_dust",
+        "kuchipaku_2d_romance",
+        "kuchipaku_2d_romance",
+        "scene_2d_cliffhanger",
+        "scene_2d_cliffhanger",
+        "scene_2d_cliffhanger"
+      ],
+      "completed_at_utc": "2027-01-02T08:17:39.220947+00:00"
     }
   ]
 }
