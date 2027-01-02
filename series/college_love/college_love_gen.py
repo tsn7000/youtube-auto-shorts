@@ -1065,7 +1065,25 @@ def render_hybrid_2d_fx_clip(
 
     zp_d = 1 if is_video_in else frames
     use_loop = False
-    if "reaction" in angle or mood == "comedy":
+    if re.search(r"\b(handheld|tracking|chase|fight|brawl|action|shove|clash)\b", angle):
+        use_loop = not is_video_in
+        cam_vf = (
+            f"scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},setsar=1,"
+            f"crop={OUT_W}:{OUT_H}:"
+            f"x='(iw-{OUT_W})/2+22*sin(t*13.8)+12*cos(t*7.4)':"
+            f"y='(ih-{OUT_H})/2+18*cos(t*11.2)+10*sin(t*8.6)'"
+        )
+        cam_tag = "handheld_action"
+    elif any(k in angle for k in ("dutch", "tilted", "suspense")):
+        sign = 1 if shot_idx % 2 == 0 else -1
+        cam_vf = (
+            f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
+            f"rotate={sign * 0.036:.4f}:fillcolor=black@1,"
+            f"zoompan=z='1.12+0.10*(0.5-0.5*cos(PI*on/{frames}))':"
+            f"x='iw/2-(iw/zoom/2)':y='(ih*0.46)-(ih/zoom*0.46)':d={zp_d}:s={OUT_W}x{OUT_H}:fps={OUT_FPS},setsar=1"
+        )
+        cam_tag = "dutch_suspense"
+    elif "reaction" in angle or mood == "comedy":
         cam_vf = (
             f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,crop={up_w}:{up_h},"
             f"zoompan=z='1.03+0.09*(0.5-0.5*cos(PI*on/{frames}))+0.015*sin(on*0.42)*exp(-on/18)':"
@@ -1524,9 +1542,9 @@ def main() -> int:
         return 0
 
     state = load_json(STATE_FILE, {"series_title": "पहली नज़र", "total_episodes": 10, "last_completed_episode": 0, "next_episode": 1, "completed": []})
-    total_eps = int(state.get("total_episodes", 10))
+    total_eps = int(state.get("total_episodes", 15))
     if not args.episode and int(state.get("last_completed_episode", 0)) >= total_eps:
-        print("All 10 episodes completed", flush=True)
+        print(f"All {total_eps} episodes completed", flush=True)
         return 0
 
     ep_num = int(args.episode or state.get("next_episode", 1))

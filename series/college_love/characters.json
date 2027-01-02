@@ -38,10 +38,10 @@
       "id": "jay",
       "name_hi": "जय",
       "name_en": "Jay",
-      "role": "Hero",
+      "role": "Best Friend / Secret Admirer of Radha",
       "voice": "Puck",
       "default_style": "calm, friendly, charming young Indian college guy speaking relaxed Hindi",
-      "personality": "Calm, polite, effortlessly charming, already happily committed to Priya.",
+      "personality": "Calm, loyal best friend in the boys' squad; secretly fell for Radha, steps back quietly when he realizes Tejas loves her too.",
       "visual_lock": "21-year-old Indian college boy Jay, crisp sky-blue open cotton overshirt with rolled sleeves worn over a plain white crew-neck t-shirt, dark charcoal slim chinos, clean white sneakers, neat wavy black hair, calm friendly dark anime eyes, warm relaxed half-smile",
       "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with a calm friendly smile, one hand lightly in his chino pocket, holding a college notebook in the other hand, soft sunlit pastel Indian college campus walkway watercolor background, NO other people, NO text"
     },
@@ -115,10 +115,10 @@
       "id": "priya",
       "name_hi": "प्रिया",
       "name_en": "Priya",
-      "role": "Jay's Girlfriend",
+      "role": "Protective Best Friend (Girls' Squad)",
       "voice": "Despina",
-      "default_style": "sweet, cheerful, affectionate young Indian girl speaking warm Hindi",
-      "personality": "Genuine, kind, happily dating Jay; appears briefly in EP 4, 5, and 10.",
+      "default_style": "sweet, sharp, fiercely loyal young Indian college girl speaking warm Hindi",
+      "personality": "Genuine, observant best friend in the girls' squad (alongside Shruti, Radha, and Sona); helps uncover the anonymous leak and unite both squads.",
       "visual_lock": "20-year-old Indian college girl Priya, pastel mint green straight cotton kurta with subtle white trim, dark charcoal leggings, flat tan sandals, neat shoulder-length straight dark black hair parted cleanly, tiny bindi, bright cheerful anime eyes, sweet affectionate smile",
       "ref_pose": "Solo three-quarter full-body standing portrait facing slightly forward with a sweet cheerful smile, holding a small tote bag strap gracefully, soft sunlit pastel Indian college campus pathway watercolor background, NO other people, NO text"
     }
