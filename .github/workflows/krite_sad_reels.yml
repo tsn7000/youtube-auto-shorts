@@ -1,0 +1,137 @@
+name: Krite Lab Daily Sad Song Reels (Instagram-Only @krite_lab)
+
+on:
+  schedule:
+    # Daily at 04:00 UTC (9:30 AM IST — free open morning slot after Pehli Nazar 8:00, Abhijeet-Prachi 8:30, Chiranjeevi 9:00)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      song_index:
+        description: "Optional song index override (0-9); empty = read next_index from state_krite_sad.json"
+        required: false
+        default: ""
+      no_state:
+        description: "Do not advance state_krite_sad.json"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: krite-sad-reels
+  cancel-in-progress: false
+
+jobs:
+  daily-sad-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Start scheduled runs from tomorrow (2027-01-03)
+        id: gate
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$TODAY" \< "2027-01-03" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Skipping scheduled run on $TODAY; daily @krite_lab reels start tomorrow (2027-01-03)."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.gate.outputs.skip != 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        if: steps.gate.outputs.skip != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg and Devanagari fonts
+        if: steps.gate.outputs.skip != 'true'
+        timeout-minutes: 5
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! fc-list :lang=hi 2>/dev/null | grep -qi "Noto"; then
+            if ! timeout 75 bash -c "sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y --no-install-recommends ffmpeg fontconfig fonts-noto-core"; then
+              curl -fsSL --retry 2 "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz" -o /tmp/ffmpeg.tar.xz
+              tar -xJf /tmp/ffmpeg.tar.xz -C /tmp
+              sudo cp /tmp/ffmpeg-*/bin/ffmpeg /tmp/ffmpeg-*/bin/ffprobe /usr/local/bin/
+              sudo chmod +x /usr/local/bin/ffmpeg /usr/local/bin/ffprobe
+            fi
+            fc-cache -f || true
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Install Python dependencies
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -q google-genai requests pillow
+
+      - name: Render daily @krite_lab Instagram sad song reel
+        if: steps.gate.outputs.skip != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_API_KEY_2: ${{ secrets.AGNES_API_KEY_2 }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.song_index }}" ]; then
+            ARGS="$ARGS --song-index ${{ github.event.inputs.song_index }}"
+          fi
+          if [ "${{ github.event.inputs.no_state }}" = "true" ]; then
+            ARGS="$ARGS --no-state"
+          fi
+          python -u series/krite_sad_reels/krite_sad_gen.py $ARGS
+
+      - name: Upload reel outputs artifact
+        if: always() && steps.gate.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: krite-sad-reel-${{ github.run_number }}
+          path: series/krite_sad_reels/outputs/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Publish direct 1-tap MP4 downloads (GitHub Release)
+        if: success() && steps.gate.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="krite-sad-r${{ github.run_number }}"
+          SONG_MP4=$(ls -t series/krite_sad_reels/outputs/krite_*_song_ready_30s.mp4 2>/dev/null | head -n 1)
+          VOICED_MP4=$(ls -t series/krite_sad_reels/outputs/krite_*_voiced_30s.mp4 2>/dev/null | head -n 1)
+          NOTES=$(cat series/krite_sad_reels/outputs/instagram_post_guide.txt 2>/dev/null || echo "@krite_lab daily Instagram Reel")
+          FILES=""
+          [ -f "$SONG_MP4" ] && FILES="$FILES $SONG_MP4"
+          [ -f "$VOICED_MP4" ] && FILES="$FILES $VOICED_MP4"
+          if [ -n "$FILES" ]; then
+            gh release create "$TAG" $FILES --title "@krite_lab Daily Sad Reel #${{ github.run_number }} (Instagram MP4)" --notes "$NOTES" || true
+            gh release view "$TAG" --json assets --jq '.assets[].url | "DIRECT_MP4_DOWNLOAD_URL=" + .' || true
+          fi
+
+      - name: Commit updated state_krite_sad.json
+        if: success() && steps.gate.outputs.skip != 'true' && github.event.inputs.no_state != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add series/krite_sad_reels/state_krite_sad.json
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "chore(krite-sad-reels): advance state_krite_sad.json [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi
