@@ -32,7 +32,19 @@ jobs:
           ver = "v21.0"
           q_user = urllib.parse.urlencode({"fields": "id,username,media_count", "access_token": tok})
           st, data = get_json(f"https://graph.facebook.com/{ver}/{uid}?{q_user}")
-          print("IG_USER CHECK:", st, data)
+          print("IG_USER CHECK (ig fields):", st, data)
+
+          q_fb = urllib.parse.urlencode({"fields": "id,name,instagram_business_account", "access_token": tok})
+          st_fb, data_fb = get_json(f"https://graph.facebook.com/{ver}/{uid}?{q_fb}")
+          print("NODE CHECK (fb fields):", st_fb, data_fb)
+
+          q_acc = urllib.parse.urlencode({"fields": "id,name,instagram_business_account{id,username}", "access_token": tok})
+          st_acc, data_acc = get_json(f"https://graph.facebook.com/{ver}/me/accounts?{q_acc}")
+          print("ME/ACCOUNTS:", st_acc, data_acc)
+
+          q_me = urllib.parse.urlencode({"fields": "id,name", "access_token": tok})
+          st_me, data_me = get_json(f"https://graph.facebook.com/{ver}/me?{q_me}")
+          print("ME:", st_me, data_me)
 
           q_perm = urllib.parse.urlencode({"access_token": tok})
           st2, pdata = get_json(f"https://graph.facebook.com/{ver}/me/permissions?{q_perm}")
