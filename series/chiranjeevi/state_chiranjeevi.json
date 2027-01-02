@@ -1,7 +1,29 @@
 {
   "series_title": "कलियुग के 7 अमर",
   "total_episodes": 10,
-  "last_completed_episode": 0,
-  "next_episode": 1,
-  "completed": []
+  "last_completed_episode": 1,
+  "next_episode": 2,
+  "completed": [
+    {
+      "episode": 1,
+      "title_hi": "क्या कलियुग में भी वे ज़िंदा हैं?",
+      "youtube_url": "https://youtube.com/shorts/IfIPQuS3D-w",
+      "mode": "lipsync_2d",
+      "backends": [
+        "clean_2d_cliffhanger",
+        "clean_2d_twilight_mystery",
+        "clean_2d_twilight_mystery",
+        "kuchipaku_2d_twilight_mystery",
+        "clean_2d_divine_gold",
+        "kuchipaku_2d_divine_gold",
+        "clean_2d_crimson_power",
+        "clean_2d_serene_dawn",
+        "clean_2d_serene_dawn",
+        "clean_2d_divine_gold",
+        "clean_2d_divine_gold",
+        "clean_2d_cliffhanger"
+      ],
+      "completed_at_utc": "2027-01-02T10:07:58.399205+00:00"
+    }
+  ]
 }
