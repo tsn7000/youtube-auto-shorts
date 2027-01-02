@@ -622,12 +622,58 @@ def upload_to_youtube(video_path: Path, privacy: str) -> str:
     return url
 
 
+def burn_shayari_on_mp4(in_mp4: Path, out_mp4: Path) -> Path:
+    sh_dir = SERIES_DIR / "assets" / "shayari"
+    pngs = [sh_dir / f"sh_{i}.png" for i in range(1, 7)]
+    for p in pngs:
+        if not p.exists():
+            raise FileNotFoundError(f"Missing shayari overlay: {p}")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(in_mp4)]
+    for p in pngs:
+        cmd.extend(["-loop", "1", "-framerate", str(OUT_FPS), "-t", "5.000", "-i", str(p)])
+    # Smooth fade-in (0.55s) and fade-out (0.60s) on each 5.0s beat
+    fc_parts: list[str] = ["[0:v]format=yuv420p[base0]"]
+    for i in range(6):
+        st = i * 5.0
+        en = st + 4.95
+        fc_parts.append(
+            f"[{i+1}:v]format=rgba,"
+            f"fade=t=in:st=0.35:d=0.55:alpha=1,"
+            f"fade=t=out:st=4.05:d=0.60:alpha=1,"
+            f"setpts=PTS-STARTPTS+{st:.2f}/TB[sh{i}]"
+        )
+        fc_parts.append(
+            f"[base{i}][sh{i}]overlay=0:0:enable='between(t,{st:.2f},{en:.2f})':format=auto[base{i+1}]"
+        )
+    fc_parts[-1] = fc_parts[-1].replace("[base6]", ",format=yuv420p[vout]")
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    cmd.extend([
+        "-filter_complex", ";".join(fc_parts),
+        "-map", "[vout]", "-map", "0:a:0",
+        "-t", "30.000",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
+        "-c:a", "copy",
+        "-movflags", "+faststart",
+        str(out_mp4),
+    ])
+    subprocess.run(cmd, check=True)
+    print(f"[shayari] READY -> {out_mp4.name} ({_probe_duration(out_mp4):.2f}s, {out_mp4.stat().st_size/(1024*1024):.2f} MB)", flush=True)
+    return out_mp4
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Standalone 30s Sun Mere Humsafar (Sad) 2D Anime Reel")
     parser.add_argument("--privacy", choices=["unlisted", "public", "private"], default="unlisted")
     parser.add_argument("--skip-upload", action="store_true")
     parser.add_argument("--use-hf", action="store_true")
+    parser.add_argument("--burn-shayari-mp4", type=str, default="", help="Overlay 6 fading Hindi shayari PNGs onto an existing 30s MP4")
     args = parser.parse_args()
+
+    if args.burn_shayari_mp4:
+        in_p = Path(args.burn_shayari_mp4)
+        out_p = OUT_DIR / "humsafar_sad_shayari_30s.mp4"
+        burn_shayari_on_mp4(in_p, out_p)
+        return 0
 
     REFS_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -676,6 +722,8 @@ def main() -> int:
     final_mp4 = OUT_DIR / "humsafar_sad_30s.mp4"
     print(f"[humsafar-sad] Backends: {used_backends}", flush=True)
     assemble_30s_reel(beat_clips, final_mp4)
+    # Also render fading Hindi shayari version for instant Instagram Reels posting
+    burn_shayari_on_mp4(final_mp4, OUT_DIR / "humsafar_sad_shayari_30s.mp4")
 
     if not args.skip_upload:
         upload_to_youtube(final_mp4, args.privacy)

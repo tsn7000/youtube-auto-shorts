@@ -22,6 +22,10 @@ on:
         required: false
         type: boolean
         default: true
+      burn_shayari_from_run:
+        description: "Optional run ID to download humsafar_sad_30s.mp4 and quickly burn 6-beat fading Hindi shayari"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -86,6 +90,7 @@ jobs:
       - name: Render 30s Sun Mere Humsafar (Sad) reel
         if: steps.gate.outputs.skip != 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           AGNES_API_KEY_2: ${{ secrets.AGNES_API_KEY_2 }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -98,14 +103,22 @@ jobs:
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
         run: |
-          ARGS="--privacy ${{ github.event.inputs.privacy || 'unlisted' }}"
-          if [ "${{ github.event.inputs.use_hf }}" != "false" ]; then
-            ARGS="$ARGS --use-hf"
+          if [ -n "${{ github.event.inputs.burn_shayari_from_run }}" ]; then
+            mkdir -p /tmp/hs_src series/humsafar_sad_reel/outputs
+            gh run download "${{ github.event.inputs.burn_shayari_from_run }}" -D /tmp/hs_src
+            SRC_MP4=$(find /tmp/hs_src -name "humsafar_sad_30s.mp4" | head -n 1)
+            echo "Found clean MP4: $SRC_MP4"
+            python -u series/humsafar_sad_reel/humsafar_sad_gen.py --burn-shayari-mp4 "$SRC_MP4" --skip-upload
+          else
+            ARGS="--privacy ${{ github.event.inputs.privacy || 'unlisted' }}"
+            if [ "${{ github.event.inputs.use_hf }}" != "false" ]; then
+              ARGS="$ARGS --use-hf"
+            fi
+            if [ "${{ github.event.inputs.skip_upload }}" = "true" ]; then
+              ARGS="$ARGS --skip-upload"
+            fi
+            python -u series/humsafar_sad_reel/humsafar_sad_gen.py $ARGS
           fi
-          if [ "${{ github.event.inputs.skip_upload }}" = "true" ]; then
-            ARGS="$ARGS --skip-upload"
-          fi
-          python -u series/humsafar_sad_reel/humsafar_sad_gen.py $ARGS
 
       - name: Upload 30s reel artifact
         if: always() && steps.gate.outputs.skip != 'true'
@@ -122,10 +135,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          MP4="series/humsafar_sad_reel/outputs/humsafar_sad_30s.mp4"
-          if [ -f "$MP4" ]; then
+          FILES=""
+          for f in series/humsafar_sad_reel/outputs/humsafar_sad_shayari_30s.mp4 series/humsafar_sad_reel/outputs/humsafar_sad_30s.mp4; do
+            [ -f "$f" ] && FILES="$FILES $f"
+          done
+          if [ -n "$FILES" ]; then
             TAG="humsafar-sad-30s-r${{ github.run_number }}"
-            gh release create "$TAG" "$MP4" --title "Sun Mere Humsafar (Sad) - 30s 2D Anime Reel (Direct MP4)" --notes "Direct 1-tap MP4 download (30.0s, 1080x1920@24fps, zero rain, zero baked text — attach 'Sun Mere Humsafar (Sad / Slowed + Reverb)' on Reels/Shorts!)." || true
-            URL=$(gh release view "$TAG" --json assets --jq '.assets[0].url // empty' || true)
-            [ -n "$URL" ] && echo "DIRECT_MP4_DOWNLOAD_URL=$URL"
+            gh release create "$TAG" $FILES --title "Sun Mere Humsafar (Sad) - 30s 2D Anime Reel (Instagram MP4)" --notes "Direct 1-tap MP4 download (30.0s, 1080x1920@24fps, zero rain, zero floating particles — ready for Instagram Reels with 'Sun Mere Humsafar (Sad / Slowed + Reverb)')." || true
+            gh release view "$TAG" --json assets --jq '.assets[].url | "DIRECT_MP4_DOWNLOAD_URL=" + .' || true
           fi
